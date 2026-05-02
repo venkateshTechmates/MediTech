@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech - SDOH Clinical Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eaefed",
+                        "surface-bright": "#f5faf8",
+                        "outline": "#6d7a77",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-container-highest": "#dee4e1",
+                        "primary-container": "#008378",
+                        "inverse-surface": "#2c3130",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-variant": "#dee4e1",
+                        "surface": "#f5faf8",
+                        "secondary": "#565e74",
+                        "primary": "#00685f",
+                        "error-container": "#ffdad6",
+                        "background": "#f5faf8",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "tertiary": "#924628",
+                        "primary-fixed": "#89f5e7",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-dim": "#d6dbd9",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#f0f5f2",
+                        "tertiary-fixed": "#ffdbce",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#fffbff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#00201d",
+                        "on-surface-variant": "#3d4947",
+                        "tertiary-container": "#b05e3d",
+                        "surface-tint": "#006a61",
+                        "on-secondary-container": "#5c647a",
+                        "inverse-primary": "#6bd8cb",
+                        "on-primary-container": "#f4fffc",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#171d1c",
+                        "on-surface": "#171d1c",
+                        "secondary-container": "#dae2fd",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "gutter": "20px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .stoplight-red { color: #ba1a1a; }
+        .stoplight-yellow { color: #b05e3d; }
+        .stoplight-green { color: #00685f; }
+        .card-shadow { box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-background min-h-screen flex flex-col">
+<header class="bg-white dark:bg-slate-900 font-['Manrope'] antialiased tracking-tight docked full-width top-0 border-b border-slate-200 dark:border-slate-800 shadow-sm flex justify-between items-center px-6 py-3 w-full z-40 sticky">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-teal-600 dark:text-teal-400">Meditech</span>
+<div class="hidden md:flex items-center bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-outline text-[20px] mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64" placeholder="Search Patients..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-error text-white px-4 py-2 rounded-lg font-bold text-sm cursor-pointer active:opacity-80 transition-colors duration-150 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="emergency">emergency</span>
+                Emergency
+            </button>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full cursor-pointer" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-teal-600 ml-2">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A professional headshot of a clinical administrator in a bright, modern medical office. The lighting is soft and professional, emphasizing a clean and trustworthy medical persona. The background features subtle teal accents consistent with the Meditech brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm_0f956CQXrEJ7lOeTz6402GlMJeCDFfp9inQ29sYy2dqXdpWS6ti6nU2DPpbtwHTztJZ8QOEuvL139j8f1eWvYpKdZqBenjOe7Dpbs1rldMdmMOwqjW3scjoZZCQee3AOZZPTyrXLQeI8GaCvdnWdHPAtH1lUiQzJsBF8708xY-Y7YpcJ4bG8OyC8D9V-XVsr4n9jatwYj6o1JpskEQzg0V1ndjP3ides5A-aoqORrslFWI4MEoUmd31zbN_ObfeMuseasgH5_0"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<aside class="hidden md:flex flex-col h-full py-4 bg-slate-50 dark:bg-slate-950 font-['Manrope'] text-sm font-medium w-64 border-r border-slate-200 dark:border-slate-800 no-shadow">
+<div class="px-6 mb-8">
+<h2 class="text-lg font-black text-teal-700 dark:text-teal-500 uppercase tracking-wider">Clinical Suite</h2>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">SDOH Module</p>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 border-r-4 border-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="health_and_safety">health_and_safety</span>
+                    SDOH Screening
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                    Patients
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+                    Schedules
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                    Analytics
+                </a>
+</nav>
+<div class="px-3 mt-auto space-y-4">
+<button class="w-full bg-teal-600 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-sm hover:bg-teal-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                    New Assessment
+                </button>
+<div class="pt-4 border-t border-slate-200">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                        Support
+                    </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                        Sign Out
+                    </a>
+</div>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto p-container-padding">
+<div class="max-w-7xl mx-auto space-y-6">
+<div class="bg-white rounded-xl p-card-padding border border-slate-200 card-shadow flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div class="flex items-center gap-5">
+<div class="w-16 h-16 rounded-full bg-teal-100 flex items-center justify-center text-teal-700 font-bold text-xl">JR</div>
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">James Rivera</h1>
+<div class="flex gap-4 mt-1 text-on-surface-variant text-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="cake">cake</span> 42 yrs (05/12/1981)</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="fingerprint">fingerprint</span> MRN: 9402-331</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="home">home</span> Seattle, WA</span>
+</div>
+</div>
+</div>
+<div class="flex gap-2">
+<div class="bg-surface-container-high px-4 py-2 rounded-lg text-center">
+<p class="text-label-sm text-outline uppercase">Last Screened</p>
+<p class="font-headline-md text-sm">10/24/2023</p>
+</div>
+<div class="bg-error-container px-4 py-2 rounded-lg text-center">
+<p class="text-label-sm text-error uppercase">Active Risks</p>
+<p class="font-headline-md text-sm text-error">3 High Risk</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<section class="lg:col-span-8 space-y-gutter">
+<div class="bg-white rounded-xl border border-slate-200 card-shadow overflow-hidden">
+<div class="bg-slate-50 px-card-padding py-4 border-b border-slate-200 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md">Active SDOH Assessment</h3>
+<span class="bg-teal-100 text-teal-800 text-[10px] font-bold px-2 py-1 rounded uppercase">Form ID: PRAPARE-2024</span>
+</div>
+<div class="p-card-padding space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-4">
+<div>
+<label class="font-label-sm text-label-sm text-outline block mb-1">Housing Stability</label>
+<select class="w-full border-outline-variant rounded-lg focus:border-primary focus:ring-primary text-sm">
+<option>Unstable / At Risk of Homelessness</option>
+<option>Stably Housed</option>
+<option>Homeless / Shelter</option>
+</select>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-outline block mb-1">Food Insecurity</label>
+<div class="space-y-2 mt-2">
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm">Worried food would run out before having money to buy more</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer">
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm">Skipped meals in the last 12 months</span>
+</label>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="font-label-sm text-label-sm text-outline block mb-1">Transportation Access</label>
+<select class="w-full border-outline-variant rounded-lg focus:border-primary focus:ring-primary text-sm">
+<option>No reliable transportation for medical appts</option>
+<option>Has vehicle / reliable transport</option>
+<option>Uses public transit primarily</option>
+</select>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-outline block mb-1">Utilities Status</label>
+<div class="flex gap-2">
+<button class="flex-1 py-2 px-3 border border-error bg-error-container text-error rounded-lg text-sm font-medium">Shut-off notice</button>
+<button class="flex-1 py-2 px-3 border border-outline-variant hover:bg-surface-container-low rounded-lg text-sm font-medium">Current</button>
+</div>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-outline block mb-1">Personal Safety</label>
+<textarea class="w-full border-outline-variant rounded-lg focus:border-primary focus:ring-primary text-sm h-20" placeholder="Notes on physical or emotional safety concerns..."></textarea>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+<button class="px-6 py-2 rounded-lg border border-outline text-outline font-medium text-sm hover:bg-slate-50">Save Draft</button>
+<button class="px-6 py-2 rounded-lg bg-primary text-white font-bold text-sm hover:bg-primary-container">Finalize Screening</button>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 card-shadow p-card-padding">
+<h3 class="font-headline-md text-headline-md mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="bar_chart">bar_chart</span>
+                                Regional SDOH Trends (Seattle District 4)
+                            </h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-label-sm text-outline uppercase mb-2">Housing Demand</p>
+<div class="flex items-end gap-2">
+<span class="font-data-point text-data-point text-error">12%</span>
+<span class="text-xs text-error pb-1 flex items-center">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> 2.4%
+                                        </span>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full mt-4">
+<div class="bg-error h-1.5 rounded-full" style="width: 12%"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-label-sm text-outline uppercase mb-2">Food Insecurity</p>
+<div class="flex items-end gap-2">
+<span class="font-data-point text-data-point text-primary">8%</span>
+<span class="text-xs text-primary pb-1 flex items-center">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_down">trending_down</span> 1.1%
+                                        </span>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full mt-4">
+<div class="bg-primary h-1.5 rounded-full" style="width: 8%"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-label-sm text-outline uppercase mb-2">Utility Arrears</p>
+<div class="flex items-end gap-2">
+<span class="font-data-point text-data-point text-tertiary">24%</span>
+<span class="text-xs text-tertiary pb-1 flex items-center">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_flat">trending_flat</span> 0.2%
+                                        </span>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full mt-4">
+<div class="bg-tertiary h-1.5 rounded-full" style="width: 24%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<aside class="lg:col-span-4 space-y-gutter">
+<div class="bg-white rounded-xl border border-slate-200 card-shadow p-card-padding">
+<h3 class="font-headline-md text-headline-md mb-4">Risk Summary</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 rounded-lg bg-red-50 border border-red-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined stoplight-red" data-icon="circle" data-weight="fill">circle</span>
+<span class="font-medium text-sm">Housing Stability</span>
+</div>
+<span class="text-xs font-bold text-red-700 uppercase">High Risk</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-red-50 border border-red-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined stoplight-red" data-icon="circle" data-weight="fill">circle</span>
+<span class="font-medium text-sm">Food Access</span>
+</div>
+<span class="text-xs font-bold text-red-700 uppercase">High Risk</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-orange-50 border border-orange-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined stoplight-yellow" data-icon="circle" data-weight="fill">circle</span>
+<span class="font-medium text-sm">Utilities</span>
+</div>
+<span class="text-xs font-bold text-orange-700 uppercase">Moderate</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-green-50 border border-green-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined stoplight-green" data-icon="circle" data-weight="fill">circle</span>
+<span class="font-medium text-sm">Personal Safety</span>
+</div>
+<span class="text-xs font-bold text-green-700 uppercase">Low Risk</span>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 card-shadow overflow-hidden">
+<div class="p-card-padding bg-teal-600 text-white">
+<h3 class="font-headline-md text-headline-md">Referral Actions</h3>
+<p class="text-xs opacity-90 mt-1">Suggested community resources based on risks</p>
+</div>
+<div class="p-card-padding space-y-4">
+<div class="p-4 border border-outline-variant rounded-xl hover:shadow-md transition-all">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-sm">Seattle Housing Authority</h4>
+<span class="bg-teal-50 text-teal-700 text-[10px] px-2 py-0.5 rounded-full font-bold">HOUSING</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-4">Emergency rental assistance and voucher placement programs available for 98104 ZIP code.</p>
+<button class="w-full py-2 bg-primary text-white text-xs font-bold rounded-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="send">send</span>
+                                        Send Referral
+                                    </button>
+</div>
+<div class="p-4 border border-outline-variant rounded-xl hover:shadow-md transition-all">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-sm">Northwest Food Bank</h4>
+<span class="bg-teal-50 text-teal-700 text-[10px] px-2 py-0.5 rounded-full font-bold">FOOD</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-4">Daily pantry hours and SNAP enrollment assistance on-site every Tuesday.</p>
+<button class="w-full py-2 border border-primary text-primary text-xs font-bold rounded-lg flex items-center justify-center gap-2 hover:bg-teal-50">
+<span class="material-symbols-outlined text-[16px]" data-icon="contact_phone">contact_phone</span>
+                                        Call for Intake
+                                    </button>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl text-center">
+<p class="text-xs text-outline italic">Searching 42 more local community resources...</p>
+<button class="mt-2 text-primary font-bold text-xs hover:underline">View All Community Maps</button>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+<footer class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe md:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">Tasks</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">Map</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 rounded-xl p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications" data-weight="fill">notifications</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">Alerts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-['Manrope'] text-[10px] font-semibold">Profile</span>
+</div>
+</footer>
+</body></html>

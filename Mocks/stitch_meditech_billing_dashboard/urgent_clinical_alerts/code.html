@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#171d1c",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-tint": "#006a61",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "primary-fixed": "#89f5e7",
+                        "on-secondary": "#ffffff",
+                        "outline": "#6d7a77",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#3d4947",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "primary-container": "#008378",
+                        "surface-bright": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary-container": "#f4fffc",
+                        "tertiary": "#924628",
+                        "secondary": "#565e74",
+                        "surface-variant": "#dee4e1",
+                        "on-secondary-container": "#5c647a",
+                        "inverse-surface": "#2c3130",
+                        "on-background": "#171d1c",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eaefed",
+                        "surface-dim": "#d6dbd9",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-container-highest": "#dee4e1",
+                        "secondary-container": "#dae2fd",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-primary-fixed": "#00201d",
+                        "background": "#f5faf8",
+                        "primary": "#00685f",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-container-high": "#e4e9e7",
+                        "outline-variant": "#bcc9c6",
+                        "on-primary-fixed-variant": "#005049",
+                        "surface": "#f5faf8",
+                        "surface-container-low": "#f0f5f2",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "secondary-fixed-dim": "#bec6e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "20px",
+                        "container-padding": "24px",
+                        "card-padding": "20px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "data-point": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-base text-on-surface min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden ring-2 ring-primary/10">
+<img alt="Doctor profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a medical doctor wearing a white clinical coat and a stethoscope. The background is a brightly lit, clean hospital corridor with soft teal and white tones. The lighting is crisp and natural, emphasizing a calm and authoritative healthcare environment in a modern clinical style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlGy3AK5c123RYFWwE6gVxysnoqnbM5zcy8QMuTVp0YvrOwGe19EEXEqxuYVdWI4NxQRdc-pvoNgyc0zZnT2GDppJIzkk-3vSR_Ycop9LQkbIZaC0P0aIfo-85EwLX4GG9k5fyqoRh0teKcKwzn1kml_FmP2YtrEHcP8zr3RYQ-0PxNnH4WkvhI-mtqHBvJfAI3ksXWLLYhMWN1OgU4CNUcRhv7wc1kx91Lj45CKke6K02YdTDktZJ-fKJnhq5P32BJBzXQKgLEFc"/>
+</div>
+<h1 class="font-manrope text-lg font-bold text-teal-600 dark:text-teal-400">Meditech Mobile</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-20 pb-28 px-4 max-w-md mx-auto">
+<!-- Dashboard Header -->
+<div class="mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">Clinical Alerts</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">4 urgent actions required</p>
+</div>
+<!-- Alert Feed: High Intensity Bento Layout -->
+<div class="space-y-4">
+<!-- CRITICAL LAB ALERT -->
+<div class="bg-white border border-error/20 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(186,26,26,0.08)] relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="flex justify-between items-start mb-3">
+<div class="flex flex-col">
+<span class="flex items-center gap-1.5 font-label-sm text-label-sm text-error mb-1">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                            CRITICAL LAB RESULT
+                        </span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Potassium: 2.8 mmol/L</h3>
+</div>
+<span class="text-xs font-medium text-on-surface-variant bg-surface-container px-2 py-1 rounded">2m ago</span>
+</div>
+<div class="flex items-center gap-3 mb-4 p-3 bg-error-container/30 rounded-lg">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<p class="font-label-sm text-label-sm font-bold text-on-error-container">Patient: James Miller (RM 402-A)</p>
+<p class="font-label-sm text-label-sm text-on-error-container/80">Previous: 3.6 mmol/L (6h ago)</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white font-label-sm text-label-sm py-3 rounded-lg flex items-center justify-center gap-2 transition-transform active:scale-95">
+                        Acknowledge
+                    </button>
+<button class="flex-1 border border-primary text-primary font-label-sm text-label-sm py-3 rounded-lg flex items-center justify-center gap-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px]">call</span>
+                        Call Nurse
+                    </button>
+</div>
+</div>
+<!-- EMERGENCY BUTTON ALERT -->
+<div class="bg-white border border-error/20 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(186,26,26,0.08)] relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="flex justify-between items-start mb-3">
+<div class="flex flex-col">
+<span class="flex items-center gap-1.5 font-label-sm text-label-sm text-error mb-1">
+<span class="material-symbols-outlined text-[14px]">emergency</span>
+                            EMERGENCY ASSIST
+                        </span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Code Blue Support</h3>
+</div>
+<span class="text-xs font-medium text-on-surface-variant bg-surface-container px-2 py-1 rounded">5m ago</span>
+</div>
+<p class="text-body-base text-on-surface-variant mb-4">
+                    Assistance requested in <span class="font-bold text-on-surface">ICU Wing B - Station 2</span>. Immediate response required.
+                </p>
+<div class="flex gap-2">
+<button class="w-full bg-error text-white font-label-sm text-label-sm py-3 rounded-lg flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-lg shadow-error/20">
+                        Confirm Response
+                    </button>
+</div>
+</div>
+<!-- VITALS ALERT -->
+<div class="bg-white border border-outline-variant rounded-xl p-card-padding shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<div class="flex flex-col">
+<span class="flex items-center gap-1.5 font-label-sm text-label-sm text-tertiary mb-1">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                            VITALS OUT OF RANGE
+                        </span>
+<h3 class="font-headline-md text-headline-md text-on-surface">BP: 190/110 mmHg</h3>
+</div>
+<span class="text-xs font-medium text-on-surface-variant bg-surface-container px-2 py-1 rounded">12m ago</span>
+</div>
+<div class="flex items-center gap-3 mb-4">
+<div class="bg-tertiary-fixed rounded-lg p-2">
+<span class="material-symbols-outlined text-tertiary">monitor_heart</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Sarah Connor (RM 112)</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Trending upward last 3 readings</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm py-2.5 rounded-lg transition-colors hover:bg-slate-200">
+                        View Chart
+                    </button>
+<button class="flex-1 bg-primary text-white font-label-sm text-label-sm py-2.5 rounded-lg transition-transform active:scale-95">
+                        Update Plan
+                    </button>
+</div>
+</div>
+<!-- NEW CHAT/ALERT -->
+<div class="bg-white border border-outline-variant rounded-xl p-card-padding shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<div class="flex flex-col">
+<span class="flex items-center gap-1.5 font-label-sm text-label-sm text-primary mb-1">
+<span class="material-symbols-outlined text-[14px]">chat_bubble</span>
+                            COORDINATION
+                        </span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Imaging Ready</h3>
+</div>
+<span class="text-xs font-medium text-on-surface-variant bg-surface-container px-2 py-1 rounded">45m ago</span>
+</div>
+<p class="text-body-base text-on-surface-variant mb-4">Chest X-Ray available for Patient: Robert King. STAT order fulfilled.</p>
+<button class="w-full border border-primary text-primary font-label-sm text-label-sm py-2.5 rounded-lg flex items-center justify-center gap-2">
+                    Open Results
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+<!-- Schedule -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 scale-95 active:scale-90 transition-transform hover:text-teal-600" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-manrope text-[10px] font-medium">Schedule</span>
+</a>
+<!-- Patients -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 scale-95 active:scale-90 transition-transform hover:text-teal-600" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-manrope text-[10px] font-medium">Patients</span>
+</a>
+<!-- Alerts (Active) -->
+<a class="flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform" href="#">
+<div class="relative">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+<span class="absolute top-0 -right-1 w-2 h-2 bg-error rounded-full ring-2 ring-white"></span>
+</div>
+<span class="font-manrope text-[10px] font-medium">Alerts</span>
+</a>
+<!-- Chat -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 scale-95 active:scale-90 transition-transform hover:text-teal-600" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-manrope text-[10px] font-medium">Chat</span>
+</a>
+</nav>
+<!-- Contextual FAB for high-priority screens (Dashboard/Feed) -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center transition-transform active:scale-90 z-40">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+</body></html>

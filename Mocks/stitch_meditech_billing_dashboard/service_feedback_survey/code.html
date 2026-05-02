@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech Insights | Patient Feedback</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "outline": "#6d7a77",
+                        "on-error": "#ffffff",
+                        "secondary": "#565e74",
+                        "error-container": "#ffdad6",
+                        "background": "#f5faf8",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-container": "#eaefed",
+                        "secondary-container": "#dae2fd",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#924628",
+                        "primary": "#00685f",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#89f5e7",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-container-low": "#f0f5f2",
+                        "surface-container-highest": "#dee4e1",
+                        "surface-variant": "#dee4e1",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#bcc9c6",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary-fixed": "#dae2fd",
+                        "on-surface-variant": "#3d4947",
+                        "inverse-primary": "#6bd8cb",
+                        "inverse-surface": "#2c3130",
+                        "surface": "#f5faf8",
+                        "on-background": "#171d1c",
+                        "surface-dim": "#d6dbd9",
+                        "on-secondary-container": "#5c647a",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-primary-fixed-variant": "#005049",
+                        "inverse-on-surface": "#edf2f0",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-primary-fixed": "#00201d",
+                        "surface-bright": "#f5faf8",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-tint": "#006a61",
+                        "primary-container": "#008378",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#171d1c",
+                        "on-primary-container": "#f4fffc",
+                        "tertiary-container": "#b05e3d",
+                        "on-tertiary-fixed-variant": "#773215"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "gutter": "20px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f5faf8;
+            -webkit-font-smoothing: antialiased;
+        }
+        .progress-glow {
+            box-shadow: 0 0 8px rgba(0, 104, 95, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-base text-on-background min-h-screen pb-24 md:pb-0">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full border-b bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 shadow-sm z-50 flex items-center justify-between px-6 h-16 w-full font-manrope antialiased">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A clean, professional close-up of a healthcare administrator in a bright, modern clinic setting. The lighting is soft and natural, emphasizing a trustworthy and empathetic expression. The background features blurred medical technology and teal accents that align with a corporate minimalist design system. High-quality digital photography with a crisp, modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvwry9UxJkGlj2SvfjQFj-fichGxNJajJHeSY7QYV0N7ziA_-eEAKygaEFOrem5hLoFG_H6ogKVYORZTbVlna2iyAmZAYHpIh-KKxC8TUxrqlbWV5Tk0ZmN6a-TSry2Y0jRQwDUXXzdegU6Jt0E7OX0MpYAGVSt8aKk-r7V1QyBzhJKVJFcyjsO2vZLWMtynxw-qIkw6n7gcLwKIHMr5VeFUEIm1u0atLX0-CWTzgDilUGCMl2G4-3g9ywuRL_U77zDbquOGCnXRk"/>
+</div>
+<span class="text-lg font-bold text-slate-900 dark:text-white">Meditech Insights</span>
+</div>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Side Navigation (Desktop Only) -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 z-40 h-full w-72 border-r bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 shadow-xl font-manrope text-sm">
+<div class="p-6 pb-8 pt-20">
+<h1 class="text-xl font-black text-teal-700">Meditech</h1>
+<div class="mt-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</div>
+<div>
+<p class="font-bold text-teal-700">Health Administrator</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider">Community Health Services</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 hover:pl-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-teal-50 text-teal-700 font-bold border-r-4 border-teal-600 hover:pl-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>Patient Feedback</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 hover:pl-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">public</span>
+<span>Community Impact</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 hover:pl-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="pt-24 px-container-padding md:ml-72 max-w-4xl mx-auto">
+<!-- Progress Header -->
+<section class="mb-stack-md bg-white border border-slate-100 rounded-xl p-card-padding shadow-sm">
+<div class="flex justify-between items-center mb-stack-sm">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest">Survey Progress</span>
+<span class="text-label-sm font-label-sm text-primary font-bold">Step 2 of 4</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full progress-glow" style="width: 50%"></div>
+</div>
+</section>
+<!-- Welcome Intro -->
+<section class="mb-stack-md">
+<h2 class="text-display-lg font-display-lg text-on-background mb-stack-sm">Patient Experience Survey</h2>
+<p class="text-body-base font-body-base text-on-surface-variant leading-relaxed">
+                Your feedback helps us improve the quality of care and support services within our community. This survey takes approximately 3 minutes to complete.
+            </p>
+</section>
+<!-- Survey Form -->
+<form class="space-y-stack-md">
+<!-- Question Category: Food Assistance -->
+<div class="bg-white border border-outline-variant/30 rounded-xl p-card-padding shadow-sm">
+<div class="flex items-start gap-3 mb-stack-md">
+<div class="p-2 bg-primary/5 rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-background">Food Assistance Program</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Rate your experience with the nutrition counseling and pantry access.</p>
+</div>
+</div>
+<div class="flex justify-between items-center bg-surface-container-low p-4 rounded-lg">
+<button class="group flex flex-col items-center gap-1 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-error transition-colors text-3xl">sentiment_very_dissatisfied</span>
+<span class="text-[10px] font-semibold text-slate-500">Poor</span>
+</button>
+<button class="group flex flex-col items-center gap-1 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-orange-400 transition-colors text-3xl">sentiment_dissatisfied</span>
+<span class="text-[10px] font-semibold text-slate-500">Fair</span>
+</button>
+<button class="group flex flex-col items-center gap-1 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-yellow-500 transition-colors text-3xl">sentiment_neutral</span>
+<span class="text-[10px] font-semibold text-slate-500">Good</span>
+</button>
+<button class="group flex flex-col items-center gap-1 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-primary transition-colors text-4xl" style="font-variation-settings: 'FILL' 1;">sentiment_satisfied</span>
+<span class="text-[10px] font-semibold text-primary">Very Good</span>
+</button>
+<button class="group flex flex-col items-center gap-1 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-teal-600 transition-colors text-3xl">sentiment_very_satisfied</span>
+<span class="text-[10px] font-semibold text-slate-500">Excellent</span>
+</button>
+</div>
+</div>
+<!-- Question Category: Housing Services -->
+<div class="bg-white border border-outline-variant/30 rounded-xl p-card-padding shadow-sm">
+<div class="flex items-start gap-3 mb-stack-md">
+<div class="p-2 bg-primary/5 rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">home</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-background">Housing &amp; Shelter Support</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">How would you rate the responsiveness of our housing coordinators?</p>
+</div>
+</div>
+<div class="flex justify-center gap-2 py-2">
+<button class="material-symbols-outlined text-3xl text-primary" style="font-variation-settings: 'FILL' 1;" type="button">star</button>
+<button class="material-symbols-outlined text-3xl text-primary" style="font-variation-settings: 'FILL' 1;" type="button">star</button>
+<button class="material-symbols-outlined text-3xl text-primary" style="font-variation-settings: 'FILL' 1;" type="button">star</button>
+<button class="material-symbols-outlined text-3xl text-primary" style="font-variation-settings: 'FILL' 1;" type="button">star</button>
+<button class="material-symbols-outlined text-3xl text-slate-300" type="button">star</button>
+</div>
+</div>
+<!-- Qualitative Comments -->
+<div class="bg-white border border-outline-variant/30 rounded-xl p-card-padding shadow-sm">
+<label class="text-label-sm font-label-sm text-on-surface-variant block mb-2" for="comments">ADDITIONAL COMMENTS</label>
+<textarea class="w-full border-slate-200 rounded-lg focus:ring-primary focus:border-primary text-body-base font-body-base p-4 bg-surface-container-lowest placeholder:text-slate-400" id="comments" placeholder="Tell us more about your experience..." rows="4"></textarea>
+<div class="mt-4 flex items-center gap-2 text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">info</span>
+<span>Your response is anonymous and confidential.</span>
+</div>
+</div>
+<!-- Submit Action -->
+<div class="pt-4 flex flex-col gap-3">
+<button class="w-full py-4 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2" type="submit">
+                    Submit Feedback
+                    <span class="material-symbols-outlined text-xl">send</span>
+</button>
+<button class="w-full py-3 text-on-surface-variant font-medium border border-transparent hover:bg-slate-100 rounded-xl transition-colors" type="button">
+                    Save for Later
+                </button>
+</div>
+</form>
+<!-- Contextual Help Card -->
+<div class="mt-12 mb-8 bg-secondary-container/30 border border-secondary-container rounded-xl p-card-padding">
+<h4 class="text-body-base font-bold text-on-secondary-container mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">help_center</span>
+                Need assistance?
+            </h4>
+<p class="text-label-sm text-on-secondary-container/80 mb-4">If you are having trouble with the survey or require an interpreter, please contact our community advocate team.</p>
+<a class="text-primary font-bold text-label-sm flex items-center gap-1 hover:underline" href="#">
+                Contact Support <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-2 pb-6 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] font-manrope text-[11px] font-medium">
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-teal-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span>Surveys</span>
+</a>
+<a class="flex flex-col items-center justify-center text-teal-600 bg-teal-50/50 rounded-xl px-3 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span>Results</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-teal-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Impact</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-teal-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span>Account</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#006a61",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#dae2fd",
+                    "on-secondary-fixed": "#131b2e",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-secondary-container": "#5c647a",
+                    "on-primary-container": "#f4fffc",
+                    "inverse-primary": "#6bd8cb",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#3d4947",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "surface-container-highest": "#dee4e1",
+                    "surface-container": "#eaefed",
+                    "secondary": "#565e74",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#dae2fd",
+                    "outline-variant": "#bcc9c6",
+                    "inverse-on-surface": "#edf2f0",
+                    "background": "#f5faf8",
+                    "surface": "#f5faf8",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "outline": "#6d7a77",
+                    "on-surface": "#171d1c",
+                    "surface-dim": "#d6dbd9",
+                    "on-error-container": "#93000a",
+                    "on-background": "#171d1c",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-primary-fixed": "#00201d",
+                    "tertiary": "#924628",
+                    "surface-container-high": "#e4e9e7",
+                    "on-tertiary-fixed": "#370e00",
+                    "primary-fixed": "#89f5e7",
+                    "on-primary-fixed-variant": "#005049",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#2c3130",
+                    "surface-container-low": "#f0f5f2",
+                    "primary-container": "#008378",
+                    "primary": "#00685f",
+                    "surface-bright": "#f5faf8",
+                    "surface-variant": "#dee4e1",
+                    "on-tertiary-container": "#fffbff",
+                    "tertiary-container": "#b05e3d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "20px",
+                    "container-padding": "24px",
+                    "gutter": "20px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "data-point": ["Inter"],
+                    "body-base": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .nav-active { border-bottom: 2px solid #00685f; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 shadow-sm dark:shadow-none docked full-width top-0 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center w-full px-4 h-16 z-50 sticky">
+<div class="flex items-center gap-4">
+<span class="text-lg font-bold text-teal-700 dark:text-teal-500 font-headline-md">Meditech Emergency</span>
+</div>
+<div class="hidden md:flex gap-8 items-center font-manrope text-sm font-semibold tracking-tight">
+<a class="text-teal-700 dark:text-teal-400 font-bold" href="#">Onboarding</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors px-2 py-1 rounded" href="#">Clinical Tools</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors px-2 py-1 rounded" href="#">Roster</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 material-symbols-outlined active:scale-95 duration-150" data-icon="notifications">notifications</button>
+<button class="text-slate-500 material-symbols-outlined active:scale-95 duration-150" data-icon="emergency_share">emergency_share</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs">JD</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-container-padding py-8 pb-24">
+<!-- Hero Section -->
+<section class="relative rounded-xl overflow-hidden mb-8 h-64 flex items-center px-12 border border-outline-variant shadow-sm">
+<div class="absolute inset-0 z-0">
+<img alt="Hospital corridor" class="w-full h-full object-cover opacity-20" data-alt="A bright, high-key photograph of a modern hospital corridor with clean white walls and polished floors. The lighting is soft and clinical, predominantly white and teal, reflecting a professional medical environment. Several healthcare professionals in blue scrubs are blurred in the background to provide a sense of activity. The overall mood is calm, organized, and technologically advanced, aligned with a premium healthcare brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlAjFAYbsWAexqHpcutuPBmMnkom9FhHF2lS3f6rRbJjsxrvKgpjv9Ujs_qiw1N9cj-eNwcej_9AtpwhPhABYyUrhZJCM4cEPuwTvk3GJ8DRn41x-uJPiUgWU3ag3AImDDaYIzxXW81AsRpAnLBpnm9MdG9EhG7zO48zFKmw26caDFR0sHS3N4TLci_EMDjuUqC0OBBwEHhx5X5Z2T4i5bGDhWLaOYwhn1nONkJ_ifSEc47r3adhsMGimEBlcnV9CYHOfPWQjKmGg"/>
+<div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-xl">
+<h1 class="font-display-lg text-display-lg text-primary mb-2">Welcome to the New Era of Care.</h1>
+<p class="text-body-base text-on-surface-variant max-w-md">Your Meditech Emergency workspace is ready. Let's get you oriented with the essential tools and workflows for your shift.</p>
+<div class="mt-6 flex gap-3">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-semibold hover:opacity-90 transition-opacity flex items-center gap-2">
+<span>Begin Orientation</span>
+<span class="material-symbols-outlined text-sm" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="border border-outline text-primary px-6 py-2 rounded-lg font-semibold hover:bg-primary/5 transition-colors">View Schedule</button>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Checklist & Tutorials -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Onboarding Progress -->
+<div class="bg-white border border-outline-variant rounded-xl p-card-padding shadow-sm">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Getting Started</h2>
+<p class="text-label-sm text-outline">Complete these tasks to finalize your system access.</p>
+</div>
+<span class="text-label-sm font-bold text-primary bg-primary-fixed-dim/20 px-3 py-1 rounded-full">45% Completed</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 rounded-lg border border-primary/20 bg-primary/5">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex-1">
+<p class="font-semibold text-sm">Update Staff Profile</p>
+<p class="text-xs text-outline">Verified credentials and contact details.</p>
+</div>
+<span class="text-xs font-medium text-primary">Done</span>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg border border-outline-variant hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<div class="flex-1">
+<p class="font-semibold text-sm">HIPAA Compliance Training</p>
+<p class="text-xs text-outline">Mandatory 15-minute video refresher.</p>
+</div>
+<button class="text-xs font-bold text-primary underline">Start Now</button>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg border border-outline-variant hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<div class="flex-1">
+<p class="font-semibold text-sm">Connect Diagnostic Devices</p>
+<p class="text-xs text-outline">Sync your tablet and wearable monitors.</p>
+</div>
+<button class="text-xs font-bold text-primary underline">Connect</button>
+</div>
+</div>
+</div>
+<!-- Role-Based Tutorials (Bento Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-card-padding hover:shadow-md transition-shadow group cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center mb-4 border border-outline-variant shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="stethoscope">stethoscope</span>
+</div>
+<h3 class="font-semibold text-on-surface mb-1">For Doctors</h3>
+<p class="text-xs text-outline mb-4">Precision diagnostics and advanced EHR integration workflows.</p>
+<div class="flex items-center gap-2 text-primary font-bold text-xs">
+<span>Watch 6 Videos</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-card-padding hover:shadow-md transition-shadow group cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center mb-4 border border-outline-variant shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+</div>
+<h3 class="font-semibold text-on-surface mb-1">For Nurses</h3>
+<p class="text-xs text-outline mb-4">Real-time patient monitoring and medication administration guides.</p>
+<div class="flex items-center gap-2 text-primary font-bold text-xs">
+<span>Watch 4 Videos</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar Widgets -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- What's New -->
+<div class="bg-white border border-outline-variant rounded-xl p-card-padding shadow-sm">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary" data-icon="auto_awesome">auto_awesome</span>
+<h2 class="font-semibold text-on-surface">What's New</h2>
+</div>
+<div class="space-y-6">
+<div class="relative pl-6 border-l-2 border-primary/20">
+<div class="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-primary"></div>
+<p class="text-xs font-bold text-primary uppercase tracking-wider mb-1">AI Scribing</p>
+<p class="text-sm text-on-surface font-medium">Automatic clinical note generation from voice.</p>
+<p class="text-xs text-outline mt-1">Live in Ver. 4.2.0</p>
+</div>
+<div class="relative pl-6 border-l-2 border-primary/20">
+<div class="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-primary"></div>
+<p class="text-xs font-bold text-primary uppercase tracking-wider mb-1">Quick Labs</p>
+<p class="text-sm text-on-surface font-medium">Instant notification for critical lab results.</p>
+<p class="text-xs text-outline mt-1">New Workflow</p>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-sm font-bold text-primary bg-primary/5 rounded-lg hover:bg-primary/10 transition-colors">Release Notes</button>
+</div>
+<!-- Live Support Widget -->
+<div class="bg-primary text-on-primary rounded-xl p-card-padding shadow-lg relative overflow-hidden">
+<div class="absolute -right-8 -bottom-8 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="support_agent">support_agent</span>
+</div>
+<h3 class="font-headline-md text-white mb-2">Need help?</h3>
+<p class="text-white/80 text-xs mb-6">Our technical support team is online and ready to assist with system migration.</p>
+<div class="flex items-center gap-3 mb-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-primary bg-slate-200 overflow-hidden">
+<img alt="Support staff" data-alt="Female medical support staff" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJwl4dX8OQ17izzxOll6mp5Jk2hgaYI9iumqUh57hsvnmtD3hBszd1mWg1aq4kYQ5h3ml2rw1m2j0aRAIsxEvEt5ZMZvSaR-nus-zcb9605BoQRS_VAXyghbmANyU1D6PhSz-ohFTwOteBm4mDB1dBjay9sUEvvgSkQqFf4e188Wj--XarX1Pf5geAhUMLYXYjzmx1lIRPuXXmr1O6_O4hGUaGIrdv0b1AhCIYv7X-Ee1Rt2UwvGh2f3h0NCsVh-VuWSjXD3ioJVE"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-primary bg-slate-200 overflow-hidden">
+<img alt="Support staff" data-alt="Male medical technical advisor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSDDs1pmxXyf3NI7Wxhi6pFZZtHYL1DQRJc2kpvLVh_C1QSiBlBMEVutucER1cCyCbBoJfWL54o-OACHWYkC3FU1xZksiUBugRoWrgtz8BXBiciy-O9Ap6afiOn9FXxFh6BZP0h3cG_JDdf9CO-tsT50VTKcFZU5NvkTNZKAfjrULVU645sykH9XMmRN8MD1zmuagn2hg-E5jCrUag5QJUT2RTHZqImx1ZJWgxFuMTJdMjI9l3588WvQXcdRyG1vVlrOXjcktEkCk"/>
+</div>
+</div>
+<span class="text-[10px] font-bold bg-white/20 px-2 py-1 rounded">3 Staff Online</span>
+</div>
+<button class="w-full bg-white text-primary py-3 rounded-lg font-bold hover:bg-white/90 transition-colors shadow-sm">Start Live Chat</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex justify-around items-center h-16 pb-safe px-2 z-50">
+<a class="flex flex-col items-center justify-center text-teal-700 dark:text-teal-400 font-bold scale-110 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_home" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+<span class="font-manrope text-[10px] font-medium">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-manrope text-[10px] font-medium">Roster</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-manrope text-[10px] font-medium">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-manrope text-[10px] font-medium">Chat</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-6 max-w-7xl mx-auto">
+<p class="font-manrope text-xs text-slate-500">© 2024 Meditech Solutions. All clinical data encrypted.</p>
+<div class="flex gap-6 mt-4 md:mt-0">
+<a class="text-slate-400 hover:text-teal-500 transition-colors duration-200 text-xs font-manrope" href="#">Privacy Policy</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors duration-200 text-xs font-manrope" href="#">Terms of Service</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors duration-200 text-xs font-manrope" href="#">Investigator Portal</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors duration-200 text-xs font-manrope" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f0f5f2",
+                        "surface": "#f5faf8",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary-fixed": "#00201d",
+                        "background": "#f5faf8",
+                        "outline-variant": "#bcc9c6",
+                        "outline": "#6d7a77",
+                        "on-primary-container": "#f4fffc",
+                        "on-background": "#171d1c",
+                        "tertiary-container": "#b05e3d",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-dim": "#d6dbd9",
+                        "inverse-surface": "#2c3130",
+                        "secondary-fixed": "#dae2fd",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-surface": "#171d1c",
+                        "secondary": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#008378",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbce",
+                        "primary": "#00685f",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#006a61",
+                        "surface-container-high": "#e4e9e7",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-highest": "#dee4e1",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "surface-variant": "#dee4e1",
+                        "on-secondary-container": "#5c647a",
+                        "inverse-on-surface": "#edf2f0",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#005049",
+                        "tertiary": "#924628",
+                        "surface-bright": "#f5faf8",
+                        "primary-fixed": "#89f5e7",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eaefed"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "stack-sm": "8px",
+                        "gutter": "20px",
+                        "card-padding": "20px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "data-point": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-base text-on-surface antialiased scrollbar-hide">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm opacity-[0.98]">
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-on-surface-variant active:scale-95 transition-transform">arrow_back</button>
+<span class="text-lg font-bold text-teal-600 dark:text-teal-400 tracking-tight font-headline-md">ClinicianPortal</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-teal-600 dark:text-teal-400" data-icon="notifications_active">notifications_active</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-teal-100">
+<img alt="Doctor Portrait" data-alt="A professional close-up portrait of a male physician in his late 40s wearing a crisp white laboratory coat over a teal dress shirt. He has a warm, confident expression and short salt-and-pepper hair. The background is a brightly lit, soft-focus clinical corridor with clean white walls and subtle medical equipment silhouettes, maintaining a modern and trustworthy healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdEG14EcNLXDUE-XTC7xq8bv8ikDdYjYkZ8wh5BKV-rstjBjVrLAXOUH9e7lbfYNC6enKZ-cL1xtF8g-VM6U4TCEpCpwQILLwif3LjMileYowS6UAE_4Irs-dhDdvI1RM1ivVOqFuMgAPGQUpKKEu19psLRNCYLeH5N7x8OgNJInWRgKDWd6xM-ulC7-sEfUjPjKryhd5CHB_gwUkHC8xYoe-5_Smdr-xHpwDnzCHFkPKQfxlARgZs8gjnljF2xPaYpPmkGnz3VBU"/>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-24 px-4 max-w-md mx-auto space-y-6">
+<!-- Patient Summary Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Sarah J. Williams</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bed</span> Room 402-B • ID: #MRN-88291
+                    </p>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded-full flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+<span class="font-label-sm text-[10px] font-bold uppercase tracking-wider">Post-Op Recovery</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-4 border-t border-surface-container-high">
+<div class="space-y-1">
+<p class="font-label-sm text-label-sm text-outline">Attending MD</p>
+<p class="font-body-base text-body-base font-semibold">Dr. Julian Miller</p>
+</div>
+<div class="space-y-1 text-right">
+<p class="font-label-sm text-label-sm text-outline">Adm. Date</p>
+<p class="font-body-base text-body-base font-semibold">Oct 24, 2023</p>
+</div>
+</div>
+</section>
+<!-- Discharge Workflow Progress -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Discharge Progress</h3>
+<span class="font-label-sm text-primary font-bold">75% Complete</span>
+</div>
+<div class="flex justify-between relative px-2">
+<!-- Progress Line -->
+<div class="absolute top-4 left-4 right-4 h-0.5 bg-surface-container-highest z-0">
+<div class="h-full bg-primary" style="width: 66%;"></div>
+</div>
+<!-- Steps -->
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-label-sm text-[10px] text-center text-on-surface-variant leading-tight">Clinical<br/>Review</span>
+</div>
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-label-sm text-[10px] text-center text-on-surface-variant leading-tight">Financial<br/>Clearance</span>
+</div>
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container ring-4 ring-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">local_pharmacy</span>
+</div>
+<span class="font-label-sm text-[10px] text-center text-primary font-bold leading-tight">Pharmacy<br/>Prep</span>
+</div>
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<span class="font-label-sm text-[10px] text-center text-outline leading-tight">Final<br/>Sign-off</span>
+</div>
+</div>
+</section>
+<!-- Mandatory Checklist -->
+<section class="space-y-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Pharmacy Checklist</h3>
+<div class="space-y-3">
+<!-- Task Item Done -->
+<div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-outline-variant/30 transition-all">
+<div class="w-6 h-6 rounded bg-teal-50 flex items-center justify-center text-teal-600">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_box</span>
+</div>
+<div class="flex-1">
+<p class="font-body-base text-body-base font-medium text-on-surface">Reconcile Home Medications</p>
+<p class="font-label-sm text-[11px] text-outline">Verified by Pharm. Elena R.</p>
+</div>
+</div>
+<!-- Task Item Pending -->
+<div class="flex items-center gap-4 bg-white p-4 rounded-xl border-l-4 border-l-primary border border-outline-variant shadow-sm transition-all">
+<div class="w-6 h-6 rounded border-2 border-outline-variant flex items-center justify-center text-outline">
+<!-- Empty check -->
+</div>
+<div class="flex-1">
+<p class="font-body-base text-body-base font-semibold text-on-surface">Patient Education: Anticoagulants</p>
+<p class="font-label-sm text-[11px] text-primary">Awaiting Nursing Signature</p>
+</div>
+<button class="material-symbols-outlined text-outline">chevron_right</button>
+</div>
+<!-- Task Item Locked -->
+<div class="flex items-center gap-4 bg-surface-container-low/50 p-4 rounded-xl border border-dashed border-outline-variant">
+<div class="w-6 h-6 rounded bg-surface-container-highest flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<div class="flex-1 opacity-60">
+<p class="font-body-base text-body-base font-medium text-on-surface">Final Rx Script Upload</p>
+<p class="font-label-sm text-[11px] text-outline">Prerequisite: Patient Education</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Additional Actionable Card -->
+<section class="bg-teal-50/30 border border-primary/10 rounded-xl p-4 flex gap-4">
+<div class="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="font-body-base font-semibold text-on-primary-fixed-variant">Discharge Summary Draft</p>
+<p class="font-label-sm text-on-surface-variant mb-2">Review and edit the clinical summary before the final sign-off.</p>
+<button class="text-primary font-bold font-label-sm flex items-center gap-1 active:opacity-70">
+                    OPEN EDITOR <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</section>
+<!-- Final Action -->
+<div class="pt-4">
+<button class="w-full h-14 bg-primary text-on-primary rounded-xl font-headline-md flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-[0.98] transition-all disabled:bg-surface-container-highest disabled:text-outline disabled:shadow-none" disabled="">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+                Complete Discharge
+            </button>
+<p class="text-center font-label-sm text-[11px] text-outline mt-3">Button will enable once all tasks are complete.</p>
+</div>
+</main>
+<!-- BottomNavBar (Hidden on desktop, mapped to JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-500 transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-[10px] font-medium font-manrope">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-400 bg-teal-50/50 dark:bg-teal-900/20 rounded-xl px-3 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="text-[10px] font-medium font-manrope">Patients</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-500 transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+<span class="text-[10px] font-medium font-manrope">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-500 transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="text-[10px] font-medium font-manrope">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-500 transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-[10px] font-medium font-manrope">Team</span>
+</a>
+</nav>
+</body></html>

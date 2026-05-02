@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#eaefed",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "outline-variant": "#bcc9c6",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-background": "#171d1c",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed": "#ffdbce",
+                        "secondary": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#89f5e7",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#00201d",
+                        "inverse-on-surface": "#edf2f0",
+                        "secondary-fixed": "#dae2fd",
+                        "on-surface": "#171d1c",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f0f5f2",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dee4e1",
+                        "primary": "#00685f",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-container": "#5c647a",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#006a61",
+                        "surface-container-highest": "#dee4e1",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-bright": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "background": "#f5faf8",
+                        "inverse-surface": "#2c3130",
+                        "on-primary-container": "#f4fffc",
+                        "secondary-container": "#dae2fd",
+                        "outline": "#6d7a77",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "surface": "#f5faf8",
+                        "surface-dim": "#d6dbd9",
+                        "primary-container": "#008378",
+                        "error": "#ba1a1a",
+                        "tertiary": "#924628"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "20px",
+                        "card-padding": "20px",
+                        "stack-md": "16px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "data-point": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .radar-grid {
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-base text-on-surface antialiased pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 shadow-sm dark:shadow-none font-manrope antialiased">
+<div class="flex items-center justify-between px-4 h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Clinician" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a female clinician wearing a white medical coat and a stethoscope. She is in a bright, modern hospital setting with soft teal and white lighting. The image is clean, high-resolution, and conveys expertise and trust within a professional medical environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfK0O6RvI3B5K25mUy0N3drtftHDZAmrCU0z4Mxf7szhGuXgAv_DmE63dSZCMRd1BIXX6rsTs8VuRDs16lsuwUS0I294EXoRdPeEH_n5s7CQd-PWH2EhgCumFItqdVsD60dYgNXPANxBiIuXn-mvVVr0M6HzB4rD4FpqkEXY4osLtIYy9jc3KlxZpWXV4RPY_R_y2K5zwarTu0430Hgf_OsWjrqOatCkAhxZT3d1mtdopKMboOC8d3CqQqldoDmYIP2rHTL3_eAcs"/>
+</div>
+<span class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">ClinicianPortal</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-150 rounded-lg active:opacity-70">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<main class="mt-20 px-4 max-w-md mx-auto space-y-stack-md">
+<!-- Patient Hero Card -->
+<section class="bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex justify-between items-start mb-4">
+<div class="space-y-1">
+<h1 class="font-headline-md text-headline-md text-on-surface">Elena Rodriguez</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+                        MRN: 8842-192 • Room 402-B
+                    </p>
+</div>
+<div class="bg-primary-container/10 text-primary px-3 py-1 rounded-full flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm font-semibold">Stable</span>
+</div>
+</div>
+<!-- Risk Overview Bento Layout -->
+<div class="grid grid-cols-2 gap-stack-sm">
+<!-- Aggregate Score -->
+<div class="bg-surface-container-low p-4 rounded-lg flex flex-col justify-center border border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Predictive Score</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-display-lg text-display-lg text-primary">74</span>
+<span class="text-label-sm text-on-surface-variant">/100</span>
+</div>
+<div class="flex items-center gap-1 mt-2 text-primary font-semibold text-label-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+<span>Improving</span>
+</div>
+</div>
+<!-- Next Check-in -->
+<div class="bg-surface-container-low p-4 rounded-lg flex flex-col justify-center border border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Next Assessment</span>
+<span class="font-headline-md text-headline-md mt-1">14:30</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2 italic">In 45 minutes</span>
+</div>
+</div>
+</section>
+<!-- Risk Attribution Radar Chart -->
+<section class="bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6">Risk Attribution</h2>
+<div class="relative w-full aspect-square flex items-center justify-center">
+<!-- Mock Radar Chart Design -->
+<div class="absolute inset-0 border-[1px] border-outline-variant/20 rounded-full scale-100"></div>
+<div class="absolute inset-0 border-[1px] border-outline-variant/20 rounded-full scale-75"></div>
+<div class="absolute inset-0 border-[1px] border-outline-variant/20 rounded-full scale-50"></div>
+<!-- Radar Polygon -->
+<svg class="w-full h-full transform -rotate-18" viewbox="0 0 100 100">
+<polygon fill="none" points="50,15 80,45 65,85 35,85 20,45" stroke="#6d7a77" stroke-dasharray="2,2" stroke-width="0.5"></polygon>
+<polygon fill="rgba(0, 104, 95, 0.2)" points="50,25 75,40 60,75 40,75 30,50" stroke="#00685f" stroke-width="2"></polygon>
+</svg>
+<!-- Labels -->
+<div class="absolute top-2 left-1/2 -translate-x-1/2 font-label-sm text-label-sm text-secondary bg-white px-2">Stability</div>
+<div class="absolute top-1/3 right-0 font-label-sm text-label-sm text-secondary bg-white px-2">Fluids</div>
+<div class="absolute bottom-4 right-4 font-label-sm text-label-sm text-secondary bg-white px-2">Comorbidity</div>
+<div class="absolute bottom-4 left-4 font-label-sm text-label-sm text-secondary bg-white px-2">Mobility</div>
+<div class="absolute top-1/3 left-0 font-label-sm text-label-sm text-secondary bg-white px-2">Labs</div>
+</div>
+<div class="mt-6 space-y-2">
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">Primary Driver:</span>
+<span class="text-primary font-bold">Fluid Balance (High)</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full">
+<div class="bg-primary w-[85%] h-full rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- 24-Hour Predictive Timeline -->
+<section class="bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">24h Risk Evolution</h2>
+<div class="flex gap-1">
+<button class="p-1 rounded bg-surface-container text-on-surface-variant"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span></button>
+<button class="p-1 rounded bg-surface-container text-on-surface-variant"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+<div class="relative h-48 w-full mt-4 flex items-end justify-between">
+<!-- Timeline Grid Lines -->
+<div class="absolute inset-x-0 bottom-0 h-[1px] bg-outline-variant/50"></div>
+<div class="absolute inset-x-0 bottom-1/4 h-[1px] border-t border-dashed border-outline-variant/30"></div>
+<div class="absolute inset-x-0 bottom-1/2 h-[1px] border-t border-dashed border-outline-variant/30"></div>
+<div class="absolute inset-x-0 bottom-3/4 h-[1px] border-t border-dashed border-outline-variant/30"></div>
+<!-- Data Bars (Historical + Predictive) -->
+<div class="flex flex-col items-center gap-2 group">
+<div class="w-3 bg-secondary/20 h-24 rounded-t-sm group-hover:bg-secondary/40 transition-colors"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">08:00</span>
+</div>
+<div class="flex flex-col items-center gap-2 group">
+<div class="w-3 bg-secondary/20 h-28 rounded-t-sm group-hover:bg-secondary/40 transition-colors"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">10:00</span>
+</div>
+<div class="flex flex-col items-center gap-2 group">
+<div class="w-3 bg-secondary/20 h-32 rounded-t-sm group-hover:bg-secondary/40 transition-colors"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">12:00</span>
+</div>
+<!-- Current Marker -->
+<div class="flex flex-col items-center gap-2 relative">
+<div class="absolute -top-10 bg-primary text-white text-[10px] py-1 px-2 rounded-lg shadow-md whitespace-nowrap">Current: 74</div>
+<div class="w-4 bg-primary h-36 rounded-t-sm shadow-[0_-4px_10px_rgba(0,104,95,0.2)]"></div>
+<span class="text-[10px] text-primary font-bold">NOW</span>
+</div>
+<!-- Predictions (Dashed/Ghost Style) -->
+<div class="flex flex-col items-center gap-2 opacity-50">
+<div class="w-3 border-x border-t border-dashed border-primary h-32 rounded-t-sm"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">16:00</span>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-30">
+<div class="w-3 border-x border-t border-dashed border-primary h-24 rounded-t-sm"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">18:00</span>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-20">
+<div class="w-3 border-x border-t border-dashed border-primary h-20 rounded-t-sm"></div>
+<span class="text-[10px] text-on-surface-variant font-medium">20:00</span>
+</div>
+</div>
+<div class="mt-8 p-4 bg-tertiary-container/5 rounded-xl border border-tertiary-container/10 flex gap-4 items-start">
+<span class="material-symbols-outlined text-tertiary" data-icon="lightbulb">lightbulb</span>
+<div>
+<h4 class="font-label-sm text-label-sm font-bold text-tertiary mb-1 uppercase tracking-wider">Predictive Insight</h4>
+<p class="text-body-base font-body-base text-on-surface-variant">Risk is projected to decline significantly over the next 4 hours following current diuretic protocol.</p>
+</div>
+</div>
+</section>
+<!-- Vital Signals Quick View -->
+<section class="space-y-stack-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface px-1">Vital Signals</h2>
+<div class="grid grid-cols-2 gap-stack-sm">
+<div class="bg-white border border-outline-variant p-4 rounded-xl">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="favorite">favorite</span>
+<span class="font-label-sm text-label-sm text-secondary">Heart Rate</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-data-point text-data-point">72</span>
+<span class="text-label-sm text-on-surface-variant">bpm</span>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-4 rounded-xl">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="air">air</span>
+<span class="font-label-sm text-label-sm text-secondary">SpO2</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-data-point text-data-point">98</span>
+<span class="text-label-sm text-on-surface-variant">%</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] rounded-t-xl">
+<div class="flex justify-around items-center px-4 pb-6 pt-3">
+<button class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-400 bg-teal-50/50 dark:bg-teal-900/20 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-[11px] font-semibold font-manrope">Schedule</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 dark:hover:text-teal-300 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-[11px] font-semibold font-manrope">Patients</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 dark:hover:text-teal-300 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="emergency_home">emergency_home</span>
+<span class="text-[11px] font-semibold font-manrope">Alerts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 dark:hover:text-teal-300 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-[11px] font-semibold font-manrope">Chat</span>
+</button>
+</div>
+</nav>
+</body></html>

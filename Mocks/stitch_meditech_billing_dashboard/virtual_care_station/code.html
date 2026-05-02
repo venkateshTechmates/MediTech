@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #f5faf8;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#00201d",
+                        "surface-bright": "#f5faf8",
+                        "primary": "#00685f",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "tertiary-container": "#b05e3d",
+                        "surface-dim": "#d6dbd9",
+                        "surface-container-high": "#e4e9e7",
+                        "on-secondary-container": "#5c647a",
+                        "surface-tint": "#006a61",
+                        "surface-container-highest": "#dee4e1",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-variant": "#dee4e1",
+                        "outline": "#6d7a77",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "tertiary": "#924628",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-background": "#171d1c",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#f4fffc",
+                        "error-container": "#ffdad6",
+                        "surface": "#f5faf8",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-surface": "#171d1c",
+                        "background": "#f5faf8",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#008378",
+                        "surface-container": "#eaefed",
+                        "secondary-container": "#dae2fd",
+                        "on-primary-fixed-variant": "#005049",
+                        "tertiary-fixed": "#ffdbce",
+                        "inverse-primary": "#6bd8cb",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-low": "#f0f5f2",
+                        "inverse-surface": "#2c3130",
+                        "on-surface-variant": "#3d4947",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "inverse-on-surface": "#edf2f0",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#89f5e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "gutter": "20px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-body-base text-on-background">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700">Meditech</span>
+<nav class="hidden md:flex items-center gap-6 h-full">
+<a class="text-teal-700 font-bold border-b-2 border-teal-600 h-full flex items-center px-2" href="#">Executive Dashboard</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-2 h-full flex items-center" href="#">Patient Flow</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-2 h-full flex items-center" href="#">Clinical Records</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-slate-500 p-2 hover:bg-slate-50 rounded-full cursor-pointer">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-slate-500 p-2 hover:bg-slate-50 rounded-full cursor-pointer">help</span>
+<div class="flex items-center gap-2 pl-4 border-l border-slate-200">
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Professional headshot of a medical doctor wearing a white lab coat and a stethoscope. The background is a clean, softly lit medical office with cool teal and white tones. The lighting is bright and professional, conveying a sense of expertise and modern clinical care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3ZoNwwE82cnNKGcm0ebOTXl4wJXVqE6spYHGDnCE9HZsM5CRm_bfDtd6WtivLA0jJcpcTar2UiLtE6XH1M3k_njAsMBTUt7VT6C9mXaUowzBdi0b57vqNzvKIz2IXbhhMg2IE0TvFZdM_vdFeSeVAqewzNn3ml73MDqAdS4JCU-EuPI4mIy91y4M-pt_x7xHtV8jIAxDiMlS_h-1ambYVudfpXItBbN5OBHvMvwnR9q1dlbwTgUlwfPBeCSfeektpOZNwfzeaiec"/>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Dr. Aris Thorne</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 bg-slate-50 w-64 border-r border-slate-200 font-['Manrope'] text-[13px] font-medium pt-20">
+<div class="mb-6 px-2">
+<h2 class="text-lg font-black text-slate-900">Meditech</h2>
+<p class="text-[10px] uppercase tracking-wider text-slate-400">Health Systems v4.2</p>
+</div>
+<a class="flex items-center gap-3 py-2 px-3 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined text-teal-600">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Patient Flow</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assignment_ind</span>
+<span>Clinical Records</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span>SDOH Directory</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Staff Analytics</span>
+</a>
+<div class="mt-auto border-t border-slate-200 pt-4">
+<a class="flex items-center gap-3 py-2 px-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>System Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-background">
+<div class="p-container-padding grid grid-cols-12 gap-gutter">
+<!-- Patient Banner -->
+<div class="col-span-12 bg-white rounded-xl border border-outline-variant p-4 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">person</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Elena Rodriguez</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">ID: #PX-9928 • Female, 64 Years • Type 2 Diabetes</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="px-3 py-1 bg-primary/10 rounded-full flex items-center gap-2 border border-primary/20">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-primary">In Consultation (14:22)</span>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-lg font-label-sm flex items-center gap-2 active:scale-95 transition-transform shadow-md">
+<span class="material-symbols-outlined text-sm">edit_note</span>
+                        Update Records
+                    </button>
+</div>
+</div>
+<!-- Video Feed (Main Centerpiece) -->
+<div class="col-span-8 space-y-gutter">
+<div class="relative bg-black rounded-xl overflow-hidden aspect-video shadow-lg group">
+<img alt="Patient Video" class="w-full h-full object-cover opacity-90" data-alt="A close-up video feed of an elderly Hispanic woman smiling kindly into a webcam from her living room. The lighting is warm and natural from a nearby window. The aesthetic is clean and modern, mimicking a high-definition telehealth interface with subtle digital overlays in a medical teal and white color scheme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNEU7b4x75Q1CVl86nSQSMG1Rb6Acgz5nCgS8py0YIkWrv31BsTnxv7ieY6zv8WOli-uZDMC3Io1X7qT8ZXCqwX36m8iTVXp-bbVosS1l-emDWOefS9-zS9YZpuQBjROs2Mw9fBmRH6e7DzQrn34Mo1qLSQQDvoD4MVkiesWHTc9zsmRCvayInSFtaL4ROCrzqwolyZ7_4rBKtBghlUjwrzvg7tcW05KKfE2Ey2DD4NGurIHtfMoN6fMWLoYsPPZHx0sIgN4Fwpn0"/>
+<!-- Patient Name Overlay -->
+<div class="absolute top-4 left-4 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10">
+<span class="text-white text-label-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-green-400" data-weight="fill">verified</span>
+                            Secure Connection: Encrypted
+                        </span>
+</div>
+<!-- Remote Camera Controls -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-black/60 backdrop-blur-xl px-6 py-3 rounded-full border border-white/20 transition-opacity">
+<button class="p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<button class="p-3 bg-error text-white rounded-full hover:bg-red-700 transition-colors">
+<span class="material-symbols-outlined">call_end</span>
+</button>
+<button class="p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors">
+<span class="material-symbols-outlined">screen_share</span>
+</button>
+<button class="p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Small Doctor PIP -->
+<div class="absolute top-4 right-4 w-48 aspect-video bg-slate-800 rounded-lg border-2 border-white/20 shadow-xl overflow-hidden">
+<img alt="Doctor Feed" class="w-full h-full object-cover" data-alt="A professional medical doctor seen through a laptop webcam in a bright, modern office with teal accents. The lighting is crisp and frontal, highlighting a focused yet friendly expression. The room behind her has medical certificates and a minimalist glass-and-steel bookshelf." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQNu_0LjwPSYlasKYXYz3FbW-4e1s2TN3g9ChM2mcsYnGgWVXklGGJ2RkRLEqZCFuhYwbHPwN_qEzwDlty3kMAzb_IUhjEYl9IbcwdAHQZUMKHc-aqDLwYeMYaUMjve8E9BqWSpCiDlDkZb3VFNIp23iAKT1Oxi4MaJzckpbkqTKU2C4AjgQdydJilPp4oV06bANZ76et7I-Qfa85sPu-poR_4LxNioQV8mGK5Bkq-h8RYZ-BTmVyhPp7o3tr_1y6dKXDFg8UOWi4"/>
+</div>
+</div>
+<!-- Real-time Vital Waves -->
+<div class="bg-white rounded-xl border border-outline-variant p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-headline-md">Live Monitoring</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-teal-500 animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">ECG Live</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-orange-400"></span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">SpO2 Feed</span>
+</div>
+</div>
+</div>
+<div class="h-32 w-full bg-slate-50 rounded-lg border border-slate-100 flex items-center justify-center relative overflow-hidden">
+<!-- Simulated Waveform Path -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none">
+<path class="opacity-80" d="M 0 64 Q 50 20 100 64 T 200 64 T 300 64 T 400 64 T 500 64 T 600 64 T 700 64 T 800 64" fill="none" stroke="#0d9488" stroke-width="2"></path>
+<path d="M 0 70 L 100 70 L 110 30 L 120 100 L 130 70 L 250 70 L 260 20 L 270 110 L 280 70 L 400 70" fill="none" stroke="#14b8a6" stroke-width="2"></path>
+</svg>
+<span class="text-label-sm text-slate-400">Real-time Signal: Latency 24ms</span>
+</div>
+</div>
+</div>
+<!-- Patient File & Side Vitals -->
+<div class="col-span-4 space-y-gutter">
+<!-- Vital Stats Bento -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white p-4 rounded-xl border border-outline-variant shadow-sm hover:border-primary transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-primary text-xl">favorite</span>
+<span class="text-label-sm text-primary bg-primary/10 px-2 rounded">BPM</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">78</div>
+<div class="text-label-sm text-green-600 mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_flat</span> Stable
+                        </div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-outline-variant shadow-sm hover:border-primary transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-tertiary text-xl">thermostat</span>
+<span class="text-label-sm text-tertiary bg-tertiary/10 px-2 rounded">°F</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">98.6</div>
+<div class="text-label-sm text-green-600 mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">check_circle</span> Normal
+                        </div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-outline-variant shadow-sm hover:border-primary transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-blue-600 text-xl">opacity</span>
+<span class="text-label-sm text-blue-600 bg-blue-50 px-2 rounded">SpO2</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">96%</div>
+<div class="text-label-sm text-orange-600 mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_down</span> Low Range
+                        </div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-outline-variant shadow-sm hover:border-primary transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-purple-600 text-xl">compress</span>
+<span class="text-label-sm text-purple-600 bg-purple-50 px-2 rounded">Sys/Dia</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">124/82</div>
+<div class="text-label-sm text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">info</span> Baseline
+                        </div>
+</div>
+</div>
+<!-- Patient Records Overlay -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col h-[calc(100vh-24rem)]">
+<div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">folder_shared</span>
+<h3 class="font-headline-md text-headline-md !text-base">Clinical Records</h3>
+</div>
+<button class="text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined">expand_content</span>
+</button>
+</div>
+<div class="p-4 flex-1 overflow-y-auto space-y-6">
+<!-- Current Medication -->
+<div>
+<h4 class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-3">Active Medications</h4>
+<div class="space-y-2">
+<div class="p-3 bg-primary/5 rounded-lg border border-primary/10 flex justify-between items-center">
+<div>
+<div class="font-body-base font-semibold">Metformin 500mg</div>
+<div class="text-label-sm text-on-surface-variant">Twice daily - With meals</div>
+</div>
+<span class="material-symbols-outlined text-primary">medication</span>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100 flex justify-between items-center">
+<div>
+<div class="font-body-base font-semibold">Lisinopril 10mg</div>
+<div class="text-label-sm text-on-surface-variant">Once daily - Morning</div>
+</div>
+<span class="material-symbols-outlined text-slate-400">medication</span>
+</div>
+</div>
+</div>
+<!-- Recent Labs -->
+<div>
+<h4 class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-3">Recent Labs (Oct 12)</h4>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-body-base">
+<span class="text-on-surface-variant">A1C Level</span>
+<span class="font-semibold text-error">7.4% (H)</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 75%"></div>
+</div>
+<div class="flex items-center justify-between text-body-base">
+<span class="text-on-surface-variant">eGFR</span>
+<span class="font-semibold text-primary">82 mL/min</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 82%"></div>
+</div>
+</div>
+</div>
+<!-- Provider Notes -->
+<div>
+<h4 class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-3">Previous Visit Notes</h4>
+<div class="p-3 bg-tertiary/5 rounded-lg border border-tertiary/10 italic text-body-base text-on-surface-variant">
+                                "Patient reports occasional dizziness in the morning. Adherence to diet has improved but struggles with consistent exercise routine."
+                            </div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="p-4 border-t border-slate-200">
+<div class="flex gap-2">
+<input class="flex-1 bg-slate-50 border-slate-200 rounded-lg text-body-base focus:ring-primary focus:border-primary" placeholder="Add clinical note..." type="text"/>
+<button class="bg-slate-900 text-white p-2 rounded-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB Suppression: Contextually hidden as per rules for Details/Consultation views -->
+</body></html>

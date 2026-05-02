@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive SDOH Impact Dashboard - Meditech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#6bd8cb",
+                    "secondary": "#565e74",
+                    "primary-fixed": "#89f5e7",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "inverse-on-surface": "#edf2f0",
+                    "on-surface-variant": "#3d4947",
+                    "secondary-fixed": "#dae2fd",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-container-low": "#f0f5f2",
+                    "inverse-surface": "#2c3130",
+                    "on-primary-container": "#f4fffc",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-background": "#171d1c",
+                    "tertiary-fixed": "#ffdbce",
+                    "secondary-container": "#dae2fd",
+                    "on-primary-fixed-variant": "#005049",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#008378",
+                    "surface-container": "#eaefed",
+                    "surface": "#f5faf8",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-surface": "#171d1c",
+                    "background": "#f5faf8",
+                    "outline": "#6d7a77",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-variant": "#dee4e1",
+                    "surface-container-highest": "#dee4e1",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "tertiary": "#924628",
+                    "on-tertiary-container": "#fffbff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bcc9c6",
+                    "surface-bright": "#f5faf8",
+                    "primary": "#00685f",
+                    "on-primary-fixed": "#00201d",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#006a61",
+                    "surface-container-high": "#e4e9e7",
+                    "on-secondary-container": "#5c647a",
+                    "tertiary-container": "#b05e3d",
+                    "surface-dim": "#d6dbd9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "20px",
+                    "gutter": "20px",
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "body-base": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "data-point": ["Inter"],
+                    "display-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f5faf8; }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+        .card-shadow { box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+        .clinical-scroll::-webkit-scrollbar { width: 6px; }
+        .clinical-scroll::-webkit-scrollbar-track { background: transparent; }
+        .clinical-scroll::-webkit-scrollbar-thumb { background: #dee4e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-extrabold tracking-tight text-teal-700">Meditech</h1>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-teal-700 font-bold border-b-2 border-teal-600 px-1 py-5" href="#">Overview</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1 py-5" href="#">Regional Analysis</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1 py-5" href="#">Funding &amp; Grants</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1 py-5" href="#">Partner ROI</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative flex items-center bg-surface-container-low rounded-full px-3 py-1.5 border border-outline-variant">
+<span class="material-symbols-outlined text-slate-400 text-lg mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 placeholder:text-slate-400" placeholder="Search SDOH metrics..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-colors">help</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-teal-600 bg-teal-50 flex items-center justify-center">
+<img alt="Executive Profile" class="object-cover w-full h-full" data-alt="A professional headshot of a female healthcare executive with a confident expression, set against a blurred clean medical office background with soft teal accents. The lighting is bright and professional, mirroring the clean, high-end corporate aesthetic of the Meditech design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOehFZTGf6NyZ3vNYewk16-W_4riakMxgCyGQJhl-s0QziBymj3YUeS8LcD7uuzypdw78X-jVPbenIXXlMzahj_6-qkznuVxc_K04R6uLYpJ0efREwniwLTjwRPEMWmjoamStMx8nQ3YuwnkOklzAPYeJfFiVPi9G5rKDDQ7m2EaizSKSRt4_np_PWA1WUcDaNDT0GTUOF10dcWXvd6cynuMym_frAEm6TF7jaYh9te6fzCsz3QdvJVXQDwkXjbySYpk08iflQZhA"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 h-screen w-64 border-r border-slate-200 bg-slate-50 font-['Manrope'] text-[13px] font-medium z-30 pt-20">
+<div class="mb-6 px-2">
+<span class="text-teal-600 font-bold tracking-widest text-[10px] uppercase">Executive Panel</span>
+<div class="text-lg font-black text-slate-900 mt-1">Health Systems v4.2</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Executive Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Patient Flow
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">assignment_ind</span>
+                Clinical Records
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">hub</span>
+                SDOH Directory
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">groups</span>
+                Staff Analytics
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+                System Settings
+            </a>
+</nav>
+<div class="mt-auto p-3 bg-white rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] text-slate-400">Grant Funding Cycle</span>
+<span class="text-[11px] font-bold text-teal-600">82%</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-teal-500 h-full w-[82%]"></div>
+</div>
+<p class="text-[10px] text-slate-500 mt-2">FY24-Q3 Reporting Deadline in 14 days</p>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen p-container-padding">
+<!-- Header Section -->
+<header class="flex items-end justify-between mb-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">SDOH Impact &amp; Grant Reporting</h2>
+<p class="font-body-base text-body-base text-secondary">Strategic overview of social determinants and intervention ROI across Metro Region.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline rounded-lg font-body-base text-body-base hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                    Export PDF Report
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-body-base text-body-base shadow-lg hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">add_task</span>
+                    New Funding Application
+                </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="bento-grid">
+<!-- Key Performance Indices -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-3 gap-5">
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant card-shadow">
+<div class="flex items-center justify-between mb-4">
+<span class="text-secondary font-label-sm text-label-sm">Total Grant Readiness</span>
+<span class="material-symbols-outlined text-primary">verified</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">94.2%</div>
+<div class="flex items-center gap-1 mt-1 text-[11px] text-teal-600">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+2.4% from last period</span>
+</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant card-shadow">
+<div class="flex items-center justify-between mb-4">
+<span class="text-secondary font-label-sm text-label-sm">Community Partner ROI</span>
+<span class="material-symbols-outlined text-tertiary">handshake</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">$4.12<span class="text-sm font-normal text-secondary ml-1">per $1 spent</span></div>
+<div class="flex items-center gap-1 mt-1 text-[11px] text-teal-600">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>Outperforming regional avg</span>
+</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant card-shadow">
+<div class="flex items-center justify-between mb-4">
+<span class="text-secondary font-label-sm text-label-sm">Risk Reduction</span>
+<span class="material-symbols-outlined text-secondary">health_and_safety</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">-18.5%</div>
+<div class="flex items-center gap-1 mt-1 text-[11px] text-error">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+<span>In ER admissions (SDOH linked)</span>
+</div>
+</div>
+</div>
+<!-- Regional Heatmap Section -->
+<div class="col-span-12 lg:col-span-4 row-span-2 bg-white p-card-padding rounded-xl border border-outline-variant card-shadow flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-body-base font-bold">Health Equity Heatmap</h3>
+<div class="flex gap-2">
+<button class="text-primary text-[11px] font-bold underline">View Full Map</button>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-lg relative overflow-hidden mb-4 group">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" data-alt="A highly detailed and stylized data visualization map of a metropolitan city area showing heat gradients from teal to soft orange. The map uses professional clinical design tokens, showing varied density points representing social vulnerability indices. The aesthetic is clean, modern, and information-rich, consistent with a high-end medical dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpLGNIC8lsItcy5AzXZjAFHgB3KGvvNTwEweT3Bgf_EVP2-A2ZD5dmBy6OOgzuyq7GZifTzmerlakCt-xVS_LoG2j1haMwlP4Zsg1qE1TrNpxfJNOp34D5iAEYad3GUU0q14RE5mcYkhjVKncjOsugBX9qJBZO6dHiip9ilLxHu-ZD4N7yCqseT4PxyPUr-Ogrq2CcD3zAP2jkrKjc0GooWMhk4iBFiqZ_MYDEQMoCyFG8UaRAAGTaUfqbwVO-dyv6ilVnD7CWcM0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-3 rounded-lg border border-outline-variant shadow-sm">
+<div class="text-[10px] text-secondary font-bold uppercase mb-1">Current Focus: Ward 7 Housing Crisis</div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold">Vulnerability Score: 8.9/10</span>
+<span class="bg-error-container text-on-error-container text-[10px] px-2 py-0.5 rounded-full font-bold">High Alert</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-secondary">Food Deserts</span>
+</div>
+<span class="font-semibold">32 Locations</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-secondary">Housing Instability</span>
+</div>
+<span class="font-semibold">14% YoY Incr.</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-secondary">Transit Access</span>
+</div>
+<span class="font-semibold">Improved (+12%)</span>
+</div>
+</div>
+</div>
+<!-- Longitudinal Impact Tracking -->
+<div class="col-span-12 lg:col-span-8 bg-white p-card-padding rounded-xl border border-outline-variant card-shadow">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="font-headline-md text-body-base font-bold">Longitudinal Social Intervention Impact</h3>
+<p class="text-xs text-secondary">Tracking health outcomes against social spend over 24 months</p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low px-3 py-1 rounded-lg">
+<button class="text-[11px] font-bold text-primary">Interventions</button>
+<div class="w-px h-3 bg-outline-variant"></div>
+<button class="text-[11px] font-medium text-secondary">Cost Savings</button>
+</div>
+</div>
+<div class="h-64 flex items-end gap-3 px-2">
+<!-- Faux Bar Chart with Glassmorphism Overlays -->
+<div class="flex-1 flex flex-col justify-end items-center gap-2">
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[40%] transition-all hover:bg-primary-container relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded transition-opacity whitespace-nowrap">$1.2M Spend</div>
+</div>
+<span class="text-[10px] text-secondary font-bold">Q1-23</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center gap-2">
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[45%] transition-all hover:bg-primary-container relative group"></div>
+<span class="text-[10px] text-secondary font-bold">Q2-23</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center gap-2">
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[60%] transition-all hover:bg-primary-container relative group"></div>
+<span class="text-[10px] text-secondary font-bold">Q3-23</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center gap-2">
+<div class="w-full bg-primary rounded-t-sm h-[85%] transition-all relative group shadow-inner">
+<div class="absolute inset-0 bg-white/10"></div>
+</div>
+<span class="text-[10px] text-primary font-bold">Q4-23</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center gap-2">
+<div class="w-full bg-primary/80 rounded-t-sm h-[75%] transition-all"></div>
+<span class="text-[10px] text-secondary font-bold">Q1-24</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center gap-2">
+<div class="w-full bg-primary/60 rounded-t-sm h-[92%] transition-all"></div>
+<span class="text-[10px] text-secondary font-bold">Q2-24</span>
+</div>
+</div>
+</div>
+<!-- Grant Pipeline & Funding Progress -->
+<div class="col-span-12 lg:col-span-7 bg-white p-card-padding rounded-xl border border-outline-variant card-shadow">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-body-base font-bold">Grant Readiness &amp; Funding Pipeline</h3>
+<span class="bg-primary-container text-on-primary-container text-[11px] font-bold px-3 py-1 rounded-full">3 Active Applications</span>
+</div>
+<div class="space-y-4">
+<div class="p-3 bg-surface rounded-lg border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center border border-outline-variant shadow-sm">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+</div>
+<div>
+<div class="text-sm font-bold">Federal HRSA SDOH Grant</div>
+<div class="text-[11px] text-secondary">Due: Oct 12, 2024 • Target: $2.5M</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-xs font-bold text-teal-600">Draft - 88% Complete</div>
+<div class="w-24 bg-slate-100 h-1.5 rounded-full mt-1">
+<div class="bg-teal-500 h-full w-[88%]"></div>
+</div>
+</div>
+</div>
+<div class="p-3 bg-surface rounded-lg border border-outline-variant flex items-center justify-between opacity-70">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center border border-outline-variant shadow-sm">
+<span class="material-symbols-outlined text-tertiary">stadium</span>
+</div>
+<div>
+<div class="text-sm font-bold">State Public Health Trust</div>
+<div class="text-[11px] text-secondary">Status: Under Review • Target: $800k</div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-bold">Submitted</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Partner ROI Directory -->
+<div class="col-span-12 lg:col-span-5 bg-white p-card-padding rounded-xl border border-outline-variant card-shadow">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-body-base font-bold">Top Performing Community Partners</h3>
+<button class="material-symbols-outlined text-slate-400">filter_list</button>
+</div>
+<div class="overflow-y-auto max-h-48 clinical-scroll pr-2">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[11px] text-secondary border-b border-outline-variant">
+<th class="pb-2 font-medium">Partner Name</th>
+<th class="pb-2 font-medium">Domain</th>
+<th class="pb-2 font-medium text-right">ROI Score</th>
+</tr>
+</thead>
+<tbody class="text-xs">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="py-3 font-semibold">City Food Bank</td>
+<td class="py-3 text-secondary">Nutrition</td>
+<td class="py-3 text-right text-teal-600 font-bold">4.8x</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="py-3 font-semibold">ShelterLink Foundation</td>
+<td class="py-3 text-secondary">Housing</td>
+<td class="py-3 text-right text-teal-600 font-bold">4.2x</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="py-3 font-semibold">Metro Transit Corp</td>
+<td class="py-3 text-secondary">Transport</td>
+<td class="py-3 text-right text-teal-600 font-bold">3.9x</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="py-3 font-semibold">Youth Empowerment</td>
+<td class="py-3 text-secondary">Education</td>
+<td class="py-3 text-right text-teal-600 font-bold">3.5x</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB - Restricted to Dashboard -->
+<button class="fixed bottom-8 right-8 h-14 w-14 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-2xl active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-90 transition-transform">add</span>
+</button>
+</body></html>

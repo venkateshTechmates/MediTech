@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech Insights - Executive Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "outline": "#6d7a77",
+                        "on-error": "#ffffff",
+                        "secondary": "#565e74",
+                        "error-container": "#ffdad6",
+                        "background": "#f5faf8",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-container": "#eaefed",
+                        "secondary-container": "#dae2fd",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#924628",
+                        "primary": "#00685f",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#89f5e7",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-container-low": "#f0f5f2",
+                        "surface-container-highest": "#dee4e1",
+                        "surface-variant": "#dee4e1",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#bcc9c6",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary-fixed": "#dae2fd",
+                        "on-surface-variant": "#3d4947",
+                        "inverse-primary": "#6bd8cb",
+                        "inverse-surface": "#2c3130",
+                        "surface": "#f5faf8",
+                        "on-background": "#171d1c",
+                        "surface-dim": "#d6dbd9",
+                        "on-secondary-container": "#5c647a",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-primary-fixed-variant": "#005049",
+                        "inverse-on-surface": "#edf2f0",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-primary-fixed": "#00201d",
+                        "surface-bright": "#f5faf8",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-tint": "#006a61",
+                        "primary-container": "#008378",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#171d1c",
+                        "on-primary-container": "#f4fffc",
+                        "tertiary-container": "#b05e3d",
+                        "on-tertiary-fixed-variant": "#773215"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "gutter": "20px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f5faf8;
+        }
+    </style>
+</head>
+<body class="font-body-base text-on-background">
+<!-- Navigation Drawer (Sidebar) -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 z-40 h-full w-72 border-r border-slate-100 bg-white shadow-xl">
+<div class="px-6 py-8">
+<span class="text-xl font-black text-teal-700 font-headline-md">Meditech Insights</span>
+</div>
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Executive Admin" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a medical executive administrator in a clean, minimalist medical office. The lighting is soft and natural, emphasizing professional trust and calm authority. The background features blurred glass partitions and a hint of a modern clinical environment with a palette of soft teals and whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6noZkjbH76l7Rg9lOJHwUAjcCvgL4TFygZ1paLDAi9G03N9crrUwMGOydAzoGq-3ZFnooi7ypkHqnLyEF9a173phfW8ljK3UGV6UrZEgcnXY8vI2xTo7KsJoQpg_WzMZ7tfP2NjMVFO_HCv778aH5jTPd4_EOVBbdHiz0gOeEIZAVtnpUZLZ-LvdSiRWjg8p_-VtZjcWMI15NdmVmdNm22dGYMJjmQD2bj8QvBER97_fSHBiYWLBvSQeHqhEZ7VYmw4ToBHWE9UE"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 text-sm">Health Administrator</span>
+<span class="text-xs text-slate-500">Community Health Services</span>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-teal-50 text-teal-700 font-bold border-r-4 border-teal-600 transition-all duration-200 pl-4" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm">Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:pl-6 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="text-sm">Patient Feedback</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:pl-6 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">public</span>
+<span class="text-sm">Community Impact</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:pl-6 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Top App Bar -->
+<header class="fixed top-0 md:left-72 right-0 h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 z-50 shadow-sm">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary focus:bg-white transition-all" placeholder="Search insights, patients, or partners..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-50 text-slate-500 relative transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<span class="text-sm font-semibold text-teal-600">Meditech Insights</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 md:pb-8 md:pl-80 pr-6 min-h-screen">
+<div class="max-w-7xl mx-auto space-y-gutter">
+<!-- Welcome Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-display-lg font-display-lg text-on-background">Impact Overview</h1>
+<p class="text-on-surface-variant mt-1">Aggregated clinical performance and community sentiment for Q3 2024.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-white border border-outline-variant rounded-lg text-label-sm font-label-sm text-on-surface-variant hover:bg-surface-container-low transition-colors shadow-sm">
+                        Download Report
+                    </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg text-label-sm font-label-sm hover:opacity-90 transition-opacity shadow-sm">
+                        View Live Feed
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Satisfaction Score Card -->
+<div class="md:col-span-4 bg-white rounded-xl p-card-padding border border-slate-100 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-stack-md">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Satisfaction Score</span>
+<span class="p-1.5 bg-primary-fixed text-on-primary-fixed-variant rounded-lg">
+<span class="material-symbols-outlined text-[20px]">thumb_up</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-display-lg font-display-lg text-on-background">4.8</span>
+<span class="text-label-sm font-label-sm text-primary">/ 5.0</span>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="flex items-center text-primary text-xs font-bold bg-primary-container/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                +12%
+                            </span>
+<span class="text-xs text-on-surface-variant">vs last month</span>
+</div>
+</div>
+<div class="mt-8 pt-4 border-t border-slate-50">
+<p class="text-label-sm text-on-surface-variant">Based on 12,450 unique responses from community clinics.</p>
+</div>
+</div>
+<!-- Sentiment Analysis Breakdown -->
+<div class="md:col-span-8 bg-white rounded-xl p-card-padding border border-slate-100 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-md font-headline-md">Sentiment Analysis</h3>
+<div class="flex gap-2">
+<span class="text-xs flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span> Positive</span>
+<span class="text-xs flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span> Neutral</span>
+<span class="text-xs flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-error"></span> Negative</span>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Positive -->
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm">
+<span class="text-on-surface-variant">Positive Feedback</span>
+<span class="font-bold">78%</span>
+</div>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 78%"></div>
+</div>
+</div>
+<!-- Neutral -->
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm">
+<span class="text-on-surface-variant">Neutral Feedback</span>
+<span class="font-bold">15%</span>
+</div>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 15%"></div>
+</div>
+</div>
+<!-- Negative -->
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm">
+<span class="text-on-surface-variant">Negative Feedback</span>
+<span class="font-bold">7%</span>
+</div>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 7%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Trend Line Visual Container -->
+<div class="md:col-span-12 bg-white rounded-xl border border-slate-100 shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding flex justify-between items-center bg-white/50 border-b border-slate-50">
+<h3 class="text-headline-md font-headline-md">Feedback Volume Trend</h3>
+<select class="text-label-sm border-slate-200 rounded-lg py-1 px-3 bg-white focus:ring-primary focus:border-primary">
+<option>Last 30 Days</option>
+<option>Last 6 Months</option>
+</select>
+</div>
+<div class="h-64 w-full bg-gradient-to-t from-teal-50/20 to-white p-6 flex items-end gap-2">
+<!-- Simplified bar representation for trend -->
+<div class="flex-1 bg-teal-100 rounded-t-lg h-[40%] transition-all hover:bg-teal-200"></div>
+<div class="flex-1 bg-teal-100 rounded-t-lg h-[55%] transition-all hover:bg-teal-200"></div>
+<div class="flex-1 bg-teal-200 rounded-t-lg h-[70%] transition-all hover:bg-teal-300"></div>
+<div class="flex-1 bg-teal-100 rounded-t-lg h-[45%] transition-all hover:bg-teal-200"></div>
+<div class="flex-1 bg-teal-300 rounded-t-lg h-[85%] transition-all hover:bg-teal-400"></div>
+<div class="flex-1 bg-teal-200 rounded-t-lg h-[60%] transition-all hover:bg-teal-300"></div>
+<div class="flex-1 bg-teal-100 rounded-t-lg h-[35%] transition-all hover:bg-teal-200"></div>
+<div class="flex-1 bg-teal-400 rounded-t-lg h-[95%] transition-all hover:bg-teal-500"></div>
+<div class="flex-1 bg-teal-200 rounded-t-lg h-[65%] transition-all hover:bg-teal-300"></div>
+<div class="flex-1 bg-teal-300 rounded-t-lg h-[75%] transition-all hover:bg-teal-400"></div>
+<div class="flex-1 bg-teal-100 rounded-t-lg h-[50%] transition-all hover:bg-teal-200"></div>
+<div class="flex-1 bg-primary rounded-t-lg h-[80%] transition-all hover:opacity-90"></div>
+</div>
+<div class="px-6 py-4 flex justify-between text-[10px] uppercase tracking-wider font-bold text-slate-400 border-t border-slate-50">
+<span>Sept 01</span>
+<span>Sept 08</span>
+<span>Sept 15</span>
+<span>Sept 22</span>
+<span>Sept 29</span>
+</div>
+</div>
+<!-- Community Partners List -->
+<div class="md:col-span-12 lg:col-span-7 bg-white rounded-xl p-card-padding border border-slate-100 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-md font-headline-md">Top Community Partners</h3>
+<a class="text-primary text-label-sm hover:underline" href="#">View All Partners</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-slate-100">
+<th class="pb-3 text-label-sm font-bold text-on-surface-variant uppercase tracking-wider">Partner</th>
+<th class="pb-3 text-label-sm font-bold text-on-surface-variant uppercase tracking-wider">Impact Area</th>
+<th class="pb-3 text-label-sm font-bold text-on-surface-variant uppercase tracking-wider">Score</th>
+<th class="pb-3 text-label-sm font-bold text-on-surface-variant uppercase tracking-wider text-right">Reviews</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center text-on-secondary-container text-xs font-bold">NH</div>
+<span class="font-semibold text-sm">Northside Health Collective</span>
+</div>
+</td>
+<td class="py-4 text-sm text-on-surface-variant">Primary Care Outreach</td>
+<td class="py-4">
+<div class="flex items-center gap-1 text-primary font-bold">
+<span class="material-symbols-outlined text-[16px]">star</span> 4.9
+                                        </div>
+</td>
+<td class="py-4 text-right text-sm font-medium">1,240</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed text-xs font-bold">BE</div>
+<span class="font-semibold text-sm">Beacon Elderly Care</span>
+</div>
+</td>
+<td class="py-4 text-sm text-on-surface-variant">Geriatric Support</td>
+<td class="py-4">
+<div class="flex items-center gap-1 text-primary font-bold">
+<span class="material-symbols-outlined text-[16px]">star</span> 4.8
+                                        </div>
+</td>
+<td class="py-4 text-right text-sm font-medium">980</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center text-on-primary-fixed text-xs font-bold">MT</div>
+<span class="font-semibold text-sm">Metro Transit Wellness</span>
+</div>
+</td>
+<td class="py-4 text-sm text-on-surface-variant">Mobile Screenings</td>
+<td class="py-4">
+<div class="flex items-center gap-1 text-primary font-bold">
+<span class="material-symbols-outlined text-[16px]">star</span> 4.7
+                                        </div>
+</td>
+<td class="py-4 text-right text-sm font-medium">855</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Community Impact Highlight -->
+<div class="md:col-span-12 lg:col-span-5 bg-white rounded-xl p-card-padding border border-slate-100 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col">
+<h3 class="text-headline-md font-headline-md mb-4">Latest Community Success</h3>
+<div class="relative rounded-lg overflow-hidden h-48 mb-4">
+<img alt="Health Clinic Interaction" class="w-full h-full object-cover" data-alt="A heart-warming digital photograph of a medical professional explaining a tablet screen to an elderly patient in a brightly lit, modern community health clinic. The environment is clean, filled with soft medical teal accents and warm wood finishes. Natural sunlight streams through large windows, creating an atmosphere of hope and professional care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXSrUCVHzIaABLylTMk-DsSsr_whCkxoQeJ-i4uvJubw0YkN2UgFr_eFFq2NiIjjrWffmJCEBRwluVSR33jpHM2H0JV13UNBbWDuDCP7RJp4Q_K8zmBjYrZdO_yD9Mt7LBssF4ZEUk3C6C9cZU3uyo7DR9SeietTrSriAWhyf6er9tEIFhKC_KcApRgwUCfAI9QhoktjGbMYvrM7uJD28Ijh-I7dX09uK_aR_-AY0Sl2sI7UyBF3p-Eemtpc-cR3JEcfDnyQZY-P8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+<span class="text-white text-xs font-bold bg-primary px-2 py-1 rounded">Community Outreach</span>
+</div>
+</div>
+<h4 class="font-bold text-on-background">Urban Mobile Health Initiative</h4>
+<p class="text-sm text-on-surface-variant mt-2 mb-6">Successfully reached 400+ residents in underserved areas with free screenings last weekend. Patient sentiment for this initiative is at an all-time high (92% positive).</p>
+<button class="mt-auto w-full py-3 border border-primary text-primary font-bold rounded-lg hover:bg-teal-50 transition-colors">
+                        View Initiative Details
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 flex justify-around items-center px-4 pt-2 pb-safe shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-teal-600 bg-teal-50/50 rounded-xl px-3 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-manrope text-[11px] font-medium">Surveys</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-teal-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-manrope text-[11px] font-medium">Results</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-teal-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-manrope text-[11px] font-medium">Impact</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-teal-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-manrope text-[11px] font-medium">Account</span>
+</a>
+</nav>
+</body></html>

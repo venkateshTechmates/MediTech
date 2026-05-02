@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f0f5f2",
+                        "surface-tint": "#006a61",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-variant": "#dee4e1",
+                        "on-surface": "#171d1c",
+                        "on-primary-fixed": "#00201d",
+                        "surface-bright": "#f5faf8",
+                        "on-primary-container": "#f4fffc",
+                        "inverse-primary": "#6bd8cb",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-container": "#eaefed",
+                        "on-background": "#171d1c",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#edf2f0",
+                        "surface-dim": "#d6dbd9",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f5faf8",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-tertiary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#b05e3d",
+                        "secondary-fixed": "#dae2fd",
+                        "primary-container": "#008378",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#89f5e7",
+                        "surface-container-highest": "#dee4e1",
+                        "secondary-container": "#dae2fd",
+                        "primary": "#00685f",
+                        "on-secondary-container": "#5c647a",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "background": "#f5faf8",
+                        "inverse-surface": "#2c3130",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#bcc9c6",
+                        "outline": "#6d7a77",
+                        "tertiary": "#924628",
+                        "surface-container-high": "#e4e9e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "container-padding": "24px",
+                        "card-padding": "20px",
+                        "gutter": "20px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "data-point": ["Inter"],
+                        "body-base": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f5faf8;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+    </style>
+</head>
+<body class="font-body-base text-on-background">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700">Meditech</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-teal-700 font-bold border-b-2 border-teal-600 h-16 flex items-center" href="#">Executive Dashboard</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 h-16 flex items-center px-2" href="#">Patient Flow</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 h-16 flex items-center px-2" href="#">Clinical Records</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="flex items-center gap-2 ml-2 pl-4 border-l border-slate-200">
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a high-ranking medical administrator in a clinical setting. The lighting is bright and clean, typical of a modern hospital environment. The subject wears a professional lab coat with a subtle teal accent, reflecting the Meditech brand identity. The background is softly blurred, showing a high-tech medical facility with clean white and soft gray tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH9ResiiR-OSt_zHyPUoDuZReAVoQs1T5GKXpQ0OVxRi6CWUnfpWfN682RlQ4Bk76-PL4ove8K0IjvqJjGl4DmOryFNppG_wjzDbBKHOEPbXEnnlbbE61XCuZIoEEAPZrUvvKWbMPJOlthh5zgu5HvlJHRJMhj2MT9m3SFUqx77q77XCocufmwL5bp_RPk41C6hEzH1AYQ-atgd_pGpG5GXwItIItaqJXEIrYUp5G62BjpVRCH2XrhSu8YujPeqVA4vYQzDzuBdhs"/>
+<span class="font-semibold text-slate-700">Dr. Aris Thorne</span>
+</div>
+</div>
+</header>
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-slate-50 border-r border-slate-200 flex flex-col py-6 px-4 space-y-2 z-30 pt-20">
+<div class="mb-6 px-2">
+<p class="text-lg font-black text-slate-900">Meditech</p>
+<p class="text-[11px] text-slate-500 uppercase tracking-widest font-bold">Health Systems v4.2</p>
+</div>
+<a class="flex items-center gap-3 py-2.5 px-3 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600 transition-all duration-200 font-['Manrope'] text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined text-teal-600" data-icon="dashboard">dashboard</span>
+            Executive Dashboard
+        </a>
+<a class="flex items-center gap-3 py-2.5 px-3 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 font-['Manrope'] text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+            Patient Flow
+        </a>
+<a class="flex items-center gap-3 py-2.5 px-3 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 font-['Manrope'] text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+            Clinical Records
+        </a>
+<a class="flex items-center gap-3 py-2.5 px-3 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 font-['Manrope'] text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+            SDOH Directory
+        </a>
+<a class="flex items-center gap-3 py-2.5 px-3 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 font-['Manrope'] text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+            Staff Analytics
+        </a>
+<a class="flex items-center gap-3 py-2.5 px-3 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 font-['Manrope'] text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+            System Settings
+        </a>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-8 pb-12">
+<header class="mb-8">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Security Command Hub</h1>
+<p class="text-body-base text-outline mt-1 font-body-base">Facility Macro-View &amp; Operations Control • Level 4 Sector</p>
+</div>
+<div class="flex gap-3">
+<span class="px-4 py-2 bg-error text-white rounded-lg flex items-center gap-2 font-bold animate-pulse shadow-lg">
+<span class="material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+                        1 ACTIVE CODE BLUE
+                    </span>
+<button class="bg-primary text-white px-6 py-2 rounded-lg font-bold shadow-md hover:bg-teal-700 transition-colors">Emergency Broadcast</button>
+</div>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="bento-grid">
+<!-- Map Visualization (Macro-View) -->
+<div class="col-span-12 lg:col-span-8 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col h-[600px]">
+<div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="map">map</span>
+                        Level 4 Macro-View Map
+                    </h3>
+<div class="flex gap-2">
+<span class="bg-white px-3 py-1 border border-slate-200 rounded text-label-sm font-label-sm flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Tracking 42 Assets
+                        </span>
+<span class="bg-white px-3 py-1 border border-slate-200 rounded text-label-sm font-label-sm flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-orange-500"></span> 2 Sec. Alerts
+                        </span>
+</div>
+</div>
+<div class="flex-grow relative bg-slate-100">
+<img alt="Facility Floor Map" class="w-full h-full object-cover opacity-80" data-alt="A highly technical, blueprint-inspired digital architectural map of a hospital's fourth floor. The design features precise clinical-minimalist lines in a teal and charcoal color scheme. Glowing data points represent equipment tracking, and highlight zones in soft red and teal indicate active status. The aesthetic is clean, professional, and data-rich, reflecting a modern healthcare command center's visualization tool." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqIyoIR6DFD_aCnBzkE5Q94I4d2lLeM7Q8RT7AZsuEOOACjwSNN_M-ArKGUEkcVg02dykv4sN2zMl88qAbcDj5K9ldRCTzkIuCpkYic3jA_BWTL7MCYBitJZoq3cXekSn3ml3fzHuht5qlbnDtEPf-HzTHqT8e8yWvFV3_7dCothOkITl4MOleU6OYKQ_k7ZlkUG8AMgN8Jyp0yx0XC3nSN0hIn4OsJVI8_QGqrrXgDGSCro_8vQbX_r4OjvRVTyQeDQ0mnP3jzFk"/>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-full h-full flex flex-col items-center justify-center text-slate-400 bg-slate-900/5 backdrop-blur-[2px]">
+<span class="material-symbols-outlined text-6xl mb-4" data-icon="location_searching">location_searching</span>
+<p class="font-bold">LIVE FACILITY TELEMETRY</p>
+</div>
+</div>
+<!-- Mock Asset Markers -->
+<div class="absolute top-1/4 left-1/3 bg-teal-600 text-white p-1 rounded-full shadow-lg border-2 border-white cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-xs" data-icon="medical_services">medical_services</span>
+</div>
+<div class="absolute top-1/2 right-1/4 bg-red-600 text-white p-1 rounded-full shadow-lg border-2 border-white cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-xs" data-icon="emergency">emergency</span>
+</div>
+</div>
+</div>
+<!-- Active Code Logs -->
+<div class="col-span-12 lg:col-span-4 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col h-[600px]">
+<div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2 text-red-700">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+                        Active 'Code' Logs
+                    </h3>
+</div>
+<div class="flex-grow overflow-y-auto p-4 space-y-4">
+<!-- Code Blue -->
+<div class="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-red-200 text-red-800 px-2 py-0.5 rounded text-[10px] font-black uppercase">CODE BLUE</span>
+<span class="text-xs text-red-600 font-mono">14:22:05</span>
+</div>
+<p class="font-bold text-slate-800">Cardiac Arrest - Room 402-B</p>
+<p class="text-xs text-slate-600 mt-1">Response Team Delta deployed. ACLS protocol in progress.</p>
+<div class="mt-3 flex gap-2">
+<button class="bg-red-600 text-white text-[11px] px-3 py-1 rounded">Update Log</button>
+<button class="bg-white border border-red-200 text-red-700 text-[11px] px-3 py-1 rounded">Clear</button>
+</div>
+</div>
+<!-- Code Grey -->
+<div class="p-4 bg-slate-50 border-l-4 border-slate-400 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-slate-200 text-slate-800 px-2 py-0.5 rounded text-[10px] font-black uppercase">CODE GREY</span>
+<span class="text-xs text-slate-500 font-mono">13:58:12</span>
+</div>
+<p class="font-bold text-slate-800">Combative Person - ER Waiting</p>
+<p class="text-xs text-slate-600 mt-1">Security Officers Miller and Chen on site. De-escalation active.</p>
+</div>
+<!-- Code Silver -->
+<div class="p-4 bg-teal-50/50 border-l-4 border-teal-500 rounded-lg opacity-60">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-teal-100 text-teal-800 px-2 py-0.5 rounded text-[10px] font-black uppercase">CODE GREEN</span>
+<span class="text-xs text-teal-600 font-mono">11:15:00</span>
+</div>
+<p class="font-bold text-slate-800">Evacuation Drill - Completed</p>
+<p class="text-xs text-slate-600 mt-1">Clearance obtained from Fire Marshall. Resume normal operations.</p>
+</div>
+</div>
+</div>
+<!-- Asset Tracking: Critical Equipment -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-5">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="ventilator">ventilator</span>
+                        Critical Assets
+                    </h3>
+<button class="text-teal-600 text-xs font-bold hover:underline">View All</button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 border border-slate-100 rounded-lg hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-teal-50 rounded flex items-center justify-center text-teal-600">
+<span class="material-symbols-outlined" data-icon="breathing">air</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Ventilator V-104</p>
+<p class="text-[10px] text-slate-500">Last seen: ICU Sector 4</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-[10px] font-bold">IN USE</span>
+</div>
+<div class="flex items-center justify-between p-3 border border-slate-100 rounded-lg hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-teal-50 rounded flex items-center justify-center text-teal-600">
+<span class="material-symbols-outlined" data-icon="monitor_heart">monitor_heart</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Defib D-09</p>
+<p class="text-[10px] text-slate-500">Last seen: ER Storage 2</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-slate-100 text-slate-600 rounded text-[10px] font-bold">READY</span>
+</div>
+<div class="flex items-center justify-between p-3 border border-slate-100 rounded-lg hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-red-50 rounded flex items-center justify-center text-red-600">
+<span class="material-symbols-outlined" data-icon="medical_information">medical_information</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Crash Cart C-12</p>
+<p class="text-[10px] text-slate-500">Moving: Floor 4 Corridor</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-red-100 text-red-700 rounded text-[10px] font-bold animate-pulse">DEPLOYING</span>
+</div>
+</div>
+</div>
+<!-- Team Radio Status -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-5">
+<h3 class="font-headline-md text-headline-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="radio">radio</span>
+                    Team Status
+                </h3>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold text-slate-800">Alpha Unit</span>
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+</div>
+<p class="text-[10px] text-slate-500">Station: Main Lobby</p>
+<div class="mt-2 h-1 bg-slate-200 rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-primary"></div>
+</div>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold text-slate-800">Beta Unit</span>
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+</div>
+<p class="text-[10px] text-slate-500">Station: Pharmacy</p>
+<div class="mt-2 h-1 bg-slate-200 rounded-full overflow-hidden">
+<div class="w-1/2 h-full bg-primary"></div>
+</div>
+</div>
+<div class="p-3 bg-red-50 rounded-lg border border-red-100">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold text-red-900">Delta Unit</span>
+<span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+</div>
+<p class="text-[10px] text-red-600">Responding to Code Blue</p>
+<div class="mt-2 h-1 bg-red-200 rounded-full overflow-hidden">
+<div class="w-full h-full bg-red-600"></div>
+</div>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold text-slate-800">Omega Unit</span>
+<span class="w-2 h-2 rounded-full bg-orange-400"></span>
+</div>
+<p class="text-[10px] text-slate-500">Break Rotation</p>
+<div class="mt-2 h-1 bg-slate-200 rounded-full overflow-hidden">
+<div class="w-1/4 h-full bg-orange-400"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Direct Communications Panel -->
+<div class="col-span-12 lg:col-span-4 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-5 flex flex-col">
+<h3 class="font-headline-md text-headline-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="forum">forum</span>
+                    Mission Comms
+                </h3>
+<div class="flex-grow bg-slate-50 rounded-lg p-3 space-y-3 mb-3 overflow-y-auto max-h-[160px]">
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-slate-400">OFFICER MILLER [14:40]</span>
+<p class="text-xs bg-white p-2 rounded-lg border border-slate-200">Delta Unit arriving at Room 402-B. Secure perimeter established.</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[9px] font-bold text-teal-600 uppercase">COMMAND [YOU] [14:41]</span>
+<p class="text-xs bg-teal-600 text-white p-2 rounded-lg">Copy Delta. Maintaining secondary focus on Floor 4 elevators.</p>
+</div>
+</div>
+<div class="flex gap-2">
+<input class="flex-grow bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Type direct order..." type="text"/>
+<button class="bg-primary-container text-on-primary-container p-2 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- System Stats Footer -->
+<footer class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
+<div class="p-3 bg-white rounded-full text-primary shadow-sm">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-outline">Cameras Online</p>
+<p class="text-data-point font-data-point">124 / 124</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
+<div class="p-3 bg-white rounded-full text-primary shadow-sm">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-outline">Active Personnel</p>
+<p class="text-data-point font-data-point">18</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
+<div class="p-3 bg-white rounded-full text-primary shadow-sm">
+<span class="material-symbols-outlined" data-icon="wifi_protected_setup">wifi_protected_setup</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-outline">Network Uptime</p>
+<p class="text-data-point font-data-point">99.9%</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
+<div class="p-3 bg-white rounded-full text-primary shadow-sm">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-outline">Response Avg</p>
+<p class="text-data-point font-data-point">2:14m</p>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

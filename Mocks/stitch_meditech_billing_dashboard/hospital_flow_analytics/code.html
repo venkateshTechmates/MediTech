@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hospital Flow Analytics - Meditech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#171d1c",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-container": "#eaefed",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#89f5e7",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary-container": "#b05e3d",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-bright": "#f5faf8",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-container-highest": "#dee4e1",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-primary-container": "#f4fffc",
+                        "inverse-on-surface": "#edf2f0",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#dee4e1",
+                        "background": "#f5faf8",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d6dbd9",
+                        "secondary-container": "#dae2fd",
+                        "on-primary-fixed-variant": "#005049",
+                        "inverse-primary": "#6bd8cb",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#dae2fd",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "surface-container-low": "#f0f5f2",
+                        "on-primary-fixed": "#00201d",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#008378",
+                        "tertiary": "#924628",
+                        "primary": "#00685f",
+                        "surface": "#f5faf8",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e4e9e7",
+                        "inverse-surface": "#2c3130",
+                        "on-secondary-container": "#5c647a",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#006a61",
+                        "on-surface": "#171d1c",
+                        "outline-variant": "#bcc9c6",
+                        "outline": "#6d7a77"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "gutter": "20px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "data-point": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "data-point": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-base": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for data tables */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0f5f2; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bcc9c6; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6d7a77; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col bg-slate-50 dark:bg-slate-950 text-teal-600 dark:text-teal-400 font-['Manrope'] text-[13px] font-medium h-screen w-64 border-r border-slate-200 dark:border-slate-800 no-shadow fixed left-0 top-0 py-6 px-4 space-y-2 z-50">
+<div class="mb-8 px-4 flex items-center space-x-3">
+<div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">local_hospital</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-900 dark:text-white leading-tight">Meditech</h1>
+<p class="text-[10px] text-slate-500 font-normal uppercase tracking-wider">Health Systems v4.2</p>
+</div>
+</div>
+<a class="flex items-center px-4 py-2.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 active:translate-x-1 text-slate-600 dark:text-slate-400 hover:text-teal-600" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>
+            Executive Dashboard
+        </a>
+<a class="flex items-center px-4 py-2.5 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 rounded-md border-l-4 border-teal-600 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px] fill">analytics</span>
+            Patient Flow
+        </a>
+<a class="flex items-center px-4 py-2.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 active:translate-x-1 text-slate-600 dark:text-slate-400 hover:text-teal-600" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">assignment_ind</span>
+            Clinical Records
+        </a>
+<a class="flex items-center px-4 py-2.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 active:translate-x-1 text-slate-600 dark:text-slate-400 hover:text-teal-600" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">hub</span>
+            SDOH Directory
+        </a>
+<a class="flex items-center px-4 py-2.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 active:translate-x-1 text-slate-600 dark:text-slate-400 hover:text-teal-600" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">groups</span>
+            Staff Analytics
+        </a>
+<a class="flex items-center px-4 py-2.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 active:translate-x-1 text-slate-600 dark:text-slate-400 hover:text-teal-600" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">settings</span>
+            System Settings
+        </a>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar (Mobile Only - representing TopAppBar for smaller screens or simplified view) -->
+<header class="md:hidden bg-white dark:bg-slate-900 text-teal-600 dark:text-teal-400 font-['Manrope'] text-sm antialiased docked full-width top-0 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16">
+<div class="flex items-center space-x-4">
+<button class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 p-2 rounded-full active:scale-95">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-xl font-extrabold tracking-tight text-teal-700 dark:text-teal-400">Meditech</span>
+</div>
+<div class="flex items-center space-x-2">
+<button class="p-2 rounded-full text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-95"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 rounded-full text-slate-500 hover:bg-slate-50 transition-colors duration-150 active:scale-95"><span class="material-symbols-outlined">account_circle</span></button>
+</div>
+</header>
+<!-- Page Header -->
+<div class="pt-24 md:pt-10 px-container-padding pb-6 flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-background">Patient Flow Analytics</h2>
+<p class="font-body-base text-body-base text-on-surface-variant mt-1">Real-time throughput and logistical efficiency metrics.</p>
+</div>
+<div class="hidden sm:flex space-x-3">
+<div class="relative">
+<select class="appearance-none bg-surface border border-outline-variant text-on-surface text-sm rounded-md pl-4 pr-10 py-2 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors cursor-pointer">
+<option>Today</option>
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline pointer-events-none text-[20px]">expand_more</span>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-md text-sm font-medium hover:bg-surface-tint transition-colors duration-150 shadow-sm flex items-center">
+<span class="material-symbols-outlined mr-2 text-[18px]">download</span>
+                    Export Report
+                </button>
+</div>
+</div>
+<!-- Dashboard Canvas -->
+<div class="px-container-padding pb-container-padding flex-1">
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter auto-rows-min">
+<!-- KPI Card 1: ALOS -->
+<div class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-surface-variant rounded-lg p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide">Average Length of Stay</h3>
+<span class="material-symbols-outlined text-outline text-[20px]">bed</span>
+</div>
+<div>
+<div class="flex items-baseline space-x-2">
+<span class="font-data-point text-data-point text-on-background">4.2</span>
+<span class="font-body-base text-body-base text-on-surface-variant">Days</span>
+</div>
+<div class="flex items-center mt-2 text-error">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+<span class="font-label-sm text-label-sm">+0.3 from yesterday</span>
+</div>
+</div>
+</div>
+<!-- KPI Card 2: ED Boarding -->
+<div class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-surface-variant rounded-lg p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide">ED-to-Inpatient Boarding</h3>
+<span class="material-symbols-outlined text-outline text-[20px]">hourglass_empty</span>
+</div>
+<div>
+<div class="flex items-baseline space-x-2">
+<span class="font-data-point text-data-point text-on-background">142</span>
+<span class="font-body-base text-body-base text-on-surface-variant">Mins</span>
+</div>
+<div class="flex items-center mt-2 text-primary">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_down</span>
+<span class="font-label-sm text-label-sm">-15 mins from avg</span>
+</div>
+</div>
+</div>
+<!-- KPI Card 3: Bed Turnover -->
+<div class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-surface-variant rounded-lg p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide">Bed Turnover Rate</h3>
+<span class="material-symbols-outlined text-outline text-[20px]">autorenew</span>
+</div>
+<div>
+<div class="flex items-baseline space-x-2">
+<span class="font-data-point text-data-point text-on-background">8.5%</span>
+</div>
+<div class="flex items-center mt-2 text-primary">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+<span class="font-label-sm text-label-sm">+1.2% optimal zone</span>
+</div>
+</div>
+</div>
+<!-- KPI Card 4: Discharge Velocity -->
+<div class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-surface-variant rounded-lg p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide">Discharge Velocity</h3>
+<span class="material-symbols-outlined text-outline text-[20px]">logout</span>
+</div>
+<div>
+<div class="flex items-baseline space-x-2">
+<span class="font-data-point text-data-point text-on-background">24</span>
+<span class="font-body-base text-body-base text-on-surface-variant">/ Hr</span>
+</div>
+<div class="flex items-center mt-2 text-outline">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_flat</span>
+<span class="font-label-sm text-label-sm">Steady throughput</span>
+</div>
+</div>
+</div>
+<!-- Main Flow Chart & Predictive Panel -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-surface-variant rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col">
+<div class="px-card-padding py-4 border-b border-surface-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-md text-headline-md text-on-background">System Throughput Trend</h3>
+<div class="flex items-center space-x-2">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-primary-container/10 text-primary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span> Live
+                            </span>
+</div>
+</div>
+<div class="p-card-padding flex-1 min-h-[300px] flex items-end relative">
+<!-- Abstract Chart Representation -->
+<div class="absolute inset-0 p-card-padding flex flex-col justify-between pointer-events-none opacity-20">
+<div class="border-t border-outline-variant w-full"></div>
+<div class="border-t border-outline-variant w-full"></div>
+<div class="border-t border-outline-variant w-full"></div>
+<div class="border-t border-outline-variant w-full"></div>
+</div>
+<div class="w-full flex items-end justify-between space-x-2 h-48 mt-auto z-10">
+<!-- Bars -->
+<div class="w-full bg-secondary-container rounded-t-sm h-[40%] hover:bg-primary-container/40 transition-colors"></div>
+<div class="w-full bg-secondary-container rounded-t-sm h-[60%] hover:bg-primary-container/40 transition-colors"></div>
+<div class="w-full bg-primary-container/60 rounded-t-sm h-[85%] hover:bg-primary-container transition-colors relative">
+<div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs py-1 px-2 rounded opacity-0 hover:opacity-100 transition-opacity">Peak</div>
+</div>
+<div class="w-full bg-secondary-container rounded-t-sm h-[50%] hover:bg-primary-container/40 transition-colors"></div>
+<div class="w-full bg-secondary-container rounded-t-sm h-[70%] hover:bg-primary-container/40 transition-colors"></div>
+<div class="w-full bg-secondary-container rounded-t-sm h-[45%] hover:bg-primary-container/40 transition-colors"></div>
+<div class="w-full bg-secondary-container rounded-t-sm h-[30%] hover:bg-primary-container/40 transition-colors"></div>
+</div>
+</div>
+</div>
+<!-- Bottleneck Alert Panel -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-surface-variant rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col">
+<div class="px-card-padding py-4 border-b border-surface-variant bg-surface-bright flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-background flex items-center">
+<span class="material-symbols-outlined text-error mr-2">warning</span>
+                            Bottleneck Alerts
+                        </h3>
+</div>
+<div class="p-card-padding flex-1 overflow-y-auto space-y-stack-md">
+<div class="p-3 border border-error-container bg-[#fff5f5] rounded-md relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex justify-between items-start mb-1 ml-2">
+<span class="font-label-sm text-label-sm text-error font-semibold">Critical Congestion</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">in 45m</span>
+</div>
+<p class="font-body-base text-[13px] text-on-background ml-2">Radiology Dept: CT Scan wait times projected to exceed 120 mins due to inbound trauma surge.</p>
+<div class="mt-2 ml-2 flex space-x-2">
+<button class="text-[11px] font-medium text-primary hover:underline">View Protocol</button>
+</div>
+</div>
+<div class="p-3 border border-outline-variant bg-surface rounded-md relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary-container"></div>
+<div class="flex justify-between items-start mb-1 ml-2">
+<span class="font-label-sm text-label-sm text-tertiary-container font-semibold">Elevated Volume</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Active</span>
+</div>
+<p class="font-body-base text-[13px] text-on-background ml-2">ICU Step-down: Bed availability reaching 5% threshold. 3 pending transfers from ED.</p>
+</div>
+</div>
+</div>
+<!-- Departmental Heatmap -->
+<div class="col-span-12 bg-surface-container-lowest border border-surface-variant rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-card-padding py-4 border-b border-surface-variant bg-surface-bright">
+<h3 class="font-headline-md text-headline-md text-on-background">Departmental Capacity Heatmap</h3>
+</div>
+<div class="p-card-padding overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[600px]">
+<thead>
+<tr class="border-b border-surface-variant">
+<th class="py-3 px-2 font-label-sm text-label-sm text-on-surface-variant uppercase font-medium">Department</th>
+<th class="py-3 px-2 font-label-sm text-label-sm text-on-surface-variant uppercase font-medium">Occupancy</th>
+<th class="py-3 px-2 font-label-sm text-label-sm text-on-surface-variant uppercase font-medium">Wait Time (Avg)</th>
+<th class="py-3 px-2 font-label-sm text-label-sm text-on-surface-variant uppercase font-medium">Staff Ratio</th>
+<th class="py-3 px-2 font-label-sm text-label-sm text-on-surface-variant uppercase font-medium">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-base text-sm">
+<tr class="border-b border-surface-variant hover:bg-surface transition-colors">
+<td class="py-3 px-2 font-medium text-on-background">Emergency Dept</td>
+<td class="py-3 px-2">
+<div class="flex items-center">
+<div class="w-full bg-surface-variant rounded-full h-1.5 mr-2 max-w-[60px]">
+<div class="bg-error h-1.5 rounded-full" style="width: 92%"></div>
+</div>
+<span class="text-error font-medium">92%</span>
+</div>
+</td>
+<td class="py-3 px-2">45 mins</td>
+<td class="py-3 px-2 text-on-surface-variant">1:6</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-[11px]">
+<span class="w-1 h-1 rounded-full bg-error mr-1"></span> Surge
+                                        </span>
+</td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface transition-colors">
+<td class="py-3 px-2 font-medium text-on-background">Intensive Care</td>
+<td class="py-3 px-2">
+<div class="flex items-center">
+<div class="w-full bg-surface-variant rounded-full h-1.5 mr-2 max-w-[60px]">
+<div class="bg-tertiary-container h-1.5 rounded-full" style="width: 85%"></div>
+</div>
+<span class="text-tertiary-container font-medium">85%</span>
+</div>
+</td>
+<td class="py-3 px-2 text-on-surface-variant">--</td>
+<td class="py-3 px-2 text-on-surface-variant">1:2</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[11px]">
+<span class="w-1 h-1 rounded-full bg-tertiary mr-1"></span> Near Cap
+                                        </span>
+</td>
+</tr>
+<tr class="border-b border-surface-variant hover:bg-surface transition-colors">
+<td class="py-3 px-2 font-medium text-on-background">Surgery (OR)</td>
+<td class="py-3 px-2">
+<div class="flex items-center">
+<div class="w-full bg-surface-variant rounded-full h-1.5 mr-2 max-w-[60px]">
+<div class="bg-primary h-1.5 rounded-full" style="width: 60%"></div>
+</div>
+<span class="text-primary font-medium">60%</span>
+</div>
+</td>
+<td class="py-3 px-2">15 mins</td>
+<td class="py-3 px-2 text-on-surface-variant">1:3</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container/10 text-primary font-label-sm text-[11px]">
+<span class="w-1 h-1 rounded-full bg-primary mr-1"></span> Normal
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

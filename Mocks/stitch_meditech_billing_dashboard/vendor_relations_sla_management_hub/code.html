@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary-fixed": "#131b2e",
+                "surface-variant": "#dee4e1",
+                "tertiary-container": "#b05e3d",
+                "secondary-fixed-dim": "#bec6e0",
+                "on-background": "#171d1c",
+                "outline": "#6d7a77",
+                "on-secondary-fixed-variant": "#3f465c",
+                "error-container": "#ffdad6",
+                "background": "#f5faf8",
+                "surface-dim": "#d6dbd9",
+                "primary": "#00685f",
+                "on-primary-fixed": "#00201d",
+                "surface-container-high": "#e4e9e7",
+                "primary-fixed": "#89f5e7",
+                "on-tertiary-container": "#fffbff",
+                "primary-container": "#008378",
+                "tertiary": "#924628",
+                "on-surface-variant": "#3d4947",
+                "tertiary-fixed": "#ffdbce",
+                "primary-fixed-dim": "#6bd8cb",
+                "surface-container-lowest": "#ffffff",
+                "on-error": "#ffffff",
+                "outline-variant": "#bcc9c6",
+                "on-primary-container": "#f4fffc",
+                "surface": "#f5faf8",
+                "on-primary": "#ffffff",
+                "secondary-container": "#dae2fd",
+                "secondary": "#565e74",
+                "error": "#ba1a1a",
+                "tertiary-fixed-dim": "#ffb59a",
+                "on-secondary": "#ffffff",
+                "surface-tint": "#006a61",
+                "inverse-on-surface": "#edf2f0",
+                "surface-container-low": "#f0f5f2",
+                "on-error-container": "#93000a",
+                "inverse-surface": "#2c3130",
+                "on-tertiary": "#ffffff",
+                "on-primary-fixed-variant": "#005049",
+                "secondary-fixed": "#dae2fd",
+                "surface-container": "#eaefed",
+                "on-surface": "#171d1c",
+                "inverse-primary": "#6bd8cb",
+                "on-tertiary-fixed-variant": "#773215",
+                "on-secondary-container": "#5c647a",
+                "surface-bright": "#f5faf8",
+                "on-tertiary-fixed": "#370e00",
+                "surface-container-highest": "#dee4e1"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "stack-sm": "8px",
+                "container-padding": "24px",
+                "gutter": "20px",
+                "stack-md": "16px",
+                "card-padding": "20px"
+            },
+            "fontFamily": {
+                "label-sm": ["Inter"],
+                "body-base": ["Inter"],
+                "data-point": ["Inter"],
+                "display-lg": ["Manrope"],
+                "headline-md": ["Manrope"]
+            },
+            "fontSize": {
+                "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f5faf8;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-extrabold tracking-tight text-teal-700 font-['Manrope']">Meditech</h1>
+<div class="hidden md:flex items-center space-x-6">
+<button class="text-teal-700 font-bold border-b-2 border-teal-600 h-16 px-2 flex items-center text-sm font-['Manrope']">Executive Dashboard</button>
+<button class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 h-16 px-2 flex items-center text-sm font-['Manrope']">Vendor Network</button>
+<button class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 h-16 px-2 flex items-center text-sm font-['Manrope']">Compliance Docs</button>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-500 p-2 rounded-full hover:bg-slate-100 cursor-pointer">search</span>
+</div>
+<span class="material-symbols-outlined text-slate-500 p-2 rounded-full hover:bg-slate-100 cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-500 p-2 rounded-full hover:bg-slate-100 cursor-pointer" data-icon="help">help</span>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="User profile" data-alt="A professional headshot of a female hospital administrator with a confident expression, wearing a clean white lab coat and a subtle gold necklace. The background is a blurred hospital hallway with soft, teal-toned lighting, maintaining a clean and professional healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbEKSSZsSLOh8Y4TKsBda9UmVYemH8G8BQkYQ5tzy9eW41dgnctuZgwcbY18-b76-zq_TaLwQqEJeggG9KOlGYTqtVhgv3_Y0M7Cw6oyya0E0br4yXXBaArPTNgEYDGs5BRUj0gLcc5abf8JEaiFXW9NO2z38v2ZoJdyFRt-gISya6r8-kbAofO6zJwIyM-LdIALy7JewPAw05b2XxXRmSv508JVwp_Q6FCFSY2ShVPMbXn93l7ZTQJkheciFP6ZTmeXk-FANljAY"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-slate-50 border-r border-slate-200 flex flex-col py-6 px-4 space-y-2 z-30 pt-20">
+<div class="mb-6 px-2">
+<p class="text-lg font-black text-slate-900 font-['Manrope']">Meditech</p>
+<p class="text-[11px] text-slate-500 uppercase tracking-widest font-bold">Health Systems v4.2</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600 font-['Manrope'] text-[13px] font-medium active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Executive Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md font-['Manrope'] text-[13px] font-medium transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Patient Flow
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md font-['Manrope'] text-[13px] font-medium transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+                Clinical Records
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md font-['Manrope'] text-[13px] font-medium transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+                SDOH Directory
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md font-['Manrope'] text-[13px] font-medium transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+                Staff Analytics
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md font-['Manrope'] text-[13px] font-medium transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                System Settings
+            </a>
+</nav>
+<div class="mt-auto p-4 bg-primary-container/10 rounded-xl border border-primary-container/20">
+<p class="text-label-sm font-label-sm text-primary">System Status</p>
+<div class="flex items-center gap-2 mt-2">
+<div class="h-2 w-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-[11px] font-bold text-on-surface">All Nodes Active</span>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-20 p-container-padding">
+<!-- Header Section -->
+<header class="mb-stack-md flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-2 text-label-sm font-label-sm text-outline mb-2">
+<span>Operations</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Third-Party Management</span>
+</nav>
+<h2 class="font-display-lg text-display-lg text-on-surface">Vendor Performance &amp; SLAs</h2>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-4 py-2 bg-surface-container-high text-on-surface rounded-lg flex items-center gap-2 hover:bg-surface-variant transition-colors font-label-sm text-label-sm">
+<span class="material-symbols-outlined">filter_list</span>
+                    Filter View
+                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg flex items-center gap-2 shadow-sm hover:opacity-90 active:scale-95 transition-all font-label-sm text-label-sm">
+<span class="material-symbols-outlined">add</span>
+                    Onboard New Vendor
+                </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Overall Compliance KPI -->
+<div class="col-span-12 md:col-span-3 bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-sm font-label-sm text-outline">Total Compliance</span>
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">98.4%</div>
+<div class="flex items-center gap-1 mt-2 text-primary">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="text-[12px] font-bold">+1.2% this quarter</span>
+</div>
+<div class="mt-4 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 98.4%"></div>
+</div>
+</div>
+<!-- Risk Alerts KPI -->
+<div class="col-span-12 md:col-span-3 bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-sm font-label-sm text-outline">Risk Thresholds</span>
+<span class="material-symbols-outlined text-tertiary">warning</span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">03</div>
+<div class="flex items-center gap-1 mt-2 text-tertiary">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+<span class="text-[12px] font-bold">2 Critical renewals pending</span>
+</div>
+<div class="mt-4 flex gap-1">
+<div class="h-1.5 flex-1 bg-tertiary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-tertiary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-tertiary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-slate-100 rounded-full"></div>
+</div>
+</div>
+<!-- Total Expenditure KPI -->
+<div class="col-span-12 md:col-span-3 bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-sm font-label-sm text-outline">SLA Expenditure</span>
+<span class="material-symbols-outlined text-secondary">payments</span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">$1.2M</div>
+<div class="flex items-center gap-1 mt-2 text-secondary">
+<span class="text-[12px] font-bold">Monthly average: $114k</span>
+</div>
+<div class="mt-4 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 65%"></div>
+</div>
+</div>
+<!-- Active Vendors KPI -->
+<div class="col-span-12 md:col-span-3 bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-sm font-label-sm text-outline">Active Partners</span>
+<span class="material-symbols-outlined text-primary">handshake</span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">42</div>
+<div class="flex items-center gap-1 mt-2 text-outline">
+<span class="text-[12px] font-bold">Across 5 departments</span>
+</div>
+<div class="mt-4 flex -space-x-2">
+<div class="h-6 w-6 rounded-full bg-teal-100 border-2 border-white flex items-center justify-center text-[10px] font-bold">M</div>
+<div class="h-6 w-6 rounded-full bg-blue-100 border-2 border-white flex items-center justify-center text-[10px] font-bold">W</div>
+<div class="h-6 w-6 rounded-full bg-purple-100 border-2 border-white flex items-center justify-center text-[10px] font-bold">S</div>
+<div class="h-6 w-6 rounded-full bg-slate-200 border-2 border-white flex items-center justify-center text-[10px] font-bold">+39</div>
+</div>
+</div>
+<!-- Detailed Performance Table -->
+<div class="col-span-12 md:col-span-8 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Vendor Performance Tracker</h3>
+<div class="flex items-center gap-stack-sm">
+<span class="px-2 py-1 bg-surface-container-low text-on-surface text-[11px] font-bold rounded">Live Updates</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 text-label-sm font-label-sm text-outline uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Vendor</th>
+<th class="px-6 py-4">Category</th>
+<th class="px-6 py-4">SLA Compliance</th>
+<th class="px-6 py-4">Risk Status</th>
+<th class="px-6 py-4 text-right">Last Audit</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/30 transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 bg-blue-50 rounded-lg flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">biotech</span>
+</div>
+<div>
+<div class="font-semibold text-on-surface">Bio-Tech Solutions</div>
+<div class="text-[12px] text-outline">Lab Equipment Maint.</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-blue-50 text-blue-700 text-[11px] font-bold rounded-full border border-blue-100">Maintenance</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-1 bg-slate-100 h-1.5 rounded-full overflow-hidden min-w-[60px]">
+<div class="bg-primary h-full" style="width: 98%"></div>
+</div>
+<span class="text-label-sm font-label-sm">98%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-primary">
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<span class="text-label-sm font-label-sm">Low Risk</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-label-sm text-outline">Oct 12, 2023</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 bg-orange-50 rounded-lg flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined">delete_sweep</span>
+</div>
+<div>
+<div class="font-semibold text-on-surface">EcoWaste Disposal</div>
+<div class="text-[12px] text-outline">Medical Waste</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-orange-50 text-orange-700 text-[11px] font-bold rounded-full border border-orange-100">Sanitation</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-1 bg-slate-100 h-1.5 rounded-full overflow-hidden min-w-[60px]">
+<div class="bg-tertiary-container h-full" style="width: 74%"></div>
+</div>
+<span class="text-label-sm font-label-sm">74%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-tertiary">
+<div class="h-2 w-2 rounded-full bg-tertiary"></div>
+<span class="text-label-sm font-label-sm">Critical</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-label-sm text-outline">Nov 04, 2023</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined">data_object</span>
+</div>
+<div>
+<div class="font-semibold text-on-surface">Helix Cloud EMR</div>
+<div class="text-[12px] text-outline">SaaS Platform</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-purple-50 text-purple-700 text-[11px] font-bold rounded-full border border-purple-100">Software</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-1 bg-slate-100 h-1.5 rounded-full overflow-hidden min-w-[60px]">
+<div class="bg-primary h-full" style="width: 99.9%"></div>
+</div>
+<span class="text-label-sm font-label-sm">99.9%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-primary">
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<span class="text-label-sm font-label-sm">Stable</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-label-sm text-outline">Oct 28, 2023</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Contract Renewal Calendar -->
+<div class="col-span-12 md:col-span-4 flex flex-col gap-gutter">
+<div class="bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex-1 overflow-hidden">
+<div class="p-card-padding border-b border-slate-100">
+<h3 class="font-headline-md text-headline-md text-on-surface">Renewal Roadmap</h3>
+</div>
+<div class="p-card-padding space-y-stack-md">
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-12 h-14 bg-error-container rounded-lg flex flex-col items-center justify-center">
+<span class="text-[10px] font-bold uppercase text-on-error-container">Dec</span>
+<span class="text-lg font-bold text-on-error-container">15</span>
+</div>
+<div class="flex-1">
+<div class="text-body-base font-semibold text-on-surface">Imaging Care+ Ltd</div>
+<div class="text-[12px] text-outline mb-2">MRI Maintenance SLA</div>
+<div class="flex gap-2">
+<span class="px-2 py-0.5 bg-error-container text-on-error-container text-[10px] font-bold rounded">Expires in 14 days</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-12 h-14 bg-surface-container-high rounded-lg flex flex-col items-center justify-center">
+<span class="text-[10px] font-bold uppercase text-outline">Jan</span>
+<span class="text-lg font-bold text-on-surface">02</span>
+</div>
+<div class="flex-1">
+<div class="text-body-base font-semibold text-on-surface">PureStream HVAC</div>
+<div class="text-[12px] text-outline mb-2">Air Filtration System</div>
+<div class="flex gap-2">
+<span class="px-2 py-0.5 bg-slate-100 text-outline text-[10px] font-bold rounded">Drafting Phase</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-12 h-14 bg-surface-container-high rounded-lg flex flex-col items-center justify-center">
+<span class="text-[10px] font-bold uppercase text-outline">Jan</span>
+<span class="text-lg font-bold text-on-surface">28</span>
+</div>
+<div class="flex-1">
+<div class="text-body-base font-semibold text-on-surface">MedScribe AI</div>
+<div class="text-[12px] text-outline mb-2">Transcription Engine</div>
+<div class="flex gap-2 text-primary font-bold text-[10px]">
+                                    Auto-renew active
+                                </div>
+</div>
+</div>
+</div>
+<div class="p-card-padding pt-0 mt-4">
+<button class="w-full py-2 bg-slate-50 border border-slate-200 text-outline rounded-lg text-label-sm font-label-sm hover:bg-slate-100 transition-colors">
+                            View Full Calendar
+                        </button>
+</div>
+</div>
+<!-- Compliance Check Status (Mini Card) -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-bold text-on-surface">Compliance Audits</h4>
+<span class="material-symbols-outlined text-outline">verified</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-[13px]">
+<span class="text-outline">HIPAA Certification</span>
+<span class="text-primary font-bold">100% Passed</span>
+</div>
+<div class="flex justify-between items-center text-[13px]">
+<span class="text-outline">Liability Insurance</span>
+<span class="text-tertiary font-bold">2 Pending</span>
+</div>
+<div class="flex justify-between items-center text-[13px]">
+<span class="text-outline">SOC2 Reports</span>
+<span class="text-on-surface font-bold">12/12 Valid</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Geographical Vendor Distribution -->
+<div class="col-span-12 md:col-span-12 lg:col-span-12 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] h-64 overflow-hidden relative">
+<div class="absolute inset-0 z-0 grayscale opacity-40">
+<img alt="Vendor Global Footprint" data-alt="A highly detailed world map with a minimalist, clean aesthetic, featuring thin stroke lines and a monochromatic color scheme. Small, glowing teal data points are scattered across North America and Europe, representing vendor hub locations. The map is set against a very light gray background, echoing a clinical data-viz dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7kjDRYunI31B7ewwG4Wq8vvutP_yUyoYnWvzpD8Tih-I1r8_M1Q2n-wu7wKoE1GQHZ2Gu8Bk4INi9vn_hbLcGXP-Y6vpezcUAQz9PclWh1Ru1DeS8AQLkF1ptuSx0r9vMLcL0ISlPqAweevetc3ZOcooEtvW3Un2FGOL56Gw7m4SrbgW29KEn1OAo3DKZdR8oNHX-Ill4KecjgK5Vr6HQUrzVeUh9nTIx2gRudtWPvq_NdpDl03kIJuFRT4Rm8wRm6DUhqJJgIac"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent z-10 p-container-padding">
+<div class="max-w-md h-full flex flex-col justify-center">
+<span class="text-primary font-bold text-label-sm uppercase tracking-widest mb-2">Global Logistics</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">Network Footprint</h3>
+<p class="text-body-base text-outline mb-6">Tracking 14 international software vendors and 28 regional service partners across North American facilities.</p>
+<div class="flex gap-stack-md">
+<div class="bg-white/90 backdrop-blur-sm p-3 rounded-lg border border-slate-200">
+<div class="text-[18px] font-bold text-primary">14</div>
+<div class="text-[10px] text-outline uppercase font-bold">Global</div>
+</div>
+<div class="bg-white/90 backdrop-blur-sm p-3 rounded-lg border border-slate-200">
+<div class="text-[18px] font-bold text-secondary">28</div>
+<div class="text-[10px] text-outline uppercase font-bold">Regional</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Map Indicator Placeholder -->
+<div class="absolute top-1/2 left-1/3 z-20 h-4 w-4 bg-primary rounded-full border-2 border-white shadow-lg animate-pulse" data-location="Chicago" style=""></div>
+<div class="absolute top-1/3 left-1/2 z-20 h-4 w-4 bg-primary rounded-full border-2 border-white shadow-lg animate-pulse" data-location="London" style=""></div>
+</div>
+</div>
+</main>
+<!-- FAB (Suppressed on Dashboard as per guidelines, but kept as a visual anchor if user intent was more task-focused) -->
+<!-- Suppression logic: On high-level dashboard, usually hidden. Not rendering to respect the UX goal. -->
+</body></html>

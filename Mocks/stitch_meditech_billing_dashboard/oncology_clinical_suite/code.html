@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech Oncology Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-tertiary": "#ffffff",
+                  "on-primary-fixed": "#00201d",
+                  "surface-bright": "#f5faf8",
+                  "primary": "#00685f",
+                  "on-secondary": "#ffffff",
+                  "outline-variant": "#bcc9c6",
+                  "tertiary-container": "#b05e3d",
+                  "surface-dim": "#d6dbd9",
+                  "surface-container-high": "#e4e9e7",
+                  "on-secondary-container": "#5c647a",
+                  "surface-tint": "#006a61",
+                  "surface-container-highest": "#dee4e1",
+                  "on-secondary-fixed": "#131b2e",
+                  "surface-variant": "#dee4e1",
+                  "outline": "#6d7a77",
+                  "on-secondary-fixed-variant": "#3f465c",
+                  "error": "#ba1a1a",
+                  "tertiary-fixed-dim": "#ffb59a",
+                  "tertiary": "#924628",
+                  "on-tertiary-container": "#fffbff",
+                  "on-primary": "#ffffff",
+                  "secondary-fixed-dim": "#bec6e0",
+                  "on-background": "#171d1c",
+                  "on-error-container": "#93000a",
+                  "on-primary-container": "#f4fffc",
+                  "error-container": "#ffdad6",
+                  "surface": "#f5faf8",
+                  "primary-fixed-dim": "#6bd8cb",
+                  "on-surface": "#171d1c",
+                  "background": "#f5faf8",
+                  "surface-container-lowest": "#ffffff",
+                  "primary-container": "#008378",
+                  "surface-container": "#eaefed",
+                  "secondary-container": "#dae2fd",
+                  "on-primary-fixed-variant": "#005049",
+                  "tertiary-fixed": "#ffdbce",
+                  "inverse-primary": "#6bd8cb",
+                  "secondary-fixed": "#dae2fd",
+                  "on-tertiary-fixed": "#370e00",
+                  "surface-container-low": "#f0f5f2",
+                  "inverse-surface": "#2c3130",
+                  "on-surface-variant": "#3d4947",
+                  "on-error": "#ffffff",
+                  "on-tertiary-fixed-variant": "#773215",
+                  "inverse-on-surface": "#edf2f0",
+                  "secondary": "#565e74",
+                  "primary-fixed": "#89f5e7"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "stack-sm": "8px",
+                  "container-padding": "24px",
+                  "stack-md": "16px",
+                  "gutter": "20px",
+                  "card-padding": "20px"
+          },
+          "fontFamily": {
+                  "label-sm": ["Inter"],
+                  "headline-md": ["Manrope"],
+                  "body-base": ["Inter"],
+                  "display-lg": ["Manrope"],
+                  "data-point": ["Inter"]
+          },
+          "fontSize": {
+                  "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                  "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                  "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                  "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      line-height: 1;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+  </style>
+</head>
+<body class="bg-background font-body-base text-on-surface antialiased">
+<!-- TopAppBar Navigation Shell -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<div class="text-xl font-extrabold tracking-tight text-teal-700">Meditech</div>
+<nav class="hidden md:flex items-center space-x-6">
+<a class="text-teal-700 font-bold border-b-2 border-teal-600 py-5" href="#">Executive Dashboard</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 py-5" href="#">Patient Flow</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 py-5" href="#">Clinical Records</a>
+</nav>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-600 p-2 rounded-full hover:bg-slate-50 transition-all cursor-pointer" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-slate-600 p-2 rounded-full hover:bg-slate-50 transition-all cursor-pointer" data-icon="help">help</span>
+<div class="flex items-center ml-2 border-l pl-4 border-slate-200 h-8">
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover border border-slate-200" data-alt="A professional medical oncologist headshot in a bright, modern clinic. The doctor is wearing a clean white coat and a stethoscope, looking confidently at the camera. The background shows a soft-focus medical office with high-key lighting and a professional teal-accented palette, conveying trust and clinical expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiihgwusCT1BqBbtGareBBXf3xOb8XkhKs3qC8PAW-GkGozOkQhd5U3oBcmXxPovoouPF-AU-k_4B-h1Hvzm4GxEp4Kk3cOOIpeU_P7d0FN6SpcVJdCxBa19r01GHZ9dkcU0UDo0TwP9fNXSf18fAc5Kzs1XdB_SuCiTX5LgQrHizZaMAywqWH07sMIeEzbwliWHkLomW6u7tZZqsx7q-LbMcRj3VMrcvvbo1zFcxAUhQLc-L48XQUCFDGlGZ4A8uE3r8t12HxW3k"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 h-screen w-64 border-r border-slate-200 bg-slate-50 font-['Manrope'] text-[13px] font-medium z-30 pt-20">
+<div class="mb-6 px-2">
+<div class="text-lg font-black text-slate-900">Meditech</div>
+<div class="text-[11px] text-slate-500 uppercase tracking-widest">Health Systems v4.2</div>
+</div>
+<a class="flex items-center space-x-3 px-3 py-2 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined text-teal-600" data-icon="dashboard">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Patient Flow</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Clinical Records</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>SDOH Directory</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Staff Analytics</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>System Settings</span>
+</a>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 p-6 min-h-screen">
+<!-- Page Header & Global Search -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<nav class="flex items-center space-x-2 text-label-sm font-label-sm text-slate-500 mb-1">
+<span>Patients</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-semibold">Oncology Clinical Workspace</span>
+</nav>
+<h1 class="font-display-lg text-display-lg text-on-surface">Precision Oncology Suite</h1>
+</div>
+<div class="flex items-center space-x-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-lg text-body-base font-body-base focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all w-72" placeholder="Search patient ID or protocol..." type="text"/>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-lg font-label-sm text-label-sm flex items-center space-x-2 hover:bg-primary-container transition-colors shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>New Patient Entry</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- Primary Focus: Patient Longitudinal Timeline (Staging Visualizations) -->
+<section class="col-span-12 lg:col-span-8 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding flex items-center justify-between border-b border-slate-100">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 bg-teal-50 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="rebase_edit" data-weight="fill" style="font-variation-settings: 'FILL' 1;">rebase_edit</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Longitudinal Staging &amp; Biomarkers</h2>
+<p class="text-label-sm font-label-sm text-slate-500">Patient ID: 8829-QX • Stage IV NSCLC</p>
+</div>
+</div>
+<div class="flex space-x-2">
+<span class="px-3 py-1 bg-primary/10 text-primary text-label-sm font-label-sm rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              Active Treatment
+            </span>
+</div>
+</div>
+<div class="p-card-padding">
+<!-- Timeline Visualization -->
+<div class="relative h-64 w-full bg-slate-50 rounded-lg p-6 mb-6">
+<div class="absolute bottom-10 left-10 right-10 h-1 bg-slate-200"></div>
+<!-- Event Markers -->
+<div class="absolute bottom-10 left-[10%] flex flex-col items-center">
+<div class="h-20 w-px bg-slate-300 mb-2"></div>
+<div class="w-4 h-4 rounded-full bg-error border-4 border-white shadow-sm mb-2"></div>
+<span class="text-[10px] font-bold text-slate-600 uppercase">Diagnosis</span>
+<span class="text-label-sm font-label-sm">Feb 2023</span>
+</div>
+<div class="absolute bottom-10 left-[40%] flex flex-col items-center">
+<div class="h-12 w-px bg-slate-300 mb-2"></div>
+<div class="w-4 h-4 rounded-full bg-primary border-4 border-white shadow-sm mb-2"></div>
+<span class="text-[10px] font-bold text-slate-600 uppercase">Resection</span>
+<span class="text-label-sm font-label-sm">May 2023</span>
+</div>
+<div class="absolute bottom-10 left-[75%] flex flex-col items-center">
+<div class="h-32 w-px bg-teal-500 mb-2 border-dashed border-l"></div>
+<div class="w-6 h-6 rounded-full bg-teal-100 border-2 border-primary flex items-center justify-center mb-2 animate-pulse">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<span class="text-[10px] font-bold text-primary uppercase">Current Cycle</span>
+<span class="text-label-sm font-label-sm font-bold">Nov 2023</span>
+</div>
+<!-- Data Curve Overlay (Simplified) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" viewbox="0 0 1000 200">
+<path class="text-teal-600 opacity-60" d="M 100 150 Q 250 80, 400 120 T 750 60" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path d="M 100 150 L 100 150" stroke-linecap="round"></path>
+</svg>
+<div class="absolute top-4 right-6 flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-teal-600/60"></span>
+<span class="text-label-sm font-label-sm">CEA Level Trend</span>
+</div>
+</div>
+</div>
+<!-- Key Metrics Grid -->
+<div class="grid grid-cols-3 gap-4">
+<div class="p-4 rounded-lg bg-white border border-slate-100 shadow-sm">
+<span class="text-label-sm font-label-sm text-slate-500 uppercase tracking-wide">Tumor Burden</span>
+<div class="text-data-point font-data-point text-on-surface mt-1">-24.5%</div>
+<div class="text-[11px] text-primary font-medium flex items-center mt-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_down">trending_down</span>
+                Since Last RECIST
+              </div>
+</div>
+<div class="p-4 rounded-lg bg-white border border-slate-100 shadow-sm">
+<span class="text-label-sm font-label-sm text-slate-500 uppercase tracking-wide">PD-L1 Expression</span>
+<div class="text-data-point font-data-point text-on-surface mt-1">TPS 85%</div>
+<div class="text-[11px] text-slate-500 font-medium flex items-center mt-1">
+                High Expression Category
+              </div>
+</div>
+<div class="p-4 rounded-lg bg-white border border-slate-100 shadow-sm">
+<span class="text-label-sm font-label-sm text-slate-500 uppercase tracking-wide">Toxicity Score</span>
+<div class="text-data-point font-data-point text-on-surface mt-1">G1</div>
+<div class="text-[11px] text-on-secondary-container font-medium flex items-center mt-1">
+                Mild Fatigue / Stable
+              </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar Column: Chemotherapy Scheduling -->
+<section class="col-span-12 lg:col-span-4 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col h-full">
+<div class="p-card-padding border-b border-slate-100 flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Chemo Scheduler</h3>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer" data-icon="calendar_month">calendar_month</span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-card-padding">
+<div class="space-y-4">
+<!-- Infusion Event 1 -->
+<div class="p-3 rounded-lg border-l-4 border-primary bg-slate-50">
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="text-[11px] font-bold text-primary uppercase block">Cycle 4 • Day 1</span>
+<span class="text-body-base font-semibold">Pembrolizumab + Carboplatin</span>
+</div>
+<span class="text-label-sm font-label-sm text-slate-400">08:30 AM</span>
+</div>
+<div class="flex items-center space-x-2">
+<img alt="Nurse" class="w-6 h-6 rounded-full border border-white" data-alt="A macro close-up of a clinical infusion setup in a high-end oncology ward. The scene features a modern intravenous pump with digital displays glowing in a soft medical teal. Clear tubing is neatly arranged against a clean, white background, lit with soft, professional clinical lighting to emphasize precision and safety." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-iRbUyLs7g6KYPF5GyCbAGfcqFZJYgYd7SakUV1iAMW9cE8biO6fqIehMrjplxrmZluxgnrRqLwA0Dfv4AFgDmTI-iA1wMcGeOomu0bFhXkNgXRWcSybk9KYXJW_rX3y3UHG_57xybQerDgk8ftsoLwsT8GeIbYh3oK1d9fN0iSb3mPEhpGH5ca1RxoheMOCdZNbsxcHlVkD2EXv0WVry_ecvb1VognXwMqt7S7DaD26Bi2JlBHYd0pj8UftLOBYqiGOzUgEgYrI"/>
+<span class="text-label-sm font-label-sm text-slate-600">Assigned: Sarah Jenkins, RN</span>
+</div>
+</div>
+<!-- Infusion Event 2 -->
+<div class="p-3 rounded-lg border-l-4 border-amber-400 bg-slate-50 opacity-80">
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="text-[11px] font-bold text-amber-600 uppercase block">Labs Due</span>
+<span class="text-body-base font-semibold">CBC with Diff + CMP</span>
+</div>
+<span class="text-label-sm font-label-sm text-slate-400">07:00 AM</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-[16px] text-amber-600" data-icon="warning">warning</span>
+<span class="text-label-sm font-label-sm text-amber-700">Pre-treatment requirement</span>
+</div>
+</div>
+<!-- Infusion Event 3 -->
+<div class="p-3 rounded-lg border-l-4 border-slate-300 bg-white border border-slate-100">
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="text-[11px] font-bold text-slate-500 uppercase block">Cycle 5 • Projected</span>
+<span class="text-body-base font-semibold">Maintenance Monotherapy</span>
+</div>
+<span class="text-label-sm font-label-sm text-slate-400">Dec 12</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-slate-100 mt-auto">
+<button class="w-full py-2 border-2 border-dashed border-slate-200 text-slate-400 rounded-lg hover:border-primary hover:text-primary transition-all text-label-sm font-label-sm">
+            + Adjust Schedule
+          </button>
+</div>
+</section>
+<!-- Full Width: Tumor Board Collaboration Tools -->
+<section class="col-span-12 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Tumor Board Collaboration</h3>
+<p class="text-label-sm font-label-sm text-slate-500">Multidisciplinary Review for Case #8829-QX</p>
+</div>
+<div class="flex -space-x-2">
+<img alt="Team 1" class="w-8 h-8 rounded-full border-2 border-white" data-alt="A portrait of a male radiologist in a modern medical setting with warm, focused lighting. He is dressed in professional scrubs and has a focused, collaborative expression, representing the multidisciplinary team approach in oncology. The color palette is professional with soft grays and medical teal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9QNjSfJly_Lp213y2LrOgzXk_lxd-xANXQk4eq5nyooKrtzdSjFoUXER9ZjYus0PcomeHzsfxUYIrD6XZG5nZj9zUBuICcHp4aPVzKn0bNfmEB4cjcONAAzMSZ14MmjuahdySKJ76MgCGwD86GluuHAiQR95ajHaPpTF9ow4uFK6XXLkVir0-yBi5MTILIWjVTfbfhzi21rwlGHt8cCBiQ6arJyI7sypQylD9HrbLfDYahmVWBijseTsuWbBRdV7AbYHDu1kStLA"/>
+<img alt="Team 2" class="w-8 h-8 rounded-full border-2 border-white" data-alt="A portrait of a female surgical oncologist in a clinical environment. She is wearing a professional blue scrub cap and stethoscope. The lighting is soft and high-key, creating a clean, modern aesthetic that feels authoritative and trustworthy. Subtle hints of a clean laboratory are visible in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ-jysWickDZgS0gS_O84J-IavRVqr-fKcf4GuXCH7zxut1MgXlKYEoBIPGV1wJqUZddH5QynqSjPtwKwztHBPWihgfQzPX_M9gQQTuH_eXtGX7fANm64LqsmPkRGo-cgpn3W4kFNEBoCv8iQiF8DHxns85mUbpsOcGBGpoNdYkznZ3qY-9A0ii82MXff1Dhwkfdk5zHG-QK6R2qo2Nf_tv23lmrLOCt-m4yBRvElEPynvkdj_dXmvAhos-Wqik1c3QJesefVoC_s"/>
+<img alt="Team 3" class="w-8 h-8 rounded-full border-2 border-white" data-alt="A portrait of a seasoned pathology specialist in a high-tech lab setting. The professional is wearing clinical attire, with a background featuring microscopic imaging screens and glass laboratory equipment. The overall style is modern and clinical, dominated by soft whites and clinical teal colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxvaLdbSnSxIsi9T0Fm1GTh2dJmmVfym5eMVnywN1JioY5gWzmeY8Aj8mjtCln9ooOu-9gLxXWg7uoYYfwjq3DQwdTVVLC-3xqeCl80abzbLVXUQbgNtzFVz1aNDdJ03F8uL3h2YLWfRxL9FaufWmHUfaXCXMuFSOp77MTjaIcPydYS8OC07Z6q1vvzSV1STKgz8ilJv83TUeTWDMEmeJQOc8Ka_L3zLhNVsIXwJzjdxDllhqzi2HFEq7GCkLNwK4knHRyu1dgfo8"/>
+<div class="w-8 h-8 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-slate-500">+4</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Radiology Panel -->
+<div class="bg-slate-900 rounded-lg overflow-hidden flex flex-col h-80 relative group">
+<img alt="Radiology Scan" class="w-full h-full object-cover opacity-80" data-alt="A high-contrast chest CT scan image displayed on a sleek, professional medical monitor in a dark radiology suite. The scan shows detailed lung structures and a highlighted nodal area for oncology review. The lighting is dramatic and clinical, with subtle teal digital overlays indicating measurements and clinical data points." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzYEIRLr0MY-CfxwFJ8lsX6F8lLE7AsCUz3KtVq23ldQ2p6xgXMJ8rktZUxr8QU7vIsCfWEr4aIejYxivXePV7igaNhHi6QUnECh2ICYVTtdzixyBrxdo_jYYxoD91YgX9b0vS2CKsJbhQcfP739Kmb-DjEWJYtamFID_Ap58UuSNmiNVn7K8T9SFdXhz9hlMK9Bt1RjV8LAoBFlGwiIJfCP-aa8tO6gjXJ6kpd9HBh8QCJ3qq3BpupIGNeomyQG9MfTwDWFz6SI8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute top-3 left-3 flex space-x-2">
+<span class="px-2 py-1 bg-primary text-white text-[10px] font-bold rounded">PET/CT</span>
+<span class="px-2 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold rounded">10/24/2023</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4">
+<p class="text-white text-body-base font-semibold">Axial Lung Window</p>
+<div class="flex items-center justify-between mt-2">
+<span class="text-white/60 text-label-sm font-label-sm">Primary: 2.4cm x 1.8cm</span>
+<span class="material-symbols-outlined text-white cursor-pointer hover:scale-110 transition-transform" data-icon="fullscreen">fullscreen</span>
+</div>
+</div>
+</div>
+<!-- Pathology Notes -->
+<div class="flex flex-col space-y-4">
+<div class="p-4 bg-slate-50 rounded-lg border border-slate-100 flex-1">
+<div class="flex items-center space-x-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="description">description</span>
+<span class="font-semibold text-on-surface">Pathology Report</span>
+</div>
+<p class="text-body-base text-slate-600 line-clamp-4 leading-relaxed italic">
+                "Specimen 23-441-B: Moderately differentiated adenocarcinoma. Glandular formation present in &gt;50% of specimen. Positive for EGFR exon 19 deletion..."
+              </p>
+<button class="mt-3 text-primary text-label-sm font-bold flex items-center gap-1 hover:underline">
+                View Full Analysis <span class="material-symbols-outlined text-[14px]" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+<div class="p-4 bg-primary/5 border border-primary/20 rounded-lg">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-bold text-primary uppercase">Genomics</span>
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="dna">genetics</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="text-label-sm text-slate-600">EGFR</span>
+<span class="text-label-sm font-bold text-error">Detected (L858R)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-label-sm text-slate-600">ALK</span>
+<span class="text-label-sm font-bold text-slate-400">Non-detected</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Discussion / Chat -->
+<div class="flex flex-col h-80 border border-slate-100 rounded-lg bg-white overflow-hidden">
+<div class="bg-slate-50 p-3 border-b border-slate-100 flex items-center justify-between">
+<span class="text-label-sm font-bold text-slate-700">Live Board Discussion</span>
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<div class="flex-1 p-3 overflow-y-auto custom-scrollbar space-y-3">
+<div class="flex gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-200 flex-shrink-0"></div>
+<div class="bg-slate-100 p-2 rounded-lg rounded-tl-none">
+<p class="text-[12px] text-slate-800">Has the patient's cough improved since the last cycle?</p>
+<span class="text-[9px] text-slate-400">Dr. Aris • 09:12 AM</span>
+</div>
+</div>
+<div class="flex gap-2 flex-row-reverse">
+<div class="w-6 h-6 rounded-full bg-teal-600 flex-shrink-0"></div>
+<div class="bg-teal-50 p-2 rounded-lg rounded-tr-none border border-teal-100">
+<p class="text-[12px] text-teal-900">Significant resolution of dyspnea reported today.</p>
+<span class="text-[9px] text-teal-600">Nurse Jenkins • 09:14 AM</span>
+</div>
+</div>
+</div>
+<div class="p-2 border-t border-slate-100 flex items-center gap-2">
+<input class="flex-1 bg-slate-50 border-none text-[12px] rounded-full px-3 py-1.5 focus:ring-1 focus:ring-primary" placeholder="Add comment..." type="text"/>
+<button class="text-primary material-symbols-outlined text-[20px]" data-icon="send">send</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB for Quick Charting -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-[28px]" data-icon="edit_note">edit_note</span>
+<span class="absolute right-full mr-4 bg-slate-800 text-white text-[10px] py-1 px-3 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Quick Note</span>
+</button>
+</body></html>

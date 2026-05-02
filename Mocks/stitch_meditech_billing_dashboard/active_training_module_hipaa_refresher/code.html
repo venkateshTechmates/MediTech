@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HIPAA Privacy &amp; Security (Refresher 2024) | MedCore Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-surface-variant": "#3d4947",
+                        "tertiary-fixed": "#ffdbce",
+                        "secondary-fixed": "#dae2fd",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "outline": "#6d7a77",
+                        "primary": "#00685f",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "primary-container": "#008378",
+                        "inverse-surface": "#2c3130",
+                        "background": "#f5faf8",
+                        "surface": "#f5faf8",
+                        "secondary": "#565e74",
+                        "on-secondary-container": "#5c647a",
+                        "inverse-primary": "#6bd8cb",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#dee4e1",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "surface-dim": "#d6dbd9",
+                        "surface-bright": "#f5faf8",
+                        "secondary-container": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "tertiary-container": "#b05e3d",
+                        "surface-tint": "#006a61",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-container-highest": "#dee4e1",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed": "#131b2e",
+                        "primary-fixed": "#89f5e7",
+                        "on-surface": "#171d1c",
+                        "tertiary": "#924628",
+                        "surface-container-low": "#f0f5f2",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#f4fffc",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eaefed",
+                        "on-background": "#171d1c",
+                        "on-primary-fixed": "#00201d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "stack-sm": "8px",
+                        "gutter": "20px",
+                        "stack-md": "16px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "data-point": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f5faf8;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-body-base text-on-surface antialiased overflow-hidden h-screen flex">
+<!-- SideNavBar (Suppressed for focused learning journey per Shell Visibility & Relevance policy, but included as per task requirements for a professional layout) -->
+<!-- Applying Shared Component Logic: SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-64 border-r border-slate-200 bg-slate-50 flex flex-col p-4 gap-2 z-50">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 rounded-lg bg-teal-600 flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h1 class="text-teal-600 font-bold font-manrope text-sm leading-none">City General</h1>
+<p class="text-[10px] text-slate-500 font-medium">Central Portal</p>
+</div>
+</div>
+<nav class="space-y-1">
+<div class="text-slate-600 hover:bg-slate-100 rounded-lg flex items-center gap-3 px-3 py-2.5 cursor-pointer transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard_customize">dashboard_customize</span>
+<span class="font-medium text-sm">Operations</span>
+</div>
+<!-- Active Navigation: Clinical Systems -->
+<div class="bg-teal-50 text-teal-700 font-semibold rounded-lg flex items-center gap-3 px-3 py-2.5 cursor-pointer transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined text-[20px]" data-icon="medical_services">medical_services</span>
+<span class="font-medium text-sm">Clinical Systems</span>
+</div>
+<div class="text-slate-600 hover:bg-slate-100 rounded-lg flex items-center gap-3 px-3 py-2.5 cursor-pointer transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+<span class="font-medium text-sm">Finance</span>
+</div>
+<div class="text-slate-600 hover:bg-slate-100 rounded-lg flex items-center gap-3 px-3 py-2.5 cursor-pointer transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined text-[20px]" data-icon="biotech">biotech</span>
+<span class="font-medium text-sm">Diagnostics</span>
+</div>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-200 space-y-1">
+<div class="text-slate-600 hover:bg-slate-100 rounded-lg flex items-center gap-3 px-3 py-2.5 cursor-pointer transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-medium text-sm">System Settings</span>
+</div>
+<div class="text-slate-600 hover:bg-slate-100 rounded-lg flex items-center gap-3 px-3 py-2.5 cursor-pointer transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined text-[20px]" data-icon="contact_support">contact_support</span>
+<span class="font-medium text-sm">Support</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 flex justify-between items-center px-6 h-16 bg-white border-b border-slate-200 z-40 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-manrope antialiased">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tight text-teal-600">MedCore Admin</span>
+<div class="h-6 w-[1px] bg-slate-200"></div>
+<span class="text-on-surface-variant font-medium text-sm">Training Module</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-500">
+<span class="text-sm font-medium cursor-pointer hover:text-teal-600 transition-colors">Help Center</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-teal-600 transition-colors" data-icon="notifications">notifications</span>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-200">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">Admin User</p>
+<p class="text-[10px] text-teal-600 uppercase tracking-widest font-bold">Manager</p>
+</div>
+<img alt="Administrator Profile" class="w-9 h-9 rounded-full object-cover border border-slate-200" data-alt="A professional headshot of a female hospital administrator with a kind expression, wearing clinical professional attire. The background is a blurred hospital corridor with clean, modern white and teal lighting, creating an atmosphere of trust and medical authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZkxLvj2uFx40PFauwDWZwtXqadZdkJQig3RAul1lbH3aqVNTPLiWh4siIKnH1ozgdup_OCXmSMJk1Y5XdTgneLOwCY8VZ5jKLLL9v1JMA0nkiMyu1xH6ICDBo8SIOn4ezRtybt4SIZdQsQkL5xkyPMiWF6qKbcTpQx_n24l5tWbQKa-5FL79WJLovfZKLbWRVHedDwW0QEuKH71kuWHmZtxF0zrjaiXAYhDIkNpWd4Il952zPBCNYNXoFttGMRHmqqHImxFlVWrg"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 mt-16 flex flex-1 overflow-hidden">
+<!-- Center Content (Video Player & Info) -->
+<div class="flex-1 overflow-y-auto p-container-padding bg-background hide-scrollbar">
+<div class="max-w-5xl mx-auto space-y-gutter">
+<!-- Course Header & Progress -->
+<div class="flex flex-col gap-4">
+<nav class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+<span class="cursor-pointer hover:text-primary transition-colors">Clinical Systems</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="cursor-pointer hover:text-primary transition-colors">Training</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">HIPAA Privacy &amp; Security (Refresher 2024)</span>
+</nav>
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">2. PHI Definitions &amp; Use</h2>
+<p class="text-on-surface-variant font-body-base mt-1">Understanding Protected Health Information in clinical workflows.</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="text-label-sm text-primary font-bold">45% COMPLETE</span>
+<div class="w-64 h-2 bg-slate-200 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Video Content Area -->
+<div class="relative aspect-video bg-inverse-surface rounded-xl overflow-hidden shadow-lg group">
+<img class="w-full h-full object-cover opacity-80" data-alt="A clean, medical-themed digital background for a HIPAA training video, showing a blurred professional healthcare setting with clinical icons of shields and document locks overlaid. The aesthetic is high-end, featuring deep teals and medical blues with soft light reflections that convey data security and professional trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWgbllVT-lMQ4H7et9iA5P_dXe0JCzoyo-SXf_RD2Ebha0iaWTzO8nwE1Inm5EQ6XuuZoUS-VU9PbFoP67Yd71AAzTI1Ymen_hA_M2kUIAIBYyPW_LYCpSKfm_FWbaz3rKGdZoEb5mK6EH-P03DuEnzAyX6lQPfE4xFKD8p1neJefkI-E33eGnVUy3Yun9Jhmlez9HqXsxj73_bYw9hWB0lo7Z8hmYbQRUxN0oTM0KKAgiQk1OFR2zZs5kvLzYzYBmz417epzV1Fo"/>
+<!-- Video Controls Overlay (Visual Only) -->
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="w-20 h-20 bg-primary/90 text-white rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-2xl">
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent flex flex-col gap-3">
+<div class="w-full h-1 bg-white/20 rounded-full relative">
+<div class="absolute top-0 left-0 h-full bg-primary-fixed w-[45%]"></div>
+<div class="absolute top-1/2 -translate-y-1/2 left-[45%] w-3 h-3 bg-white rounded-full shadow-md"></div>
+</div>
+<div class="flex justify-between items-center text-white text-xs font-medium">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed transition-colors">play_circle</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed transition-colors">volume_up</span>
+<span>12:40 / 28:15</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed transition-colors">closed_caption</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed transition-colors">settings</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed transition-colors">fullscreen</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Details -->
+<div class="grid grid-cols-12 gap-gutter">
+<div class="col-span-8 space-y-stack-md">
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Key Takeaways</h3>
+<ul class="space-y-3 text-body-base text-on-surface-variant">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span>PHI includes all individually identifiable health information, whether oral, recorded, on paper, or sent electronically.</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span>Common identifiers include Name, Address, SSN, DOB, and Medical Record Numbers.</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span>The "Minimum Necessary" rule applies to all internal uses of clinical data.</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="col-span-4 space-y-stack-md">
+<div class="bg-primary-container p-card-padding rounded-xl text-on-primary-container shadow-sm flex flex-col items-center text-center gap-4">
+<div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[32px]">quiz</span>
+</div>
+<div>
+<h4 class="font-headline-md text-sm font-bold uppercase tracking-wider">Ready for the Quiz?</h4>
+<p class="text-xs opacity-90 mt-1">Complete this lesson to unlock the Section 2 knowledge assessment.</p>
+</div>
+<button class="w-full bg-white text-primary font-bold py-3 rounded-lg hover:bg-primary-fixed transition-all active:scale-95 shadow-md">
+                                TAKE QUIZ
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar (Lesson Tracking) -->
+<aside class="w-80 border-l border-slate-200 bg-white flex flex-col h-full">
+<div class="p-6 border-b border-slate-200">
+<h3 class="font-headline-md text-headline-md text-on-surface">Course Content</h3>
+<p class="text-xs text-on-surface-variant font-medium mt-1">8 Lessons • 120 Total Minutes</p>
+</div>
+<div class="flex-1 overflow-y-auto hide-scrollbar">
+<!-- Lesson List -->
+<div class="flex flex-col">
+<!-- Lesson 1 (Completed) -->
+<div class="flex items-start gap-4 p-5 border-b border-slate-100 hover:bg-slate-50 cursor-pointer transition-colors">
+<div class="mt-1 flex items-center justify-center w-6 h-6 rounded-full bg-teal-100 text-teal-600">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-semibold text-on-surface-variant">1. Overview of HIPAA</h4>
+<div class="flex items-center gap-2 mt-1 text-[11px] text-slate-500">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+<span>15:00 min</span>
+</div>
+</div>
+</div>
+<!-- Lesson 2 (Active) -->
+<div class="flex items-start gap-4 p-5 border-b border-slate-100 bg-teal-50/50 relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="mt-1 flex items-center justify-center w-6 h-6 rounded-full border-2 border-primary text-primary">
+<span class="text-[10px] font-bold">02</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-primary">2. PHI Definitions &amp; Use</h4>
+<div class="flex items-center gap-2 mt-1 text-[11px] text-primary">
+<span class="material-symbols-outlined text-[12px]">play_circle</span>
+<span>28:15 min (Current)</span>
+</div>
+</div>
+</div>
+<!-- Lesson 3 (Locked/Upcoming) -->
+<div class="flex items-start gap-4 p-5 border-b border-slate-100 opacity-60">
+<div class="mt-1 flex items-center justify-center w-6 h-6 rounded-full border border-slate-300 text-slate-400">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-medium text-on-surface-variant">3. Physical Safeguards</h4>
+<div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+<span>22:00 min</span>
+</div>
+</div>
+</div>
+<!-- Lesson 4 -->
+<div class="flex items-start gap-4 p-5 border-b border-slate-100 opacity-60">
+<div class="mt-1 flex items-center justify-center w-6 h-6 rounded-full border border-slate-300 text-slate-400">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-medium text-on-surface-variant">4. Technical Safeguards</h4>
+<div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+<span>30:00 min</span>
+</div>
+</div>
+</div>
+<!-- Lesson 5 -->
+<div class="flex items-start gap-4 p-5 border-b border-slate-100 opacity-60">
+<div class="mt-1 flex items-center justify-center w-6 h-6 rounded-full border border-slate-300 text-slate-400">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-medium text-on-surface-variant">5. Breach Notification Rule</h4>
+<div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+<span>18:00 min</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Footer -->
+<div class="p-6 bg-slate-50 border-t border-slate-200">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between text-xs font-bold text-on-surface-variant uppercase tracking-wider">
+<span>Course Resources</span>
+<span class="text-primary cursor-pointer hover:underline">View All</span>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-primary transition-colors group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">picture_as_pdf</span>
+<span class="text-xs font-medium text-slate-600">HIPAA_Handbook_2024.pdf</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-primary transition-colors group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">description</span>
+<span class="text-xs font-medium text-slate-600">Compliance_Checklist.xlsx</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<!-- Contextual Floating Action Button -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="bg-primary text-white flex items-center gap-3 px-6 py-4 rounded-full shadow-2xl hover:bg-primary-container active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">help_center</span>
+<span class="font-bold tracking-tight">Ask Course Instructor</span>
+</button>
+</div>
+</body></html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'WHT' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#006a61",
+                        "primary-container": "#008378",
+                        "surface-variant": "#dee4e1",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#3d4947",
+                        "surface": "#f5faf8",
+                        "outline-variant": "#bcc9c6",
+                        "secondary": "#565e74",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e4e9e7",
+                        "on-background": "#171d1c",
+                        "surface-container": "#eaefed",
+                        "tertiary-container": "#b05e3d",
+                        "primary-fixed": "#89f5e7",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#171d1c",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "on-secondary-fixed": "#131b2e",
+                        "background": "#f5faf8",
+                        "on-secondary-container": "#5c647a",
+                        "surface-bright": "#f5faf8",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-primary-fixed": "#00201d",
+                        "inverse-surface": "#2c3130",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "primary": "#00685f",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-tertiary-container": "#fffbff",
+                        "outline": "#6d7a77",
+                        "tertiary": "#924628",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "surface-dim": "#d6dbd9",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-container-highest": "#dee4e1",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-low": "#f0f5f2",
+                        "on-primary-container": "#f4fffc",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#005049",
+                        "inverse-on-surface": "#edf2f0",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "container-padding": "24px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "data-point": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-base text-on-surface min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-white/90 dark:bg-slate-950/90 backdrop-blur-md text-teal-600 dark:text-teal-400 font-manrope antialiased text-sm docked full-width top-0 z-50 border-b border-slate-200 dark:border-slate-800 shadow-sm shadow-slate-200/50 flex items-center justify-between w-full px-6 py-2 h-16 sticky">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-600 dark:text-teal-400">Meditech</span>
+<div class="hidden md:flex items-center gap-6">
+<nav class="flex gap-4">
+<a class="text-teal-600 dark:text-teal-400 font-semibold transition-all duration-150" href="#">Heart Station</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 px-2 py-1 rounded transition-all duration-150" href="#">Telemetry</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 px-2 py-1 rounded transition-all duration-150" href="#">Interventions</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="bg-surface-container border-none rounded-full pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary-container" placeholder="Search patient or unit..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-slate-50 active:scale-95 transition-all"><span class="material-symbols-outlined text-slate-600">notifications</span></button>
+<button class="p-2 rounded-full hover:bg-slate-50 active:scale-95 transition-all"><span class="material-symbols-outlined text-slate-600">settings</span></button>
+<button class="p-2 rounded-full hover:bg-slate-50 active:scale-95 transition-all"><span class="material-symbols-outlined text-slate-600">help_outline</span></button>
+</div>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right hidden lg:block">
+<p class="font-semibold text-xs text-on-surface">Dr. Sarah Chen</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider">Chief Cardiologist</p>
+</div>
+<img alt="Clinical Staff Avatar" class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a female doctor in her late 30s with dark hair, wearing a white clinical coat and a stethoscope around her neck. She is smiling confidently in a brightly lit, modern medical office environment. The image uses a clean, high-key lighting style that complements a professional healthcare UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAogrnd1nRQSJAVvSCK2rTJFJksSrHiVpZtyyneBoihBEq8L3C7Ofhvi3avIA5Ah2759oFsHAfpaZROcJLUMLF0EQcwGlzf4D7LrQEdA6cBU9trsXQmPiUQMKaQ8PrCd2KCFNdTk7NrmLhnWCA1Cbv59K7mPl5FsTXd4LwvqLnSvOR9cqzDvkvAYbGqV2XmAwZdx-8r8oNcoIgbepGnH__7uhszAhFo_1KvC956ukj8D5H-mkdKCi5-MC0oqesVYGquNhgfYaQeHoE"/>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="bg-slate-50 dark:bg-slate-900 font-manrope text-sm font-medium h-[calc(100vh-64px)] w-64 fixed left-0 top-16 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between py-6 px-4 space-y-2 hidden lg:flex">
+<div class="space-y-1">
+<p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Core Clinical</p>
+<a class="flex items-center gap-3 px-4 py-3 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 border-r-4 border-teal-600 rounded-r-sm group transition-all" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform duration-200">medical_services</span>
+                    Clinical
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-teal-50/50 hover:text-teal-600 group transition-all" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform duration-200">settings_suggest</span>
+                    Operations
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-teal-50/50 hover:text-teal-600 group transition-all" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform duration-200">biotech</span>
+                    Diagnostics
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-teal-50/50 hover:text-teal-600 group transition-all" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform duration-200">payments</span>
+                    Finance
+                </a>
+</div>
+<div class="space-y-1 border-t border-slate-200 pt-6">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100 rounded transition-all" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100 rounded transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                    Archive
+                </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 p-container-padding w-full space-y-gutter">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Cardiology Heart Station</h1>
+<p class="text-on-surface-variant font-body-base">Unit 4B Centralized Telemetry &amp; Intervention Queue</p>
+</div>
+<div class="flex gap-3">
+<span class="inline-flex items-center gap-2 px-3 py-1.5 bg-error-container text-on-error-container rounded-full text-xs font-semibold">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                        3 ACTIVE ARRHYTHMIA ALERTS
+                    </span>
+<button class="bg-primary hover:bg-primary-container text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                        New Case
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Live EKG Telemetry Grid -->
+<div class="md:col-span-8 space-y-gutter">
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-stack-md">
+<h2 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">monitor_heart</span>
+                                Live Telemetry Stream
+                            </h2>
+<div class="flex gap-2">
+<span class="bg-surface px-2 py-1 rounded text-[10px] font-bold text-slate-500 uppercase">Standard Lead II</span>
+<span class="bg-surface px-2 py-1 rounded text-[10px] font-bold text-slate-500 uppercase">25mm/s</span>
+</div>
+</div>
+<!-- Telemetry Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Patient 1 -->
+<div class="border border-slate-100 rounded-lg p-4 bg-slate-50/50">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-bold text-on-surface">Bed 12-A</p>
+<p class="text-[10px] text-slate-500 font-medium">RICARDO, M. (72Y/O M)</p>
+</div>
+<div class="text-right">
+<span class="text-2xl font-bold text-primary font-data-point">74</span>
+<span class="text-[10px] block text-slate-400 -mt-1 uppercase">BPM</span>
+</div>
+</div>
+<div class="h-12 w-full bg-slate-100 rounded overflow-hidden relative">
+<!-- Placeholder for EKG wave -->
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-primary/10 to-transparent"></div>
+<svg class="w-full h-full stroke-primary stroke-2 fill-none" viewbox="0 0 400 60">
+<path d="M0 30 L20 30 L25 10 L30 50 L35 30 L100 30 L105 10 L110 50 L115 30 L180 30 L185 10 L190 50 L195 30 L260 30 L265 10 L270 50 L275 30 L340 30 L345 10 L350 50 L355 30 L400 30"></path>
+</svg>
+</div>
+<div class="flex justify-between mt-3 text-[10px] text-slate-500">
+<span>SpO2: 98%</span>
+<span>Resp: 16</span>
+<span class="text-primary font-bold">Sinus Rhythm</span>
+</div>
+</div>
+<!-- Patient 2 (Alert State) -->
+<div class="border border-error-container rounded-lg p-4 bg-error-container/5 ring-1 ring-error/20">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-bold text-error">Bed 08-C</p>
+<p class="text-[10px] text-slate-500 font-medium">GARCIA, L. (64Y/O F)</p>
+</div>
+<div class="text-right">
+<span class="text-2xl font-bold text-error font-data-point">132</span>
+<span class="text-[10px] block text-slate-400 -mt-1 uppercase">BPM</span>
+</div>
+</div>
+<div class="h-12 w-full bg-slate-100 rounded overflow-hidden relative">
+<svg class="w-full h-full stroke-error stroke-2 fill-none" viewbox="0 0 400 60">
+<path d="M0 30 L5 30 L10 5 L15 55 L20 30 L25 5 L30 55 L35 30 L40 5 L45 55 L50 30 L100 30 L105 5 L110 55 L115 30 L120 5 L125 55 L130 30 L135 5 L140 55 L145 30 L200 30 L205 5 L210 55 L215 30 L220 5 L225 55 L230 30"></path>
+</svg>
+</div>
+<div class="flex justify-between mt-3 text-[10px]">
+<span class="text-slate-500">SpO2: 91%</span>
+<span class="text-slate-500">Resp: 24</span>
+<span class="text-error font-bold uppercase tracking-tighter">PVC Cluster Detected</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Heart Rate Trends -->
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-headline-md">Unit Vitals Summary (Last 12h)</h2>
+<select class="text-xs border-slate-200 rounded-md py-1 bg-surface">
+<option>Averages</option>
+<option>Peaks</option>
+</select>
+</div>
+<div class="h-48 w-full flex items-end justify-between gap-2 px-2">
+<!-- Trend Bars -->
+<div class="flex-1 bg-slate-100 rounded-t-sm relative group h-[40%]">
+<div class="absolute inset-x-0 bottom-0 bg-primary/20 h-full"></div>
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] px-2 py-1 rounded">68</div>
+</div>
+<div class="flex-1 bg-slate-100 rounded-t-sm relative group h-[45%]"><div class="absolute inset-x-0 bottom-0 bg-primary/20 h-full"></div></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm relative group h-[55%]"><div class="absolute inset-x-0 bottom-0 bg-primary/20 h-full"></div></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm relative group h-[85%]"><div class="absolute inset-x-0 bottom-0 bg-error/20 h-full"></div></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm relative group h-[70%]"><div class="absolute inset-x-0 bottom-0 bg-primary/20 h-full"></div></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm relative group h-[60%]"><div class="absolute inset-x-0 bottom-0 bg-primary/20 h-full"></div></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm relative group h-[40%]"><div class="absolute inset-x-0 bottom-0 bg-primary/20 h-full"></div></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm relative group h-[30%]"><div class="absolute inset-x-0 bottom-0 bg-primary/20 h-full"></div></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm relative group h-[45%]"><div class="absolute inset-x-0 bottom-0 bg-primary/20 h-full"></div></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm relative group h-[50%]"><div class="absolute inset-x-0 bottom-0 bg-primary/20 h-full"></div></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm relative group h-[65%]"><div class="absolute inset-x-0 bottom-0 bg-primary/20 h-full"></div></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm relative group h-[55%]"><div class="absolute inset-x-0 bottom-0 bg-primary/20 h-full"></div></div>
+</div>
+<div class="flex justify-between mt-4 px-2 text-[10px] text-slate-400 font-bold uppercase tracking-widest">
+<span>08:00</span>
+<span>10:00</span>
+<span>12:00</span>
+<span>14:00</span>
+<span>16:00</span>
+<span>18:00</span>
+<span>20:00</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Queue & Rehabilitation -->
+<div class="md:col-span-4 space-y-gutter">
+<!-- Intervention Queue -->
+<div class="bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md">Intervention Queue</h3>
+<span class="text-label-sm text-primary uppercase font-bold">5 Pending</span>
+</div>
+<div class="divide-y divide-slate-50">
+<!-- Item 1 -->
+<div class="p-4 hover:bg-slate-50 transition-colors flex gap-4">
+<div class="bg-teal-100 text-teal-700 w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">radiology</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold truncate">Cath Lab - Room 2</p>
+<span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded">09:15</span>
+</div>
+<p class="text-xs text-slate-500">Patient: Sarah Jennings</p>
+<p class="text-[10px] text-teal-600 font-semibold mt-1">Pre-op Clearance [OK]</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-4 hover:bg-slate-50 transition-colors flex gap-4">
+<div class="bg-secondary-container text-on-secondary-container w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">pacemaker</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold truncate">Pacemaker Insertion</p>
+<span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded">11:00</span>
+</div>
+<p class="text-xs text-slate-500">Patient: Harold Kim</p>
+<p class="text-[10px] text-orange-600 font-semibold mt-1">Awaiting Lab Results</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-4 hover:bg-slate-50 transition-colors flex gap-4">
+<div class="bg-primary/10 text-primary w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">stethoscope</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold truncate">Echocardiogram</p>
+<span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded">13:45</span>
+</div>
+<p class="text-xs text-slate-500">Patient: Maria Ortiz</p>
+<p class="text-[10px] text-slate-400 font-semibold mt-1">Scheduled</p>
+</div>
+</div>
+</div>
+<button class="w-full py-3 bg-surface border-t border-slate-100 text-xs font-bold text-slate-500 hover:text-primary transition-all">VIEW FULL SCHEDULE</button>
+</div>
+<!-- Rehab Summary -->
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary">exercise</span>
+<h3 class="font-headline-md text-headline-md">Cardiac Rehab Progress</h3>
+</div>
+<div class="space-y-4">
+<div class="relative pt-1">
+<div class="flex mb-2 items-center justify-between">
+<div>
+<span class="text-[10px] font-bold inline-block py-1 px-2 uppercase rounded-full text-teal-600 bg-teal-100">Post-CABG Cohort</span>
+</div>
+<div class="text-right">
+<span class="text-xs font-semibold inline-block text-teal-600">68%</span>
+</div>
+</div>
+<div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-teal-50">
+<div class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-teal-500" style="width:68%"></div>
+</div>
+<p class="text-[10px] text-slate-500 -mt-2">Target: 4km walking threshold</p>
+</div>
+<div class="grid grid-cols-2 gap-3 mt-6">
+<div class="bg-surface p-3 rounded-lg border border-slate-100">
+<p class="text-[10px] text-slate-500 uppercase font-bold">Avg Recovery</p>
+<p class="text-xl font-data-point text-on-surface">14 Days</p>
+<p class="text-[10px] text-teal-600">↓ 2.1 vs prev qtr</p>
+</div>
+<div class="bg-surface p-3 rounded-lg border border-slate-100">
+<p class="text-[10px] text-slate-500 uppercase font-bold">Exercise Adh.</p>
+<p class="text-xl font-data-point text-on-surface">92%</p>
+<p class="text-[10px] text-slate-400">Target: 85%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Data Table Section -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-slate-100 bg-surface/30">
+<h3 class="font-headline-md text-headline-md">Critical Arrhythmia Log</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[10px] uppercase font-bold text-slate-400 border-b border-slate-100">
+<th class="px-6 py-4">Timestamp</th>
+<th class="px-6 py-4">Patient ID</th>
+<th class="px-6 py-4">Type</th>
+<th class="px-6 py-4">Duration</th>
+<th class="px-6 py-4">Action Taken</th>
+<th class="px-6 py-4 text-right">Review</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50 text-sm">
+<tr class="hover:bg-teal-50/20 transition-colors">
+<td class="px-6 py-4 font-medium">14:02:11</td>
+<td class="px-6 py-4">TX-9921 (Bed 08)</td>
+<td class="px-6 py-4 text-error font-semibold italic">V-Tach (Nonsustained)</td>
+<td class="px-6 py-4">4.2s</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+<span class="text-xs">Stat ECG Ordered</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-semibold text-xs">Analyze Strip</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/20 transition-colors">
+<td class="px-6 py-4 font-medium">13:45:50</td>
+<td class="px-6 py-4">TX-8004 (Bed 02)</td>
+<td class="px-6 py-4 text-orange-600 font-semibold italic">AFib with RVR</td>
+<td class="px-6 py-4">Continuous</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<span class="text-xs">Provider Notified</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-semibold text-xs">Analyze Strip</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/20 transition-colors">
+<td class="px-6 py-4 font-medium">12:20:15</td>
+<td class="px-6 py-4">TX-1292 (Bed 15)</td>
+<td class="px-6 py-4 text-slate-700 font-semibold italic">Sinus Bradycardia</td>
+<td class="px-6 py-4">12.0s</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+<span class="text-xs">Medication Adjusted</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-semibold text-xs">Analyze Strip</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Floating Action Button - Only for Primary Screens -->
+<button class="fixed bottom-8 right-8 bg-surface-tint text-white p-4 rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-weight="fill">medical_information</span>
+</button>
+</body></html>

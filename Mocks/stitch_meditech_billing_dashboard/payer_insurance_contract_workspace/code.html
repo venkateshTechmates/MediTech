@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payer Contract Management | MedCore Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdbce",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "surface-tint": "#006a61",
+                    "inverse-on-surface": "#edf2f0",
+                    "secondary": "#565e74",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#3d4947",
+                    "surface-bright": "#f5faf8",
+                    "surface": "#f5faf8",
+                    "on-background": "#171d1c",
+                    "on-secondary-fixed": "#131b2e",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "background": "#f5faf8",
+                    "outline-variant": "#bcc9c6",
+                    "outline": "#6d7a77",
+                    "inverse-primary": "#6bd8cb",
+                    "surface-container-low": "#f0f5f2",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "tertiary": "#924628",
+                    "secondary-fixed": "#dae2fd",
+                    "primary-container": "#008378",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#00201d",
+                    "surface-container": "#eaefed",
+                    "primary": "#00685f",
+                    "on-primary-container": "#f4fffc",
+                    "surface-container-highest": "#dee4e1",
+                    "on-tertiary-container": "#fffbff",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#e4e9e7",
+                    "secondary-container": "#dae2fd",
+                    "primary-fixed": "#89f5e7",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-dim": "#d6dbd9",
+                    "on-surface": "#171d1c",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "inverse-surface": "#2c3130",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-secondary-container": "#5c647a",
+                    "on-primary-fixed-variant": "#005049",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#b05e3d",
+                    "surface-variant": "#dee4e1",
+                    "tertiary-fixed-dim": "#ffb59a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "card-padding": "20px",
+                    "gutter": "20px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "data-point": ["Inter"],
+                    "body-base": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-64 border-r border-slate-200 bg-slate-50 dark:bg-slate-950 flex flex-col h-full p-4 gap-2 z-50">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<div class="text-teal-600 font-bold font-display-lg text-sm">City General</div>
+<div class="text-slate-500 text-[10px] uppercase tracking-wider font-semibold">Central Portal</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg flex items-center gap-3 px-3 py-2.5 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-xl">dashboard_customize</span>
+<span class="font-medium">Operations</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg flex items-center gap-3 px-3 py-2.5 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-xl">medical_services</span>
+<span class="font-medium">Clinical Systems</span>
+</div>
+<div class="bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 font-semibold rounded-lg flex items-center gap-3 px-3 py-2.5 cursor-pointer">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-medium">Finance</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg flex items-center gap-3 px-3 py-2.5 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-xl">biotech</span>
+<span class="font-medium">Diagnostics</span>
+</div>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg flex items-center gap-3 px-3 py-2.5 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="font-medium">System Settings</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg flex items-center gap-3 px-3 py-2.5 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-xl">contact_support</span>
+<span class="font-medium">Support</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 flex justify-between items-center px-6 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] z-40">
+<div class="flex items-center gap-6">
+<div class="font-manrope antialiased text-xl font-bold tracking-tight text-teal-600 dark:text-teal-400">MedCore Admin</div>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-lg text-sm focus:ring-2 focus:ring-teal-500/20" placeholder="Search contracts or payers..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 dark:text-slate-400 hover:text-teal-600 font-semibold px-3 py-2 rounded-lg text-sm transition-colors">Help Center</button>
+<div class="h-8 w-px bg-slate-200"></div>
+<button class="relative p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<div class="flex items-center gap-3 pl-2 border-l border-slate-200 ml-2">
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full bg-slate-100 border border-slate-200" data-alt="A professional headshot avatar of a hospital administrator in a clean minimalist style. The avatar features a friendly facial expression, wearing a navy blue medical scrub, with a neutral soft grey studio background. High resolution digital illustration with smooth lines and corporate clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRpnc0HPeQspMFlh2qwH1BRKF1pFL53hb4AyG44VK4mzNWzYv8ajEkMX-9qmpfA-CDeCyV-iplPSyYJLLAMN-3bFB09XL9PduiyWfEc2Hw54c15MhMdHDe83dUyrZQGMq_tyDsjWu41GlQI5C3kHOG3anqigyZDamZp4L7kQ-ZbQRpKaxZ1Q3vUTRRyiolaKC-Cn19PpHwLzvWjk8vXTPo9HFsceMBJ1Kl9kTIOJM18WS0H-_UxmYDfN5lalO5WHprBdvGFYOrqr0"/>
+<div class="hidden lg:block text-left">
+<div class="text-xs font-bold text-on-surface leading-none">Alex Rivera</div>
+<div class="text-[10px] text-slate-500">Finance Director</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-container-padding min-h-screen">
+<!-- Dashboard Header -->
+<div class="flex justify-between items-end mb-8">
+<div class="space-y-1">
+<h1 class="font-display-lg text-display-lg text-on-surface">Payer Contract Management</h1>
+<p class="text-slate-500">Oversee insurance provider relationships, reimbursement rates, and claim health.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 border border-outline-variant text-on-surface font-semibold rounded-lg hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined text-lg">file_download</span>
+                    Export Audit
+                </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary-container shadow-md transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                    Add New Payer
+                </button>
+</div>
+</div>
+<div class="bento-grid">
+<!-- Left Column: Payer List -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-5">
+<div class="bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+<h2 class="font-headline-md text-slate-800">Active Payers</h2>
+<span class="text-xs font-bold text-teal-600 bg-teal-50 px-2.5 py-1 rounded-full uppercase tracking-wider">8 ACTIVE</span>
+</div>
+<div class="divide-y divide-slate-100">
+<!-- Payer Item Active -->
+<div class="p-5 bg-teal-50/30 border-l-4 border-teal-600 flex items-start gap-4 transition-all cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-white border border-slate-100 flex items-center justify-center overflow-hidden shrink-0">
+<img alt="UnitedHealthcare" class="w-full h-full object-cover" data-alt="A clean corporate logo representation for a healthcare insurance company using professional teal and white colors. The design is minimalist and modern, set against a pristine white background. High-key lighting emphasizing clarity and trust in a medical finance context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHh15pmLObF_ryOadxtxGLU3wXJzF7lVSFXoAbGFSH5soomo5_P89K1mpfaQntWXIyxN6ShZyD1TSRc-wMSHmUGSrQg7qsyOA99aE6wx_jgTwYdSibKxsoYbeRxjIcloDm-MVBA_DFqwVauE8e7-L39VlOO_BLaC9GJPKjQEn_t6xMfJN3BgMNcqcazMk-bW2BU6_SpWTw9DF6T8IGQXuMuILXoqHnSjX_PhqLZxPT9WzSuo2hlaW_5XYvwmQliMrwJFtN9e0MAfc"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-semibold text-slate-900 truncate">UnitedHealthcare</h3>
+<span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">EXPIRES 45d</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<div class="space-y-0.5">
+<p class="text-[10px] text-slate-500 uppercase tracking-tight">Avg Reimburse</p>
+<p class="text-sm font-bold text-slate-700">14.2 Days</p>
+</div>
+<div class="space-y-0.5">
+<p class="text-[10px] text-slate-500 uppercase tracking-tight">Active Claims</p>
+<p class="text-sm font-bold text-slate-700">1,248</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Payer Item 2 -->
+<div class="p-5 hover:bg-slate-50 flex items-start gap-4 transition-all cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-white border border-slate-100 flex items-center justify-center overflow-hidden shrink-0">
+<img alt="Aetna" class="w-full h-full object-cover" data-alt="A professional corporate logo icon for Aetna insurance, featuring a sophisticated maroon and white color palette. The visual style is modern, clinical, and clean, suitable for a high-end medical administrative dashboard. Minimalist geometry conveying stability and corporate reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXSySv-5w5ONqi-YY65xwE4Kg6loLWODMH0ZryoP0eeOUKVqrmvTJeAi6Qzm7YpPPiOvdewCp6Ht0xdb4dPSy0QXuE0QFFBprS0lqgjJeGifKSn8ixbGHzZ2Gicpeh1iz4CDvwkkAmT0-8_uQuTYqBC8fqT3JmpMIuU0vxJw6vpMZZ7cU0tMR7VsAzAJXXUAH7oYw928coyQcRXdJ69uavN91A5yL8yaNxuuVprZPCcNfq0pbwGEqsA7BSiNlk3_fsiioJeS9hnbQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-semibold text-slate-900 truncate">Aetna</h3>
+<span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">EXPIRES 240d</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<div class="space-y-0.5">
+<p class="text-[10px] text-slate-500 uppercase tracking-tight">Avg Reimburse</p>
+<p class="text-sm font-bold text-slate-700">18.5 Days</p>
+</div>
+<div class="space-y-0.5">
+<p class="text-[10px] text-slate-500 uppercase tracking-tight">Active Claims</p>
+<p class="text-sm font-bold text-slate-700">892</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Payer Item 3 -->
+<div class="p-5 hover:bg-slate-50 flex items-start gap-4 transition-all cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-white border border-slate-100 flex items-center justify-center overflow-hidden shrink-0">
+<img alt="Cigna" class="w-full h-full object-cover" data-alt="A clean, professional logo for Cigna insurance, utilizing muted navy blue and white tones. The design reflects a modern financial institution's aesthetic with high-key lighting and a clinical minimalist feel. Sharp edges and high-contrast typography emphasizing precision and efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYSCUrJuqzKbkj-gKUWYU_spZWbOjgu9BXrQcPGymI9bEZe1qmCwCnRRQLAq8cE6esptrIKlvh9ct87H3aYT91zH6emz_J7GFnyEtC1Al1N7BWutqgR9j0u9UYwJlthu70jnVDI-eBLSJuuFZSsN5FvjUA7s0otQQL-uznE_TeOeYlaUJqdtTXkFMJegrZdIRNGB15ZaajzcawEtPrpUfZ2yXjLPQTFelo_4vfe-WGhNUIE3yeOlgeNRVvHqbzOtyBMG6ecvr_7HM"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-semibold text-slate-900 truncate">Cigna</h3>
+<span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">EXPIRES 112d</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<div class="space-y-0.5">
+<p class="text-[10px] text-slate-500 uppercase tracking-tight">Avg Reimburse</p>
+<p class="text-sm font-bold text-slate-700">12.1 Days</p>
+</div>
+<div class="space-y-0.5">
+<p class="text-[10px] text-slate-500 uppercase tracking-tight">Active Claims</p>
+<p class="text-sm font-bold text-slate-700">654</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary Card -->
+<div class="bg-teal-700 rounded-xl p-6 text-white overflow-hidden relative group">
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl opacity-10 rotate-12 transition-transform group-hover:scale-110">analytics</span>
+<h3 class="text-lg font-bold mb-1">Contract Compliance</h3>
+<p class="text-teal-100 text-sm mb-6">Overall reimbursement accuracy across all active payers this quarter.</p>
+<div class="flex items-end gap-3 mb-2">
+<span class="text-4xl font-extrabold">98.2%</span>
+<span class="text-teal-300 text-sm pb-1 flex items-center"><span class="material-symbols-outlined text-sm mr-0.5">trending_up</span>+1.4%</span>
+</div>
+<div class="w-full bg-teal-900/40 h-2 rounded-full overflow-hidden">
+<div class="bg-primary-fixed w-[98%] h-full"></div>
+</div>
+</div>
+</div>
+<!-- Right Column: Detail View -->
+<div class="col-span-12 lg:col-span-7 flex flex-col gap-5">
+<div class="bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] h-full flex flex-col">
+<div class="p-6 border-b border-slate-100 flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-teal-600 font-bold text-xl overflow-hidden">
+<img alt="UHC Detail" class="w-full h-full object-cover" data-alt="A zoomed-in corporate logo of UnitedHealthcare. The aesthetic is clean, medical-grade, and minimalist, utilizing a primary palette of teal and white. The background is a soft, diffused light gray, creating a high-end administrative feel. Professional and authoritative visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsI4c9TYuiynte2T6HmRYqF4gq13V8R_X3gBfX1CCPSTpldgXduRiWaWZah62KTfHlMQjMclvPBfvgOS-VaBMrFAgCA7a3s65RHIR7tRMZ5vPhEDgY9n3k09xUmrJ1ADXv_o5Rtr64uhQX3BKohiMtU5DW1AC_3Dk6SC7wt1YItKZrnlj2QQCiwlST8jFxAyh9DKaX2J0Y328lp5Tk7ceJ_kNMnDzXVYQ9JdcjByIBjb_-HwkXbtEBfckVfJ4jQFqZLoytL94AcQA"/>
+</div>
+<div>
+<h2 class="font-display-lg text-2xl text-on-surface">UnitedHealthcare</h2>
+<p class="text-slate-500 font-medium">Provider ID: UHC-NY-99201 • Active since Jan 2021</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:text-teal-600 hover:bg-slate-50 rounded-lg border border-slate-100 transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-teal-600 hover:bg-slate-50 rounded-lg border border-slate-100 transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<div class="p-6 grid grid-cols-3 gap-6 border-b border-slate-100 bg-slate-50/30">
+<div class="space-y-1">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Success Rate</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-slate-800">94.5%</span>
+<span class="text-xs font-semibold text-teal-600 bg-teal-50 px-1.5 py-0.5 rounded">High</span>
+</div>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Denial Rate</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-slate-800">2.8%</span>
+<span class="text-xs font-semibold text-teal-600 bg-teal-50 px-1.5 py-0.5 rounded">Optimal</span>
+</div>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Volume (YTD)</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-slate-800">$4.2M</span>
+</div>
+</div>
+</div>
+<div class="p-6 space-y-6 flex-1 overflow-y-auto">
+<!-- Reimbursement Rates Section -->
+<div>
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-slate-800 flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600">receipt_long</span>
+                                    Procedure Reimbursement Rates
+                                </h3>
+<button class="text-teal-600 text-xs font-bold hover:underline">Manage Fee Schedule</button>
+</div>
+<div class="border border-slate-100 rounded-lg overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-slate-50 text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-slate-100">
+<tr>
+<th class="px-4 py-3">CPT Code</th>
+<th class="px-4 py-3">Description</th>
+<th class="px-4 py-3 text-right">Negotiated Rate</th>
+<th class="px-4 py-3 text-right">Market Avg</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-sm">
+<tr class="hover:bg-teal-50/20 transition-colors">
+<td class="px-4 py-3 font-mono text-xs font-semibold text-slate-700">99213</td>
+<td class="px-4 py-3 text-slate-600">Office Visit, Established (Level 3)</td>
+<td class="px-4 py-3 text-right font-bold text-slate-900">$118.00</td>
+<td class="px-4 py-3 text-right text-slate-500">$105.00</td>
+</tr>
+<tr class="hover:bg-teal-50/20 transition-colors">
+<td class="px-4 py-3 font-mono text-xs font-semibold text-slate-700">99214</td>
+<td class="px-4 py-3 text-slate-600">Office Visit, Established (Level 4)</td>
+<td class="px-4 py-3 text-right font-bold text-slate-900">$164.50</td>
+<td class="px-4 py-3 text-right text-slate-500">$158.00</td>
+</tr>
+<tr class="hover:bg-teal-50/20 transition-colors">
+<td class="px-4 py-3 font-mono text-xs font-semibold text-slate-700">36415</td>
+<td class="px-4 py-3 text-slate-600">Routine Venipuncture</td>
+<td class="px-4 py-3 text-right font-bold text-slate-900">$12.00</td>
+<td class="px-4 py-3 text-right text-slate-500">$15.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Contract History Log -->
+<div>
+<h3 class="font-headline-md text-slate-800 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600">history</span>
+                                Contract History
+                            </h3>
+<div class="space-y-4">
+<div class="relative pl-8 before:absolute before:left-3 before:top-2 before:bottom-0 before:w-0.5 before:bg-slate-100">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-teal-100 border-2 border-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-teal-600 text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex justify-between">
+<p class="text-sm font-semibold text-slate-800">2024 Renewal Negotiated</p>
+<span class="text-[10px] font-bold text-slate-400">Oct 12, 2023</span>
+</div>
+<p class="text-xs text-slate-500 mt-1">Rates increased by 3.2% across primary care codes. Multi-year term locked until 2026.</p>
+</div>
+<div class="relative pl-8 before:absolute before:left-3 before:top-2 before:bottom-0 before:w-0.5 before:bg-slate-100">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-slate-400 text-[14px]">edit_document</span>
+</div>
+<div class="flex justify-between">
+<p class="text-sm font-semibold text-slate-800">Amendment: Telehealth Coverage</p>
+<span class="text-[10px] font-bold text-slate-400">May 04, 2023</span>
+</div>
+<p class="text-xs text-slate-500 mt-1">Added permanent coverage for 99441-99443 codes at 100% of parity.</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-slate-400 text-[14px]">history</span>
+</div>
+<div class="flex justify-between">
+<p class="text-sm font-semibold text-slate-800">Original Contract Effective</p>
+<span class="text-[10px] font-bold text-slate-400">Jan 01, 2021</span>
+</div>
+<p class="text-xs text-slate-500 mt-1">Initial relationship established for Tri-State region.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-slate-100 flex justify-end bg-slate-50/30 rounded-b-xl">
+<button class="px-6 py-2.5 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary-container shadow-sm transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">description</span>
+                            View Full Master Contract
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Float FAB for New Payer Workflow - Contextually relevant for Dashboard -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="flex items-center gap-3 bg-primary text-on-primary p-4 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 group">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 font-bold uppercase tracking-widest text-xs">New Payer Setup</span>
+</button>
+</div>
+</main>
+<!-- Modal Backdrop (Hidden by default, shown for 'Add New Payer' workflow) -->
+<div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] flex items-center justify-center hidden">
+<div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+<div class="p-6 border-b border-slate-100 flex justify-between items-center">
+<h3 class="font-display-lg text-xl text-on-surface">New Payer Onboarding</h3>
+<button class="p-1 text-slate-400 hover:text-slate-600 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-8 space-y-6">
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-label-sm font-label-sm text-slate-600">Insurance Provider Name</label>
+<input class="w-full border-slate-200 rounded-lg p-2.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="e.g. Humana" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-label-sm font-label-sm text-slate-600">Payer ID</label>
+<input class="w-full border-slate-200 rounded-lg p-2.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="e.g. HUM-8812" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-label-sm font-label-sm text-slate-600">Contract Expiration Date</label>
+<input class="w-full border-slate-200 rounded-lg p-2.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="date"/>
+</div>
+<div class="p-4 bg-slate-50 rounded-xl border-2 border-dashed border-slate-200 text-center">
+<span class="material-symbols-outlined text-4xl text-slate-300 mb-2">cloud_upload</span>
+<p class="text-sm text-slate-500">Drag and drop the signed Master Service Agreement (MSA) here</p>
+<button class="mt-3 text-xs font-bold text-teal-600 underline">Browse Local Files</button>
+</div>
+</div>
+<div class="p-6 bg-slate-50 border-t border-slate-100 flex justify-end gap-3">
+<button class="px-5 py-2 text-slate-600 font-semibold rounded-lg hover:bg-slate-100">Cancel</button>
+<button class="px-6 py-2 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary-container shadow-md">Start Onboarding</button>
+</div>
+</div>
+</div>
+</body></html>

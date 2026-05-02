@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech Clinical Suite - Transplant Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#006a61",
+                    "primary-container": "#008378",
+                    "surface-variant": "#dee4e1",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#3d4947",
+                    "surface": "#f5faf8",
+                    "outline-variant": "#bcc9c6",
+                    "secondary": "#565e74",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e4e9e7",
+                    "on-background": "#171d1c",
+                    "surface-container": "#eaefed",
+                    "tertiary-container": "#b05e3d",
+                    "primary-fixed": "#89f5e7",
+                    "secondary-container": "#dae2fd",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#171d1c",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#dae2fd",
+                    "on-secondary-fixed": "#131b2e",
+                    "background": "#f5faf8",
+                    "on-secondary-container": "#5c647a",
+                    "surface-bright": "#f5faf8",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "on-primary-fixed": "#00201d",
+                    "inverse-surface": "#2c3130",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "primary": "#00685f",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-tertiary-container": "#fffbff",
+                    "outline": "#6d7a77",
+                    "tertiary": "#924628",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "surface-dim": "#d6dbd9",
+                    "inverse-primary": "#6bd8cb",
+                    "surface-container-highest": "#dee4e1",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-container-low": "#f0f5f2",
+                    "on-primary-container": "#f4fffc",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#005049",
+                    "inverse-on-surface": "#edf2f0",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "20px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "container-padding": "24px",
+                    "gutter": "20px"
+            },
+            "fontFamily": {
+                    "data-point": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "body-base": ["Inter"]
+            },
+            "fontSize": {
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+        .clinical-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+        .status-dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-surface min-h-screen flex">
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r bg-slate-50 border-slate-200 flex flex-col justify-between py-6 px-4 space-y-2 z-50">
+<div class="space-y-8">
+<div class="flex items-center space-x-3 px-2">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="medical_services">medical_services</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-slate-900 leading-none">Meditech</h1>
+<p class="text-[10px] font-medium text-slate-500 tracking-wider uppercase">Clinical Suite v4.0</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center space-x-3 px-3 py-2.5 bg-teal-50 text-teal-700 border-r-4 border-teal-600 rounded-r-sm font-semibold transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="text-sm">Clinical</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 text-slate-600 hover:bg-teal-50/50 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+<span class="text-sm">Operations</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 text-slate-600 hover:bg-teal-50/50 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span class="text-sm">Diagnostics</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 text-slate-600 hover:bg-teal-50/50 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-sm">Finance</span>
+</a>
+</nav>
+</div>
+<div class="space-y-1">
+<a class="flex items-center space-x-3 px-3 py-2.5 text-slate-600 hover:bg-teal-50/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="text-sm">Support</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 text-slate-600 hover:bg-teal-50/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-sm">Archive</span>
+</a>
+<div class="pt-4 mt-4 border-t border-slate-200 px-2 flex items-center space-x-3">
+<img alt="Staff Profile" class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a female medical surgeon in a clinical environment with soft, high-key lighting. The background is a clean, modern medical facility with muted teal and white tones, matching the corporate healthcare aesthetic. She wears clinical scrubs and has a calm, confident expression suitable for a high-stakes medical dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnoBeCNwmNNs4oIjXOXfBIdkt1MNMVPSJNZyV0QgCbTe0EMc1x6uDaX8b7wPz1CxmwYCeYD73-eHULgOsDXk25tn00rEpQRBqAcGylPICpzaMCeEwpdr6QbawIu6W2QkKObXXpmdnIfTjMEBs7BucKrbEllXgFhX26nHg6hn9JTtntcsmjxI0KzpYD94kJHqPGdHEEQQVhAqGlHOVsiDCcUPZQm1IkBs8QmD3zOP8Wg62dndQiHS_DfA-svVTVCHlaABTuTtFI8QM"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold truncate">Dr. Sarah Chen</p>
+<p class="text-[10px] text-slate-500">Chief Coordinator</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen">
+<!-- Top Bar Shell -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 px-6 py-2 h-16 flex items-center justify-between">
+<div class="flex items-center flex-1">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 bg-slate-50 border-slate-200 rounded-lg text-sm focus:ring-primary focus:border-primary transition-all" placeholder="Search patient ID, organ type, or donor record..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full ring-2 ring-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-container-padding space-y-6">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Transplant Coordination Center</h2>
+<p class="text-secondary font-body-base">Active Procurement Operations &amp; Real-time Matching</p>
+</div>
+<div class="flex items-center space-x-3">
+<div class="px-4 py-2 bg-white border border-slate-200 rounded-lg flex items-center space-x-3 clinical-shadow">
+<span class="status-dot bg-teal-500"></span>
+<span class="text-label-sm font-label-sm text-secondary">Registry Sync: <strong>LIVE</strong></span>
+<span class="text-xs text-slate-400">Last update: 2m ago</span>
+</div>
+<button class="px-4 py-2 bg-primary text-white rounded-lg font-label-sm text-label-sm flex items-center space-x-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span>New Donor Case</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Matching Queue (Left Column) -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<!-- Real-time Transport Logistics -->
+<section class="bg-white rounded-xl border border-slate-200 p-card-padding clinical-shadow">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md flex items-center">
+<span class="material-symbols-outlined mr-2 text-primary" data-icon="local_shipping">local_shipping</span>
+                                Active Transport Logistics
+                            </h3>
+<button class="text-primary text-label-sm font-medium hover:underline">View Map View</button>
+</div>
+<div class="space-y-4">
+<!-- Transport Item 1 -->
+<div class="flex items-center justify-between p-4 bg-slate-50 rounded-lg border border-slate-100">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center border-2 border-teal-500/20 text-primary">
+<span class="material-symbols-outlined" data-icon="heart_active">heart_plus</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900">Adult Heart (Donor ID: #DH-902)</p>
+<p class="text-xs text-slate-500">Route: Mercy General → St. Jude Central</p>
+</div>
+</div>
+<div class="flex items-center space-x-12">
+<div class="text-center">
+<p class="text-[10px] uppercase font-bold text-slate-400">Ischemic Time</p>
+<p class="text-xl font-data-point text-error font-mono">02:14:10</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] uppercase font-bold text-slate-400">ETA</p>
+<p class="text-xl font-data-point text-primary">18m</p>
+</div>
+<div class="w-24">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-100 text-teal-800">
+<span class="status-dot bg-teal-500 mr-1.5"></span> In Transit
+                                        </span>
+</div>
+</div>
+</div>
+<!-- Transport Item 2 -->
+<div class="flex items-center justify-between p-4 bg-white rounded-lg border border-slate-100">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="kidneys">nephrology</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900">Bilateral Kidneys (Donor ID: #DK-771)</p>
+<p class="text-xs text-slate-500">Status: Organ recovery complete</p>
+</div>
+</div>
+<div class="flex items-center space-x-12">
+<div class="text-center">
+<p class="text-[10px] uppercase font-bold text-slate-400">Ischemic Time</p>
+<p class="text-xl font-data-point text-slate-400 font-mono">00:12:45</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] uppercase font-bold text-slate-400">ETA</p>
+<p class="text-xl font-data-point text-slate-400">--</p>
+</div>
+<div class="w-24">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+<span class="status-dot bg-slate-400 mr-1.5"></span> Dispatching
+                                        </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Matching Queue Table -->
+<section class="bg-white rounded-xl border border-slate-200 clinical-shadow overflow-hidden">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md">Donor-Recipient Matching Queue</h3>
+<div class="flex space-x-2">
+<button class="p-1.5 border border-slate-200 rounded hover:bg-slate-50 text-slate-500">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-1.5 border border-slate-200 rounded hover:bg-slate-50 text-slate-500">
+<span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+</button>
+</div>
+</div>
+<table class="w-full text-left text-sm">
+<thead class="bg-slate-50 text-slate-500 text-xs font-bold uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Potential Recipient</th>
+<th class="px-6 py-4">Organ Type</th>
+<th class="px-6 py-4">Compatibility Score</th>
+<th class="px-6 py-4">Wait Time</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/20 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold">Harrison, Claire</div>
+<div class="text-[10px] text-slate-400">ID: #RE-4402-A</div>
+</td>
+<td class="px-6 py-4">Kidney (Left)</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-2">
+<div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-teal-500" style="width: 94%;"></div>
+</div>
+<span class="font-bold">94%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600">842 Days</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-container/10 text-primary-container">MATCH FOUND</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold hover:bg-teal-50 px-3 py-1 rounded">Initiate</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/20 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold">Mendoza, Roberto</div>
+<div class="text-[10px] text-slate-400">ID: #RE-9011-C</div>
+</td>
+<td class="px-6 py-4">Liver (Partial)</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-2">
+<div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-amber-500" style="width: 72%;"></div>
+</div>
+<span class="font-bold">72%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600">115 Days</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">PENDING HLAs</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 font-bold hover:bg-slate-50 px-3 py-1 rounded">Review</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/20 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold">Peterson, Lydia</div>
+<div class="text-[10px] text-slate-400">ID: #RE-5582-F</div>
+</td>
+<td class="px-6 py-4">Lung (Single)</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-2">
+<div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-teal-500" style="width: 89%;"></div>
+</div>
+<span class="font-bold">89%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600">502 Days</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-container/10 text-primary-container">CROSS-MATCHING</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold hover:bg-teal-50 px-3 py-1 rounded">Initiate</button>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+<!-- Monitoring & Registry (Right Column) -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- National Registry Status -->
+<section class="bg-gradient-to-br from-primary to-primary-container text-white rounded-xl p-card-padding clinical-shadow">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-bold text-sm opacity-80">National Transplant Registry</h3>
+<p class="text-xl font-bold tracking-tight">Integration Node: 001-A</p>
+</div>
+<div class="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined" data-icon="cloud_done">cloud_done</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs">
+<span>Sync Frequency</span>
+<span class="font-bold">60.0s (Real-time)</span>
+</div>
+<div class="flex justify-between text-xs">
+<span>Network Latency</span>
+<span class="font-bold">24ms</span>
+</div>
+<div class="pt-4 border-t border-white/20">
+<p class="text-[10px] opacity-70 uppercase font-bold mb-2">Regional Availability Index</p>
+<div class="flex items-center space-x-2">
+<div class="flex-1 h-2 bg-white/20 rounded-full">
+<div class="h-full bg-white rounded-full w-[88%]"></div>
+</div>
+<span class="text-sm font-bold">High</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Post-Transplant Monitoring -->
+<section class="bg-white rounded-xl border border-slate-200 p-card-padding clinical-shadow">
+<h3 class="font-headline-md text-headline-md mb-4">Patient Rejection Risk</h3>
+<div class="space-y-5">
+<!-- Monitoring Item -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<img alt="Patient Avatar" class="w-8 h-8 rounded-full object-cover" data-alt="A detailed digital portrait of an elderly male patient in a clinical setting, showing realistic skin textures and lighting. The background is slightly out of focus, depicting a clean hospital patient room with soft natural light coming from a window, maintaining the professional medical aesthetic of the dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlmxntRlpaEgER2DSbkf_x25QZh7wWwAzAvVulCd56fcTdsW-N4KzOnvnExQ8gYK5V4CESpik-nqj3-oXkTs7ZFiUBWqXv-0WDLNPFC1kZsJA_CK_EtSJmaPzkJGR6Q2NkuVeIkgDU-n5nHbxMJuHkvnIromy_OXFLFGQGmcwxnj-Wp0xsTnLg14QFFt0Xog63I8u4mDRnf9vg6dCNmvZBIurc4UHvgcxupD-LL7cvYFSystZXe97EFnLOh7-I6UrhKQffSIbuxuc"/>
+<div>
+<p class="text-xs font-bold">Winston, Marcus</p>
+<p class="text-[10px] text-slate-500">Liver Post-Op: D+12</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-teal-600">LOW RISK</p>
+<p class="text-xs font-bold">2.1% Biopsy Prob.</p>
+</div>
+</div>
+<!-- Monitoring Item -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+<div>
+<p class="text-xs font-bold">Grant, Elena</p>
+<p class="text-[10px] text-slate-500">Kidney Post-Op: D+4</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-amber-600">ELEVATED</p>
+<p class="text-xs font-bold">14.8% GFR Drop</p>
+</div>
+</div>
+<!-- Monitoring Item -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<img alt="Patient Avatar" class="w-8 h-8 rounded-full object-cover" data-alt="A high-fidelity digital portrait of a middle-aged female patient in a healthcare setting. The lighting is soft and flattering, typical of professional medical marketing, with a focus on clear, calm expression. The background subtly hints at a high-tech medical environment with pristine white walls and tech equipment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN0aW3-odaJ9_-XGfPC1FVDdYTY9PwrSG5vdULSoofZv1lmLBnURn0b3tJqFFPpXDfHQ9h4iC454EAmhiALMTxRczgNOzkjXWVqkMm_eKpc_nouZz6SRQsgV-TSEre1uxGIVBeldpNVuQ8sDrFej-d-9B6q0DJVlTZIpyMcpHSAkyNhZMnTGfQNlThsgPsIvA8hNDc5eDTu_LHQfUbA4TGWDdh9K0iKmmfRyUcvBl2-JerIEOT_soYeCIKdbUSMlJKlbI4U9jBdO0"/>
+<div>
+<p class="text-xs font-bold">O'Connor, Sarah</p>
+<p class="text-[10px] text-slate-500">Heart Post-Op: D+2</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-error">CRITICAL</p>
+<p class="text-xs font-bold">TAC Levels Low</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border-2 border-dashed border-slate-200 rounded-lg text-slate-400 text-xs font-bold hover:border-primary hover:text-primary transition-all">
+                            View All Post-Op Cohorts
+                        </button>
+</section>
+<!-- Organ Waitlist Analytics -->
+<section class="bg-surface-container-low rounded-xl p-card-padding border border-slate-200">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wider">Queue Dynamics</h3>
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="query_stats">query_stats</span>
+</div>
+<div class="flex items-end justify-between space-x-2 h-24">
+<div class="w-full bg-teal-500/20 rounded-t-sm relative group h-[40%]">
+<div class="absolute inset-0 bg-teal-500 rounded-t-sm"></div>
+</div>
+<div class="w-full bg-teal-500/20 rounded-t-sm relative h-[60%]">
+<div class="absolute inset-0 bg-teal-500 rounded-t-sm"></div>
+</div>
+<div class="w-full bg-teal-500/20 rounded-t-sm relative h-[55%]">
+<div class="absolute inset-0 bg-teal-500 rounded-t-sm"></div>
+</div>
+<div class="w-full bg-teal-500/20 rounded-t-sm relative h-[85%]">
+<div class="absolute inset-0 bg-teal-500 rounded-t-sm"></div>
+</div>
+<div class="w-full bg-teal-500/20 rounded-t-sm relative h-[70%]">
+<div class="absolute inset-0 bg-teal-500 rounded-t-sm"></div>
+</div>
+<div class="w-full bg-teal-500/20 rounded-t-sm relative h-[95%]">
+<div class="absolute inset-0 bg-teal-500 rounded-t-sm"></div>
+</div>
+</div>
+<div class="mt-4 flex justify-between text-[10px] font-bold text-slate-500">
+<span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB - Limited to Dashboard/Clinical context -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined" data-icon="emergency_share">emergency_share</span>
+</button>
+</body></html>

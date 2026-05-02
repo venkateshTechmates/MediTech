@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#b05e3d",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-variant": "#dee4e1",
+                    "surface-bright": "#f5faf8",
+                    "primary": "#00685f",
+                    "primary-container": "#008378",
+                    "surface-container-low": "#f0f5f2",
+                    "inverse-surface": "#2c3130",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#89f5e7",
+                    "on-primary-fixed-variant": "#005049",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f0f5f2",
+                    "surface-container-high": "#e4e9e7",
+                    "on-tertiary-fixed": "#370e00",
+                    "tertiary": "#924628",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-primary-fixed": "#00201d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-background": "#171d1c",
+                    "surface-dim": "#d6dbd9",
+                    "on-surface": "#171d1c",
+                    "outline": "#6d7a77",
+                    "surface": "#f5faf8",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "background": "#f5faf8",
+                    "outline-variant": "#bcc9c6",
+                    "inverse-on-surface": "#edf2f0",
+                    "secondary-fixed": "#dae2fd",
+                    "on-error": "#ffffff",
+                    "surface-container": "#eaefed",
+                    "secondary": "#565e74",
+                    "surface-container-highest": "#dee4e1",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#3d4947",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#f4fffc",
+                    "inverse-primary": "#6bd8cb",
+                    "on-secondary-container": "#5c647a",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-secondary-fixed": "#131b2e",
+                    "secondary-container": "#dae2fd",
+                    "surface-tint": "#006a61",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "20px",
+                    "container-padding": "24px",
+                    "gutter": "20px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "data-point": ["Inter"],
+                    "body-base": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { background-color: #f5faf8; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-base text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-white fixed top-0 w-full z-50 shadow-sm flex justify-between items-center px-4 h-16">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold text-teal-700 font-headline-md">Meditech Emergency</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:bg-slate-50 transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-slate-500 hover:bg-slate-50 transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">emergency_share</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-4 max-w-md mx-auto">
+<!-- Active Incident Header -->
+<section class="mb-6">
+<div class="bg-primary-container text-on-primary-container p-5 rounded-xl shadow-sm mb-4">
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider opacity-90">Inbound Case</span>
+<h1 class="font-headline-md text-headline-md">Case #TR-8821</h1>
+</div>
+<div class="bg-white/20 px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+<span class="font-label-sm text-label-sm font-bold">ETA: 04 MIN</span>
+</div>
+</div>
+<div class="flex gap-2 mt-4">
+<button class="flex-1 bg-white text-primary font-semibold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">quick_phrases</span>
+                        Group Page
+                    </button>
+<button class="flex-1 bg-primary border border-white/20 text-white font-semibold py-2 px-4 rounded-lg text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+                        Radio Patch
+                    </button>
+</div>
+</div>
+</section>
+<!-- EMS Radio Patch Preview -->
+<section class="mb-8">
+<div class="bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary">clinical_notes</span>
+<h2 class="font-headline-md text-body-base font-bold text-on-surface">EMS Patch Notes</h2>
+</div>
+<p class="text-on-surface-variant text-body-base italic leading-relaxed">
+                    "Male patient, approx 35y, MVC high-speed. GCS 9. Intubated in field. BP 90/60, HR 120. Obvious pelvic instability. Focused assessment positive for intra-abdominal fluid."
+                </p>
+<div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center">
+<span class="text-label-sm font-label-sm text-slate-500">Transmitted 12:42 PM</span>
+<button class="text-primary font-semibold text-label-sm flex items-center gap-1">
+                        View Full History <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Active Roster Section -->
+<section class="mb-4">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Active Roster</h2>
+<span class="text-label-sm font-label-sm text-slate-500">7/8 Confirmed</span>
+</div>
+<!-- Role Cards (Bento/List Hybrid) -->
+<div class="grid grid-cols-1 gap-3">
+<!-- On-site -->
+<div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-slate-100">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a male anesthesiologist wearing sterile blue surgical scrubs and a matching cap. He is in a clean, brightly lit hospital corridor with a soft, medical teal color palette. The lighting is crisp and modern, conveying a sense of authoritative trust and clinical excellence in a high-stakes trauma environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa2k7JjswcPZ5qdVC9q3GQUmFAXntKYaLl7C85jxY1Nf2Gu5A3BywPz4PM6FGyoyoUAg-mZvDUDLqpllGHq1MJurW8G-z1In_SgMIWHVpXSQQuGofwx1Hmt6BTzED96nAAekOZEZYx9c97m6zeVgfwr09hdF99P9INQXDBQozogEp5RufJ-Wn_Q9LAgEHnw-P_F8ZPbyUnRYSgYBH_EbR2aUpVmFW_bxcxifwCgYn8jnq1O1A12Pw4IjYKr0JqQqJvwVB2af6-1Q4"/>
+</div>
+<div>
+<p class="font-bold text-on-surface text-body-base">Anesthesiology</p>
+<p class="text-slate-500 text-label-sm font-label-sm">Dr. Marcus Vance</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="bg-primary/10 text-primary px-2 py-0.5 rounded-full flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="text-[10px] font-bold uppercase">On-site</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 text-[20px]">chat</span>
+</div>
+</div>
+<!-- Confirmed -->
+<div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-slate-100">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female trauma nurse in high-quality green medical scrubs, looking towards the camera with a confident and focused expression. The background is a minimalist, softly blurred hospital ward with sterile white surfaces and subtle teal accents. The mood is calm, professional, and reflects a high-pressure clinical setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj23VXdwKcXpCAlAj4y1i70IM78NJOw8thfKztx91BPQF0Yat1Uq-h5XD__0wE4an_mdIyr9PCtiEoGvN1phSFG5NWOCqEjLYAQ_kVkgEHjyYB9LQC5p1rqzB5HLSCWiuOZ9CPS8gXMwE-lgvsWE600RD0SlCJGXzV1oaucn-J5qEtSFQgf0aiwRpliX5KdN55LDGQxaT_UXvn7XiRr-AA-nE-vs45xqxsPmwKiO5AmkZwmn-4cTv9yxofOrtyY2krf6WflbpRmZM"/>
+</div>
+<div>
+<p class="font-bold text-on-surface text-body-base">Nursing (Lead)</p>
+<p class="text-slate-500 text-label-sm font-label-sm">S. Harrison, RN</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="bg-teal-50 text-teal-600 px-2 py-0.5 rounded-full flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-teal-500"></div>
+<span class="text-[10px] font-bold uppercase">Confirmed</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 text-[20px]">chat</span>
+</div>
+</div>
+<!-- In-transit -->
+<div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full flex items-center justify-center bg-tertiary/10 text-tertiary">
+<span class="material-symbols-outlined text-[28px]">bloodtype</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-body-base">Blood Bank</p>
+<p class="text-slate-500 text-label-sm font-label-sm">Stat Request Pending</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary"></div>
+<span class="text-[10px] font-bold uppercase">In-transit</span>
+</div>
+<span class="text-label-sm font-label-sm text-tertiary font-bold">2m out</span>
+</div>
+</div>
+<!-- Radiology -->
+<div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-slate-100">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a senior radiologist wearing a white lab coat over professional attire, standing in a dim, modern imaging suite. Behind him, high-resolution medical displays show abstract radiological scans. The lighting is dramatic and clinical, focusing on the expertise and precision required in medical imaging for emergency trauma cases." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRF6M0YgzocCfL5JaRzRg82ig_URyI0i99X7V8biqHZ5nojWn0HlDLLo0y7nLfKMed8Qfdue8y-PKuqJhuYj3uA5eLMjgdoXlyw6CZFP08c_hoPB40EoIsjpeRQlT_pD4iU-NMTEb2Bt3u7Rj-MKZomo9irX3FWRbYYVL7JLfAeCGlnptEBOOClCOEVnKTXJxqZed_4kRsqkeLJGEfIfpp-YMxG2_ICtLLV-QrqUBjN-H337eVnRpQiAOqkeYNkXgbDOAQqbFN9RQ"/>
+</div>
+<div>
+<p class="font-bold text-on-surface text-body-base">Radiology (CT)</p>
+<p class="text-slate-500 text-label-sm font-label-sm">Dr. Elena Rodriguez</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="bg-primary/10 text-primary px-2 py-0.5 rounded-full flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="text-[10px] font-bold uppercase">On-site</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 text-[20px]">chat</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full bg-white/90 backdrop-blur-md border-t border-slate-200 z-50 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 pb-safe px-2">
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">emergency_home</span>
+<span class="font-manrope text-[10px] font-medium">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-teal-700 font-bold scale-110 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-manrope text-[10px]">Roster</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-manrope text-[10px] font-medium">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-manrope text-[10px] font-medium">Chat</span>
+</a>
+</nav>
+<!-- Floating Quick Page (Contextual FAB) -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-[32px]">emergency</span>
+</button>
+</body></html>

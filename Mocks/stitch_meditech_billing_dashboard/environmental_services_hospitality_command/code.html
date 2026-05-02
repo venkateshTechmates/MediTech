@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech | Hospitality &amp; EVS Operations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-variant": "#dee4e1",
+                    "tertiary-container": "#b05e3d",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-background": "#171d1c",
+                    "outline": "#6d7a77",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "error-container": "#ffdad6",
+                    "background": "#f5faf8",
+                    "surface-dim": "#d6dbd9",
+                    "primary": "#00685f",
+                    "on-primary-fixed": "#00201d",
+                    "surface-container-high": "#e4e9e7",
+                    "primary-fixed": "#89f5e7",
+                    "on-tertiary-container": "#fffbff",
+                    "primary-container": "#008378",
+                    "tertiary": "#924628",
+                    "on-surface-variant": "#3d4947",
+                    "tertiary-fixed": "#ffdbce",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#bcc9c6",
+                    "on-primary-container": "#f4fffc",
+                    "surface": "#f5faf8",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#dae2fd",
+                    "secondary": "#565e74",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#006a61",
+                    "inverse-on-surface": "#edf2f0",
+                    "surface-container-low": "#f0f5f2",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2c3130",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#005049",
+                    "secondary-fixed": "#dae2fd",
+                    "surface-container": "#eaefed",
+                    "on-surface": "#171d1c",
+                    "inverse-primary": "#6bd8cb",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-secondary-container": "#5c647a",
+                    "surface-bright": "#f5faf8",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-container-highest": "#dee4e1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "container-padding": "24px",
+                    "gutter": "20px",
+                    "stack-md": "16px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-base": ["Inter"],
+                    "data-point": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "headline-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-surface">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700 dark:text-teal-400">Meditech</span>
+<nav class="hidden md:flex items-center gap-6 h-16">
+<a class="h-full flex items-center text-teal-700 dark:text-teal-400 font-bold border-b-2 border-teal-600 px-1" href="#">Overview</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 px-1" href="#">Analytics</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 px-1" href="#">Schedules</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container border-none rounded-full text-label-sm focus:ring-2 focus:ring-primary w-64" placeholder="Search rooms or staff..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-slate-600 hover:bg-slate-50 p-2 rounded-full transition-all">notifications</button>
+<button class="material-symbols-outlined text-slate-600 hover:bg-slate-50 p-2 rounded-full transition-all">help</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-white font-bold text-xs border border-white shadow-sm overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A professional portrait of a senior hospital administrator in a clinical setting. The lighting is bright and clean, characteristic of a modern medical facility. She is wearing professional attire with a warm, confident expression. The background is a soft-focus medical office with teal and slate accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl92bPJTmdQUcaNb-u9OxtAho_Fv7P1i0KQ51I-RSG6pmKGs6xh4BlwrYYDZZfs2Qjs3zL2DjeTlt8Yp77G4LEdTwVdw_OTJMhrsY9-o4H9VfguLQmFPXzHc5khtL7nY6auTxR5x6jOxVqq-QMw25IZlq61aGkQZsZWNVrHrtd2vZwr7jwEVRge-7i_qVx9hlEfhjWOPwnw6ML3mwArDJrmSPH0fyH97Rqr9OOY2hlXXI0zi76brYBST8RL7cmoKSgG9W1C74hTck"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 h-screen w-64 border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 z-30 pt-20">
+<div class="mb-6 px-2">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-primary-container rounded-lg">
+<span class="material-symbols-outlined text-white">local_hospital</span>
+</div>
+<div>
+<div class="text-lg font-black text-slate-900 dark:text-white">Meditech</div>
+<div class="text-[11px] text-slate-500 uppercase tracking-widest font-bold">Health Systems v4.2</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-medium text-[13px]">Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 rounded-md border-l-4 border-teal-600 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="font-medium text-[13px]">Patient Flow</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment_ind</span>
+<span class="font-medium text-[13px]">Clinical Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+<span class="font-medium text-[13px]">SDOH Directory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span class="font-medium text-[13px]">Staff Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-medium text-[13px]">System Settings</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-slate-200 dark:border-slate-800">
+<div class="bg-primary-container/10 p-4 rounded-xl border border-primary-container/20">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="text-xs font-bold text-primary">System Secure</span>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Hospitality and EVS modules fully synced with HIS Patient Flow.</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-6 pb-12 overflow-y-auto">
+<!-- Header Section -->
+<header class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">EVS Operations &amp; Bed Turn</h1>
+<p class="font-body-base text-on-surface-variant mt-1">Real-time room availability and housekeeping efficiency metrics.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-surface-container-high rounded-lg text-label-sm font-semibold border border-outline-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                    All Units
+                </button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-label-sm font-semibold flex items-center gap-2 shadow-sm hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Assign EVS Staff
+                </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Real-time Bed Status (Priority Bento Card) -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-5 border-b border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">meeting_room</span>
+<h2 class="font-headline-md text-headline-md">Active Bed Status (North Wing)</h2>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-error-container text-on-error-container text-[10px] font-bold rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> 12 Dirty
+                        </span>
+<span class="px-2 py-1 bg-tertiary-container/20 text-tertiary text-[10px] font-bold rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 8 Cleaning
+                        </span>
+<span class="px-2 py-1 bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 42 Clean
+                        </span>
+</div>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
+<!-- Room Cards -->
+<div class="aspect-square bg-error-container/20 border-2 border-dashed border-error/30 rounded-xl p-3 flex flex-col justify-between hover:bg-error-container/30 transition-all cursor-pointer group">
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold text-error">R401</span>
+<span class="material-symbols-outlined text-error text-[16px]">priority_high</span>
+</div>
+<div>
+<div class="text-[10px] text-on-error-container font-semibold">DIRTY</div>
+<div class="text-[10px] text-slate-500">Wait: 22m</div>
+</div>
+</div>
+<div class="aspect-square bg-tertiary-container/10 border-2 border-tertiary/20 rounded-xl p-3 flex flex-col justify-between animate-pulse">
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold text-tertiary">R402</span>
+<span class="material-symbols-outlined text-tertiary text-[16px]">cleaning_services</span>
+</div>
+<div>
+<div class="text-[10px] text-tertiary font-bold uppercase">Cleaning</div>
+<div class="w-full bg-slate-200 h-1 rounded-full mt-1">
+<div class="bg-tertiary h-1 rounded-full" style="width: 65%"></div>
+</div>
+</div>
+</div>
+<div class="aspect-square bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between hover:border-primary transition-all cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold text-slate-700">R403</span>
+<span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+</div>
+<div>
+<div class="text-[10px] text-primary font-bold uppercase">Clean</div>
+<div class="text-[10px] text-slate-400">Ready 1h ago</div>
+</div>
+</div>
+<!-- Repeating pattern for density -->
+<div class="aspect-square bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between">
+<div class="flex justify-between items-start"><span class="text-xs font-bold text-slate-700">R404</span><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span></div>
+<div><div class="text-[10px] text-primary font-bold uppercase">Clean</div><div class="text-[10px] text-slate-400">Ready 15m</div></div>
+</div>
+<div class="aspect-square bg-error-container/20 border-2 border-dashed border-error/30 rounded-xl p-3 flex flex-col justify-between">
+<div class="flex justify-between items-start"><span class="text-xs font-bold text-error">R405</span><span class="material-symbols-outlined text-error text-[16px]">priority_high</span></div>
+<div><div class="text-[10px] text-on-error-container font-semibold uppercase">Dirty</div><div class="text-[10px] text-slate-500">Wait: 45m</div></div>
+</div>
+<div class="aspect-square bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between">
+<div class="flex justify-between items-start"><span class="text-xs font-bold text-slate-700">R406</span><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span></div>
+<div><div class="text-[10px] text-primary font-bold uppercase">Clean</div><div class="text-[10px] text-slate-400">Ready 4h</div></div>
+</div>
+<div class="aspect-square bg-tertiary-container/10 border-2 border-tertiary/20 rounded-xl p-3 flex flex-col justify-between">
+<div class="flex justify-between items-start"><span class="text-xs font-bold text-tertiary">R407</span><span class="material-symbols-outlined text-tertiary text-[16px]">cleaning_services</span></div>
+<div><div class="text-[10px] text-tertiary font-bold uppercase">Cleaning</div><div class="w-full bg-slate-200 h-1 rounded-full mt-1"><div class="bg-tertiary h-1 rounded-full" style="width: 20%"></div></div></div>
+</div>
+<div class="aspect-square bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between">
+<div class="flex justify-between items-start"><span class="text-xs font-bold text-slate-700">R408</span><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span></div>
+<div><div class="text-[10px] text-primary font-bold uppercase">Clean</div><div class="text-[10px] text-slate-400">Ready 2m</div></div>
+</div>
+<div class="aspect-square bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between">
+<div class="flex justify-between items-start"><span class="text-xs font-bold text-slate-700">R409</span><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span></div>
+<div><div class="text-[10px] text-primary font-bold uppercase">Clean</div><div class="text-[10px] text-slate-400">Ready 10m</div></div>
+</div>
+<div class="aspect-square bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between">
+<div class="flex justify-between items-start"><span class="text-xs font-bold text-slate-700">R410</span><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span></div>
+<div><div class="text-[10px] text-primary font-bold uppercase">Clean</div><div class="text-[10px] text-slate-400">Ready 33m</div></div>
+</div>
+<div class="aspect-square bg-error-container/20 border-2 border-dashed border-error/30 rounded-xl p-3 flex flex-col justify-between">
+<div class="flex justify-between items-start"><span class="text-xs font-bold text-error">R411</span><span class="material-symbols-outlined text-error text-[16px]">priority_high</span></div>
+<div><div class="text-[10px] text-on-error-container font-semibold uppercase">Dirty</div><div class="text-[10px] text-slate-500">Wait: 5m</div></div>
+</div>
+<div class="aspect-square bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between">
+<div class="flex justify-between items-start"><span class="text-xs font-bold text-slate-700">R412</span><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span></div>
+<div><div class="text-[10px] text-primary font-bold uppercase">Clean</div><div class="text-[10px] text-slate-400">Ready 1h</div></div>
+</div>
+</div>
+</div>
+<div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex justify-between items-center">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-tight">Viewing North Wing Floor 4</span>
+<button class="text-primary text-[11px] font-bold hover:underline">Change Unit View</button>
+</div>
+</div>
+<!-- EVS Staff Assignments Heatmap -->
+<div class="col-span-12 lg:col-span-4 bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-5 border-b border-slate-100 flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md">Staff Heatmap</h2>
+<span class="material-symbols-outlined text-slate-400">map</span>
+</div>
+<div class="p-6 h-[400px] relative overflow-hidden bg-surface-container flex flex-col">
+<div class="mb-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Staff Member" class="w-full h-full object-cover" data-alt="Close-up portrait of a female hospitality staff member in a professional teal uniform. She is smiling professionally against a blurred modern hospital corridor background. The lighting is soft, cinematic, and bright, fitting a high-end clinical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-VV9_9PMsRo8hmd147nTzQDE0VTo0vv5O5wTgexxKz9XfIzql37GkRePRlx8bd3XV0cgxRoDvTs29dASxiy8LkOcM5KegQN4x4yAjfJXzkPyxrz1bhkl2XE9Emvzxm5FEl1t7guL7XGairfSbTQhS27DXfAlT69FTjx-u2Uk5zjwPl0Isw9UFgEHwY1Jzo7ROAxlv2mzBdYwQZ6m21A6qBzJUSpClSCYvnCeOjTc9df1owwMOoC-3GwhaUMR_ONeRufPhDoVHTXc"/>
+</div>
+<div>
+<div class="text-[12px] font-bold">M. Thompson</div>
+<div class="text-[10px] text-slate-500">North Wing (Floors 1-2)</div>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded">In Room</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Staff Member" class="w-full h-full object-cover" data-alt="A portrait of a male environmental services staff member in a clean, modern uniform. He is standing in a brightly lit medical hallway with soft teal accents. The visual style is crisp and professional, using a corporate light-mode palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQXNUyozzVem_uKs-Og933I7yM5oLBdIAmteWQR6fa2vHZ7e5YlxrpbMwuOK0ZxBX3kNBJV5Bi_Dsrw_oCFsT6f8P4tuqTBurjtyZ1Ij07hh3MbyuJsv8CKZ72SC2r9-5rcZdAxquvjNQtPOBX5C6D7JtkmL856fg-jKiiau18A7hIMJvNm_-YW-WtotQI6izCyK5i85ImcV15VT0ayiKbjKHvTYM8I3bYLYrjiY_XbnxYmbvYWfI273bRvxFcXkW5Br4xD-J4gt0"/>
+</div>
+<div>
+<div class="text-[12px] font-bold">J. Hernandez</div>
+<div class="text-[10px] text-slate-500">West Wing (Floors 1-3)</div>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-tertiary/10 text-tertiary text-[10px] font-bold rounded">Break</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Staff Member" class="w-full h-full object-cover" data-alt="A smiling female professional in environmental services, wearing a crisp medical-grade uniform. The background is a clean, minimalist hospital lobby with high-key lighting. The scene conveys reliability and cleanliness through a soft palette of whites and teals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC89Ap96H4uRZHMSGsBfsc0xwqJvWs-sB7SuX_9u6oY1L9exf9BgtkrTowkY_a534i_ogzxQb-3McHiiQ8OSYp4CoTChLLrpn6R4BH-TWr-04WFI_o7EaDbLY9tQ6n_iHOh2vCJpk1t5CKf1k3WfzQOUOfCfPv6aiqYZxAptMcBryxN9QiNyR_5txUJAonRzprbPMMb99P7uDQp2lK3P1RMrqQU8giI_9VMXSg56AkgRnQ79gM3LW3mqjg-hrt6ZMsiWzKg9vLqbuQ"/>
+</div>
+<div>
+<div class="text-[12px] font-bold">S. Park</div>
+<div class="text-[10px] text-slate-500">South Wing (Floor 4)</div>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded">At Linen</span>
+</div>
+</div>
+<!-- Simplified Visual Heatmap Placeholder -->
+<div class="flex-1 bg-slate-100 rounded-lg relative overflow-hidden border border-slate-200 group">
+<img alt="Hospital Map" class="w-full h-full object-cover opacity-50 grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A high-quality architectural floor plan of a modern medical facility, rendered in a clean minimalist digital style. The floor plan uses a palette of light slates and teals, with certain areas glowing softly in teal to indicate staff presence. The aesthetic is clinical, organized, and technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgCaIzCtyXHqYgKbpeFSrNK6C3D8_OmVpR1MIN-S5c5Ub-kFjeO9EVqmNqJQkgGWxPJ08qwF8-K6BOS8XfgQQaRi79wjHMbj_CVbvUMIYMr9jUyaNlmWugH9iDmLaiX9cez2_mTJ2HoCHSrEBPioSKFw4JDdb5AzIH3iBNTeWZLPStCAEec6KfsNbqQZBJC06ytrkZ0dLrhHGa4nbtXnb5nkuJdCn9o-Q3XNyjmvRwX01_AFZtkc4FxI2cbmt3yNOfb0B1jX632rk"/>
+<div class="absolute top-1/4 left-1/3 w-8 h-8 bg-primary/40 rounded-full animate-ping"></div>
+<div class="absolute top-1/4 left-1/3 w-4 h-4 bg-primary rounded-full border-2 border-white shadow-md"></div>
+<div class="absolute bottom-1/4 right-1/4 w-4 h-4 bg-tertiary rounded-full border-2 border-white shadow-md"></div>
+<div class="absolute top-1/2 left-2/3 w-4 h-4 bg-primary rounded-full border-2 border-white shadow-md"></div>
+<div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur px-2 py-1 rounded text-[10px] font-bold border border-slate-200">Live Coverage: 92%</div>
+</div>
+</div>
+</div>
+<!-- Linen & Laundry Logistics -->
+<div class="col-span-12 md:col-span-6 bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-5 border-b border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">local_laundry_service</span>
+<h2 class="font-headline-md text-headline-md">Linen Inventory</h2>
+</div>
+<button class="text-primary text-[11px] font-bold hover:underline">Reorder Supplies</button>
+</div>
+<div class="p-6">
+<div class="space-y-5">
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs font-bold text-slate-700">Bed Sheets (Clean Stock)</span>
+<span class="text-xs font-bold text-primary">820 / 1200</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 68%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs font-bold text-slate-700">Patient Gowns</span>
+<span class="text-xs font-bold text-tertiary">120 / 1500</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 8%"></div>
+</div>
+<div class="mt-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[16px]">warning</span>
+<span class="text-[10px] text-error font-bold uppercase">Critical Low - Supply Truck Arriving 14:00</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs font-bold text-slate-700">Sterile Drapes</span>
+<span class="text-xs font-bold text-primary">450 / 500</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 90%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Patient Flow & Turnaround Times -->
+<div class="col-span-12 md:col-span-6 bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-5 border-b border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">speed</span>
+<h2 class="font-headline-md text-headline-md">Turnaround Performance</h2>
+</div>
+<div class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded">Live Avg: 28m</div>
+</div>
+<div class="p-6 grid grid-cols-2 gap-4">
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+<div class="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-1">Standard Turn</div>
+<div class="text-[28px] font-black text-slate-900">22<span class="text-sm font-normal text-slate-400"> min</span></div>
+<div class="flex items-center gap-1 mt-2 text-primary font-bold text-[10px]">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>
+                            4m better than target
+                        </div>
+</div>
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+<div class="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-1">Terminal Clean</div>
+<div class="text-[28px] font-black text-slate-900">54<span class="text-sm font-normal text-slate-400"> min</span></div>
+<div class="flex items-center gap-1 mt-2 text-error font-bold text-[10px]">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                            12m above target
+                        </div>
+</div>
+<div class="col-span-2 mt-2">
+<div class="flex justify-between items-center mb-3">
+<span class="text-[12px] font-bold text-slate-700">Peak Performance Hours</span>
+<span class="text-[10px] text-slate-400">Daily Trend</span>
+</div>
+<div class="flex items-end gap-1.5 h-16">
+<div class="flex-1 bg-slate-200 rounded-t-sm h-[30%]"></div>
+<div class="flex-1 bg-slate-200 rounded-t-sm h-[45%]"></div>
+<div class="flex-1 bg-slate-200 rounded-t-sm h-[60%]"></div>
+<div class="flex-1 bg-primary/40 rounded-t-sm h-[85%]"></div>
+<div class="flex-1 bg-primary rounded-t-sm h-[100%]"></div>
+<div class="flex-1 bg-primary/60 rounded-t-sm h-[70%]"></div>
+<div class="flex-1 bg-slate-200 rounded-t-sm h-[40%]"></div>
+<div class="flex-1 bg-slate-200 rounded-t-sm h-[25%]"></div>
+</div>
+<div class="flex justify-between mt-1 text-[8px] text-slate-400 uppercase font-bold">
+<span>08:00</span>
+<span>12:00</span>
+<span>16:00</span>
+<span>20:00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Discharge Queue (Patient Flow Integration) -->
+<div class="col-span-12 bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-5 border-b border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">outbox</span>
+<h2 class="font-headline-md text-headline-md">Imminent Discharges &amp; Cleaning Queue</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-label-sm text-slate-500">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+                            Priority
+                        </div>
+<div class="flex items-center gap-2 text-label-sm text-slate-500">
+<span class="w-3 h-3 rounded-full bg-slate-200"></span>
+                            Standard
+                        </div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 border-b border-slate-100">
+<tr>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Room</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Patient Status</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Cleaning Type</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Assigned To</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4 font-bold text-slate-900">R512</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full text-[10px] font-bold flex w-fit items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> DIRTY
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="text-[12px] font-medium text-slate-700">Discharged</div>
+<div class="text-[10px] text-slate-400">14 mins ago</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-[12px] text-slate-700">Standard</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-[12px] text-slate-400">Unassigned</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold text-[11px] px-3 py-1.5 border border-primary/20 rounded-lg hover:bg-primary hover:text-white transition-all">Dispatch Team</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 font-bold text-slate-900 text-primary-container">R204 <span class="ml-1 text-[10px] bg-primary-container text-white px-1.5 py-0.5 rounded">HIGH PRIORITY</span></td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-tertiary-container/20 text-tertiary rounded-full text-[10px] font-bold flex w-fit items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> CLEANING
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="text-[12px] font-medium text-slate-700">ED Admission Waiting</div>
+<div class="text-[10px] text-error font-bold">CRITICAL NEED</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-[12px] text-slate-700">Terminal Clean (Isolation)</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Staff" class="w-full h-full object-cover" data-alt="Female EVS staff member in professional uniform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMg4Too6Nxnw6H7irJMPVCE8d_ui0Yhy0Lvd7f3rYgguxQk-sypYHi8YDZqfS5eFbZ6p878l50QWosyu_Q_0iSgTxPTlVBgZa0t60-ZwbtEqu-RrhxlQC0dpd9Z8FUCbsnrK6RVbe3Ope3ear3Hcn17nud582FK3X5NgPm2yBjRf94_Tdri5NHhrKBIuhpMArTfmlNHuZCl3_jRPlQi9jbtbZMDyyf7kf6CFmXO8zDdoCWC2_vUAf21Ut8e-BOSUPcoWgTYBG5JxQ"/>
+</div>
+<div class="text-[12px] text-slate-700 font-medium">S. Park</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 font-bold text-slate-900">R608</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-slate-100 text-slate-500 rounded-full text-[10px] font-bold flex w-fit items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> OCCUPIED
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="text-[12px] font-medium text-slate-700">Pending Discharge</div>
+<div class="text-[10px] text-slate-400">Est. 45m</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-[12px] text-slate-700">Standard Refresh</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-[12px] text-slate-400">Scheduled: M. Thompson</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+<p class="text-[11px] text-slate-400">Integration Active: HL7 Admit/Discharge/Transfer (ADT) Feed live.</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-[11px] font-bold text-slate-600 hover:bg-slate-200 rounded transition-all">Previous</button>
+<button class="px-3 py-1 text-[11px] font-bold text-white bg-primary rounded transition-all">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Quick Actions (Suppressed on Details) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined">add_task</span>
+<span class="absolute right-16 bg-on-secondary-fixed text-white px-3 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">New EVS Dispatch</span>
+</button>
+</body></html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech | Oncology &amp; Infusion Command Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "secondary-fixed": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#fffbff",
+                        "background": "#f5faf8",
+                        "surface": "#f5faf8",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dee4e1",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-tint": "#006a61",
+                        "surface-container": "#eaefed",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#565e74",
+                        "on-error-container": "#93000a",
+                        "outline": "#6d7a77",
+                        "primary-container": "#008378",
+                        "tertiary": "#924628",
+                        "surface-container-highest": "#dee4e1",
+                        "secondary-container": "#dae2fd",
+                        "inverse-surface": "#2c3130",
+                        "on-primary-fixed": "#00201d",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-surface": "#171d1c",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-container-low": "#f0f5f2",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d6dbd9",
+                        "on-primary-container": "#f4fffc",
+                        "tertiary-fixed": "#ffdbce",
+                        "primary-fixed": "#89f5e7",
+                        "tertiary-container": "#b05e3d",
+                        "inverse-on-surface": "#edf2f0",
+                        "error-container": "#ffdad6",
+                        "primary": "#00685f",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-background": "#171d1c",
+                        "surface-bright": "#f5faf8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "20px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "data-point": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f5faf8;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+    </style>
+</head>
+<body class="font-body-base text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700">Meditech</span>
+<nav class="hidden md:flex items-center gap-6 h-16">
+<a class="text-teal-700 font-bold border-b-2 border-teal-600 px-1 h-full flex items-center" href="#">Executive Dashboard</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1" href="#">Patient Flow</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1" href="#">Clinical Records</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-slate-500 absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-full text-xs w-64 focus:ring-2 focus:ring-primary" placeholder="Search patients or cycles..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-colors">help</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="User profile" data-alt="A professional close-up portrait of a senior medical director in a modern clinical setting. The doctor is wearing a crisp white lab coat over a professional shirt. The background is softly blurred, showing the clean, high-tech interior of a modern oncology center with soft teal and white lighting, reflecting the Meditech brand's clinical-minimalist philosophy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATUUDBrvosSz0WH4g687H1LtyaGDPe0oUbXIUt1tI50fEL9AgcaUqAFMpS_k1yDJKaggkpZxQa2e4tU-9us5kn-nIsALTaJOEqDObpxw8YoT_2qm3f7WspHNplWK_EIlgTAzqx-B88cznyBk_MNGuA7ViqC3SJN935FTHCDtpq6C25ado3QZXr4Fmtt0qAfI2TdUZSpHxi0dsHxcmwabsdLjUX9iXXta_aFCFWn0ztZFPc4JLP2Ux5OaKkazA31yj7dkpb5mdo1_g"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 bg-slate-50 border-r border-slate-200 w-64 z-30 pt-20">
+<div class="mb-6 px-2">
+<p class="text-lg font-black text-slate-900">Oncology Suite</p>
+<p class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Health Systems v4.2</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-['Manrope'] text-[13px] font-medium">Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+<span class="font-['Manrope'] text-[13px] font-medium">Patient Flow</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="assignment_ind">assignment_ind</span>
+<span class="font-['Manrope'] text-[13px] font-medium">Clinical Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="hub">hub</span>
+<span class="font-['Manrope'] text-[13px] font-medium">SDOH Directory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+<span class="font-['Manrope'] text-[13px] font-medium">Staff Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-['Manrope'] text-[13px] font-medium">System Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-primary-container rounded-xl text-on-primary-container">
+<p class="font-bold text-xs">Emergency Alert</p>
+<p class="text-[10px] opacity-90 mt-1">Chair 08: Rapid Response Triggered</p>
+<button class="mt-3 w-full bg-white text-primary text-[11px] font-bold py-2 rounded-lg">View Details</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-16 p-container-padding">
+<!-- Header Section -->
+<header class="mb-8 flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Oncology Command Hub</h1>
+<p class="text-on-surface-variant font-body-base">Centralized monitoring for Infusion Center A &amp; Tumor Board Schedule</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-4 py-2 bg-white border border-outline-variant text-on-surface-variant font-label-sm text-label-sm rounded-lg flex items-center gap-2 hover:bg-slate-50 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                    Feb 24, 2024
+                </button>
+<button class="px-4 py-2 bg-primary text-on-primary font-label-sm text-label-sm rounded-lg flex items-center gap-2 hover:opacity-90 transition-opacity shadow-md">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Treatment Cycle
+                </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="bento-grid">
+<!-- Real-time Infusion Occupancy -->
+<section class="col-span-12 lg:col-span-8 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="chair">chair</span>
+<h2 class="font-headline-md text-headline-md">Infusion Chair Occupancy</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="h-2 w-2 rounded-full bg-primary"></span>
+<span>Active</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="h-2 w-2 rounded-full bg-tertiary-container"></span>
+<span>Cleaning</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="h-2 w-2 rounded-full bg-slate-200"></span>
+<span>Available</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
+<!-- Chair Item -->
+<div class="p-3 bg-white border border-teal-100 rounded-lg shadow-sm border-l-4 border-l-primary relative">
+<p class="text-[10px] font-bold text-slate-400 uppercase">C-01</p>
+<p class="font-label-sm text-[13px] mt-1 font-bold">R. Miller</p>
+<div class="mt-2 h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+<p class="text-[9px] mt-1 text-slate-500">42m remaining</p>
+</div>
+<!-- Repeat Chairs -->
+<div class="p-3 bg-white border border-teal-100 rounded-lg shadow-sm border-l-4 border-l-primary relative">
+<p class="text-[10px] font-bold text-slate-400 uppercase">C-02</p>
+<p class="font-label-sm text-[13px] mt-1 font-bold">T. Chen</p>
+<div class="mt-2 h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[12%]"></div>
+</div>
+<p class="text-[9px] mt-1 text-slate-500">2h 15m remaining</p>
+</div>
+<div class="p-3 bg-tertiary-container/10 border border-tertiary-fixed-dim rounded-lg border-l-4 border-l-tertiary">
+<p class="text-[10px] font-bold text-tertiary uppercase">C-03</p>
+<p class="font-label-sm text-[13px] mt-1 font-bold text-tertiary">Cleaning</p>
+<div class="mt-2 flex items-center text-[9px] text-tertiary-container">
+<span class="material-symbols-outlined text-[10px] animate-pulse">mop</span>
+<span class="ml-1">In progress</span>
+</div>
+</div>
+<div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+<p class="text-[10px] font-bold text-slate-400 uppercase">C-04</p>
+<p class="font-label-sm text-[13px] mt-1 font-bold text-slate-400">Available</p>
+<button class="mt-2 text-[10px] text-primary font-bold">Assign +</button>
+</div>
+<div class="p-3 bg-white border border-teal-100 rounded-lg shadow-sm border-l-4 border-l-primary relative">
+<p class="text-[10px] font-bold text-slate-400 uppercase">C-05</p>
+<p class="font-label-sm text-[13px] mt-1 font-bold">A. Lopez</p>
+<div class="mt-2 h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[88%]"></div>
+</div>
+<p class="text-[9px] mt-1 text-slate-500">5m remaining</p>
+</div>
+<div class="p-3 bg-white border border-teal-100 rounded-lg shadow-sm border-l-4 border-l-primary relative">
+<p class="text-[10px] font-bold text-slate-400 uppercase">C-06</p>
+<p class="font-label-sm text-[13px] mt-1 font-bold">J. Wilson</p>
+<div class="mt-2 h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[35%]"></div>
+</div>
+<p class="text-[9px] mt-1 text-slate-500">1h 10m remaining</p>
+</div>
+</div>
+</section>
+<!-- Chemotherapy Order Tracking -->
+<section class="col-span-12 lg:col-span-4 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="medical_services">medical_services</span>
+<h2 class="font-headline-md text-headline-md">Pharmacy Queue</h2>
+</div>
+<span class="px-2 py-0.5 bg-error-container text-on-error-container text-[10px] font-bold rounded-full">4 Urgent</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border-l-4 border-l-error">
+<div>
+<p class="text-[13px] font-bold">Cycle 4: Carboplatin</p>
+<p class="text-[10px] text-slate-500">Patient: Sarah M. • Order #921</p>
+</div>
+<span class="px-2 py-1 bg-error-container text-on-error-container text-[10px] font-bold rounded uppercase">Stat</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border-l-4 border-l-primary">
+<div>
+<p class="text-[13px] font-bold">Rituximab Infusion</p>
+<p class="text-[10px] text-slate-500">Patient: Kevin P. • Order #884</p>
+</div>
+<span class="px-2 py-1 bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold rounded uppercase">Mixing</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border-l-4 border-l-secondary">
+<div>
+<p class="text-[13px] font-bold">Pembrolizumab</p>
+<p class="text-[10px] text-slate-500">Patient: Elena G. • Order #930</p>
+</div>
+<span class="px-2 py-1 bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold rounded uppercase">Verified</span>
+</div>
+</div>
+<button class="mt-4 w-full py-2 text-primary font-bold text-xs border border-primary-container rounded-lg hover:bg-primary-container/5 transition-colors">
+                    Access Pharmacy Portal
+                </button>
+</section>
+<!-- Patient Treatment Timelines (Long Bento Card) -->
+<section class="col-span-12 lg:col-span-12 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="timeline">timeline</span>
+<h2 class="font-headline-md text-headline-md">Patient Treatment Lifecycle</h2>
+</div>
+<div class="flex bg-slate-100 p-1 rounded-lg">
+<button class="px-4 py-1 text-[11px] font-bold bg-white text-primary rounded-md shadow-sm">Daily View</button>
+<button class="px-4 py-1 text-[11px] font-bold text-slate-500">Monthly Outlook</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="border-b border-slate-100">
+<tr>
+<th class="pb-3 font-label-sm text-slate-400 font-bold uppercase tracking-wider">Patient</th>
+<th class="pb-3 font-label-sm text-slate-400 font-bold uppercase tracking-wider">Current Cycle</th>
+<th class="pb-3 font-label-sm text-slate-400 font-bold uppercase tracking-wider">Schedule Timeline</th>
+<th class="pb-3 font-label-sm text-slate-400 font-bold uppercase tracking-wider">Lab Status</th>
+<th class="pb-3 font-label-sm text-slate-400 font-bold uppercase tracking-wider">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Patient" data-alt="A portrait of a middle-aged woman looking forward with a calm, hopeful expression. The lighting is bright and airy, consistent with a modern clinic atmosphere. Soft green and teal colors are visible in the background, maintaining the healthcare professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7ycTHXYc3JK7vL42cLI8D_AYqbNef83i8qPH6XUHAee8LXnsCQZZypjnWK3OhejC6JZfdEj2NaTopAQdUknVrQWFMIxBv4EwrNw1auAlSCrqXZAyZX2uC1IysDTAc81e-BUjepteKN_O-y95SKj1zL3Y3qvafLiXazn_p0b8eHknNEEnDxyGdd9ezciTWyDMT4jji2POYuQFQa9WPCmd1ndwV9LTLgWQATfGOuq2FkuvwcvwDlF3gOSJT5O3VG67BBIAb1XnMpik"/>
+</div>
+<div>
+<p class="text-sm font-bold">Sarah McArthur</p>
+<p class="text-[11px] text-slate-500">ID: ONC-2940 • Breast Stage III</p>
+</div>
+</div>
+</td>
+<td class="py-4">
+<span class="px-2 py-1 bg-primary-container/10 text-primary font-bold text-[11px] rounded">Cycle 4 of 6</span>
+</td>
+<td class="py-4 w-1/3">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-slate-100 rounded-full relative">
+<div class="absolute h-full w-[66%] bg-primary rounded-full"></div>
+<div class="absolute top-1/2 left-[33%] -translate-y-1/2 h-4 w-4 bg-white border-2 border-primary rounded-full shadow-sm"></div>
+</div>
+<span class="text-[11px] font-bold text-slate-600">Day 14/21</span>
+</div>
+</td>
+<td class="py-4">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span class="text-[11px] font-bold">Cleared for Infusion</span>
+</div>
+</td>
+<td class="py-4">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">more_horiz</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Patient" data-alt="A middle-aged man with a confident look, wearing a casual sweater. He is depicted in a brightly lit environment that suggests a premium healthcare facility. The aesthetic is clean and corporate, featuring muted medical blues and soft whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR-Aic465Ti2TZ1066Z4-jv-Qfw0sLavRBnk-YX4LvB75Hgi6ScmSc-ecInwSEkCMLa7GwlFpN6y2MfYndQQwUDNxD6KX5G5kZoIPm1BGkIRi2kqYBTYteqcts3VQevFyMKEVEUyAnm258wO1RMsa1_ZlpPdXSpSxsrYAMbLlvoUhkX1V5DzdhejyAsRRgAyMbT-d29sUM3wj7K7GuWNmE4MgfB1VzGOrSuixx6JtkpX_VSLdcBL5w7QU6t5abg7gQtgYcScjg3Ac"/>
+</div>
+<div>
+<p class="text-sm font-bold">Kevin Patterson</p>
+<p class="text-[11px] text-slate-500">ID: ONC-1102 • Lymphoma B-Cell</p>
+</div>
+</div>
+</td>
+<td class="py-4">
+<span class="px-2 py-1 bg-tertiary-container/10 text-tertiary font-bold text-[11px] rounded">Post-Cycle Follow-up</span>
+</td>
+<td class="py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-slate-100 rounded-full relative">
+<div class="absolute h-full w-full bg-slate-300 rounded-full opacity-50"></div>
+</div>
+<span class="text-[11px] font-bold text-slate-400">Completed</span>
+</div>
+</td>
+<td class="py-4">
+<div class="flex items-center gap-1.5 text-tertiary">
+<span class="material-symbols-outlined text-[16px]">pending</span>
+<span class="text-[11px] font-bold">Awaiting Path Report</span>
+</div>
+</td>
+<td class="py-4">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">more_horiz</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Tumor Board Collaboration & Radiation -->
+<section class="col-span-12 lg:col-span-7 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="groups_2">groups_2</span>
+<h2 class="font-headline-md text-headline-md">Tumor Board Active Cases</h2>
+</div>
+<button class="text-primary font-bold text-xs hover:underline">Full Schedule</button>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4 p-4 bg-surface-container rounded-xl border border-outline-variant">
+<div class="h-12 w-12 rounded-lg bg-white flex items-center justify-center border border-slate-200">
+<span class="material-symbols-outlined text-primary text-[28px]">biotech</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<h3 class="text-sm font-bold">Case #402: Complex Resection</h3>
+<span class="px-2 py-0.5 bg-primary text-on-primary text-[10px] font-bold rounded">Live Now</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">Multi-disciplinary review of Stage IV Lung Metastasis with Genomic Mapping results.</p>
+<div class="flex mt-3 items-center justify-between">
+<div class="flex -space-x-2">
+<img alt="Dr. A" class="h-6 w-6 rounded-full border-2 border-white" data-alt="A focused male doctor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACmo2zmlylE7uLGjiMG6bMrrJzEk83aBbJGUBMBC_1okL74L-Bv3S3G8IZNXoAhEx2QIVj3dwLT7zC1TIxoV0qbfa6zYOLlB5oWBts8Cd1MI8OPjydrp_UJtA-AHtK_dcExWhxSBSjmMpCjHHBNxofuHsc6eXHI3LrwX3MunFHSPciaTo3leBEuli31SrGtyjKOF4m5bkD1FNJaXeWy4s-YrItjjga7wC6LbjuKLa2O0F_qnwqNVxexcKjH6rQXQdAqWndU39TctY"/>
+<img alt="Dr. B" class="h-6 w-6 rounded-full border-2 border-white" data-alt="A focused female doctor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZWcE-I6VwaYTQTr7T8CgoVWiMULN0OFtHRVz8rcgKix5lOshK9kLpG1g5EaYgZZaBAlxemuok9jv5Q748vNEbq8GZ9OuQ9c9PN3Qu5Rv2cUHV9z3Pt034z7unJ2Hd16Xjuy95_d412VnhlMT0lhDYeQntMRTkkzgXxZNYWqpnUGRXwWomM-8rqAz7cVZVUMa8rgyIrmV2QP-4xLb2IbxX3Hk4Rhfgza1ZddgUlyIRZzxWV3CQnla9ujw7j7J99uu7Kk1UrqB47iU"/>
+<div class="h-6 w-6 rounded-full border-2 border-white bg-slate-300 flex items-center justify-center text-[10px] font-bold">+4</div>
+</div>
+<button class="px-3 py-1 bg-white border border-outline-variant text-[11px] font-bold rounded-lg shadow-sm">Join Stream</button>
+</div>
+</div>
+</div>
+<div class="flex gap-4 p-4 bg-slate-50 rounded-xl border border-transparent">
+<div class="h-12 w-12 rounded-lg bg-white flex items-center justify-center border border-slate-200">
+<span class="material-symbols-outlined text-slate-400 text-[28px]">radiology</span>
+</div>
+<div class="flex-1">
+<h3 class="text-sm font-bold">Upcoming: Radiation Therapy Sync</h3>
+<p class="text-xs text-on-surface-variant mt-1">Optimization of VMAT schedules for high-volume clinics.</p>
+<p class="text-[10px] font-bold text-slate-400 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> Today, 2:30 PM
+                            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Metrics / KPI Bento -->
+<section class="col-span-12 lg:col-span-5 bg-teal-900 text-white p-card-padding rounded-xl border border-teal-800 shadow-[0_12px_24px_rgba(0,106,97,0.15)] relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-[120px]">monitoring</span>
+</div>
+<div class="relative z-10">
+<h2 class="font-headline-md text-headline-md mb-6">Facility Health</h2>
+<div class="grid grid-cols-2 gap-6">
+<div>
+<p class="text-teal-300 text-[11px] font-bold uppercase tracking-wider">Wait Time Avg</p>
+<p class="font-data-point text-data-point mt-1">12<span class="text-sm ml-1 font-normal opacity-70">mins</span></p>
+<div class="flex items-center gap-1 text-teal-300 text-[10px] mt-1 font-bold">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>
+                                4% from yesterday
+                            </div>
+</div>
+<div>
+<p class="text-teal-300 text-[11px] font-bold uppercase tracking-wider">Infusion Throughput</p>
+<p class="font-data-point text-data-point mt-1">42<span class="text-sm ml-1 font-normal opacity-70">pts/day</span></p>
+<div class="flex items-center gap-1 text-teal-300 text-[10px] mt-1 font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                12% above goal
+                            </div>
+</div>
+<div class="col-span-2">
+<p class="text-teal-300 text-[11px] font-bold uppercase tracking-wider mb-2">Pharmacy Turnaround (Chemo)</p>
+<div class="h-3 bg-teal-800 rounded-full w-full relative">
+<div class="absolute h-full w-[85%] bg-primary-fixed-dim rounded-full"></div>
+</div>
+<div class="flex justify-between mt-2">
+<p class="text-[10px] font-bold">Standard: 45m</p>
+<p class="text-[10px] font-bold text-primary-fixed-dim">Current: 38m</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB for Command Center Actions -->
+<button class="fixed bottom-8 right-8 h-14 w-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-[28px]">emergency_home</span>
+</button>
+</body></html>

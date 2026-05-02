@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#6bd8cb",
+            "secondary": "#565e74",
+            "primary-fixed": "#89f5e7",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#773215",
+            "inverse-on-surface": "#edf2f0",
+            "on-surface-variant": "#3d4947",
+            "secondary-fixed": "#dae2fd",
+            "on-tertiary-fixed": "#370e00",
+            "surface-container-low": "#f0f5f2",
+            "inverse-surface": "#2c3130",
+            "on-primary-container": "#f4fffc",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#bec6e0",
+            "on-background": "#171d1c",
+            "tertiary-fixed": "#ffdbce",
+            "secondary-container": "#dae2fd",
+            "on-primary-fixed-variant": "#005049",
+            "surface-container-lowest": "#ffffff",
+            "primary-container": "#008378",
+            "surface-container": "#eaefed",
+            "surface": "#f5faf8",
+            "primary-fixed-dim": "#6bd8cb",
+            "on-surface": "#171d1c",
+            "background": "#f5faf8",
+            "outline": "#6d7a77",
+            "on-secondary-fixed": "#131b2e",
+            "surface-variant": "#dee4e1",
+            "surface-container-highest": "#dee4e1",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb59a",
+            "tertiary": "#924628",
+            "on-tertiary-container": "#fffbff",
+            "on-secondary-fixed-variant": "#3f465c",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#bcc9c6",
+            "surface-bright": "#f5faf8",
+            "primary": "#00685f",
+            "on-primary-fixed": "#00201d",
+            "on-tertiary": "#ffffff",
+            "surface-tint": "#006a61",
+            "surface-container-high": "#e4e9e7",
+            "on-secondary-container": "#5c647a",
+            "tertiary-container": "#b05e3d",
+            "surface-dim": "#d6dbd9"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "card-padding": "20px",
+            "gutter": "20px",
+            "stack-md": "16px",
+            "stack-sm": "8px",
+            "container-padding": "24px"
+          },
+          "fontFamily": {
+            "body-base": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Manrope"],
+            "data-point": ["Inter"],
+            "display-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .thin-scrollbar::-webkit-scrollbar { width: 4px; }
+    .thin-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .thin-scrollbar::-webkit-scrollbar-thumb { background: #bcc9c6; border-radius: 10px; }
+  </style>
+</head>
+<body class="bg-background font-body-base text-on-background antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-extrabold tracking-tight text-teal-700 font-headline-md">Meditech</h1>
+<div class="hidden md:flex items-center space-x-6 text-sm">
+<a class="text-teal-700 font-bold border-b-2 border-teal-600 px-1 py-5" href="#">RPM Hub</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1 py-5" href="#">Virtual Visits</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1 py-5" href="#">Patient Directory</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary w-64 text-sm" placeholder="Search patients or alerts..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-secondary hover:bg-slate-50 rounded-full transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-secondary hover:bg-slate-50 rounded-full transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile" data-alt="A professional headshot of a female clinician in a modern clinical setting. She is wearing a white medical coat with a stethoscope around her neck, smiling confidently at the camera. The background is a brightly lit, sterile medical office with soft teal accents, maintaining a professional and empathetic healthcare atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY2ZxTX0g-pzRb9i7-tM_Lh42MqQKDZP-JEfofJJEihV6VB8sw-eO0kqykNaJC432u2Tt3XdH-eZ-4AsMaWesjgRlu-cuP2TpTlcZDoGMWncroMd-y56VqwWGA59c87L-jYye-EAjniUVXN_Wv5cm_bCmBtt2f3QT94zaJIS4P21WH3L-v34ISBRQpd4xKrYQJvZCDcVHiSoPQ3sqkcKtIq4XqWR-FShuovz5U1Ct2a-lvHzdqp441qpoCXBb2MO5MRfxbJTEVckA"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full hidden md:flex flex-col py-6 px-4 space-y-2 w-64 border-r border-slate-200 bg-slate-50 mt-16">
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-[13px]">Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-medium text-[13px]">Patient Flow</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span class="font-medium text-[13px]">Clinical Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-medium text-[13px]">SDOH Directory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-medium text-[13px]">Staff Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium text-[13px]">System Settings</span>
+</a>
+</nav>
+<div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
+<div class="flex items-center gap-3 mb-2">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="emergency_home">emergency_home</span>
+</div>
+<div>
+<p class="text-label-sm text-secondary">RPM Status</p>
+<p class="text-[13px] font-bold text-on-surface">Active Syncing</p>
+</div>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="md:pl-64 pt-16 min-h-screen">
+<div class="p-container-padding max-w-[1600px] mx-auto space-y-gutter">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Remote Patient Monitoring Hub</h2>
+<p class="text-body-base text-secondary flex items-center gap-2 mt-1">
+<span class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+            Real-time feed from 1,248 active devices across the network
+          </p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white border border-outline-variant text-on-surface rounded-lg font-medium text-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-base" data-icon="filter_list">filter_list</span>
+            Filter Dashboard
+          </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-base" data-icon="video_call">video_call</span>
+            Start Consultation
+          </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Vital Alerts (High Priority) -->
+<div class="col-span-12 lg:col-span-4 bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col h-[500px]">
+<div class="px-card-padding py-4 border-b border-slate-100 flex items-center justify-between bg-surface-container-lowest">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+<h3 class="font-headline-md text-headline-md">Critical Vital Alerts</h3>
+</div>
+<span class="px-2 py-0.5 bg-error-container text-on-error-container text-[11px] font-bold rounded-full">4 PENDING</span>
+</div>
+<div class="flex-1 overflow-y-auto thin-scrollbar p-card-padding space-y-stack-md">
+<!-- Alert Card -->
+<div class="p-3 rounded-lg border border-error/20 bg-error/5 group hover:bg-error/10 transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-xs font-bold text-error tracking-wider uppercase">Tachycardia</p>
+<p class="font-bold text-on-surface">Robert Harrison, 72</p>
+</div>
+<span class="text-[10px] text-secondary">2m ago</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-error" data-icon="favorite">favorite</span>
+<span class="font-data-point text-lg text-error">114</span>
+<span class="text-xs text-secondary italic">bpm</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="device_thermostat">device_thermostat</span>
+<span class="font-bold text-on-surface">98.6°</span>
+</div>
+</div>
+<div class="mt-3 flex gap-2">
+<button class="text-[11px] font-bold bg-white border border-error/30 text-error px-3 py-1 rounded hover:bg-error hover:text-white transition-colors">CALL NOW</button>
+<button class="text-[11px] font-bold bg-white border border-slate-200 text-secondary px-3 py-1 rounded hover:bg-slate-50 transition-colors">TRIAGE</button>
+</div>
+</div>
+<!-- Alert Card -->
+<div class="p-3 rounded-lg border border-primary/20 bg-primary/5 group hover:bg-primary/10 transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-xs font-bold text-primary tracking-wider uppercase">Hypotension</p>
+<p class="font-bold text-on-surface">Maria Gonzalez, 65</p>
+</div>
+<span class="text-[10px] text-secondary">15m ago</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="blood_pressure">blood_pressure</span>
+<span class="font-data-point text-lg text-primary">88/54</span>
+<span class="text-xs text-secondary italic">mmHg</span>
+</div>
+</div>
+<div class="mt-3 flex gap-2">
+<button class="text-[11px] font-bold bg-white border border-primary/30 text-primary px-3 py-1 rounded hover:bg-primary hover:text-white transition-colors">NOTIFY CARETEAM</button>
+</div>
+</div>
+<!-- Alert Card -->
+<div class="p-3 rounded-lg border border-slate-200 bg-white group hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-xs font-bold text-secondary tracking-wider uppercase">SpO2 Drop</p>
+<p class="font-bold text-on-surface">James Wilson, 58</p>
+</div>
+<span class="text-[10px] text-secondary">42m ago</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="air">air</span>
+<span class="font-data-point text-lg text-on-surface">91%</span>
+<span class="text-xs text-secondary italic">saturation</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Telehealth Schedule -->
+<div class="col-span-12 lg:col-span-5 bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col h-[500px]">
+<div class="px-card-padding py-4 border-b border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_month">calendar_month</span>
+<h3 class="font-headline-md text-headline-md">Virtual Visit Schedule</h3>
+</div>
+<p class="text-label-sm text-secondary">Today, Oct 24</p>
+</div>
+<div class="flex-1 overflow-y-auto thin-scrollbar p-card-padding">
+<div class="relative pl-8 space-y-6 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-100">
+<!-- Appointment 1 -->
+<div class="relative">
+<div class="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2 border-primary bg-white z-10"></div>
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold text-primary w-12">09:30</span>
+<div class="flex-1 p-3 bg-primary/5 rounded-lg border-l-4 border-primary">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-bold text-on-surface">Linda Carter</p>
+<p class="text-xs text-secondary">Post-Op Cardiology Check-in</p>
+</div>
+<div class="flex -space-x-2">
+<img alt="Patient" class="h-6 w-6 rounded-full border border-white" data-alt="Close-up portrait of a senior woman with silver hair, smiling warmly in a bright home environment. The lighting is soft and natural, suggesting a peaceful domestic setting during a telehealth consultation. Professional medical UI aesthetic with high clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJrPJ2M7QgebSKgxGoMbie1p-aXzolVhMu_AeXXjTicpNI9np3Wn-JGJbv0WEf7X1uT6s2YYKm2Y87_i-57JqsLrL2XKXM1T5heduHSade8JOPCooqMsB_EQutWsSYRqTPy-VOH8a9YSafgIwO_mMS_b3exjBs0ZkArGw6wk0v4OabJaTVCMNnoe1r0HJEI4DUu9DzQS8Kuhad672N2fi2zxHQpE76ucIk5tbHTO25StFfu_75IumaFYsJXhAn8kl93_sL1sWy88U"/>
+</div>
+</div>
+<div class="mt-3 flex items-center gap-2">
+<button class="bg-primary text-white px-3 py-1 rounded text-xs font-bold hover:bg-primary/90">JOIN ROOM</button>
+<button class="text-primary hover:underline text-xs font-bold px-2">RESCHEDULE</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Appointment 2 -->
+<div class="relative">
+<div class="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2 border-outline-variant bg-white z-10"></div>
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold text-secondary w-12">10:15</span>
+<div class="flex-1 p-3 bg-white border border-slate-200 rounded-lg">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-bold text-on-surface">Henry Miller</p>
+<p class="text-xs text-secondary">Symptom Review: Chronic Fatigue</p>
+</div>
+<div class="px-2 py-0.5 bg-surface-container rounded text-[10px] font-bold text-secondary">PENDING SYNC</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Appointment 3 -->
+<div class="relative">
+<div class="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2 border-outline-variant bg-white z-10"></div>
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold text-secondary w-12">11:00</span>
+<div class="flex-1 p-3 bg-white border border-slate-200 rounded-lg">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-bold text-on-surface">David Vance</p>
+<p class="text-xs text-secondary">Remote Monitoring Tutorial</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="videocam">videocam</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- System Intelligence Card -->
+<div class="col-span-12 lg:col-span-3 h-[500px] flex flex-col gap-gutter">
+<div class="flex-1 bg-gradient-to-br from-primary to-teal-800 text-white rounded-xl p-card-padding flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-3xl opacity-80" data-icon="auto_awesome">auto_awesome</span>
+<span class="px-2 py-0.5 bg-white/20 rounded-full text-[10px] font-bold backdrop-blur-sm">AI TRIAGE ACTIVE</span>
+</div>
+<h4 class="font-headline-md text-headline-md leading-tight">Patient Compliance Insight</h4>
+<p class="text-xs mt-2 opacity-80 leading-relaxed">
+                84% of your remote cohort has synced device data in the last 6 hours. Consider reaching out to 12 patients with missing readings.
+              </p>
+</div>
+<button class="w-full py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-sm font-bold transition-all">
+              View Missing Syncs
+            </button>
+</div>
+<div class="bg-white border border-outline-variant rounded-xl p-card-padding flex-1">
+<h4 class="text-label-sm text-secondary mb-3 uppercase tracking-wider font-bold">Network Health</h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="router">router</span>
+<span class="text-sm font-medium">Gateway Latency</span>
+</div>
+<span class="text-sm font-bold text-on-surface">14ms</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="sensors">sensors</span>
+<span class="text-sm font-medium">Wearable Uptime</span>
+</div>
+<span class="text-sm font-bold text-on-surface">99.2%</span>
+</div>
+<div class="pt-2">
+<div class="h-16 w-full flex items-end gap-1">
+<div class="flex-1 bg-primary/20 h-8 rounded-sm"></div>
+<div class="flex-1 bg-primary/20 h-12 rounded-sm"></div>
+<div class="flex-1 bg-primary/40 h-10 rounded-sm"></div>
+<div class="flex-1 bg-primary/30 h-14 rounded-sm"></div>
+<div class="flex-1 bg-primary h-16 rounded-sm"></div>
+<div class="flex-1 bg-primary h-12 rounded-sm"></div>
+<div class="flex-1 bg-primary/60 h-10 rounded-sm"></div>
+</div>
+<p class="text-[10px] text-center text-secondary mt-2">Data Ingestion Rate (Global)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Aggregate RPM Data (Full Width) -->
+<div class="col-span-12 bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-card-padding py-4 border-b border-slate-100 flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">Patient Remote Stream</h3>
+<div class="flex items-center gap-2">
+<span class="text-xs text-secondary italic">Last Update: Just now</span>
+<button class="p-1 hover:bg-slate-100 rounded transition-colors"><span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low text-secondary text-label-sm uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4 font-bold">Patient &amp; Condition</th>
+<th class="px-6 py-4 font-bold">Device Status</th>
+<th class="px-6 py-4 font-bold text-center">HR (bpm)</th>
+<th class="px-6 py-4 font-bold text-center">BP (mmHg)</th>
+<th class="px-6 py-4 font-bold text-center">SpO2 (%)</th>
+<th class="px-6 py-4 font-bold text-center">Sleep Score</th>
+<th class="px-6 py-4 font-bold">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Patient" data-alt="A portrait of an elderly man with gray beard and glasses, looking thoughtful. He is in a brightly lit room with soft morning sunlight, wearing a casual blue shirt. The image conveys a sense of wellbeing and trust in technology. Professional healthcare UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs1NZG5Jnb39tpFUxf1Aov6JNB5Iodswl29bCwTbG4iuB9JXGaFfJyQX6ZaroCqDQLTrJGSW7ocJxy7LSi_R9ekg4SHgohP-BbfdPJzXj9pbN3W7Ed8U25nBWF_JxPScndJ8CuMS5EnOnQQqTxziHMef_wGaluTlQlUossE3weKyO5kMolPbX2l9-_Q76vOKnw1LlgFrFq6GkXmOFXErVfZFWZ27aAgFCniM2swHW37j-MKIRrYJXR1sNFerch7ZWmMYp-zhnFKUI"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Albert Ross</p>
+<p class="text-xs text-secondary">CHF Monitoring</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-xs">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="font-medium">Active (Apple Watch)</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center font-data-point text-lg">72</td>
+<td class="px-6 py-4 text-center font-data-point text-lg">118/75</td>
+<td class="px-6 py-4 text-center font-data-point text-lg text-primary">98</td>
+<td class="px-6 py-4 text-center">
+<div class="flex flex-col items-center">
+<span class="font-bold">82</span>
+<div class="w-12 h-1 bg-surface-container rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full" style="width: 82%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="p-2 text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Patient" data-alt="A portrait of a middle-aged woman with dark hair and a gentle smile. She is wearing a light gray sweater, sitting in a home office space with a blurred green plant in the background. The lighting is bright and airy, consistent with a modern, high-end medical dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3T8QsLHoRD8Du6TfMPwp5mEZSx1sT8MWe-JMX25TTKQnUtiEtVZdDiTeCQii00ppWrtJv8Jq397ulJpg-oWYCa-apDNcgXNJ0z6lMbZqpD1SYiHIDvx9CzmxYIFAkK1PTnsy1qRoT2T6QbAlal5BTEWlkqNBGe26bMVFXUM8jWVHhqquyH8kFlI4jdiNqVAwhL55vuyOfZ7DabbhFNohRQF7JIRfETTHLp3uBa0lE_c14s5Q74vcX3sx7LQPQz65mSX8ZrJrS-Eg"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Sarah Jenkins</p>
+<p class="text-xs text-secondary">Type 2 Diabetes</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-xs">
+<span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+<span class="font-medium">Low Battery (Dexcom)</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center font-data-point text-lg">68</td>
+<td class="px-6 py-4 text-center font-data-point text-lg">122/80</td>
+<td class="px-6 py-4 text-center font-data-point text-lg text-primary">99</td>
+<td class="px-6 py-4 text-center">
+<div class="flex flex-col items-center">
+<span class="font-bold">64</span>
+<div class="w-12 h-1 bg-surface-container rounded-full overflow-hidden mt-1">
+<div class="bg-yellow-500 h-full" style="width: 64%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="p-2 text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-surface-container-low flex justify-center">
+<button class="text-sm font-bold text-primary hover:underline">View All 42 Patients in Queue</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 h-16 flex items-center justify-around z-50">
+<a class="flex flex-col items-center text-teal-700" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" data-weight="fill">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center text-slate-500" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px]">Flow</span>
+</a>
+<a class="flex flex-col items-center text-slate-500" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-[10px]">Patients</span>
+</a>
+<a class="flex flex-col items-center text-slate-500" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px]">Settings</span>
+</a>
+</nav>
+</body></html>

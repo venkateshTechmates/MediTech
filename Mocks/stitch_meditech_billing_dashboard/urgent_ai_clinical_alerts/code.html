@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClinicianPortal - Urgent Alerts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#eaefed",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "outline-variant": "#bcc9c6",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-background": "#171d1c",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed": "#ffdbce",
+                        "secondary": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#89f5e7",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#00201d",
+                        "inverse-on-surface": "#edf2f0",
+                        "secondary-fixed": "#dae2fd",
+                        "on-surface": "#171d1c",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f0f5f2",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dee4e1",
+                        "primary": "#00685f",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-container": "#5c647a",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#006a61",
+                        "surface-container-highest": "#dee4e1",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-bright": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "background": "#f5faf8",
+                        "inverse-surface": "#2c3130",
+                        "on-primary-container": "#f4fffc",
+                        "secondary-container": "#dae2fd",
+                        "outline": "#6d7a77",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "surface": "#f5faf8",
+                        "surface-dim": "#d6dbd9",
+                        "primary-container": "#008378",
+                        "error": "#ba1a1a",
+                        "tertiary": "#924628"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "20px",
+                        "card-padding": "20px",
+                        "stack-md": "16px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "data-point": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f5faf8;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-base text-on-background antialiased pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-4 h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant active:opacity-70 transition-opacity">
+<img alt="Clinician profile photo" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a medical clinician wearing a white coat and a stethoscope. The background is a brightly lit clinical setting with soft teal and white tones. The lighting is clean and professional, reflecting a high-trust healthcare environment with a modern, minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM68nsXf0piWTYNKIQim05XTL_w8s2GuRSuDth-ahfdA1oeZ4T7IF07WxTFaScZfrCk9AvTQzY_y49g8xFB26CK6LmugZGNLWt8EW8xDA78w2vcWO-seQ7JJeIqQI21OuljBhRkkcYLR0R1YnFVP_Rbvwq3pn40pfPiw8hCYpWW1ylaXHnFT9L7woj3ZD35A_C0EOWS-8o_PkzddjLhY0rQ3d2sBnNrxRJzSl6Avn1YsKQ0LB3r9S8W1uYJi45g9cIInEH8PdYYj8"/>
+</div>
+<h1 class="font-headline-md text-headline-md tracking-tight text-slate-900 dark:text-slate-50">ClinicianPortal</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-150 active:opacity-70">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-4 max-w-screen-xl mx-auto space-y-6">
+<!-- Header Section -->
+<section class="space-y-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Priority Alerts</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Predictive Risk Feed</h2>
+<p class="font-body-base text-on-surface-variant">AI-driven notifications based on real-time vitals and historical trends.</p>
+</section>
+<!-- Stats Bento Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Active Alerts</span>
+<div class="font-data-point text-data-point text-error">12</div>
+<div class="flex items-center gap-1 mt-2 text-error">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="text-[10px] font-bold">+3 since 08:00</span>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Response Time</span>
+<div class="font-data-point text-data-point text-primary">4.2m</div>
+<div class="flex items-center gap-1 mt-2 text-primary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span class="text-[10px] font-bold">Within Target</span>
+</div>
+</div>
+</div>
+<!-- Notification Feed -->
+<section class="space-y-4">
+<!-- Alert Card 1: Sepsis Risk -->
+<div class="bg-white border-l-4 border-l-error border border-outline-variant rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="p-card-padding">
+<div class="flex justify-between items-start mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tight flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-error rounded-full animate-pulse"></span> Critical
+                                </span>
+<span class="text-label-sm text-on-surface-variant">Room 402B</span>
+</div>
+<h3 class="font-headline-md text-headline-md">Sepsis Risk Detected</h3>
+<p class="text-on-surface font-semibold">Robert Chen, 68M</p>
+</div>
+<div class="text-right">
+<div class="font-data-point text-data-point text-error">88%</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Risk Score</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/30 mb-4">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span class="font-label-sm text-label-sm">AI Rationale</span>
+</div>
+<p class="text-body-base text-on-surface-variant text-[13px] leading-relaxed">
+                            Sudden increase in Heart Rate (112 bpm) combined with a steady decline in MAP (62 mmHg) over the last 90 minutes. White blood cell count trending upward in morning labs.
+                        </p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-on-primary py-3 px-4 rounded-lg font-label-sm text-label-sm font-bold flex items-center justify-center gap-2 active:opacity-70 transition-opacity">
+                            Take Action
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="px-4 py-3 border border-outline rounded-lg text-on-surface-variant active:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Alert Card 2: Readmission Risk -->
+<div class="bg-white border-l-4 border-l-tertiary border border-outline-variant rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="p-card-padding">
+<div class="flex justify-between items-start mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tight flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full"></span> High Risk
+                                </span>
+<span class="text-label-sm text-on-surface-variant">Room 312A</span>
+</div>
+<h3 class="font-headline-md text-headline-md">30-Day Readmission Risk</h3>
+<p class="text-on-surface font-semibold">Elena Rodriguez, 74F</p>
+</div>
+<div class="text-right">
+<div class="font-data-point text-data-point text-tertiary">64%</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Risk Score</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/30 mb-4">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span class="font-label-sm text-label-sm">AI Rationale</span>
+</div>
+<p class="text-body-base text-on-surface-variant text-[13px] leading-relaxed">
+                            Pattern matches historical profile for CHF readmission. Recent discharge summary indicates limited social support and new polypharmacy regime (8+ medications).
+                        </p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-on-primary py-3 px-4 rounded-lg font-label-sm text-label-sm font-bold flex items-center justify-center gap-2 active:opacity-70 transition-opacity">
+                            Schedule Follow-up
+                        </button>
+<button class="px-4 py-3 border border-outline rounded-lg text-on-surface-variant active:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Alert Card 3: Hypoglycemia -->
+<div class="bg-white border-l-4 border-l-error border border-outline-variant rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="p-card-padding">
+<div class="flex justify-between items-start mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tight flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-error rounded-full animate-pulse"></span> Critical
+                                </span>
+<span class="text-label-sm text-on-surface-variant">Room 508</span>
+</div>
+<h3 class="font-headline-md text-headline-md">Severe Hypoglycemia</h3>
+<p class="text-on-surface font-semibold">Marcus Thorne, 45M</p>
+</div>
+<div class="text-right">
+<div class="font-data-point text-data-point text-error">92%</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Risk Score</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/30 mb-4">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span class="font-label-sm text-label-sm">AI Rationale</span>
+</div>
+<p class="text-body-base text-on-surface-variant text-[13px] leading-relaxed">
+                            Continuous Glucose Monitor (CGM) trend shows rapid decline ( -12 mg/dL in 15 mins). Current projected value: 58 mg/dL within 10 minutes.
+                        </p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-on-primary py-3 px-4 rounded-lg font-label-sm text-label-sm font-bold flex items-center justify-center gap-2 active:opacity-70 transition-opacity">
+                            Acknowledge &amp; Deploy
+                            <span class="material-symbols-outlined text-[18px]">bolt</span>
+</button>
+<button class="px-4 py-3 border border-outline rounded-lg text-on-surface-variant active:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] rounded-t-xl">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3">
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 active:scale-95 transition-transform duration-200 hover:text-teal-500 dark:hover:text-teal-300">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-[11px] font-semibold font-manrope">Schedule</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 active:scale-95 transition-transform duration-200 hover:text-teal-500 dark:hover:text-teal-300">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-[11px] font-semibold font-manrope">Patients</span>
+</div>
+<div class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-400 bg-teal-50/50 dark:bg-teal-900/20 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="emergency_home" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+<span class="text-[11px] font-semibold font-manrope">Alerts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 active:scale-95 transition-transform duration-200 hover:text-teal-500 dark:hover:text-teal-300">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-[11px] font-semibold font-manrope">Chat</span>
+</div>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Invoice &amp; Billing | Meditech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f5faf8;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#b05e3d",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "on-background": "#171d1c",
+                        "secondary-container": "#dae2fd",
+                        "on-primary-fixed": "#00201d",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d6dbd9",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f0f5f2",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-primary-container": "#f4fffc",
+                        "secondary": "#565e74",
+                        "surface-container": "#eaefed",
+                        "on-secondary-container": "#5c647a",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-bright": "#f5faf8",
+                        "surface-variant": "#dee4e1",
+                        "surface-container-high": "#e4e9e7",
+                        "primary": "#00685f",
+                        "background": "#f5faf8",
+                        "tertiary-fixed": "#ffdbce",
+                        "tertiary": "#924628",
+                        "surface": "#f5faf8",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#370e00",
+                        "primary-container": "#008378",
+                        "inverse-on-surface": "#edf2f0",
+                        "primary-fixed": "#89f5e7",
+                        "error": "#ba1a1a",
+                        "outline": "#6d7a77",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bcc9c6",
+                        "on-surface-variant": "#3d4947",
+                        "on-surface": "#171d1c",
+                        "inverse-surface": "#2c3130",
+                        "surface-container-highest": "#dee4e1",
+                        "on-primary-fixed-variant": "#005049",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-tint": "#006a61",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-tertiary-container": "#fffbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "data-point": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-body-base text-on-background antialiased">
+<!-- TopNavBar -->
+<header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md font-manrope antialiased text-slate-900 dark:text-slate-100 docked full-width top-0 sticky border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] z-50">
+<div class="flex justify-between items-center w-full px-6 py-2 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-600 dark:text-teal-400">Meditech</span>
+<div class="hidden md:flex items-center gap-6">
+<button class="text-teal-600 dark:text-teal-400 font-semibold transition-colors duration-150">Finance &amp; Insights</button>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 px-3 py-1 rounded">Clinical</button>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 px-3 py-1 rounded">Diagnostics</button>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 px-3 py-1 rounded">Operations</button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary text-sm w-64" placeholder="Search invoices..." type="text"/>
+</div>
+<button class="p-2 text-outline hover:bg-slate-50 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-outline hover:bg-slate-50 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed" data-alt="A professional portrait of a senior hospital administrator in a clean, high-key medical office environment. The lighting is soft and clinical, using a palette of teal and white to emphasize authority and trust. The administrator is dressed in corporate attire with a stethoscope subtly visible in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq3qq0sPFcAN-B22ljUrFZ7CT6IwZUqjZKdj6IbQDac6j34tfFtoP22K-m9Q45Gj5DQg6lVTm_i8CeUBb1uazmc5Lx7RldbtRAE0T2xTMtyaB6UQqyw3IrhbIZ1iyv9kTDuFAgZ9IzW0dhwx5YF4bmbHk_Of3D_U5PtQ2wUBZLPKOYg3ehruHRkGzGqqbk62u1f9X5Y1eBltjjHnZdjy-j4UGZXlhLR6xyHwFlsayLcrVm6E5q61qfGHu9PacmAg4FYw1_Qb_ZbRs"/>
+</div>
+</div>
+</header>
+<main class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-full py-6 px-4 gap-2 bg-white dark:bg-slate-900 w-64 border-r border-slate-200 dark:border-slate-800 fixed left-0 top-16 font-manrope text-sm font-medium">
+<div class="mb-6 px-2">
+<p class="text-xs font-bold uppercase tracking-wider text-outline mb-2">Navigation</p>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span>Clinical</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span>Diagnostics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-teal-50 text-teal-700 border-r-4 border-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span>Finance &amp; Insights</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto px-2">
+<div class="p-4 bg-surface-container rounded-xl border border-outline-variant">
+<p class="text-[10px] font-bold text-primary uppercase mb-1">Billing Support</p>
+<p class="text-xs text-on-surface-variant leading-relaxed">Need help with medical coding or claims?</p>
+<button class="mt-3 w-full py-2 bg-primary text-on-primary rounded-lg text-xs font-bold">Contact Helpdesk</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 lg:ml-64 p-container-padding pb-32">
+<!-- Breadcrumbs & Header -->
+<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 text-label-sm text-outline mb-1 font-label-sm">
+<span>Finance &amp; Insights</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Invoice Archive</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">INV-2024-0892</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-background">Invoice Detail</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline text-on-surface-variant rounded-lg hover:bg-surface-container transition-colors text-sm font-semibold">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+                        Print Invoice
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline text-on-surface-variant rounded-lg hover:bg-surface-container transition-colors text-sm font-semibold">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+                        Email to Patient
+                    </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-lg hover:bg-primary-container transition-colors text-sm font-semibold shadow-md active:scale-95">
+<span class="material-symbols-outlined" data-icon="credit_card">credit_card</span>
+                        Process Payment
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left: Invoice Main Details -->
+<div class="col-span-12 xl:col-span-8 space-y-gutter">
+<!-- Patient & Status Card -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-5">
+<img class="w-20 h-20 rounded-xl object-cover ring-4 ring-surface-container" data-alt="A portrait of an elegant elderly woman with graying hair and a kind expression, seated in a brightly lit, modern medical lobby. The style is soft-focus portraiture with a professional, calming aesthetic. The color palette emphasizes soft teal and cream tones, suggesting a premium healthcare experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE-eQ6iEYGVoP7GQ7rOcJFqfJJpuErJ7oKvxPJ4_3EeKXYvmGp_GynVCbjiZo66DJbjb4-yvEq1Zl_ujC5wu-WrjjN-5VgWGWGghwzHg-JPyPD6s0xcJfoWrYgDiCo10XlyyQtWtT854qUQ2hHHnLQbbhanyZaYe3NUT8OUKqc5ACfhi7mvKUN-gaIkGe7DoaubF7RvNKtXu6lZB5o0EMSRWwJlIYKZsH4YrHxza499iXcqxqTSO-6A-gFcObxyaXLYe_84HBp8WY"/>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-background">Eleanor Vance</h2>
+<p class="text-body-base text-on-surface-variant">Patient ID: #MED-9921-X</p>
+<div class="flex gap-2 mt-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                                            Pending
+                                        </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+                                            Insured
+                                        </span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-1 gap-4 text-right">
+<div>
+<p class="text-label-sm text-outline uppercase font-bold tracking-tighter">Issue Date</p>
+<p class="font-body-base font-semibold">Oct 24, 2023</p>
+</div>
+<div>
+<p class="text-label-sm text-outline uppercase font-bold tracking-tighter">Due Date</p>
+<p class="font-body-base font-semibold text-error">Nov 07, 2023</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Line Item Breakdown -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-card-padding py-4 border-b border-slate-100 flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">Service Breakdown</h3>
+<button class="text-primary text-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                                Add Adjustment
+                            </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-label-sm text-outline uppercase font-bold tracking-tighter border-b border-slate-200">
+<th class="px-card-padding py-3">Description</th>
+<th class="px-4 py-3">Code</th>
+<th class="px-4 py-3">Qty</th>
+<th class="px-4 py-3">Unit Price</th>
+<th class="px-card-padding py-3 text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="text-body-base font-body-base">
+<tr class="border-b border-slate-100 hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4">
+<p class="font-semibold text-on-surface">Specialist Consultation</p>
+<p class="text-xs text-outline">Dr. Aris Thorne - Cardiology Dept.</p>
+</td>
+<td class="px-4 py-4 text-outline">99204</td>
+<td class="px-4 py-4">1</td>
+<td class="px-4 py-4">$285.00</td>
+<td class="px-card-padding py-4 text-right font-semibold">$285.00</td>
+</tr>
+<tr class="border-b border-slate-100 hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4">
+<p class="font-semibold text-on-surface">Comprehensive Metabolic Panel</p>
+<p class="text-xs text-outline">Automated Lab Analysis</p>
+</td>
+<td class="px-4 py-4 text-outline">80053</td>
+<td class="px-4 py-4">1</td>
+<td class="px-4 py-4">$142.00</td>
+<td class="px-card-padding py-4 text-right font-semibold">$142.00</td>
+</tr>
+<tr class="border-b border-slate-100 hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4">
+<p class="font-semibold text-on-surface">Lisinopril 20mg Tablets</p>
+<p class="text-xs text-outline">30-day supply (Pharmacy Refill)</p>
+</td>
+<td class="px-4 py-4 text-outline">NDC-0012</td>
+<td class="px-4 py-4">1</td>
+<td class="px-4 py-4">$48.50</td>
+<td class="px-card-padding py-4 text-right font-semibold">$48.50</td>
+</tr>
+<tr class="border-b border-slate-100 hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4">
+<p class="font-semibold text-on-surface">Diagnostic Imaging - ECG</p>
+<p class="text-xs text-outline">Interpretation and Report</p>
+</td>
+<td class="px-4 py-4 text-outline">93000</td>
+<td class="px-4 py-4">1</td>
+<td class="px-4 py-4">$94.00</td>
+<td class="px-card-padding py-4 text-right font-semibold">$94.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right: Summary and Sidebar Info -->
+<div class="col-span-12 xl:col-span-4 space-y-gutter">
+<!-- Billing Summary Card -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<h3 class="font-headline-md text-headline-md mb-6">Payment Summary</h3>
+<div class="space-y-4 font-body-base">
+<div class="flex justify-between text-on-surface-variant">
+<span>Subtotal</span>
+<span>$569.50</span>
+</div>
+<div class="flex justify-between text-primary">
+<div class="flex items-center gap-1.5">
+<span>Insurance Adjustment</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="help">help</span>
+</div>
+<span class="font-semibold">-$420.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Tax (Medical Exemption 0%)</span>
+<span>$0.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Service Fees</span>
+<span>$15.00</span>
+</div>
+<hr class="border-dashed border-slate-200 my-4"/>
+<div class="flex justify-between items-end">
+<div>
+<p class="text-label-sm text-outline uppercase font-bold">Total Amount Due</p>
+<p class="font-display-lg text-display-lg text-on-background">$164.50</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-outline font-bold uppercase mb-1">Currency</p>
+<p class="font-bold text-sm">USD</p>
+</div>
+</div>
+</div>
+<div class="mt-8 p-4 bg-surface-container-low rounded-xl border border-outline-variant/30 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                This invoice covers services rendered under Provider Network PPO. Eleanor Vance has met 85% of her annual deductible.
+                            </p>
+</div>
+</div>
+<!-- Payer Information -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<h3 class="text-sm font-bold uppercase tracking-wider text-outline mb-4">Insurance Details</h3>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-secondary-fixed rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">BlueCross Health</p>
+<p class="text-xs text-on-surface-variant">Plan ID: #AX-900122</p>
+</div>
+</div>
+<div class="space-y-3 pt-3 border-t border-slate-100">
+<div class="flex justify-between text-xs">
+<span class="text-outline">Group #</span>
+<span class="font-medium">9827-01</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-outline">Claim Status</span>
+<span class="text-primary font-bold">Approved</span>
+</div>
+</div>
+</div>
+<!-- Quick Actions Card -->
+<div class="bg-tertiary-container text-white rounded-xl p-card-padding shadow-lg">
+<h3 class="font-headline-md mb-2">Financial Alert</h3>
+<p class="text-sm text-white/80 mb-4">This patient has a credit balance of $24.00 from a previous overpayment.</p>
+<button class="w-full py-2 bg-white text-tertiary font-bold rounded-lg text-sm transition-transform active:scale-95">Apply Credit to Invoice</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB for Financial Analysis (Mobile/Global View) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95 z-[60]">
+<span class="material-symbols-outlined" data-icon="query_stats" data-weight="fill" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+</button>
+</body></html>

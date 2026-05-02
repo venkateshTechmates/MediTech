@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#006a61",
+                    "primary-container": "#008378",
+                    "surface-variant": "#dee4e1",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#3d4947",
+                    "surface": "#f5faf8",
+                    "outline-variant": "#bcc9c6",
+                    "secondary": "#565e74",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e4e9e7",
+                    "on-background": "#171d1c",
+                    "surface-container": "#eaefed",
+                    "tertiary-container": "#b05e3d",
+                    "primary-fixed": "#89f5e7",
+                    "secondary-container": "#dae2fd",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#171d1c",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#dae2fd",
+                    "on-secondary-fixed": "#131b2e",
+                    "background": "#f5faf8",
+                    "on-secondary-container": "#5c647a",
+                    "surface-bright": "#f5faf8",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "on-primary-fixed": "#00201d",
+                    "inverse-surface": "#2c3130",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "primary": "#00685f",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-tertiary-container": "#fffbff",
+                    "outline": "#6d7a77",
+                    "tertiary": "#924628",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "surface-dim": "#d6dbd9",
+                    "inverse-primary": "#6bd8cb",
+                    "surface-container-highest": "#dee4e1",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-container-low": "#f0f5f2",
+                    "on-primary-container": "#f4fffc",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#005049",
+                    "inverse-on-surface": "#edf2f0",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "20px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "container-padding": "24px",
+                    "gutter": "20px"
+            },
+            "fontFamily": {
+                    "data-point": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "body-base": ["Inter"]
+            },
+            "fontSize": {
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-background min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="bg-white/90 dark:bg-slate-950/90 backdrop-blur-md flex items-center justify-between w-full px-6 py-2 h-16 docked full-width top-0 z-50 border-b border-slate-200 dark:border-slate-800 shadow-sm shadow-slate-200/50 dark:shadow-none">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-600 dark:text-teal-400">Meditech</span>
+<div class="hidden md:flex items-center gap-6 font-manrope antialiased text-sm">
+<button class="text-teal-600 dark:text-teal-400 font-semibold transition-all duration-150">Genomics</button>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 px-3 py-1 rounded transition-all duration-150">Patients</button>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 px-3 py-1 rounded transition-all duration-150">Research</button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search variants or patients..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full active:scale-95 transition-transform duration-100"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full active:scale-95 transition-transform duration-100"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full active:scale-95 transition-transform duration-100"><span class="material-symbols-outlined" data-icon="help_outline">help_outline</span></button>
+</div>
+<img alt="Clinical Staff Avatar" class="w-8 h-8 rounded-full border border-slate-200" data-alt="A professional headshot of a clinical geneticist in a clean white medical coat. The background is a soft-focus medical laboratory with teal and white accents. The lighting is bright and professional, conveying trust and expertise in a high-tech medical environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRAPgQCQj6x_n_lbyZZx7rKXM73UEoxqGim6DgBROz9RjRYaMwP2ME2jx7JTz3JGr38BEwL15wT6xdISMlJkPDW1dc55ktA04O4z6_ZQRCjqcvddIcOrZEBb3qsFkugiKzjFA_c4Rai_1HR68BV6MotzeFbnj7CtxfnJQXzInn_iYbXWkuayszDCPTH-h1BJ63cFxm27kuJdGBVmAlS7-0wS4skaZMMv-QwEKVHbNz1iVDrAW6024ZqsaWtZn-T2hV_81Hx6cDA_E"/>
+</div>
+</header>
+<div class="flex">
+<!-- Sidebar Navigation -->
+<aside class="bg-slate-50 dark:bg-slate-900 h-[calc(100vh-64px)] w-64 sticky top-16 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between py-6 px-4 space-y-2 hidden md:flex">
+<div class="space-y-1">
+<div class="px-3 mb-6">
+<p class="font-manrope text-sm font-medium text-slate-900 dark:text-white">Clinical Suite v4.0</p>
+<p class="text-xs text-slate-500">Genomic Workstation</p>
+</div>
+<nav class="space-y-1 font-manrope text-sm font-medium">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 border-r-4 border-teal-600 rounded-r-sm group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform duration-200" data-icon="medical_services">medical_services</span>
+                        Clinical
+                    </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-teal-50/50 dark:hover:bg-teal-900/10 hover:text-teal-600 dark:hover:text-teal-300 transition-all duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform duration-200" data-icon="settings_suggest">settings_suggest</span>
+                        Operations
+                    </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-teal-50/50 dark:hover:bg-teal-900/10 hover:text-teal-600 dark:hover:text-teal-300 transition-all duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform duration-200" data-icon="biotech" data-weight="fill" style="font-variation-settings: 'FILL' 1;">biotech</span>
+                        Diagnostics
+                    </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-teal-50/50 dark:hover:bg-teal-900/10 hover:text-teal-600 dark:hover:text-teal-300 transition-all duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform duration-200" data-icon="payments">payments</span>
+                        Finance
+                    </a>
+</nav>
+</div>
+<div class="space-y-1 font-manrope text-sm font-medium border-t border-slate-200 dark:border-slate-800 pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 transition-all duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform duration-200" data-icon="contact_support">contact_support</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 transition-all duration-150 group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform duration-200" data-icon="inventory_2">inventory_2</span>
+                    Archive
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-container-padding overflow-y-auto">
+<!-- Header & Patient Summary -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Patient Genomic Profile: #GX-9928</h1>
+<div class="flex items-center gap-4 text-body-base text-secondary">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> Elias Thorne, 42y Male</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">event</span> Sequencing Date: Oct 24, 2024</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">genetics</span> WGS 30x Depth</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm rounded-lg hover:bg-surface-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">download</span> Export Report
+                    </button>
+<button class="px-4 py-2 bg-primary text-on-primary font-label-sm text-label-sm rounded-lg hover:bg-primary-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">share</span> MDT Consultation
+                    </button>
+</div>
+</div>
+<!-- Dashboard Bento Grid -->
+<div class="bento-grid">
+<!-- Variant Pathogenicity Rankings -->
+<div class="col-span-12 lg:col-span-8 glass-card rounded-xl p-card-padding">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">Pathogenicity Rankings</h2>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-error-container text-error rounded-full text-[10px] font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-error rounded-full"></span> 2 PATHOGENIC
+                            </span>
+<span class="px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-[10px] font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full"></span> 5 VUS
+                            </span>
+</div>
+</div>
+<div class="overflow-hidden border border-slate-100 rounded-lg">
+<table class="w-full text-left">
+<thead class="bg-surface-container text-label-sm font-label-sm uppercase tracking-wider text-secondary">
+<tr>
+<th class="px-4 py-3">Gene/Variant</th>
+<th class="px-4 py-3">Classification</th>
+<th class="px-4 py-3">Evidence (ACMG)</th>
+<th class="px-4 py-3">Zygosity</th>
+<th class="px-4 py-3">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/20 transition-colors">
+<td class="px-4 py-4">
+<p class="font-bold text-on-surface">BRCA2</p>
+<p class="text-xs text-secondary">c.1234G&gt;T (p.Gly412Trp)</p>
+</td>
+<td class="px-4 py-4">
+<span class="px-3 py-1 bg-error-container text-error rounded-full text-xs font-semibold">Pathogenic</span>
+</td>
+<td class="px-4 py-4 text-xs text-secondary">PVS1, PS1, PM2, PP3</td>
+<td class="px-4 py-4 text-xs">Heterozygous</td>
+<td class="px-4 py-4">
+<button class="text-primary hover:underline text-xs font-medium">View Evidence</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/20 transition-colors">
+<td class="px-4 py-4">
+<p class="font-bold text-on-surface">TP53</p>
+<p class="text-xs text-secondary">c.524G&gt;A (p.Arg175His)</p>
+</td>
+<td class="px-4 py-4">
+<span class="px-3 py-1 bg-error-container/50 text-error rounded-full text-xs font-semibold">Likely Pathogenic</span>
+</td>
+<td class="px-4 py-4 text-xs text-secondary">PS2, PM1, PP3</td>
+<td class="px-4 py-4 text-xs">Heterozygous</td>
+<td class="px-4 py-4">
+<button class="text-primary hover:underline text-xs font-medium">View Evidence</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/20 transition-colors">
+<td class="px-4 py-4">
+<p class="font-bold text-on-surface">STK11</p>
+<p class="text-xs text-secondary">c.734T&gt;C (p.Leu245Pro)</p>
+</td>
+<td class="px-4 py-4">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-xs font-semibold">VUS</span>
+</td>
+<td class="px-4 py-4 text-xs text-secondary">BP4, PM2</td>
+<td class="px-4 py-4 text-xs">Heterozygous</td>
+<td class="px-4 py-4">
+<button class="text-primary hover:underline text-xs font-medium">Re-evaluate</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- AI-Matched Therapies -->
+<div class="col-span-12 lg:col-span-4 glass-card rounded-xl p-card-padding">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">auto_awesome</span> AI-Targeted Therapies
+                    </h2>
+<div class="space-y-4">
+<div class="p-4 bg-primary-container/10 border border-primary/20 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="font-bold text-on-surface">Olaparib</span>
+<span class="text-[10px] px-2 py-0.5 bg-primary text-white rounded uppercase tracking-tighter">98% Match</span>
+</div>
+<p class="text-xs text-secondary mb-3">Indicated for BRCA2-mutated refractory malignancies. Shows superior PFS in latest clinical meta-analysis.</p>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold text-primary px-2 py-0.5 border border-primary rounded">FDA APPROVED</span>
+<span class="text-[10px] font-bold text-secondary px-2 py-0.5 border border-outline rounded">NCCN GUIDELINE</span>
+</div>
+</div>
+<div class="p-4 bg-surface-container rounded-lg border border-transparent hover:border-outline-variant transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="font-bold text-on-surface">Talazoparib</span>
+<span class="text-[10px] px-2 py-0.5 bg-secondary text-white rounded uppercase tracking-tighter">84% Match</span>
+</div>
+<p class="text-xs text-secondary mb-3">Alternative PARP inhibitor showing high efficacy in similar genomic landscapes. Recommend secondary review.</p>
+<button class="text-primary text-xs font-semibold flex items-center gap-1">Protocol Details <span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Genomic Data Visualizer (DNA Sequence Visual) -->
+<div class="col-span-12 lg:col-span-7 glass-card rounded-xl p-card-padding h-64 relative overflow-hidden">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Sequence Read Depth</h2>
+<div class="flex items-end gap-1 h-32 w-full mt-4">
+<!-- Simulated Chart Bars -->
+<div class="flex-1 bg-primary/20 h-[60%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[65%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[80%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-error h-[10%] rounded-t-sm relative group">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-slate-900 text-white text-[10px] p-2 rounded whitespace-nowrap z-10">LOW DEPTH: 4x at Exon 11</div>
+</div>
+<div class="flex-1 bg-primary/20 h-[85%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[90%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[70%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[65%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[80%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[75%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[95%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[88%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[92%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[70%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[75%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[85%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[90%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[78%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[82%] rounded-t-sm hover:bg-primary transition-colors"></div>
+<div class="flex-1 bg-primary/20 h-[90%] rounded-t-sm hover:bg-primary transition-colors"></div>
+</div>
+<div class="flex justify-between mt-4 border-t border-slate-100 pt-2 text-[10px] font-medium text-secondary">
+<span>CHR 17 : 43,044,295</span>
+<span>BRCA1/2 Locus Visualizer</span>
+<span>CHR 17 : 43,125,483</span>
+</div>
+</div>
+<!-- Clinical Trial Matching -->
+<div class="col-span-12 lg:col-span-5 glass-card rounded-xl p-card-padding flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">clinical_notes</span> Clinical Trial Matching
+                        </h2>
+<span class="text-xs font-bold text-secondary">3 MATCHES FOUND</span>
+</div>
+<div class="space-y-3 flex-1">
+<div class="flex gap-4 p-3 hover:bg-surface transition-colors rounded-lg group cursor-pointer">
+<div class="flex-shrink-0 w-12 h-12 rounded bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">magnification_small</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-xs font-bold text-on-surface group-hover:text-primary transition-colors">NCT04561234 - Phase III</h4>
+<span class="text-[9px] font-bold text-primary">HIGH ELIGIBILITY</span>
+</div>
+<p class="text-[11px] leading-relaxed text-secondary line-clamp-2">Evaluation of Novel PARP-1 Targeted Inhibitors in Patients with Germline BRCA2-Associated Pancreatic Adenocarcinoma.</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 hover:bg-surface transition-colors rounded-lg group cursor-pointer">
+<div class="flex-shrink-0 w-12 h-12 rounded bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">account_tree</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-xs font-bold text-on-surface group-hover:text-primary transition-colors">NCT01289456 - Phase II</h4>
+<span class="text-[9px] font-bold text-secondary">RECRUITING</span>
+</div>
+<p class="text-[11px] leading-relaxed text-secondary line-clamp-2">Precision Medicine Umbrella Trial for Rare TP53 Mutations and Secondary Therapeutic Resistance Patterns.</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-2 border-2 border-primary/20 text-primary font-bold text-xs rounded hover:bg-primary hover:text-white transition-all uppercase tracking-widest">
+                        Manage Patient Enrollment
+                    </button>
+</div>
+<!-- Secondary Variant Info (Asymmetric Layout) -->
+<div class="col-span-12 lg:col-span-12 flex flex-col md:flex-row gap-5">
+<div class="md:w-1/3 glass-card rounded-xl p-card-padding">
+<h3 class="font-label-sm text-label-sm text-secondary uppercase mb-4 tracking-widest">Somatic Burden</h3>
+<div class="flex items-center gap-4">
+<div class="text-data-point font-data-point text-primary">4.2 <span class="text-sm font-medium text-secondary">Muts/Mb</span></div>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="w-[42%] h-full bg-primary"></div>
+</div>
+</div>
+<p class="text-[11px] text-secondary mt-2">TMB Score: Low (Threshold &lt; 10)</p>
+</div>
+<div class="md:w-1/3 glass-card rounded-xl p-card-padding">
+<h3 class="font-label-sm text-label-sm text-secondary uppercase mb-4 tracking-widest">MSI Status</h3>
+<div class="flex items-center gap-4">
+<div class="text-data-point font-data-point text-on-surface">Stable <span class="text-sm font-medium text-secondary">(MSS)</span></div>
+<span class="material-symbols-outlined text-teal-500">check_circle</span>
+</div>
+<p class="text-[11px] text-secondary mt-2">No microsatellite instability detected.</p>
+</div>
+<div class="md:w-1/3 glass-card rounded-xl p-card-padding">
+<h3 class="font-label-sm text-label-sm text-secondary uppercase mb-4 tracking-widest">Actionable Insights</h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-surface-container rounded-md text-[10px] font-bold">LOH 17p</span>
+<span class="px-2 py-1 bg-surface-container rounded-md text-[10px] font-bold">Germline Confirmation Required</span>
+</div>
+<p class="text-[11px] text-secondary mt-2">Follow-up family screening recommended based on VUS findings.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Contextual FAB - Only for main clinical workflow -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 z-50">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

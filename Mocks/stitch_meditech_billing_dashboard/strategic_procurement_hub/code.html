@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech | Surgical Supply Chain &amp; Procurement</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#00201d",
+                    "surface-bright": "#f5faf8",
+                    "primary": "#00685f",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bcc9c6",
+                    "tertiary-container": "#b05e3d",
+                    "surface-dim": "#d6dbd9",
+                    "surface-container-high": "#e4e9e7",
+                    "on-secondary-container": "#5c647a",
+                    "surface-tint": "#006a61",
+                    "surface-container-highest": "#dee4e1",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-variant": "#dee4e1",
+                    "outline": "#6d7a77",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "tertiary": "#924628",
+                    "on-tertiary-container": "#fffbff",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-background": "#171d1c",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#f4fffc",
+                    "error-container": "#ffdad6",
+                    "surface": "#f5faf8",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-surface": "#171d1c",
+                    "background": "#f5faf8",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#008378",
+                    "surface-container": "#eaefed",
+                    "secondary-container": "#dae2fd",
+                    "on-primary-fixed-variant": "#005049",
+                    "tertiary-fixed": "#ffdbce",
+                    "inverse-primary": "#6bd8cb",
+                    "secondary-fixed": "#dae2fd",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-container-low": "#f0f5f2",
+                    "inverse-surface": "#2c3130",
+                    "on-surface-variant": "#3d4947",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "inverse-on-surface": "#edf2f0",
+                    "secondary": "#565e74",
+                    "primary-fixed": "#89f5e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "container-padding": "24px",
+                    "stack-md": "16px",
+                    "gutter": "20px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "body-base": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "data-point": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white dark:bg-slate-900 shadow-[0_4px_12px_rgba(0,0,0,0.04)] border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-extrabold tracking-tight text-teal-700 dark:text-teal-400 font-['Manrope']">Meditech</h1>
+<div class="hidden md:flex items-center space-x-6 h-full">
+<a class="text-teal-700 dark:text-teal-400 font-bold border-b-2 border-teal-600 h-16 flex items-center px-1" href="#">Procurement</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 h-16 flex items-center px-1" href="#">Inventory</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 h-16 flex items-center px-1" href="#">Contracts</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-label-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search implants, SKU, or vendors..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="help">help</span></button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile" data-alt="A professional portrait of a senior clinical supply chain manager in a modern, brightly lit office environment. He is wearing a crisp white shirt and subtle eyeglasses, reflecting a focused and authoritative yet approachable demeanor. The background is softly blurred, showing hints of medical charts and high-end office furniture in a light-mode color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdv9XXvWtwNBrQ_O2YOBrzn_dkPNCOn2BDz4Xtt5iSlmnTS3D9C9Zjyk8BTDYL800rlASyOPtDZrl92AMuggT95jHakEiCYNSj1qSQxGg-gcCZex-eUBdRiXW715at68syTkE7XwkFwYEwk4Q1cMaHKDPB-C4ocETbcE3SBZwpjxp37sq2orOhETNY0q-nJ_A0JQM2c4IeK_kp2y9O6ZXEV9aOEGc7-Ec714dSZ6X8LazyRVhhVGVVaxqYEgQXytwXjgvL5-69B40"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 pt-16 flex flex-col py-6 px-4 space-y-2 hidden lg:flex">
+<div class="mb-6 px-2">
+<div class="text-lg font-black text-slate-900 dark:text-white font-['Manrope']">Meditech</div>
+<div class="text-[11px] uppercase tracking-wider text-outline font-bold">Health Systems v4.2</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 rounded-md border-l-4 border-teal-600 font-['Manrope'] text-[13px] font-medium active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+                Executive Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 font-['Manrope'] text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+                Patient Flow
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 font-['Manrope'] text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="assignment_ind">assignment_ind</span>
+                Clinical Records
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 font-['Manrope'] text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="hub">hub</span>
+                SDOH Directory
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 font-['Manrope'] text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+                Staff Analytics
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 font-['Manrope'] text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+                System Settings
+            </a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4 px-2">
+<div class="flex items-center gap-3 p-2 bg-surface-container rounded-lg">
+<div class="flex-1 overflow-hidden">
+<p class="text-label-sm font-bold truncate">St. Jude Medical Center</p>
+<p class="text-[10px] text-outline truncate">Surgical Unit 4B</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="unfold_more">unfold_more</span>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 pt-16 min-h-screen">
+<div class="max-w-7xl mx-auto p-container-padding">
+<!-- Page Header -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="text-label-sm text-primary font-bold uppercase tracking-widest">Procurement Hub</span>
+<h2 class="font-display-lg text-display-lg text-on-surface">Surgical Implant Management</h2>
+<p class="text-on-surface-variant font-body-base">Overseeing 4,281 high-value assets across 12 vendors.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline rounded-lg font-label-sm text-primary hover:bg-primary-container/10 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="file_download">file_download</span> Export Reports
+                    </button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg font-label-sm hover:bg-primary-container transition-colors flex items-center gap-2 shadow-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span> New Purchase Request
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Summary Card 1: Critical Reorders -->
+<div class="md:col-span-4 bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-start justify-between mb-stack-md">
+<div class="p-2 bg-error-container rounded-lg">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<span class="text-label-sm text-error bg-error-container/20 px-2 py-0.5 rounded-full font-bold">Critical</span>
+</div>
+<div class="font-display-lg text-display-lg mb-1">12</div>
+<p class="text-on-surface-variant font-label-sm font-bold uppercase">Automated Reorder Triggers</p>
+<div class="mt-4 flex items-center gap-2 text-label-sm">
+<span class="text-error font-bold flex items-center"><span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span> 14%</span>
+<span class="text-outline">vs last surgical cycle</span>
+</div>
+</div>
+<!-- Summary Card 2: Active Contracts -->
+<div class="md:col-span-4 bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-start justify-between mb-stack-md">
+<div class="p-2 bg-secondary-container rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</div>
+<span class="text-label-sm text-secondary bg-secondary-container/20 px-2 py-0.5 rounded-full font-bold">In Review</span>
+</div>
+<div class="font-display-lg text-display-lg mb-1">28</div>
+<p class="text-on-surface-variant font-label-sm font-bold uppercase">Vendor Contract Agreements</p>
+<div class="mt-4 flex items-center gap-2 text-label-sm">
+<span class="text-primary font-bold">3 Expiring</span>
+<span class="text-outline">within 30 days</span>
+</div>
+</div>
+<!-- Summary Card 3: Monthly Spend -->
+<div class="md:col-span-4 bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-start justify-between mb-stack-md">
+<div class="p-2 bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+</div>
+<div class="font-display-lg text-display-lg mb-1">$1.42M</div>
+<p class="text-on-surface-variant font-label-sm font-bold uppercase">Procurement Spend (MTD)</p>
+<div class="mt-4 flex items-center gap-2 text-label-sm">
+<span class="text-primary font-bold flex items-center"><span class="material-symbols-outlined text-[16px]" data-icon="trending_down">trending_down</span> 4.2%</span>
+<span class="text-outline">cost-savings realized</span>
+</div>
+</div>
+<!-- Featured Section: Contract Performance & Utilization -->
+<div class="md:col-span-8 bg-white border border-slate-200 rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="p-card-padding border-b border-slate-100 flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">Contract Performance Analysis</h3>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-label-sm text-outline">Utilization</span>
+</div>
+</div>
+<div class="p-card-padding grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 relative h-64 bg-slate-50 rounded-lg flex items-end p-4 space-x-4">
+<!-- Visual Chart Mockup -->
+<div class="flex-1 bg-primary/20 rounded-t-md h-3/4 hover:bg-primary transition-colors cursor-pointer group">
+<div class="opacity-0 group-hover:opacity-100 bg-on-surface text-white text-[10px] px-2 py-1 rounded absolute -top-8 left-0 transition-opacity">Medtronic: 78%</div>
+</div>
+<div class="flex-1 bg-primary/40 rounded-t-md h-full hover:bg-primary transition-colors cursor-pointer group"></div>
+<div class="flex-1 bg-primary/30 rounded-t-md h-4/5 hover:bg-primary transition-colors cursor-pointer group"></div>
+<div class="flex-1 bg-primary/25 rounded-t-md h-2/3 hover:bg-primary transition-colors cursor-pointer group"></div>
+<div class="flex-1 bg-primary/50 rounded-t-md h-5/6 hover:bg-primary transition-colors cursor-pointer group"></div>
+<div class="flex-1 bg-primary/20 rounded-t-md h-1/2 hover:bg-primary transition-colors cursor-pointer group"></div>
+<div class="flex-1 bg-primary/10 rounded-t-md h-1/4 hover:bg-primary transition-colors cursor-pointer group"></div>
+</div>
+<div class="space-y-4">
+<div>
+<div class="text-label-sm text-outline mb-1">Top Vendor Compliance</div>
+<div class="flex items-center gap-2">
+<span class="font-data-point text-data-point">98.4%</span>
+<span class="text-primary text-label-sm font-bold">+1.2%</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/30">
+<p class="text-label-sm font-bold text-on-surface mb-2">Automated Optimization</p>
+<p class="text-[12px] text-on-surface-variant leading-relaxed">Switching Ortho-Core leads to a projected annual savings of <span class="font-bold">$42,500</span> based on current volume.</p>
+<button class="mt-2 text-primary font-bold text-label-sm flex items-center">Apply Insight <span class="material-symbols-outlined text-[14px] ml-1" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Notification Panel: Priority Alerts -->
+<div class="md:col-span-4 bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col">
+<div class="p-card-padding border-b border-slate-100">
+<h3 class="font-headline-md text-headline-md">Priority Actions</h3>
+</div>
+<div class="flex-1 overflow-y-auto max-h-[350px] hide-scrollbar">
+<div class="p-4 border-b border-slate-50 flex gap-4 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-error-container/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error" data-icon="stockpot" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+<div>
+<p class="text-label-sm font-bold">Low Stock: Zimmer Biomet Knee Kit</p>
+<p class="text-[12px] text-on-surface-variant">4 units remaining in OR-East. Auto-trigger pending approval.</p>
+<div class="mt-2 flex gap-2">
+<button class="px-2 py-1 bg-primary text-white text-[11px] font-bold rounded">Approve</button>
+<button class="px-2 py-1 bg-outline-variant/20 text-outline text-[11px] font-bold rounded">View SKU</button>
+</div>
+</div>
+</div>
+<div class="p-4 border-b border-slate-50 flex gap-4 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed-dim/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary" data-icon="description">description</span>
+</div>
+<div>
+<p class="text-label-sm font-bold">Contract Renewal Required</p>
+<p class="text-[12px] text-on-surface-variant">Johnson &amp; Johnson Spine contract expires in 14 days.</p>
+<p class="text-[11px] text-primary mt-1 font-medium">Negotiation desk is open</p>
+</div>
+</div>
+<div class="p-4 flex gap-4 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="local_shipping">local_shipping</span>
+</div>
+<div>
+<p class="text-label-sm font-bold">Shipment Delayed</p>
+<p class="text-[12px] text-on-surface-variant">PO #89022 (Surgical Mesh) delayed due to logistics.</p>
+<p class="text-[11px] text-outline mt-1 font-medium italic">ETA: Tomorrow 09:00 AM</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Large Data Table: Surgical Implant Inventory -->
+<div class="md:col-span-12 bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="p-card-padding border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<h3 class="font-headline-md text-headline-md">High-Value Implant Inventory</h3>
+<div class="flex items-center gap-4">
+<div class="flex border border-outline-variant rounded-lg overflow-hidden">
+<button class="px-3 py-1 bg-surface-container text-primary font-bold text-label-sm">Active Items</button>
+<button class="px-3 py-1 text-outline font-bold text-label-sm hover:bg-slate-50">Backordered</button>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer" data-icon="filter_list">filter_list</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 border-b border-slate-200">
+<tr>
+<th class="px-6 py-4 text-label-sm text-outline font-bold uppercase tracking-wider">Item Name / SKU</th>
+<th class="px-6 py-4 text-label-sm text-outline font-bold uppercase tracking-wider">Vendor</th>
+<th class="px-6 py-4 text-label-sm text-outline font-bold uppercase tracking-wider">Category</th>
+<th class="px-6 py-4 text-label-sm text-outline font-bold uppercase tracking-wider">Stock Level</th>
+<th class="px-6 py-4 text-label-sm text-outline font-bold uppercase tracking-wider">Unit Cost</th>
+<th class="px-6 py-4 text-label-sm text-outline font-bold uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-label-sm text-outline font-bold uppercase tracking-wider">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-slate-100 overflow-hidden flex-shrink-0">
+<img alt="Implant" data-alt="A high-definition macro shot of a surgical titanium implant for a knee replacement, showcased on a sterile, minimalist clinical background. The lighting is precise, emphasizing the complex industrial design and smooth surfaces of the medical hardware. The aesthetic is clean, medical-grade professional, featuring a bright, airy color palette of whites and teals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClYHTD4DkcA27VLG_pFRHpI9dIS_rmd4aju_7v9Wm8_WXaG4iOF5r76dCl-mVaNc345xxuovQTDfjzfLO52-7WCCKc78F87j1gz94R7ciZZjgee2x5txZ0S1BdHpvM337p8JO8Nyagurvk28OFl3z8Uq9X1xUg0brhih8f8qp0_a-7HmHu-5mImebQFjERlez7-PJO5R7bT3Sw8jaiANphvB1KPTVoTbjSNVmALZnh2YKRMyMwah4omDmnRFf2Qg4nzBktTFFdfmY"/>
+</div>
+<div>
+<div class="font-bold text-on-surface">NexGen Complete Knee</div>
+<div class="text-[11px] text-outline">SKU: ZB-NXG-892</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-label-sm">Zimmer Biomet</td>
+<td class="px-6 py-4 text-label-sm">Orthopedic</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 25%;"></div>
+</div>
+<span class="text-label-sm font-bold text-error">4 / 16</span>
+</div>
+</td>
+<td class="px-6 py-4 font-label-sm font-bold">$4,850.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-error-container/20 text-error text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Low Stock
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<button class="p-1 hover:bg-slate-100 rounded transition-colors text-outline group-hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-slate-100 overflow-hidden flex-shrink-0">
+<img alt="Implant" data-alt="A detailed, clinical product photograph of a titanium spine screw system, reflecting a sterile surgical environment. The lighting is bright and evenly distributed to highlight the surgical precision and high-value nature of the asset. The background is a clean, neutral white, maintaining a professional medical supply chain portal aesthetic with light teal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLXpQrkTZg6RDJkhJ0g0PoP7LgAVuqrYDDG9Ql1xOKYrTq9uslkbJ08TOyussDGBp7-8RWz6dNWoy_zame49sL_6koq-jh9rcW4t33TNZrFXqyrBo3xkSUSEiH_5YBsx2rIeMIMeghq6rDD_SkCfwhmuKEXTf0gOWwyFLh98qloSpct5BFaHHEuU_3_EIFd2W6f8pCS9y8CXUeS2q_--3MKid-oTOGSdRuP_h-7y2csGZYlfay8QkENS1rQxxQH3BA2a_NyWUJCF4"/>
+</div>
+<div>
+<div class="font-bold text-on-surface">DePuy Synthes Screws</div>
+<div class="text-[11px] text-outline">SKU: DP-STH-441</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-label-sm">Johnson &amp; Johnson</td>
+<td class="px-6 py-4 text-label-sm">Spinal</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 85%;"></div>
+</div>
+<span class="text-label-sm font-bold text-primary">142 / 160</span>
+</div>
+</td>
+<td class="px-6 py-4 font-label-sm font-bold">$125.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary-container/10 text-primary text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Optimal
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<button class="p-1 hover:bg-slate-100 rounded transition-colors text-outline group-hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-slate-100 overflow-hidden flex-shrink-0">
+<img alt="Implant" data-alt="A professional medical-grade image showing a modern vascular stent in its packaging, positioned on a sleek, non-reflective surface. The scene is illuminated by soft, natural-toned studio lighting that emphasizes the sterile and precise nature of surgical components. The aesthetic is clean and modern, leaning into a clinical minimalism suitable for a healthcare dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxixXYymd8kGASuMe8lg4b_BAiHI-V_saqyG_XkWyAh4jap2mTGwkLaQ5cN3_GQU-rgD98I852clEf1QV1kvD9DU4Rn3JrA27NeFV4FEiT0K3API6qmAY0Qc0HeZwexWnXRgJ0Ez3aWS6Dp-AoewwpvUa1hptM762sEaXT3FXfQxPT4umecnNL1S4CsHswDB6ek8WZGci6KlX9Xn9CAIAuh5FjFcVsdWLXRrBoRfsXP2gVKXRRbccX2cYCeRkEHJ-g_tGm3o_OSQ0"/>
+</div>
+<div>
+<div class="font-bold text-on-surface">Medtronic Onyx Stent</div>
+<div class="text-[11px] text-outline">SKU: MT-ONX-102</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-label-sm">Medtronic</td>
+<td class="px-6 py-4 text-label-sm">Vascular</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 55%;"></div>
+</div>
+<span class="text-label-sm font-bold text-secondary">12 / 20</span>
+</div>
+</td>
+<td class="px-6 py-4 font-label-sm font-bold">$1,200.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-secondary-container/10 text-secondary text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Adequate
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<button class="p-1 hover:bg-slate-100 rounded transition-colors text-outline group-hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-slate-100 flex items-center justify-between text-label-sm text-outline font-medium">
+<div>Showing 1 - 3 of 152 items</div>
+<div class="flex gap-2">
+<button class="p-1 border border-outline-variant rounded disabled:opacity-30"><span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span></button>
+<button class="p-1 border border-outline-variant rounded"><span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB (Suppressed on details pages, visible on main dashboard) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-primary-container transition-all active:scale-95 group z-50">
+<span class="material-symbols-outlined" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="absolute right-full mr-4 px-3 py-1 bg-on-surface text-white text-[12px] font-bold rounded-lg opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity shadow-lg">Quick Reorder</span>
+</button>
+</body></html>

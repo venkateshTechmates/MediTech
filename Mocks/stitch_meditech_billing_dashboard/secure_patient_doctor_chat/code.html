@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-background": "#171d1c",
+                    "surface-bright": "#f5faf8",
+                    "tertiary-container": "#b05e3d",
+                    "primary": "#00685f",
+                    "inverse-on-surface": "#edf2f0",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#89f5e7",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-primary-container": "#f4fffc",
+                    "surface-dim": "#d6dbd9",
+                    "surface-container-low": "#f0f5f2",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e4e9e7",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#6bd8cb",
+                    "on-secondary-container": "#5c647a",
+                    "on-surface": "#171d1c",
+                    "on-secondary-fixed": "#131b2e",
+                    "on-surface-variant": "#3d4947",
+                    "on-tertiary-fixed": "#370e00",
+                    "tertiary": "#924628",
+                    "surface-container-highest": "#dee4e1",
+                    "secondary-container": "#dae2fd",
+                    "inverse-surface": "#2c3130",
+                    "on-primary-fixed": "#00201d",
+                    "primary-container": "#008378",
+                    "outline": "#6d7a77",
+                    "secondary": "#565e74",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#006a61",
+                    "outline-variant": "#bcc9c6",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eaefed",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "surface-variant": "#dee4e1",
+                    "on-primary-fixed-variant": "#005049",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#dae2fd",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "surface": "#f5faf8",
+                    "on-tertiary-container": "#fffbff",
+                    "background": "#f5faf8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "20px",
+                    "stack-sm": "8px",
+                    "card-padding": "20px",
+                    "stack-md": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-base": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "data-point": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-base antialiased">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-950 flex justify-between items-center px-4 h-16 w-full fixed top-0 z-50 border-b border-slate-100 dark:border-slate-800 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container border border-outline-variant">
+<img alt="Patient Profile Photo" class="w-full h-full object-cover" data-alt="A professional headshot of a female doctor in a clinical setting, wearing a white coat and a stethoscope. The lighting is bright and clean, typical of a modern medical facility. The background is slightly blurred with soft teal and white tones to match a corporate healthcare UI palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCRwRsGy8_MuF6E6hDepFYX6b-OEwzsgMB6MHn9BDhhoZLo_9aHukGmlIFDf08o8OUx5DI_Di581gsX8Rr8qalWAnE0nEDJGyKrLw_oHJLOqI-b4Fjuh5YkYMXB6Kr81jBPREns649nt5a-g-wM8jg_KzIRIvuwt0D5lt3XYFloB-EFya7YC4eI8i9rM-ylDM3FoH0khcYLQ3f7R_lGB1S5JmwjyclO79IxSr6hnixmVssMhNJgslaWCEsfTQuw6bC5rE739bdWUI"/>
+</div>
+<div class="flex flex-col">
+<span class="font-manrope font-semibold text-lg text-teal-600 dark:text-teal-400">Dr. Sarah Jenkins</span>
+<span class="font-label-sm text-[10px] text-primary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Online
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-150 text-slate-500">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-150 text-slate-500">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+</div>
+</header>
+<!-- Encryption Banner -->
+<div class="fixed top-16 left-0 w-full z-40 bg-surface-container-low/80 backdrop-blur-sm py-2 px-4 flex justify-center items-center gap-2 border-b border-outline-variant/30">
+<span class="material-symbols-outlined text-[16px] text-outline" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="font-label-sm text-outline uppercase tracking-wider text-[10px]">Secure Messaging End-to-End Encrypted</span>
+</div>
+<!-- Main Chat Canvas -->
+<main class="pt-28 pb-32 px-4 max-w-md mx-auto flex flex-col gap-6 min-h-screen">
+<!-- Date Separator -->
+<div class="flex justify-center my-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-full font-label-sm text-on-surface-variant text-[11px]">TODAY</span>
+</div>
+<!-- Message: Incoming -->
+<div class="flex flex-col gap-1 items-start max-w-[85%]">
+<div class="bg-white border border-slate-100 p-4 rounded-2xl rounded-tl-none shadow-sm text-on-surface">
+<p class="font-body-base leading-relaxed">Hello Alex, I've reviewed your latest lab results. The inflammation markers are decreasing, which is a great sign.</p>
+</div>
+<span class="font-label-sm text-[10px] text-outline px-1">09:12 AM</span>
+</div>
+<!-- Message: Incoming -->
+<div class="flex flex-col gap-1 items-start max-w-[85%]">
+<div class="bg-white border border-slate-100 p-4 rounded-2xl rounded-tl-none shadow-sm text-on-surface">
+<p class="font-body-base leading-relaxed">Could you please send over a photo of the healing site? I want to make sure the redness is subsiding as expected.</p>
+</div>
+<span class="font-label-sm text-[10px] text-outline px-1">09:13 AM</span>
+</div>
+<!-- Message: Outgoing -->
+<div class="flex flex-col gap-1 items-end ml-auto max-w-[85%]">
+<div class="bg-primary text-on-primary p-4 rounded-2xl rounded-tr-none shadow-md">
+<p class="font-body-base leading-relaxed">That's good news! I'll take a photo right now. The swelling feels much better today.</p>
+</div>
+<div class="flex items-center gap-1 px-1">
+<span class="font-label-sm text-[10px] text-outline">09:24 AM</span>
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">done_all</span>
+</div>
+</div>
+<!-- Message: Outgoing (Attachment) -->
+<div class="flex flex-col gap-1 items-end ml-auto max-w-[85%]">
+<div class="bg-primary p-1.5 rounded-2xl rounded-tr-none shadow-md overflow-hidden border-2 border-primary">
+<div class="relative rounded-xl overflow-hidden aspect-square w-48">
+<img alt="Healing Site Photo" class="w-full h-full object-cover opacity-90" data-alt="A clean, clinical macro photograph of a surgical incision site on a person's forearm, showing signs of healthy healing with minimal redness. The lighting is soft and natural. The overall aesthetic is professional and medical, focused on health monitoring and recovery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx-z7rAPIElmjyGT6Ijgvxb0q3XA6zTseHCACy3bw1dDNjNER7l45pEd4XPdUrzbLpD09I2L4tDEruicvmKZuF5yXPWhuKJvpafm8WkB8R1MIIWPAA8gbuguO23qriserxB852mOxnnsaG9RlWQn37sRr7u6oZ5HDO9TGRQ-maP67VRHyGn1NZZ183Gs39Fg4ms5V5XpUhJrm6xF83GCvgpZbwdSjo9hTU_vF7jq84flLeHiuWA_pigsvMsmMJ2KHkAonVqK2mw0o"/>
+</div>
+</div>
+<div class="flex items-center gap-1 px-1">
+<span class="font-label-sm text-[10px] text-outline">09:25 AM</span>
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">done_all</span>
+</div>
+</div>
+<!-- Message: Incoming (Typing Indicator) -->
+<div class="flex items-center gap-2 text-outline">
+<div class="flex gap-1 px-3 py-2 bg-white rounded-full shadow-sm border border-slate-100">
+<span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>
+<span class="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>
+<span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>
+</div>
+<span class="font-label-sm text-[10px]">Dr. Jenkins is typing...</span>
+</div>
+</main>
+<!-- Bottom Input Area -->
+<div class="fixed bottom-20 left-0 w-full bg-white/90 backdrop-blur-md border-t border-slate-100 px-4 py-3 z-50">
+<div class="max-w-md mx-auto flex items-end gap-2">
+<button class="p-2 text-primary hover:bg-primary-fixed/20 rounded-full transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<div class="flex-1 bg-surface-container-low rounded-3xl border border-outline-variant px-4 py-2 flex items-center min-h-[44px]">
+<textarea class="bg-transparent border-none focus:ring-0 w-full resize-none font-body-base text-on-surface placeholder:text-outline py-1 hide-scrollbar" placeholder="Type a secure message..." rows="1"></textarea>
+<button class="ml-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">mood</span>
+</button>
+</div>
+<button class="w-11 h-11 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-lg hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-20 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-50 dark:hover:text-teal-300 scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-manrope text-[10px] font-medium">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-50 dark:hover:text-teal-300 scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">description</span>
+<span class="font-manrope text-[10px] font-medium">Health</span>
+</div>
+<div class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-400 bg-teal-50/50 dark:bg-teal-900/20 rounded-xl px-3 py-1 scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="font-manrope text-[10px] font-medium">Messages</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-50 dark:hover:text-teal-300 scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-manrope text-[10px] font-medium">Billing</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-50 dark:hover:text-teal-300 scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-manrope text-[10px] font-medium">Menu</span>
+</div>
+</nav>
+</body></html>

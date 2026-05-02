@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dietary &amp; Nutrition Services Command | Meditech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bcc9c6",
+                        "surface-tint": "#006a61",
+                        "inverse-surface": "#2c3130",
+                        "on-secondary-container": "#5c647a",
+                        "on-background": "#171d1c",
+                        "surface-container-highest": "#dee4e1",
+                        "on-secondary": "#ffffff",
+                        "primary": "#00685f",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#008378",
+                        "secondary": "#565e74",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-primary-fixed": "#00201d",
+                        "background": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "surface-container-low": "#f0f5f2",
+                        "surface": "#f5faf8",
+                        "outline": "#6d7a77",
+                        "on-surface-variant": "#3d4947",
+                        "inverse-primary": "#6bd8cb",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-primary-container": "#f4fffc",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary-container": "#dae2fd",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-bright": "#f5faf8",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dee4e1",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d6dbd9",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-high": "#e4e9e7",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "primary-fixed": "#89f5e7",
+                        "secondary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-tertiary-container": "#fffbff",
+                        "tertiary": "#924628",
+                        "surface-container": "#eaefed",
+                        "on-surface": "#171d1c",
+                        "on-secondary-fixed": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "container-padding": "24px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"],
+                        "body-base": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active {
+            background-color: #f0fdfa; /* bg-teal-50 equivalent */
+            color: #0f766e; /* text-teal-700 equivalent */
+            border-left: 4px solid #0d9488; /* border-teal-600 */
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-surface antialiased">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 bg-slate-50 border-r border-slate-200 w-64 z-50">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-900 font-display-lg leading-tight">Meditech</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Health Systems v4.2</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md sidebar-active transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-[13px] font-display-lg">Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+<span class="font-medium text-[13px] font-display-lg">Patient Flow</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="assignment_ind">assignment_ind</span>
+<span class="font-medium text-[13px] font-display-lg">Clinical Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="hub">hub</span>
+<span class="font-medium text-[13px] font-display-lg">SDOH Directory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+<span class="font-medium text-[13px] font-display-lg">Staff Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-medium text-[13px] font-display-lg">System Settings</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-slate-200 px-2">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-white shadow-sm border border-slate-100">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A professional headshot of a female clinical nutrition director in a hospital environment. She is wearing a modern lab coat and a stethoscope, looking towards the camera with a confident and helpful expression. The background is a softly blurred, clean hospital corridor with teal accents and bright, natural morning lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY1ALZrO33vT2T2il6k1j0EuMLOOmR3Qhru3DH6R4EQCcufAnk-waCzEhtYVtcUT-S-jdVJ-kcD0Uv7HSFgeOT3w9OhIPS4rUupQByK_DGrqPfgPHnlf-nwyIk6-Ts_1lyzVn_2m9mC0xbPS6ER66c62xEP4e20Wt5Gbxkzyd42mcVp55HHHbmJTD4EhMMcklaTAOnz_Q3g40vQrlW0gyWMRRe70ixvmS_-VIBVzKXjO2-n1TEynPb6GjhDSG3S_aQlQkoR1Kp6Cw"/>
+</div>
+<div class="min-w-0">
+<p class="text-xs font-bold text-slate-900 truncate">Dr. Sarah Chen</p>
+<p class="text-[10px] text-slate-500 truncate">Nutrition Director</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-64 z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-lg text-sm focus:ring-2 focus:ring-teal-500 transition-all" placeholder="Search patient, diet code, or tray ID..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="mt-16 p-container-padding space-y-stack-md">
+<!-- Header Section -->
+<div class="flex items-end justify-between mb-2">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Dietary &amp; Nutrition Command</h2>
+<p class="font-body-base text-on-surface-variant">Real-time status of hospital nutrition services across 4 wings.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-label-sm font-medium">Live System Sync</span>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-lg flex items-center gap-2 text-label-sm hover:bg-primary-container transition-colors shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_task">add_task</span>
+                        New Nutrition Order
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- STATS BAR -->
+<div class="col-span-12 grid grid-cols-4 gap-gutter">
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex items-center justify-between">
+<div>
+<p class="text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Active Diets</p>
+<h3 class="font-data-point text-data-point text-on-surface">142</h3>
+</div>
+<div class="w-12 h-12 bg-teal-50 rounded-full flex items-center justify-center text-teal-600">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex items-center justify-between">
+<div>
+<p class="text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Critical NPO</p>
+<h3 class="font-data-point text-data-point text-error">28</h3>
+</div>
+<div class="w-12 h-12 bg-error-container/30 rounded-full flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="block">block</span>
+</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex items-center justify-between">
+<div>
+<p class="text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Trays Out</p>
+<h3 class="font-data-point text-data-point text-on-surface">54</h3>
+</div>
+<div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="delivery_dining">delivery_dining</span>
+</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex items-center justify-between">
+<div>
+<p class="text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Allergy Alerts</p>
+<h3 class="font-data-point text-data-point text-tertiary">12</h3>
+</div>
+<div class="w-12 h-12 bg-tertiary-fixed rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+</div>
+</div>
+<!-- SECTION 1: Patient Diet Tracking (Complex List) -->
+<div class="col-span-8 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col">
+<div class="p-card-padding border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">Active Diet Orders</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-low text-label-sm rounded-full border border-outline-variant">Wing A-C</span>
+<span class="px-3 py-1 bg-surface-container-low text-label-sm rounded-full border border-outline-variant">Wing D (ICU)</span>
+</div>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-label-sm sticky top-0">
+<tr>
+<th class="px-card-padding py-3 font-semibold">Patient</th>
+<th class="px-3 py-3 font-semibold">Location</th>
+<th class="px-3 py-3 font-semibold">Diet Type</th>
+<th class="px-3 py-3 font-semibold">Restrictions</th>
+<th class="px-3 py-3 font-semibold">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4">
+<div class="font-bold text-on-surface">Miller, James</div>
+<div class="text-[10px] text-slate-400">MRN: 884-2193</div>
+</td>
+<td class="px-3 py-4 text-body-base">Wing A, 204B</td>
+<td class="px-3 py-4">
+<span class="px-2 py-1 bg-primary-container text-white text-[10px] font-bold rounded">DIABETIC / LOW SODIUM</span>
+</td>
+<td class="px-3 py-4">
+<div class="flex gap-1 flex-wrap">
+<span class="text-[10px] text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="egg">egg</span> ALLERGY: SHELLFISH
+                                            </span>
+</div>
+</td>
+<td class="px-3 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-label-sm">Active</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4">
+<div class="font-bold text-on-surface">Chen, Wei</div>
+<div class="text-[10px] text-slate-400">MRN: 901-4452</div>
+</td>
+<td class="px-3 py-4 text-body-base">Wing D, 412 (ICU)</td>
+<td class="px-3 py-4">
+<span class="px-2 py-1 bg-slate-900 text-white text-[10px] font-bold rounded">NPO</span>
+</td>
+<td class="px-3 py-4">
+<span class="text-[10px] text-on-surface-variant">Surgery Scheduled 14:00</span>
+</td>
+<td class="px-3 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-400"></span>
+<span class="text-label-sm text-slate-500">Hold</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4">
+<div class="font-bold text-on-surface">Rodriguez, Elena</div>
+<div class="text-[10px] text-slate-400">MRN: 112-9908</div>
+</td>
+<td class="px-3 py-4 text-body-base">Wing B, 105A</td>
+<td class="px-3 py-4">
+<span class="px-2 py-1 bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-bold rounded">SOFT FOODS</span>
+</td>
+<td class="px-3 py-4">
+<span class="text-[10px] text-on-surface-variant font-medium">Gluten Free</span>
+</td>
+<td class="px-3 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-label-sm">Active</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- SECTION 2: Tray Delivery Monitor -->
+<div class="col-span-4 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md">Tray Delivery Status</h3>
+</div>
+<div class="p-card-padding space-y-6">
+<div class="relative flex items-center justify-between p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="z-10">
+<p class="text-label-sm text-on-surface-variant">Lunch Distribution</p>
+<div class="flex items-baseline gap-2">
+<span class="text-data-point font-data-point">78%</span>
+<span class="text-xs text-on-surface-variant font-medium">Complete</span>
+</div>
+</div>
+<div class="w-16 h-16 relative">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-slate-200" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary-container" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="38.7" stroke-width="6"></circle>
+</svg>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="mt-1 w-2 h-2 rounded-full bg-primary shrink-0"></div>
+<div class="flex-1">
+<div class="flex justify-between text-label-sm mb-1">
+<span class="font-bold">Wing A Distribution</span>
+<span class="text-on-surface-variant">12/15 Trays</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 rounded-full">
+<div class="w-[80%] h-full bg-primary-container rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="mt-1 w-2 h-2 rounded-full bg-tertiary-container shrink-0"></div>
+<div class="flex-1">
+<div class="flex justify-between text-label-sm mb-1">
+<span class="font-bold">Wing B Distribution</span>
+<span class="text-on-surface-variant">5/22 Trays</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 rounded-full">
+<div class="w-[22%] h-full bg-tertiary-container rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="mt-1 w-2 h-2 rounded-full bg-slate-400 shrink-0"></div>
+<div class="flex-1">
+<div class="flex justify-between text-label-sm mb-1">
+<span class="font-bold">Kitchen Queue</span>
+<span class="text-on-surface-variant">Queue: 42 trays</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 rounded-full">
+<div class="w-[100%] h-full bg-slate-300 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 3: Enteral Feeding Supply (Grid of Cards) -->
+<div class="col-span-12">
+<h3 class="font-headline-md text-headline-md mb-4">Nutritional Therapy &amp; Inventory</h3>
+<div class="grid grid-cols-4 gap-gutter">
+<!-- Monitoring Unit 1 -->
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[64px]" data-icon="science">science</span>
+</div>
+<h4 class="text-label-sm font-bold text-teal-700 uppercase tracking-tight mb-4">Enteral Supplies</h4>
+<div class="space-y-4">
+<div>
+<p class="text-[11px] text-slate-500 mb-1">Peptamen AF (500mL)</p>
+<div class="flex justify-between items-baseline">
+<span class="text-headline-md font-bold">142 Cases</span>
+<span class="text-xs text-emerald-600 font-bold">In Stock</span>
+</div>
+</div>
+<div>
+<p class="text-[11px] text-slate-500 mb-1">Vital 1.5 Cal</p>
+<div class="flex justify-between items-baseline">
+<span class="text-headline-md font-bold">12 Cases</span>
+<span class="text-xs text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="error">error</span> CRITICAL
+                                        </span>
+</div>
+</div>
+</div>
+<button class="mt-6 w-full py-2 bg-surface-container-low border border-outline-variant rounded-lg text-label-sm hover:bg-white transition-colors">Manage Inventory</button>
+</div>
+<!-- Specialized Therapy Monitoring -->
+<div class="col-span-2 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h4 class="text-label-sm font-bold text-teal-700 uppercase tracking-tight">Active Parenteral Nutrition (TPN)</h4>
+<p class="text-xs text-slate-500">Monitoring 8 high-acuity infusions</p>
+</div>
+<span class="material-symbols-outlined text-teal-600" data-icon="monitor_heart">monitor_heart</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+<span class="font-bold text-xs">TPN-1402 (Rm 401)</span>
+</div>
+<p class="text-[10px] text-slate-500">Dextrose 20%, AA 5%, Lipids</p>
+<p class="text-xs font-medium mt-1">Rate: 85mL/hr</p>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="font-bold text-xs">TPN-1411 (Rm 412)</span>
+</div>
+<p class="text-[10px] text-slate-500">Dextrose 15%, AA 4%</p>
+<p class="text-xs font-medium mt-1">Rate: 60mL/hr</p>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="font-bold text-xs">TPN-1415 (Rm 415)</span>
+</div>
+<p class="text-[10px] text-slate-500">Custom Renal Formula</p>
+<p class="text-xs font-medium mt-1">Rate: 45mL/hr</p>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100 flex items-center justify-center border-dashed">
+<button class="text-[10px] text-primary font-bold flex flex-col items-center gap-1">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                                        VIEW ALL THERAPIES
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Specialized Content Image Card -->
+<div class="bg-teal-900 rounded-xl overflow-hidden relative shadow-lg group">
+<img alt="Medical laboratory equipment" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="A clean, sterile medical laboratory setting showcasing high-precision automated systems for mixing nutritional solutions. The lighting is clinical and cool, with teal and white color tones. Soft bokeh effects in the background highlight the professional environment of a hospital pharmacy specialized in TPN preparation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtZvXX2pX0idKjjo5JdTc1kbAttdBnQezPlbsMJAWC86oTxxcTHTtcUaBDRJANtoKzfnpVXAvxI9-TLF8KfW_OG147EFF4w2stshRQKiJ-1wrkaOEw8GfacRqQ2d-5Tfoomj_MSKrR1NajI0KPtehh_isF9Vylb8E0OJiFGZ7zJ9trA3TPDxPwDLVI9w56nYIoRDkVv0yfoJnAMK62bTm9KCBB0WhKKNmuTizS79OcUragIVSr4yPTTyZ5RL23X0NV2V6XLhGiKa4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-teal-900 via-transparent to-transparent flex flex-col justify-end p-card-padding">
+<h4 class="text-white font-display-lg text-lg mb-1">Quality Assurance</h4>
+<p class="text-teal-50 text-xs leading-relaxed">Weekly inspection of enteral storage and expiration logs completed.</p>
+<div class="mt-4 flex gap-2">
+<span class="px-2 py-1 bg-white/20 backdrop-blur-sm text-[10px] text-white rounded font-bold">REPORTS</span>
+<span class="px-2 py-1 bg-white/20 backdrop-blur-sm text-[10px] text-white rounded font-bold">COMPLIANCE</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary-container transition-all active:scale-90 z-50">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+</button>
+</body></html>

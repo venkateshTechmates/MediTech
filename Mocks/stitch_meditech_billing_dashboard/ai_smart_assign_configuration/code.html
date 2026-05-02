@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#bcc9c6",
+                      "secondary-container": "#dae2fd",
+                      "on-primary-container": "#f4fffc",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "on-surface": "#171d1c",
+                      "background": "#f5faf8",
+                      "secondary": "#565e74",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#008378",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#edf2f0",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "surface-container-low": "#f0f5f2",
+                      "on-tertiary-container": "#fffbff",
+                      "inverse-surface": "#2c3130",
+                      "on-error": "#ffffff",
+                      "surface-dim": "#d6dbd9",
+                      "tertiary-container": "#b05e3d",
+                      "on-secondary-container": "#5c647a",
+                      "tertiary-fixed": "#ffdbce",
+                      "on-error-container": "#93000a",
+                      "on-background": "#171d1c",
+                      "error-container": "#ffdad6",
+                      "surface": "#f5faf8",
+                      "on-primary-fixed": "#00201d",
+                      "tertiary": "#924628",
+                      "primary-fixed": "#89f5e7",
+                      "outline": "#6d7a77",
+                      "on-tertiary-fixed": "#370e00",
+                      "primary-fixed-dim": "#6bd8cb",
+                      "surface-tint": "#006a61",
+                      "surface-container-high": "#e4e9e7",
+                      "on-secondary-fixed": "#131b2e",
+                      "inverse-primary": "#6bd8cb",
+                      "surface-variant": "#dee4e1",
+                      "on-tertiary-fixed-variant": "#773215",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#dae2fd",
+                      "surface-container": "#eaefed",
+                      "error": "#ba1a1a",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#f5faf8",
+                      "on-primary-fixed-variant": "#005049",
+                      "primary": "#00685f",
+                      "surface-container-highest": "#dee4e1",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-surface-variant": "#3d4947"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "container-padding": "24px",
+                      "card-padding": "20px",
+                      "gutter": "20px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "body-base": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "data-point": ["Inter"],
+                      "headline-md": ["Manrope"],
+                      "display-lg": ["Manrope"]
+              },
+              "fontSize": {
+                      "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-base text-on-background selection:bg-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 z-50 w-full h-16 bg-white flex justify-between items-center px-6 border-b border-slate-200 shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] font-manrope antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-teal-600">Meditech</span>
+<div class="hidden md:flex items-center bg-surface-container rounded-full px-4 py-1.5 gap-2">
+<span class="material-symbols-outlined text-outline text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64" placeholder="Search logistics..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Doctor profile avatar" data-alt="A professional headshot of a healthcare administrator in a clinical setting, wearing a modern lab coat. The lighting is bright and clean, typical of a medical office, with soft teal and white tones in the background. The mood is authoritative and trustworthy, reflecting a high-stakes medical management environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe1JNfHoL1vjnvQ_Vas4f2X5mvaIl9fqNMuGXK3yjZKrtG9rZRPTEBLrETtqclap5ScK_2u90gCLc_dPXy40L8rC68V1ldNrbiI4DxxOutM71rT4oKvcmADwGKYrUKDTfCadEObS7CM7_ELT8ODQzduiBusVeCw9ua75sn7imiSJpM-k_nhM-2hPnDtlMK95Bxb3uuajw54JwMye9G8OH3qyMV-VvTuura86lHecztD2WiCg4QKbCYM29aBz66ndDzquK5kzhxbqU"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-slate-50 border-r border-slate-200 flex flex-col pt-4 pb-8 font-manrope text-sm font-medium z-40">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">biotech</span>
+</div>
+<div>
+<h2 class="text-lg font-extrabold text-teal-700 leading-none">Meditech</h2>
+<span class="text-[10px] uppercase tracking-widest text-slate-500">Health Systems</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-150 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">medical_services</span>
+<span>Clinical</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-teal-700 bg-teal-50 border-l-4 border-teal-600 transition-all duration-150 rounded-r-lg cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+<span>Operations</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-150 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">biotech</span>
+<span>Diagnostics</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-150 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Finance</span>
+</div>
+</nav>
+<div class="px-4 mt-auto space-y-4">
+<button class="w-full bg-primary text-on-primary py-2.5 rounded-lg font-semibold flex items-center justify-center gap-2 shadow-sm hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Referral
+            </button>
+<div class="pt-4 border-t border-slate-200">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-teal-600 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">contact_support</span>
+<span>Support</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-error transition-colors cursor-pointer">
+<span class="material-symbols-outlined">logout</span>
+<span>Sign Out</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-container-padding max-w-7xl mx-auto space-y-stack-md">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-6">
+<div>
+<nav class="flex text-label-sm text-on-surface-variant mb-1 gap-2">
+<span>Operations</span>
+<span>/</span>
+<span class="text-primary font-semibold">AI Smart Assign Configuration</span>
+</nav>
+<h1 class="font-headline-md text-display-lg text-on-surface">Smart Assign Workspace</h1>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline-variant text-on-surface bg-white rounded-lg hover:bg-surface-container transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                        View Audit Log
+                    </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-semibold hover:opacity-90 shadow-sm transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                        Deploy Configuration
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- AI Logic Weights Configuration -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<section class="bg-white p-card-padding border border-slate-200 rounded-xl shadow-[0_4px_12px_0_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-stack-md">
+<h3 class="font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">settings_input_component</span>
+                                Priority Weights
+                            </h3>
+<span class="text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded-full">Live Logic</span>
+</div>
+<div class="space-y-6">
+<!-- Weight Slider 1 -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-label-sm font-semibold text-on-surface-variant">Patient Urgency</label>
+<span class="text-primary font-bold">85%</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary" type="range" value="85"/>
+<p class="text-[11px] text-outline leading-tight">Prioritizes patients based on clinical triage level and time-sensitive procedures.</p>
+</div>
+<!-- Weight Slider 2 -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-label-sm font-semibold text-on-surface-variant">Porter Proximity</label>
+<span class="text-primary font-bold">42%</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary" type="range" value="42"/>
+<p class="text-[11px] text-outline leading-tight">Calculates real-time walking distance and elevator wait times for nearest available porter.</p>
+</div>
+<!-- Weight Slider 3 -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-label-sm font-semibold text-on-surface-variant">Porter Rank &amp; Experience</label>
+<span class="text-primary font-bold">60%</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary" type="range" value="60"/>
+<p class="text-[11px] text-outline leading-tight">Matches high-acuity patients with senior transport staff based on training records.</p>
+</div>
+<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-label-sm font-medium text-on-surface">Auto-Balance Loads</span>
+<button class="w-10 h-5 bg-primary rounded-full relative transition-colors duration-200">
+<span class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Real-time Status Card -->
+<section class="bg-primary-container p-card-padding rounded-xl text-on-primary-container relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="text-label-sm uppercase tracking-widest opacity-80 mb-2">System Health</h4>
+<div class="text-display-lg font-bold mb-4">99.8%</div>
+<p class="text-body-base font-medium mb-4">AI engine is operating within optimal latency parameters (&lt;120ms).</p>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-on-primary-container/20 rounded text-[11px] font-bold">GPU ACCELERATED</span>
+<span class="px-2 py-1 bg-on-primary-container/20 rounded text-[11px] font-bold">MODEL V4.2</span>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[120px] opacity-10">bolt</span>
+</section>
+</div>
+<!-- Simulation Panel -->
+<div class="col-span-12 lg:col-span-8">
+<section class="bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] h-full flex flex-col">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center">
+<div>
+<h3 class="font-headline-md text-on-surface">Outcome Simulation</h3>
+<p class="text-label-sm text-outline">Testing current weights against last 24h of real traffic data.</p>
+</div>
+<button class="bg-surface-container px-4 py-2 rounded-lg text-primary font-bold hover:bg-primary-container hover:text-on-primary-container transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+                                Run Simulation
+                            </button>
+</div>
+<div class="flex-1 p-card-padding grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-low p-4 rounded-lg border border-slate-100 text-center">
+<div class="text-outline text-label-sm mb-1 uppercase tracking-wider">Avg Wait Time</div>
+<div class="text-data-point text-teal-600">-12%</div>
+<div class="text-[11px] text-on-surface-variant font-medium mt-1">Simulated Improvement</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-slate-100 text-center">
+<div class="text-outline text-label-sm mb-1 uppercase tracking-wider">Staff Utilization</div>
+<div class="text-data-point text-on-surface">94.2%</div>
+<div class="text-[11px] text-on-surface-variant font-medium mt-1">+2.4% vs Baseline</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-slate-100 text-center">
+<div class="text-outline text-label-sm mb-1 uppercase tracking-wider">High-Urgency Latency</div>
+<div class="text-data-point text-tertiary">4.2m</div>
+<div class="text-[11px] text-on-surface-variant font-medium mt-1">Critical threshold met</div>
+</div>
+</div>
+<div class="px-card-padding pb-card-padding flex-1">
+<div class="w-full h-64 bg-slate-50 rounded-xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center relative group">
+<img class="absolute inset-0 w-full h-full object-cover opacity-20 rounded-xl" data-alt="A sophisticated data visualization dashboard showing a complex network graph of hospital logistics. Nodes represent patient rooms and porter locations, with glowing teal lines connecting them to illustrate simulated transport paths. The background is a clean white minimalist UI with sharp mathematical precision and soft ambient shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjtP-ShV_l-AEfR15b9yA6WViEWF5GP8uN6NgkqJOp7wUjkQJsrw8H57g61IccsJMsh_e5UaW179Fg1SsbUEQnV6OCm8CowDRXQa6svnhMXoba8FRr0rH1D31_wYOJiz8D94t7sFcuhfAg6-Wvk3ONxbMzAJp7GLGL1xIr91tGdXdPEpDsMo_pHr0pZ65aPzeESsiamaG_7I6VSLR4eRjGh3307_ryBOxflGGB_4ZR2-ju3z9NfLsFmix6gDonsTZKm3tituOmgY4"/>
+<div class="relative z-10 text-center px-12">
+<span class="material-symbols-outlined text-4xl text-primary mb-2">analytics</span>
+<h4 class="font-bold text-on-surface">Interactive Node Map</h4>
+<p class="text-label-sm text-outline">Visualizing 'Distance' vs 'Porter Rank' pathing outcomes. Deploy logic to enable live tracking.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Historical Performance Audit -->
+<div class="col-span-12">
+<section class="bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-slate-100 flex items-center justify-between">
+<h3 class="font-headline-md text-on-surface">Historical Performance Audit</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-label-sm text-on-surface-variant">Automated</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary-fixed-dim"></span>
+<span class="text-label-sm text-on-surface-variant">Manual Dispatch</span>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-lowest">
+<tr>
+<th class="px-6 py-4 text-label-sm text-outline uppercase tracking-wider font-semibold border-b border-slate-100">Time Period</th>
+<th class="px-6 py-4 text-label-sm text-outline uppercase tracking-wider font-semibold border-b border-slate-100">Assigment Type</th>
+<th class="px-6 py-4 text-label-sm text-outline uppercase tracking-wider font-semibold border-b border-slate-100">Success Rate</th>
+<th class="px-6 py-4 text-label-sm text-outline uppercase tracking-wider font-semibold border-b border-slate-100">Avg. Completion</th>
+<th class="px-6 py-4 text-label-sm text-outline uppercase tracking-wider font-semibold border-b border-slate-100">Override Frequency</th>
+<th class="px-6 py-4 text-label-sm text-outline uppercase tracking-wider font-semibold border-b border-slate-100">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-medium text-on-surface">Today, 08:00 - 12:00</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[11px] font-bold rounded-full border border-primary/20">AI SMART ASSIGN</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[98%]"></div>
+</div>
+<span class="text-sm font-semibold">98.2%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">14.2 min</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">1.4%</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-green-50 text-green-700 text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600"></span>
+                                                OPTIMAL
+                                            </span>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-medium text-on-surface">Yesterday, 12:00 - 16:00</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-secondary-fixed text-on-secondary-container text-[11px] font-bold rounded-full border border-outline-variant">MANUAL OVERRIDE</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-secondary-fixed-dim h-full w-[84%]"></div>
+</div>
+<span class="text-sm font-semibold">84.1%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">19.5 min</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">100%</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-amber-50 text-amber-700 text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                                                INEFFICIENT
+                                            </span>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-medium text-on-surface">Yesterday, 08:00 - 12:00</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[11px] font-bold rounded-full border border-primary/20">AI SMART ASSIGN</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[96%]"></div>
+</div>
+<span class="text-sm font-semibold">96.5%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">15.1 min</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">2.2%</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-green-50 text-green-700 text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600"></span>
+                                                OPTIMAL
+                                            </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</body></html>

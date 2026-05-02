@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech RCM Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#00201d",
+                    "surface-bright": "#f5faf8",
+                    "primary": "#00685f",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bcc9c6",
+                    "tertiary-container": "#b05e3d",
+                    "surface-dim": "#d6dbd9",
+                    "surface-container-high": "#e4e9e7",
+                    "on-secondary-container": "#5c647a",
+                    "surface-tint": "#006a61",
+                    "surface-container-highest": "#dee4e1",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-variant": "#dee4e1",
+                    "outline": "#6d7a77",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "tertiary": "#924628",
+                    "on-tertiary-container": "#fffbff",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-background": "#171d1c",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#f4fffc",
+                    "error-container": "#ffdad6",
+                    "surface": "#f5faf8",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-surface": "#171d1c",
+                    "background": "#f5faf8",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#008378",
+                    "surface-container": "#eaefed",
+                    "secondary-container": "#dae2fd",
+                    "on-primary-fixed-variant": "#005049",
+                    "tertiary-fixed": "#ffdbce",
+                    "inverse-primary": "#6bd8cb",
+                    "secondary-fixed": "#dae2fd",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-container-low": "#f0f5f2",
+                    "inverse-surface": "#2c3130",
+                    "on-surface-variant": "#3d4947",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "inverse-on-surface": "#edf2f0",
+                    "secondary": "#565e74",
+                    "primary-fixed": "#89f5e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "container-padding": "24px",
+                    "stack-md": "16px",
+                    "gutter": "20px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "body-base": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "data-point": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f5faf8;
+            color: #171d1c;
+        }
+        .rcm-card {
+            background-color: #ffffff;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="font-body-base text-body-base">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700 dark:text-teal-400">Meditech</span>
+<div class="hidden md:flex items-center space-x-6">
+<nav class="flex items-center space-x-1">
+<a class="px-3 py-2 text-teal-700 dark:text-teal-400 font-bold border-b-2 border-teal-600 transition-colors duration-150" href="#">Revenue Cycle</a>
+<a class="px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150" href="#">Clinical Data</a>
+<a class="px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150" href="#">Reporting</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="User profile" class="h-full w-full object-cover" data-alt="A professional headshot of a female healthcare administrator in a bright, modern medical office environment. She is wearing a soft grey blazer and has a calm, confident expression. The lighting is bright and high-key, matching the clean teal and white design aesthetic of a high-end clinical software platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJYZul0bhMaWi75ZNj66o6I9F36VtpQoDCRrGbBMbVGmSgDWA2WTdajkH2ra6U7SeL8W0Sk1mJ8k9Z_hqdEyWfXKPhK29KBwOQU2Idlxv6s_lvPJAo_QDbKy138Aq9Q3KtdaRF49mBsAUwsUBj2nQTShnTyFN_GZxYK074ExEkBsGrEQelQhO-S8GBCxbIJspoB_m6vd3q5HxR3rnusWY8laHPzQ73qi-fEe9zMiyvcVWYTOqJMlXfFQnM_PCrSrMzmlGIqrVQS98"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 bg-slate-50 dark:bg-slate-950 w-64 border-r border-slate-200 dark:border-slate-800 font-['Manrope'] text-[13px] font-medium z-30 pt-20">
+<div class="mb-6 px-2">
+<p class="text-lg font-black text-slate-900 dark:text-white">Meditech</p>
+<p class="text-[11px] text-slate-500 uppercase tracking-widest">Health Systems v4.2</p>
+</div>
+<a class="flex items-center space-x-3 p-3 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 rounded-md border-l-4 border-teal-600 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Patient Flow</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Clinical Records</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>SDOH Directory</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Staff Analytics</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>System Settings</span>
+</a>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-container-padding max-w-[1600px] mx-auto">
+<!-- Page Header -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Revenue Cycle Management</h1>
+<p class="text-on-surface-variant font-body-base">Real-time claim performance and denial management suite</p>
+</div>
+<div class="flex space-x-3">
+<button class="px-4 py-2 border border-outline rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-low transition-colors">
+                        Download Report
+                    </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:bg-primary-container transition-colors shadow-sm">
+                        Run Batch Scrub
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Metrics -->
+<div class="grid grid-cols-12 gap-gutter mb-8">
+<!-- Top KPIs -->
+<div class="col-span-12 lg:col-span-3 rcm-card p-card-padding flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Clean Claim Rate</span>
+<span class="material-symbols-outlined text-primary" data-icon="verified">verified</span>
+</div>
+<div class="text-data-point font-data-point text-primary">94.2%</div>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-teal-600 text-xs">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_up">trending_up</span>
+<span>+2.4% from last month</span>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-3 rcm-card p-card-padding flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Denial Rate</span>
+<span class="material-symbols-outlined text-error" data-icon="error_outline">error_outline</span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">4.8%</div>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-error text-xs">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_down">trending_down</span>
+<span>-0.5% optimization target</span>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-3 rcm-card p-card-padding flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Days in A/R</span>
+<span class="material-symbols-outlined text-secondary" data-icon="schedule">schedule</span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">32.4</div>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-slate-500 text-xs">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="horizontal_rule">horizontal_rule</span>
+<span>Stable performance</span>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-3 rcm-card p-card-padding flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Net Collection</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="payments">payments</span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">$1.28M</div>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-teal-600 text-xs">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_up">trending_up</span>
+<span>12% above quarterly forecast</span>
+</div>
+</div>
+<!-- Payer Mix Analytics (Large Center) -->
+<div class="col-span-12 lg:col-span-8 rcm-card p-card-padding">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-headline-md">Payer Mix Analytics</h2>
+<select class="bg-surface-container-low border-none rounded-lg text-label-sm font-label-sm py-1 pl-3 pr-8 focus:ring-primary">
+<option>Last 30 Days</option>
+<option>Year to Date</option>
+</select>
+</div>
+<div class="h-[300px] w-full flex items-end justify-between gap-4 px-4">
+<!-- Simulated Chart -->
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full bg-primary-container rounded-t-lg transition-all hover:opacity-80" style="height: 85%;"></div>
+<span class="mt-2 text-label-sm text-on-surface-variant">Medicare</span>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full bg-secondary-container rounded-t-lg transition-all hover:opacity-80" style="height: 45%;"></div>
+<span class="mt-2 text-label-sm text-on-surface-variant">Blue Cross</span>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full bg-tertiary-container rounded-t-lg transition-all hover:opacity-80" style="height: 60%;"></div>
+<span class="mt-2 text-label-sm text-on-surface-variant">Medicaid</span>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full bg-primary-container/60 rounded-t-lg transition-all hover:opacity-80" style="height: 30%;"></div>
+<span class="mt-2 text-label-sm text-on-surface-variant">Aetna</span>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full bg-secondary-container/60 rounded-t-lg transition-all hover:opacity-80" style="height: 20%;"></div>
+<span class="mt-2 text-label-sm text-on-surface-variant">Cigna</span>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full bg-slate-200 rounded-t-lg transition-all hover:opacity-80" style="height: 15%;"></div>
+<span class="mt-2 text-label-sm text-on-surface-variant">Others</span>
+</div>
+</div>
+</div>
+<!-- Top Denial Reasons (Side Column) -->
+<div class="col-span-12 lg:col-span-4 rcm-card p-card-padding">
+<h2 class="font-headline-md text-headline-md mb-6">Denial Hotspots</h2>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="h-2 w-2 rounded-full bg-error"></div>
+<span class="text-body-base text-on-surface">Missing Authorization</span>
+</div>
+<span class="font-data-point text-sm">34%</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 34%;"></div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center space-x-3">
+<div class="h-2 w-2 rounded-full bg-tertiary"></div>
+<span class="text-body-base text-on-surface">COB Information</span>
+</div>
+<span class="font-data-point text-sm">28%</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 28%;"></div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center space-x-3">
+<div class="h-2 w-2 rounded-full bg-secondary"></div>
+<span class="text-body-base text-on-surface">Duplicate Claim</span>
+</div>
+<span class="font-data-point text-sm">18%</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 18%;"></div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center space-x-3">
+<div class="h-2 w-2 rounded-full bg-outline"></div>
+<span class="text-body-base text-on-surface">Timely Filing</span>
+</div>
+<span class="font-data-point text-sm">12%</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-outline h-full" style="width: 12%;"></div>
+</div>
+</div>
+<button class="mt-8 w-full py-2 bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm rounded-lg hover:bg-surface-container-highest transition-colors">
+                        View Detailed Root Cause
+                    </button>
+</div>
+</div>
+<!-- Denial Management Workflow -->
+<div class="rcm-card mb-8">
+<div class="p-card-padding border-b border-slate-100 flex items-center justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md">Denial Management Workflow</h2>
+<p class="text-label-sm text-on-surface-variant mt-1">High-priority claims requiring immediate action</p>
+</div>
+<div class="flex items-center space-x-2">
+<span class="flex items-center px-3 py-1 bg-error-container text-on-error-container rounded-full text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-2"></span> 12 CRITICAL
+                        </span>
+<span class="flex items-center px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-2"></span> 48 PENDING
+                        </span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<tr>
+<th class="px-6 py-4 font-semibold uppercase tracking-wider">Patient Name</th>
+<th class="px-6 py-4 font-semibold uppercase tracking-wider">Payer</th>
+<th class="px-6 py-4 font-semibold uppercase tracking-wider">Claim ID</th>
+<th class="px-6 py-4 font-semibold uppercase tracking-wider">Denial Reason</th>
+<th class="px-6 py-4 font-semibold uppercase tracking-wider">Value</th>
+<th class="px-6 py-4 font-semibold uppercase tracking-wider">Days Aged</th>
+<th class="px-6 py-4 font-semibold uppercase tracking-wider">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded bg-teal-100 flex items-center justify-center text-teal-700 font-bold text-xs">JR</div>
+<div>
+<div class="text-on-surface font-medium">James Richardson</div>
+<div class="text-xs text-on-surface-variant">DOB: 12/04/1982</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface">Medicare Part B</td>
+<td class="px-6 py-4 font-mono text-xs text-on-surface-variant">#CLM-90821</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-error-container text-on-error-container rounded text-[11px] font-medium">Missing Auth</span>
+</td>
+<td class="px-6 py-4 font-medium">$4,250.00</td>
+<td class="px-6 py-4">
+<span class="text-error font-medium">14 Days</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:underline font-label-sm text-sm">Appeal</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center text-slate-600 font-bold text-xs">SM</div>
+<div>
+<div class="text-on-surface font-medium">Sarah Miller</div>
+<div class="text-xs text-on-surface-variant">DOB: 05/11/1995</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface">UnitedHealthcare</td>
+<td class="px-6 py-4 font-mono text-xs text-on-surface-variant">#CLM-89234</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container rounded text-[11px] font-medium">Duplicate</span>
+</td>
+<td class="px-6 py-4 font-medium">$840.00</td>
+<td class="px-6 py-4 text-on-surface-variant">4 Days</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:underline font-label-sm text-sm">Review</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded bg-teal-100 flex items-center justify-center text-teal-700 font-bold text-xs">BT</div>
+<div>
+<div class="text-on-surface font-medium">Brenda Thompson</div>
+<div class="text-xs text-on-surface-variant">DOB: 02/22/1970</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface">Aetna PPO</td>
+<td class="px-6 py-4 font-mono text-xs text-on-surface-variant">#CLM-88122</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-error-container text-on-error-container rounded text-[11px] font-medium">NPI Invalid</span>
+</td>
+<td class="px-6 py-4 font-medium">$1,120.00</td>
+<td class="px-6 py-4">
+<span class="text-error font-medium">21 Days</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:underline font-label-sm text-sm">Correct</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-slate-100 bg-surface-container-lowest flex items-center justify-center">
+<button class="text-primary font-label-sm text-sm flex items-center">
+                        View All 60 Claims
+                        <span class="material-symbols-outlined ml-1" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Claim Scrubbing Queue -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="rcm-card p-card-padding">
+<div class="flex items-center space-x-3 mb-6">
+<div class="p-2 bg-teal-50 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="cleaning_services">cleaning_services</span>
+</div>
+<h2 class="font-headline-md text-headline-md">Pre-Submission Scrubbing</h2>
+</div>
+<div class="space-y-4">
+<div class="p-3 bg-surface-container-low rounded-lg border border-slate-100 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="rule">rule</span>
+<div>
+<div class="text-sm font-medium text-on-surface">CCI Edit Validation</div>
+<div class="text-[11px] text-on-surface-variant">Checked against latest Medicare rules</div>
+</div>
+</div>
+<span class="text-[11px] font-bold text-teal-600">PASSING</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-slate-100 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="emergency">emergency</span>
+<div>
+<div class="text-sm font-medium text-on-surface">LCD/NCD Compliance</div>
+<div class="text-[11px] text-on-surface-variant">Medical necessity verification</div>
+</div>
+</div>
+<span class="text-[11px] font-bold text-error">3 ERRORS</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-slate-100 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="person_search">person_search</span>
+<div>
+<div class="text-sm font-medium text-on-surface">Eligibility Verification</div>
+<div class="text-[11px] text-on-surface-variant">Real-time insurance status check</div>
+</div>
+</div>
+<span class="text-[11px] font-bold text-teal-600">PASSING</span>
+</div>
+</div>
+</div>
+<div class="rcm-card p-card-padding relative overflow-hidden group">
+<div class="relative z-10">
+<h2 class="font-headline-md text-headline-md mb-2">Billing Intelligence</h2>
+<p class="text-on-surface-variant text-sm mb-6">AI-driven insights for revenue optimization</p>
+<div class="space-y-3">
+<div class="p-4 bg-primary/5 rounded-xl border-l-4 border-primary">
+<p class="text-sm font-medium text-primary mb-1">Payer Policy Change Alert</p>
+<p class="text-xs text-on-surface-variant">BCBS has updated authorization requirements for procedure code 99214. 12 claims in your queue may be affected.</p>
+</div>
+<div class="p-4 bg-tertiary/5 rounded-xl border-l-4 border-tertiary">
+<p class="text-sm font-medium text-tertiary mb-1">Coding Optimization Hint</p>
+<p class="text-xs text-on-surface-variant">Analysis suggests 14% of level 3 office visits may qualify for level 4 based on clinical documentation patterns.</p>
+</div>
+</div>
+</div>
+<!-- Aesthetic graphic element -->
+<div class="absolute top-0 right-0 p-8 opacity-10 pointer-events-none group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[120px]" data-icon="psychology">psychology</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick action -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all flex items-center justify-center z-50">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</body></html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech | Nephrology &amp; Dialysis Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "tertiary": "#924628",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error": "#ba1a1a",
+                        "outline": "#6d7a77",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-variant": "#dee4e1",
+                        "surface-container-highest": "#dee4e1",
+                        "surface-tint": "#006a61",
+                        "surface-container-high": "#e4e9e7",
+                        "on-secondary-container": "#5c647a",
+                        "tertiary-container": "#b05e3d",
+                        "surface-dim": "#d6dbd9",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "surface-bright": "#f5faf8",
+                        "primary": "#00685f",
+                        "on-primary-fixed": "#00201d",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#89f5e7",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-surface-variant": "#3d4947",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-low": "#f0f5f2",
+                        "inverse-surface": "#2c3130",
+                        "inverse-primary": "#6bd8cb",
+                        "tertiary-fixed": "#ffdbce",
+                        "secondary-container": "#dae2fd",
+                        "on-primary-fixed-variant": "#005049",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#008378",
+                        "surface-container": "#eaefed",
+                        "surface": "#f5faf8",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-surface": "#171d1c",
+                        "background": "#f5faf8",
+                        "on-primary-container": "#f4fffc",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-background": "#171d1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "gutter": "20px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .thin-scrollbar::-webkit-scrollbar { width: 4px; }
+        .thin-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .thin-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar Shell -->
+<aside class="fixed inset-y-0 left-0 w-64 flex flex-col p-4 gap-2 z-50 bg-slate-50 border-r border-slate-200">
+<div class="mb-8 px-4 py-2">
+<h1 class="text-xl font-extrabold text-teal-700 font-display-lg">Meditech</h1>
+<p class="text-xs text-slate-500 uppercase tracking-widest font-semibold">Clinical Command</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<!-- Active State: Patient Flow for this dashboard view -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-sm font-medium">Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-teal-700 bg-white rounded-lg shadow-sm border border-slate-200 font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="fluid_med" style="font-variation-settings: 'FILL' 1;">fluid_med</span>
+<span class="font-manrope text-sm font-semibold">Patient Flow</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="font-manrope text-sm font-medium">Clinical Records</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="location_city">location_city</span>
+<span class="font-manrope text-sm font-medium">SDOH Directory</span>
+</a>
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-manrope text-sm font-medium">System Settings</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex items-center justify-between px-6 z-40 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="w-full bg-slate-50 border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-slate-400" placeholder="Search dialysis patients or lab codes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">Dr. Sarah Jenkins</p>
+<p class="text-[10px] text-slate-500 font-medium">Head Nephrologist</p>
+</div>
+<img alt="User physician profile" class="w-10 h-10 rounded-full object-cover border border-slate-200" data-alt="A professional portrait of a female doctor in her late 40s wearing a clean white clinical coat and a stethoscope. She is standing in a brightly lit, modern hospital hallway with soft blue and teal accents in the background. The lighting is crisp and natural, emphasizing a trustworthy and clinical atmosphere consistent with a premium medical UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHNc2Y_yIEucuEBUISt0jAvCKxZm-NYHLGtyjZHDJJ_MLBWL54mYcDZeDKulh9huSo9kvi6ssUpGe8Tj687ceTAUKB8UA4LdDl-vHCKy-k-Y8BBMiBSmvTaHGYNKzNkDszt9WbYLedxCi_-M2AlAU879KeUxEe9YAgSVbsPDxVwFrflV6BjaErn0AJeOUWxZIsaK7_SbGeQyo2Cp2B6TMRUU3t08yOWap2pIntzGlwONQRUJIUaERGKY8RNljogsYQatUuwQsmNSM"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 p-container-padding">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Nephrology &amp; Dialysis Suite</h2>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-label-sm font-semibold">12 Active Sessions</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-label-sm font-semibold">4 Patients Pending Admission</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 bg-white border border-outline-variant text-on-surface-variant rounded-lg font-semibold text-sm hover:bg-slate-50 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="event_note">event_note</span>
+                    Schedule Shift
+                </button>
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-lg font-semibold text-sm hover:opacity-90 transition-opacity flex items-center gap-2 shadow-sm shadow-primary/20">
+<span class="material-symbols-outlined text-lg" data-icon="add_circle">add_circle</span>
+                    New Treatment
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Dialysis Machine Telemetry (Large Center) -->
+<div class="col-span-8 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600" data-icon="monitor_heart">monitor_heart</span>
+<h3 class="font-headline-md text-headline-md">Live Telemetry: Floor B-Sector</h3>
+</div>
+<div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-teal-500"></span> Online</span>
+<span class="flex items-center gap-1 ml-3"><span class="w-2 h-2 rounded-full bg-slate-300"></span> Standby</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<!-- Machine Node 01 -->
+<div class="p-4 rounded-xl border border-slate-100 bg-slate-50/50 hover:border-teal-200 transition-all group">
+<div class="flex justify-between mb-3">
+<span class="text-xs font-bold text-slate-400">CHAIR 04 - M820</span>
+<span class="text-xs font-bold text-primary">ONGOING</span>
+</div>
+<div class="mb-4">
+<p class="text-label-sm text-slate-500">Patient</p>
+<p class="font-bold text-on-surface">Robert Henderson</p>
+</div>
+<div class="grid grid-cols-2 gap-y-3 mb-4">
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold">QB Rate</p>
+<p class="text-sm font-semibold">350 ml/min</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold">UF Rate</p>
+<p class="text-sm font-semibold">0.8 L/hr</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold">Pressure</p>
+<p class="text-sm font-semibold text-error">182/95</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold">Time Left</p>
+<p class="text-sm font-semibold">01:42:00</p>
+</div>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+</div>
+<!-- Machine Node 02 -->
+<div class="p-4 rounded-xl border border-slate-100 bg-slate-50/50 hover:border-teal-200 transition-all">
+<div class="flex justify-between mb-3">
+<span class="text-xs font-bold text-slate-400">CHAIR 05 - M821</span>
+<span class="text-xs font-bold text-primary">ONGOING</span>
+</div>
+<div class="mb-4">
+<p class="text-label-sm text-slate-500">Patient</p>
+<p class="font-bold text-on-surface">Elena Rodriguez</p>
+</div>
+<div class="grid grid-cols-2 gap-y-3 mb-4">
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold">QB Rate</p>
+<p class="text-sm font-semibold">400 ml/min</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold">UF Rate</p>
+<p class="text-sm font-semibold">1.2 L/hr</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold">Pressure</p>
+<p class="text-sm font-semibold">124/82</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold">Time Left</p>
+<p class="text-sm font-semibold">03:10:00</p>
+</div>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[22%]"></div>
+</div>
+</div>
+<!-- Machine Node 03 (Warning) -->
+<div class="p-4 rounded-xl border-2 border-error/20 bg-error/5 transition-all">
+<div class="flex justify-between mb-3">
+<span class="text-xs font-bold text-error/60">CHAIR 09 - M832</span>
+<span class="text-xs font-bold text-error">ALARM</span>
+</div>
+<div class="mb-4">
+<p class="text-label-sm text-error/60">Patient</p>
+<p class="font-bold text-on-surface">James Chen</p>
+</div>
+<div class="flex items-center gap-2 mb-4 p-2 bg-white rounded border border-error/10">
+<span class="material-symbols-outlined text-error text-lg" data-icon="warning">warning</span>
+<p class="text-[11px] font-bold text-error leading-tight">Venous Pressure High</p>
+</div>
+<div class="flex justify-between items-center">
+<button class="px-3 py-1 bg-error text-white text-[10px] font-bold rounded uppercase tracking-wider">Acknowledge</button>
+<span class="text-xs font-bold text-slate-400">00:15:22</span>
+</div>
+</div>
+</div>
+<!-- Lab Trends Miniature -->
+<div class="mt-8 pt-6 border-t border-slate-100">
+<h4 class="text-label-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Cumulative Fluid Clearance (Center Trend)</h4>
+<div class="h-32 flex items-end gap-2">
+<div class="flex-1 bg-primary/20 rounded-t h-[40%]"></div>
+<div class="flex-1 bg-primary/30 rounded-t h-[55%]"></div>
+<div class="flex-1 bg-primary/40 rounded-t h-[70%]"></div>
+<div class="flex-1 bg-primary/50 rounded-t h-[85%]"></div>
+<div class="flex-1 bg-primary/60 rounded-t h-[65%]"></div>
+<div class="flex-1 bg-primary/70 rounded-t h-[90%]"></div>
+<div class="flex-1 bg-primary/80 rounded-t h-[100%]"></div>
+<div class="flex-1 bg-primary/90 rounded-t h-[75%]"></div>
+<div class="flex-1 bg-primary rounded-t h-[95%]"></div>
+</div>
+</div>
+</div>
+<!-- Patient Scheduling (Right Side) -->
+<div class="col-span-4 space-y-gutter">
+<div class="bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md">Upcoming Sessions</h3>
+<span class="text-label-sm text-primary font-bold cursor-pointer hover:underline">View All</span>
+</div>
+<div class="space-y-3">
+<!-- Schedule Item -->
+<div class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer group">
+<div class="flex-shrink-0 w-12 h-12 bg-slate-100 rounded-lg flex flex-col items-center justify-center text-slate-500 font-bold">
+<span class="text-[10px] leading-none">OCT</span>
+<span class="text-lg leading-none">24</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Margaret O'Connell</p>
+<p class="text-xs text-slate-500">Chronic Renal Failure | 08:30 AM</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer group">
+<div class="flex-shrink-0 w-12 h-12 bg-slate-100 rounded-lg flex flex-col items-center justify-center text-slate-500 font-bold">
+<span class="text-[10px] leading-none">OCT</span>
+<span class="text-lg leading-none">24</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Samuel Wright</p>
+<p class="text-xs text-slate-500">Post-Transplant Monitor | 09:15 AM</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="bg-teal-900 rounded-xl p-card-padding text-white relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline-md text-white mb-2">Unit Efficiency</h3>
+<p class="text-xs text-teal-200/80 mb-6">Shift occupancy is at 88%. Optimal throughput achieved.</p>
+<div class="flex items-center gap-4">
+<div>
+<p class="text-2xl font-bold font-data-point">94%</p>
+<p class="text-[10px] uppercase font-bold text-teal-300 tracking-wider">KT/V Target</p>
+</div>
+<div class="w-[1px] h-8 bg-white/20"></div>
+<div>
+<p class="text-2xl font-bold font-data-point">12.4</p>
+<p class="text-[10px] uppercase font-bold text-teal-300 tracking-wider">Avg Clearance</p>
+</div>
+</div>
+</div>
+<!-- Abstract Background Pattern -->
+<div class="absolute -bottom-10 -right-10 opacity-20 transform rotate-12">
+<span class="material-symbols-outlined text-[160px]" data-icon="water_drop">water_drop</span>
+</div>
+</div>
+</div>
+<!-- Lab Trends & Renal Markers (Wide Bottom) -->
+<div class="col-span-12 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600" data-icon="analytics">analytics</span>
+<h3 class="font-headline-md text-headline-md">Lab Trends &amp; Renal Electrolyte Profile</h3>
+</div>
+<div class="flex bg-slate-100 p-1 rounded-lg">
+<button class="px-3 py-1 text-xs font-bold rounded-md bg-white shadow-sm text-primary">7 Days</button>
+<button class="px-3 py-1 text-xs font-bold rounded-md text-slate-500 hover:text-slate-700">30 Days</button>
+<button class="px-3 py-1 text-xs font-bold rounded-md text-slate-500 hover:text-slate-700">Q3 Total</button>
+</div>
+</div>
+<div class="overflow-x-auto thin-scrollbar">
+<table class="w-full text-left">
+<thead class="border-b border-slate-100">
+<tr>
+<th class="pb-3 text-label-sm text-slate-400 font-bold uppercase tracking-wider">Patient Name</th>
+<th class="pb-3 text-label-sm text-slate-400 font-bold uppercase tracking-wider">eGFR</th>
+<th class="pb-3 text-label-sm text-slate-400 font-bold uppercase tracking-wider">Creatinine</th>
+<th class="pb-3 text-label-sm text-slate-400 font-bold uppercase tracking-wider">Potassium</th>
+<th class="pb-3 text-label-sm text-slate-400 font-bold uppercase tracking-wider">BUN</th>
+<th class="pb-3 text-label-sm text-slate-400 font-bold uppercase tracking-wider">Status</th>
+<th class="pb-3 text-label-sm text-slate-400 font-bold uppercase tracking-wider text-right">Trend</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="py-4 font-bold text-on-surface">Alice Cooper</td>
+<td class="py-4 text-sm font-medium">14 mL/min/1.73m²</td>
+<td class="py-4 text-sm font-medium">4.2 mg/dL</td>
+<td class="py-4 text-sm font-medium text-error font-bold">5.8 mEq/L</td>
+<td class="py-4 text-sm font-medium">68 mg/dL</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-error/10 text-error text-[10px] font-bold uppercase">Critical</span>
+</td>
+<td class="py-4 text-right">
+<span class="material-symbols-outlined text-error" data-icon="trending_up">trending_up</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="py-4 font-bold text-on-surface">Brian Miller</td>
+<td class="py-4 text-sm font-medium">18 mL/min/1.73m²</td>
+<td class="py-4 text-sm font-medium">3.8 mg/dL</td>
+<td class="py-4 text-sm font-medium text-teal-600">4.1 mEq/L</td>
+<td class="py-4 text-sm font-medium">52 mg/dL</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-teal-100 text-teal-700 text-[10px] font-bold uppercase">Stable</span>
+</td>
+<td class="py-4 text-right">
+<span class="material-symbols-outlined text-teal-500" data-icon="trending_flat">trending_flat</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="py-4 font-bold text-on-surface">Sarah Lopez</td>
+<td class="py-4 text-sm font-medium">11 mL/min/1.73m²</td>
+<td class="py-4 text-sm font-medium">5.1 mg/dL</td>
+<td class="py-4 text-sm font-medium text-amber-600">5.2 mEq/L</td>
+<td class="py-4 text-sm font-medium">74 mg/dL</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold uppercase">Review</span>
+</td>
+<td class="py-4 text-right">
+<span class="material-symbols-outlined text-amber-500" data-icon="trending_down">trending_down</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button Contextual (Schedule) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg shadow-primary/40 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined text-2xl" data-icon="calendar_add_on">calendar_add_on</span>
+</button>
+</body></html>

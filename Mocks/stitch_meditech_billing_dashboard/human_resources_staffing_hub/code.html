@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech | Staff Credentialing &amp; HR Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "tertiary": "#924628",
+                    "on-tertiary-container": "#fffbff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "error": "#ba1a1a",
+                    "outline": "#6d7a77",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-variant": "#dee4e1",
+                    "surface-container-highest": "#dee4e1",
+                    "surface-tint": "#006a61",
+                    "surface-container-high": "#e4e9e7",
+                    "on-secondary-container": "#5c647a",
+                    "tertiary-container": "#b05e3d",
+                    "surface-dim": "#d6dbd9",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bcc9c6",
+                    "surface-bright": "#f5faf8",
+                    "primary": "#00685f",
+                    "on-primary-fixed": "#00201d",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#565e74",
+                    "primary-fixed": "#89f5e7",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "inverse-on-surface": "#edf2f0",
+                    "on-surface-variant": "#3d4947",
+                    "secondary-fixed": "#dae2fd",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-container-low": "#f0f5f2",
+                    "inverse-surface": "#2c3130",
+                    "inverse-primary": "#6bd8cb",
+                    "tertiary-fixed": "#ffdbce",
+                    "secondary-container": "#dae2fd",
+                    "on-primary-fixed-variant": "#005049",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#008378",
+                    "surface-container": "#eaefed",
+                    "surface": "#f5faf8",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-surface": "#171d1c",
+                    "background": "#f5faf8",
+                    "on-primary-container": "#f4fffc",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-background": "#171d1c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "20px",
+                    "gutter": "20px",
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Manrope"],
+                    "data-point": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "body-base": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .thin-scrollbar::-webkit-scrollbar { width: 4px; }
+        .thin-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .thin-scrollbar::-webkit-scrollbar-thumb { background: #bcc9c6; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed inset-y-0 left-0 w-64 flex flex-col p-4 gap-2 z-50 bg-slate-50 border-r border-slate-200">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<div>
+<h1 class="text-xl font-extrabold text-teal-700 font-display-lg leading-tight">Meditech</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Clinical Command</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-150 ease-in-out font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Executive Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-teal-700 bg-white rounded-lg shadow-sm border border-slate-200 transition-all duration-150 ease-in-out font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="fluid_med">fluid_med</span>
+                Patient Flow
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-150 ease-in-out font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+                Clinical Records
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-150 ease-in-out font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="location_city">location_city</span>
+                SDOH Directory
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-150 ease-in-out font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                System Settings
+            </a>
+</nav>
+<div class="mt-auto p-4 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-3 mb-2">
+<img alt="Physician Profile" class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed" data-alt="A professional headshot of a mid-40s male physician with a kind expression, wearing a clean white lab coat and a stethoscope around his neck. The background is a softly blurred modern hospital corridor with teal and white accents, reflecting a high-end clinical environment. The lighting is bright and professional, emphasizing trust and medical expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKb8hHodcpgD6iBFqG76lc-c4G9SFny7H4l0wIyUyw-IYx-eEZm0pFVdIvW6GvtuGckokdGb9HwPUErYZ9SjfkU9JR3xidv6J3y-d6FKDu60jlWjtR1U5j6yHokFftGWzywmz2hU0FHxWVammxxwtB3IITjdGbilNW60kwGbzZpk2y8Uk81V_QL97Nlqt4sbMEN4enKEgMQF4tbnpyvPhriMzisivxrO_MTP_1UW77HTq2Lsl68lgarTlBT7WkINVKIJLB2G28YYs"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-slate-900 truncate">Dr. Sarah Jenkins</p>
+<p class="text-[10px] text-slate-500">Chief of Staff</p>
+</div>
+</div>
+<button class="w-full py-1.5 text-xs font-bold text-teal-700 bg-teal-50 rounded hover:bg-teal-100 transition-colors">Sign Out</button>
+</div>
+</aside>
+<!-- TopNavBar (Authority: JSON) -->
+<header class="fixed top-0 right-0 left-64 h-16 flex items-center justify-between px-6 z-40 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-manrope text-sm tracking-tight">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary focus:bg-white transition-all" placeholder="Search staff, credentials, or departments..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-500">
+<button class="material-symbols-outlined hover:text-teal-600 transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined hover:text-teal-600 transition-colors" data-icon="help_outline">help_outline</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<span class="font-semibold text-teal-600">Meditech HR Portal</span>
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-64 mt-16 p-container-padding">
+<!-- Header Section -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<nav class="flex items-center gap-2 text-label-sm text-slate-500 mb-2">
+<span>Executive Dashboard</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-teal-600 font-semibold">Staffing &amp; Credentialing</span>
+</nav>
+<h2 class="font-display-lg text-display-lg text-on-surface">Clinical Resource Command</h2>
+<p class="text-body-base text-on-surface-variant max-w-2xl">Real-time oversight of credentialing lifecycles, department staffing equilibrium, and recruitment velocity across the Meditech ecosystem.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-label-sm text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="file_download">file_download</span>
+                    Export Audit Report
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-sm shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                    Onboard New Provider
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Key Performance Metrics -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-3 gap-gutter">
+<div class="bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<span class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center text-teal-600">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</span>
+<span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<p class="text-label-sm text-slate-500 mb-1">Active Credentials</p>
+<h3 class="font-data-point text-data-point text-slate-900">1,248</h3>
+<p class="text-[11px] text-slate-400 mt-2">42 Pending Renewals (30d)</p>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<span class="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined" data-icon="group_add">group_add</span>
+</span>
+<span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">High</span>
+</div>
+<p class="text-label-sm text-slate-500 mb-1">Open Vacancies</p>
+<h3 class="font-data-point text-data-point text-slate-900">18</h3>
+<p class="text-[11px] text-slate-400 mt-2">Avg. 45 days to fill</p>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<span class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined" data-icon="speed">speed</span>
+</span>
+<span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">92%</span>
+</div>
+<p class="text-label-sm text-slate-500 mb-1">Staffing Ratio</p>
+<h3 class="font-data-point text-data-point text-slate-900">1:4.2</h3>
+<p class="text-[11px] text-slate-400 mt-2">Nurse-to-Patient Target 1:4</p>
+</div>
+</div>
+<!-- Recruitment Funnel -->
+<div class="col-span-12 lg:col-span-4 row-span-2 bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col">
+<h3 class="font-headline-md text-headline-md text-slate-900 mb-6">Recruitment Funnel</h3>
+<div class="flex-1 flex flex-col justify-between py-4">
+<div class="relative group">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-sm font-bold text-slate-700">Applied</span>
+<span class="text-label-sm font-bold text-slate-900">342</span>
+</div>
+<div class="h-3 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-full opacity-30"></div>
+</div>
+</div>
+<div class="relative group">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-sm font-bold text-slate-700">Screening</span>
+<span class="text-label-sm font-bold text-slate-900">128</span>
+</div>
+<div class="h-3 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3 opacity-50"></div>
+</div>
+</div>
+<div class="relative group">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-sm font-bold text-slate-700">Interviewing</span>
+<span class="text-label-sm font-bold text-slate-900">54</span>
+</div>
+<div class="h-3 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-1/3 opacity-70"></div>
+</div>
+</div>
+<div class="relative group">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-sm font-bold text-slate-700">Contracting</span>
+<span class="text-label-sm font-bold text-slate-900">12</span>
+</div>
+<div class="h-3 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[12%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-slate-100">
+<p class="text-xs text-slate-500 italic">Critical hiring needed: Cardiology (3), Emergency (5)</p>
+<button class="w-full mt-4 py-2 border border-teal-600 text-teal-600 font-bold rounded-lg hover:bg-teal-50 transition-colors">View Candidate CRM</button>
+</div>
+</div>
+<!-- Credentialing Tracker -->
+<div class="col-span-12 lg:col-span-8 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-slate-100 flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-slate-900">Credentialing Lifecycle Tracker</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-slate-50 text-slate-500 text-[11px] rounded-full font-bold">ALL</span>
+<span class="px-3 py-1 bg-error-container text-on-error-container text-[11px] rounded-full font-bold">EXPIRING</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 border-b border-slate-100">
+<th class="px-6 py-4 font-label-sm text-slate-600">Physician</th>
+<th class="px-6 py-4 font-label-sm text-slate-600">License ID</th>
+<th class="px-6 py-4 font-label-sm text-slate-600">Specialty</th>
+<th class="px-6 py-4 font-label-sm text-slate-600">Expiration</th>
+<th class="px-6 py-4 font-label-sm text-slate-600">Status</th>
+<th class="px-6 py-4 font-label-sm text-slate-600 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Dr. Aris" class="w-full h-full object-cover" data-alt="A close-up portrait of a female surgeon in blue scrubs, smiling confidently into the camera. The background is an out-of-focus surgical suite with sterile equipment and cool blue lighting. The image captures a sense of professional excellence and clinical readiness in a modern medical facility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDppN5T0SWAPNcsgWLhKJTHUQTeK2TwAjUFI8pgShcb4AueXZt0hB6t8CRuEzWpW6SkEZnQlweV6XY-9OiazNPzsqjc7svHM5K17ssS_IHNouqjCNQqIixXROEUGoiIlObYXohyFCrT3kd0zzrmSy321neuvBcB_vX_yWP5PFyfuB_yHg5j1vq9SMe2-FnQ3UuJpsSy0C0JvTzwDn5Y3AT7826Y-_ms_lLYSxWcF4QhfxX4mA0kDRJnThjAIx_d674vJjWhIgmeZKM"/>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900">Dr. Elena Aris</p>
+<p class="text-[11px] text-slate-500">Board Certified</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-point text-xs text-slate-600">LIC-009234</td>
+<td class="px-6 py-4 text-xs font-medium text-slate-700">Neurology</td>
+<td class="px-6 py-4 text-xs text-slate-600">Nov 12, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 px-2 py-1 bg-green-50 text-green-700 rounded-full w-fit">
+<div class="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+<span class="text-[10px] font-bold uppercase">Verified</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-teal-600 transition-colors" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Dr. Miller" class="w-full h-full object-cover" data-alt="A professional portrait of a male doctor in his 50s, wearing glasses and a crisp white consultation coat. He is sitting at a minimalist desk with a digital tablet showing medical data. The office has glass walls and soft, diffused daylight, projecting a sense of experience, wisdom, and technical proficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa_BL_g5n-sZXpnAb8ttUkxOgUqTcvml5zhkV5AKdeEOr8xe556YCYZvutP7wajv8DLlGOQ0E-iVFIeAlmEbcTu6u4RIYHiDeY3Ql2oIAS2cBtqeMLToxL1kBtUCmhxA2peD6bsg_qb0PtUwm_nxVqcwg3ZdxW7OMkFXpQXqh6ltD8GUHadzQNs3ZaHFyQnVjMA-Y9K57x2DQlOTLat41kP7VKVZL_Bre2qfKU8iGIMTVE3wvEscnogfjfvW4a6mvu4pou_cb_dlI"/>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900">Dr. Marcus Miller</p>
+<p class="text-[11px] text-slate-500">DEA Registration</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-point text-xs text-slate-600">LIC-008115</td>
+<td class="px-6 py-4 text-xs font-medium text-slate-700">Oncology</td>
+<td class="px-6 py-4 text-xs text-error font-bold">Aug 05, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 px-2 py-1 bg-red-50 text-red-700 rounded-full w-fit">
+<div class="w-1.5 h-1.5 rounded-full bg-red-500"></div>
+<span class="text-[10px] font-bold uppercase">Expired</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-red-600" data-icon="warning">warning</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Dr. Chen" class="w-full h-full object-cover" data-alt="A headshot of a female doctor of Asian descent with a friendly smile, wearing a dark blue medical uniform. The background is a brightly lit, sterile clinic lobby with modern architectural lines and teal glass panels. The lighting is balanced, creating a high-key, optimistic clinical feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmVVKmECWOiyFcP_Wr_0MuO75CpOoe_QkAwTAjpRjtty_BbOZxBULdO4Y2RGH546Kd4SBVwh-bYGW9bsrcU7NpcGAIchRdaaJD4NZbPH0qOX0z5GAEioCaXkGkEjAcFiDtbLceqZ-F7RSR8lFCNHp5b9MqyBQtF383Y8dPD7GvtGA3_LeVs1S8fJ9RCtmlNVjP715LHeH2rYLv5IkF8lNYoL1Vpuwe13x8VErLG1Z0lDQ26J8Iz6RM2fbHlF8QAC1qOEUKhG9A-DA"/>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900">Dr. Linda Chen</p>
+<p class="text-[11px] text-slate-500">NPI Number</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-point text-xs text-slate-600">LIC-004452</td>
+<td class="px-6 py-4 text-xs font-medium text-slate-700">Pediatrics</td>
+<td class="px-6 py-4 text-xs text-slate-600">Jan 22, 2025</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 px-2 py-1 bg-blue-50 text-blue-700 rounded-full w-fit">
+<div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+<span class="text-[10px] font-bold uppercase">Processing</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-slate-400 hover:text-teal-600 transition-colors" data-icon="sync">sync</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-slate-50 text-center">
+<button class="text-xs font-bold text-teal-700 hover:underline">View All 1,248 Staff Members</button>
+</div>
+</div>
+<!-- Staffing Equilibrium (Visualizer) -->
+<div class="col-span-12 lg:col-span-12 bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-slate-900">Department Staffing Equilibrium</h3>
+<p class="text-label-sm text-slate-500">Real-time staffing levels compared to clinical occupancy mandates.</p>
+</div>
+<div class="mt-4 md:mt-0 flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-teal-500"></div>
+<span class="text-[11px] font-bold text-slate-600">Actual</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-slate-200"></div>
+<span class="text-[11px] font-bold text-slate-600">Required</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-sm font-bold text-slate-800">Emergency</span>
+<span class="text-xs font-bold text-red-600">-15% Under</span>
+</div>
+<div class="flex items-end gap-1 h-24">
+<div class="bg-slate-100 w-1/2 h-full rounded-t-lg relative">
+<div class="absolute bottom-0 left-0 right-0 bg-teal-500 h-[85%] rounded-t-lg"></div>
+</div>
+<div class="bg-slate-200 w-1/2 h-full rounded-t-lg"></div>
+</div>
+<p class="text-[10px] text-slate-400 text-center uppercase tracking-tighter">Staffing: 42/50</p>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-sm font-bold text-slate-800">Cardiology</span>
+<span class="text-xs font-bold text-teal-600">Optimal</span>
+</div>
+<div class="flex items-end gap-1 h-24">
+<div class="bg-slate-100 w-1/2 h-full rounded-t-lg relative">
+<div class="absolute bottom-0 left-0 right-0 bg-teal-500 h-[98%] rounded-t-lg"></div>
+</div>
+<div class="bg-slate-200 w-1/2 h-full rounded-t-lg"></div>
+</div>
+<p class="text-[10px] text-slate-400 text-center uppercase tracking-tighter">Staffing: 28/28</p>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-sm font-bold text-slate-800">Surgery</span>
+<span class="text-xs font-bold text-teal-600">+5% Surplus</span>
+</div>
+<div class="flex items-end gap-1 h-24">
+<div class="bg-slate-100 w-1/2 h-full rounded-t-lg relative">
+<div class="absolute bottom-0 left-0 right-0 bg-teal-500 h-full rounded-t-lg"></div>
+</div>
+<div class="bg-slate-200 w-1/2 h-4/5 rounded-t-lg"></div>
+</div>
+<p class="text-[10px] text-slate-400 text-center uppercase tracking-tighter">Staffing: 34/32</p>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-sm font-bold text-slate-800">Diagnostics</span>
+<span class="text-xs font-bold text-orange-600">-8% Critical</span>
+</div>
+<div class="flex items-end gap-1 h-24">
+<div class="bg-slate-100 w-1/2 h-full rounded-t-lg relative">
+<div class="absolute bottom-0 left-0 right-0 bg-teal-500 h-[70%] rounded-t-lg"></div>
+</div>
+<div class="bg-slate-200 w-1/2 h-[90%] rounded-t-lg"></div>
+</div>
+<p class="text-[10px] text-slate-400 text-center uppercase tracking-tighter">Staffing: 14/20</p>
+</div>
+</div>
+</div>
+<!-- Performance Reviews Feed -->
+<div class="col-span-12 lg:col-span-6 bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md text-slate-900">Performance Review Queue</h3>
+<button class="text-primary text-xs font-bold flex items-center gap-1">
+                        View Schedule <span class="material-symbols-outlined text-[14px]" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-4 p-3 rounded-lg bg-slate-50 border border-slate-100">
+<div class="w-10 h-10 rounded-full bg-teal-100 flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-teal-600" data-icon="rate_review">rate_review</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<h4 class="text-sm font-bold text-slate-900">Annual Review: Dr. Sarah Jenkins</h4>
+<span class="text-[10px] font-bold text-slate-400">DUE IN 2 DAYS</span>
+</div>
+<p class="text-xs text-slate-500 mt-1">Focus: Departmental leadership and KPI attainment.</p>
+<div class="mt-3 flex gap-2">
+<button class="px-3 py-1 bg-primary text-white text-[10px] font-bold rounded">Start Review</button>
+<button class="px-3 py-1 bg-white border border-slate-200 text-slate-600 text-[10px] font-bold rounded">Reschedule</button>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-4 p-3 rounded-lg bg-white border border-slate-100">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400" data-icon="history">history</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<h4 class="text-sm font-bold text-slate-900">Probationary Review: Nurse Alex Reid</h4>
+<span class="text-[10px] font-bold text-slate-400">JULY 28</span>
+</div>
+<p class="text-xs text-slate-500 mt-1">90-day clinical competency assessment.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Licensing Map / Geographic Distribution -->
+<div class="col-span-12 lg:col-span-6 bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] relative overflow-hidden">
+<div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+<img alt="Regional Map" class="w-full h-full object-cover" data-alt="A stylized, minimalist digital map of a city region with glowing teal nodes representing clinic locations. The aesthetic is modern and clean, with soft gray landmasses and subtle grid lines. The map uses a limited color palette of whites, slates, and vibrant teals to highlight geographic density of medical staff across a metropolitan area." data-location="Boston" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD16mDeMgQvyGwGe1_lGcoS9DAMM-uuWVn2sre9EXTplg2au3fM844GFLwGWDKXLIaw3PScw_szgDHUmUmCFqEDLa9-z2A6EeJnttyXlqj0PPArG8UcHBrZi82o8DViCPE3_HogpvS_rKiFtBR3oNty7nlAYfTw4I6x5busnTIxUQTqt1lzHISKI-JQi8CmhS_5q8niPtGCZbQVIwdPTvjrteMO9zV2zefZnJxQSJ32axm5XhHnbuMOY9_GOEw-NYlYO6Q2dKilfx4"/>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-slate-900 mb-2">Regional Licensing Authority</h3>
+<p class="text-label-sm text-slate-500 mb-6">Staff distribution across state lines and multi-state compacts.</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-2 bg-white/80 backdrop-blur-sm rounded-lg border border-slate-100">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+<span class="text-xs font-bold text-slate-700">Massachusetts (Primary)</span>
+</div>
+<span class="text-xs font-bold text-slate-900">842 Staff</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-white/80 backdrop-blur-sm rounded-lg border border-slate-100">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-teal-300"></span>
+<span class="text-xs font-bold text-slate-700">Compact Licenses (IMLC)</span>
+</div>
+<span class="text-xs font-bold text-slate-900">315 Staff</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-white/80 backdrop-blur-sm rounded-lg border border-slate-100">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<span class="text-xs font-bold text-slate-700">Pending Reciprocity</span>
+</div>
+<span class="text-xs font-bold text-slate-900">91 Staff</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB Action (Semantic) -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</body></html>

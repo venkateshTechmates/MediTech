@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech - Surgical Suite Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#00201d",
+                        "surface-bright": "#f5faf8",
+                        "primary": "#00685f",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "tertiary-container": "#b05e3d",
+                        "surface-dim": "#d6dbd9",
+                        "surface-container-high": "#e4e9e7",
+                        "on-secondary-container": "#5c647a",
+                        "surface-tint": "#006a61",
+                        "surface-container-highest": "#dee4e1",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-variant": "#dee4e1",
+                        "outline": "#6d7a77",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "tertiary": "#924628",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-background": "#171d1c",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#f4fffc",
+                        "error-container": "#ffdad6",
+                        "surface": "#f5faf8",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-surface": "#171d1c",
+                        "background": "#f5faf8",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#008378",
+                        "surface-container": "#eaefed",
+                        "secondary-container": "#dae2fd",
+                        "on-primary-fixed-variant": "#005049",
+                        "tertiary-fixed": "#ffdbce",
+                        "inverse-primary": "#6bd8cb",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-low": "#f0f5f2",
+                        "inverse-surface": "#2c3130",
+                        "on-surface-variant": "#3d4947",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "inverse-on-surface": "#edf2f0",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#89f5e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "gutter": "20px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+        .clinical-card {
+            background-color: white;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border-radius: 0.75rem;
+            padding: 20px;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-base text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700 dark:text-teal-400">Meditech</span>
+<nav class="hidden md:flex space-x-6">
+<a class="text-teal-700 dark:text-teal-400 font-bold border-b-2 border-teal-600 py-5" href="#">Surgical Suite</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 py-5" href="#">Personnel</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 py-5" href="#">Inventory</a>
+</nav>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary/20" placeholder="Search OR, Surgeon, or ID..." type="text"/>
+</div>
+<button class="p-2 text-outline hover:bg-slate-50 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-outline hover:bg-slate-50 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<img alt="User profile" class="h-8 w-8 rounded-full object-cover ring-2 ring-primary/10" data-alt="A professional close-up portrait of a clinical director in a modern hospital setting. The lighting is bright and clean with a soft focus on the medical background. The individual is wearing a crisp white lab coat over professional attire, conveying a sense of authority, trust, and clinical excellence consistent with a high-end medical software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzskOSG8cSN09OMyFXxqTvNa55dGjYTeIIBSO4AZl27oBpjtEReWCa8-EnBY0BN_AnZ4ce80ZVzimAnRzeRBbtJE8Y8owzoczA-6jJtWkMLCVKxEhviM7tezb3gw9TE3HQySiQ_4SxV0X97fDmYqPYJmF3KJsKJv70xAF2-_pbxlK-DXTQI_PUrMOvYnR_EZUDyEnYdfLbG1VQgP9EJ-De5-gPDWqfwIbt1qBE40pDeUxmv39PB_NT6Q8OxHH9nBP2d7UDxCxq660"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col py-6 px-4 space-y-2 z-30 pt-20 font-['Manrope'] text-[13px] font-medium">
+<div class="mb-6 px-2">
+<h2 class="text-lg font-black text-slate-900 dark:text-white">Meditech</h2>
+<p class="text-xs text-outline opacity-70">Health Systems v4.2</p>
+</div>
+<a class="flex items-center space-x-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 p-3 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 rounded-md border-l-4 border-teal-600 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Patient Flow</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Clinical Records</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>SDOH Directory</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Staff Analytics</span>
+</a>
+<div class="mt-auto pt-4 border-t border-slate-200">
+<a class="flex items-center space-x-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>System Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-24 px-8 pb-12">
+<header class="mb-8 flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Surgical Suite Operations</h1>
+<p class="font-body-base text-on-surface-variant mt-1">Real-time status for Central Hospital - North Wing</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-white border border-outline-variant rounded-lg text-label-sm font-label-sm flex items-center gap-2 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="calendar_month">calendar_month</span>
+                    Schedule View
+                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg text-label-sm font-label-sm flex items-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                    New Emergency Case
+                </button>
+</div>
+</header>
+<div class="bento-grid">
+<!-- Active OR Status Grid -->
+<section class="col-span-12 lg:col-span-8 space-y-5">
+<div class="clinical-card">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="door_open">door_open</span>
+                            Operating Room Status
+                        </h3>
+<div class="flex gap-4">
+<span class="flex items-center gap-2 text-xs font-semibold text-outline"><div class="h-2 w-2 rounded-full bg-emerald-500"></div> Active</span>
+<span class="flex items-center gap-2 text-xs font-semibold text-outline"><div class="h-2 w-2 rounded-full bg-amber-500"></div> Turnover</span>
+<span class="flex items-center gap-2 text-xs font-semibold text-outline"><div class="h-2 w-2 rounded-full bg-slate-300"></div> Ready</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- OR 01 - ACTIVE -->
+<div class="p-4 rounded-xl border border-primary/20 bg-primary/5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-teal-800">OR 01 - Cardiac</h4>
+<p class="text-xs text-teal-600 font-medium">Case: Mitral Valve Repair</p>
+</div>
+<span class="status-pill bg-emerald-100 text-emerald-700">In Surgery</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs">
+<span class="text-outline">Surgeon: Dr. Aris Thorne</span>
+<span class="text-on-surface font-bold">Elapsed: 02:14:00</span>
+</div>
+<div class="w-full bg-white/50 rounded-full h-1.5 overflow-hidden">
+<div class="bg-emerald-500 h-full w-[65%]"></div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="h-6 w-6 rounded-full bg-slate-200 border border-white text-[10px] flex items-center justify-center font-bold">AT</div>
+<div class="h-6 w-6 rounded-full bg-slate-200 border border-white text-[10px] flex items-center justify-center font-bold">KL</div>
+<div class="h-6 w-6 rounded-full bg-slate-200 border border-white text-[10px] flex items-center justify-center font-bold">SM</div>
+</div>
+<button class="text-primary text-[11px] font-bold uppercase tracking-wider hover:underline">View Live Feed</button>
+</div>
+</div>
+</div>
+<!-- OR 02 - TURNOVER -->
+<div class="p-4 rounded-xl border border-amber-200 bg-amber-50/30">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-amber-900">OR 02 - General</h4>
+<p class="text-xs text-amber-700 font-medium">Next: Appendectomy (14:30)</p>
+</div>
+<span class="status-pill bg-amber-100 text-amber-700">Cleaning</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs">
+<span class="text-outline">Staff: Environmental Svc.</span>
+<span class="text-on-surface font-bold">Remaining: 12 min</span>
+</div>
+<div class="w-full bg-amber-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-amber-400 h-full w-[40%]"></div>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-[10px] text-amber-800 italic">Pre-op sterilization in progress...</p>
+<button class="text-amber-800 text-[11px] font-bold uppercase tracking-wider hover:underline">Notify Surgeon</button>
+</div>
+</div>
+</div>
+<!-- OR 03 - ROBOTIC -->
+<div class="p-4 rounded-xl border border-primary/20 bg-primary/5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-teal-800">OR 03 - Robotic Suite</h4>
+<p class="text-xs text-teal-600 font-medium">Case: Prostatectomy</p>
+</div>
+<span class="status-pill bg-emerald-100 text-emerald-700">In Surgery</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-2 text-[10px] font-bold text-teal-700">
+<span class="material-symbols-outlined text-[14px]" data-icon="precision_manufacturing">precision_manufacturing</span>
+                                    da Vinci® Xi Engaged
+                                </div>
+<div class="flex justify-between text-xs">
+<span class="text-outline">Surgeon: Dr. Maya Chen</span>
+<span class="text-on-surface font-bold">Step: Dissection</span>
+</div>
+<div class="w-full bg-white/50 rounded-full h-1.5 overflow-hidden">
+<div class="bg-emerald-500 h-full w-[88%]"></div>
+</div>
+</div>
+</div>
+<!-- OR 04 - READY -->
+<div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-slate-800">OR 04 - Orthopedic</h4>
+<p class="text-xs text-slate-500 font-medium">Status: Room Idle</p>
+</div>
+<span class="status-pill bg-slate-200 text-slate-600">Available</span>
+</div>
+<div class="flex flex-col justify-center items-center py-4 border-2 border-dashed border-slate-200 rounded-lg">
+<span class="material-symbols-outlined text-slate-300 text-3xl mb-1" data-icon="event_available">event_available</span>
+<span class="text-[11px] font-bold text-slate-400">Click to Assign Emergency</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Surgical Robotics Telemetry -->
+<div class="clinical-card">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="robot_2">robot_2</span>
+                            Robotics Telemetry (OR 03)
+                        </h3>
+<button class="text-primary text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="fullscreen">fullscreen</span>
+                            Full Diagnostic
+                        </button>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="p-4 border border-outline-variant rounded-lg">
+<p class="text-[10px] uppercase font-bold text-outline tracking-widest mb-1">Arm 1 Torque</p>
+<p class="text-data-point font-data-point text-on-surface">14.2 <span class="text-sm font-normal text-outline">Nm</span></p>
+<div class="mt-2 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full w-2/3"></div>
+</div>
+</div>
+<div class="p-4 border border-outline-variant rounded-lg">
+<p class="text-[10px] uppercase font-bold text-outline tracking-widest mb-1">Latency</p>
+<p class="text-data-point font-data-point text-emerald-600">4 <span class="text-sm font-normal text-outline">ms</span></p>
+<p class="text-[9px] text-emerald-600 mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="check_circle">check_circle</span> Optimal
+                            </p>
+</div>
+<div class="p-4 border border-outline-variant rounded-lg">
+<p class="text-[10px] uppercase font-bold text-outline tracking-widest mb-1">Haptic Load</p>
+<p class="text-data-point font-data-point text-on-surface">22%</p>
+<div class="mt-2 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[22%]"></div>
+</div>
+</div>
+<div class="p-4 border border-outline-variant rounded-lg">
+<p class="text-[10px] uppercase font-bold text-outline tracking-widest mb-1">Tool Cycles</p>
+<p class="text-data-point font-data-point text-on-surface">812</p>
+<p class="text-[9px] text-amber-600 mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="warning">warning</span> Replace Tool B
+                            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar Contextual Data -->
+<aside class="col-span-12 lg:col-span-4 space-y-5">
+<!-- Anesthesia Record Integration -->
+<div class="clinical-card bg-slate-900 border-none text-white">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-bold text-teal-400 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="vital_signs">vital_signs</span>
+                            Active Anesthesia (OR 01)
+                        </h3>
+<span class="text-[10px] bg-teal-500/20 text-teal-400 px-2 py-0.5 rounded font-mono">LIVE</span>
+</div>
+<div class="space-y-6">
+<!-- Waveform Mockup -->
+<div class="h-20 w-full relative opacity-80">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 40">
+<path d="M0 20 L5 20 L7 10 L9 30 L11 20 L20 20 L25 20 L27 5 L29 35 L31 20 L40 20 L45 20 L47 15 L49 25 L51 20 L60 20 L65 20 L67 10 L69 30 L71 20 L80 20 L85 20 L87 5 L89 35 L91 20 L100 20" fill="none" stroke="#2dd4bf" stroke-width="0.5"></path>
+</svg>
+<div class="absolute bottom-0 right-0 text-[10px] font-mono text-teal-400">ECG Lead II</div>
+</div>
+<div class="grid grid-cols-2 gap-4 border-t border-slate-700 pt-4">
+<div>
+<p class="text-[10px] text-slate-400 uppercase tracking-widest">SpO2</p>
+<p class="text-2xl font-bold font-mono text-emerald-400">99%</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase tracking-widest">MAP</p>
+<p class="text-2xl font-bold font-mono text-white">82</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase tracking-widest">MAC</p>
+<p class="text-2xl font-bold font-mono text-white">1.1</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-400 uppercase tracking-widest">Sevoflurane</p>
+<p class="text-2xl font-bold font-mono text-white">2.0%</p>
+</div>
+</div>
+<div class="bg-slate-800/50 p-3 rounded-lg">
+<p class="text-[10px] text-slate-400 mb-2">LAST DRUG ADMIN</p>
+<div class="flex justify-between text-xs">
+<span class="font-bold">Fentanyl 50mcg</span>
+<span class="text-slate-400">13:42:05</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Patient Queue / Waitlist -->
+<div class="clinical-card">
+<h3 class="font-headline-md text-headline-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="hourglass_empty">hourglass_empty</span>
+                        Upcoming Cases
+                    </h3>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 hover:bg-slate-50 rounded-lg border border-transparent hover:border-slate-200 transition-all cursor-pointer">
+<div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">JR</div>
+<div class="flex-1">
+<p class="text-sm font-bold">James Richards</p>
+<p class="text-[11px] text-outline">Total Knee Arthroplasty • OR 04</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold">15:15</p>
+<p class="text-[10px] text-emerald-600">Pre-op Clear</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 hover:bg-slate-50 rounded-lg border border-transparent hover:border-slate-200 transition-all cursor-pointer">
+<div class="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold">LM</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Linda Martinez</p>
+<p class="text-[11px] text-outline">Laparoscopic Chole... • OR 02</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold">16:00</p>
+<p class="text-[10px] text-amber-500">Labs Pending</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 hover:bg-slate-50 rounded-lg border border-transparent hover:border-slate-200 transition-all cursor-pointer">
+<div class="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold">BH</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Bill Henderson</p>
+<p class="text-[11px] text-outline">Inguinal Hernia • OR 01</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold">17:30</p>
+<p class="text-[10px] text-slate-400">Arriving</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-primary font-bold text-xs uppercase tracking-widest border border-primary/20 rounded-lg hover:bg-primary/5">
+                        Manage All Scheduling
+                    </button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Floating Action Button (FAB) - Only for top-level dashboard -->
+<button class="fixed bottom-8 right-8 h-14 w-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform z-50">
+<span class="material-symbols-outlined" data-icon="add" style="font-size: 32px;">add</span>
+</button>
+</body></html>

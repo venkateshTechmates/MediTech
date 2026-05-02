@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech Emergency - Launch Day Summary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E2E8F0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eaefed",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#89f5e7",
+                        "tertiary": "#924628",
+                        "surface-bright": "#f5faf8",
+                        "on-primary-fixed-variant": "#005049",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-secondary-container": "#5c647a",
+                        "surface-variant": "#dee4e1",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "surface-container-highest": "#dee4e1",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary-container": "#fffbff",
+                        "primary": "#00685f",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#006a61",
+                        "surface-container-high": "#e4e9e7",
+                        "primary-container": "#008378",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "secondary": "#565e74",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-surface": "#171d1c",
+                        "inverse-surface": "#2c3130",
+                        "secondary-fixed": "#dae2fd",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-dim": "#d6dbd9",
+                        "on-background": "#171d1c",
+                        "tertiary-container": "#b05e3d",
+                        "on-primary-fixed": "#00201d",
+                        "background": "#f5faf8",
+                        "outline-variant": "#bcc9c6",
+                        "outline": "#6d7a77",
+                        "on-primary-container": "#f4fffc",
+                        "surface-container-low": "#f0f5f2",
+                        "surface": "#f5faf8",
+                        "on-secondary-fixed": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "card-padding": "20px",
+                        "stack-sm": "8px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-base text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none fixed top-0 w-full z-50 h-16 flex justify-between items-center px-4">
+<div class="flex items-center gap-4">
+<span class="text-lg font-bold text-teal-700 dark:text-teal-500 font-headline-md">Meditech Emergency</span>
+<div class="h-6 w-px bg-slate-200 hidden md:block"></div>
+<span class="font-manrope text-sm font-semibold tracking-tight text-teal-700 dark:text-teal-400 hidden md:block">Launch Day Summary</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 rounded-full">
+<span class="material-symbols-outlined">emergency_share</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container text-xs font-bold">
+                JD
+            </div>
+</div>
+</header>
+<main class="pt-24 pb-20 px-container-padding max-w-7xl mx-auto space-y-gutter">
+<!-- Executive Header Section -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-stack-md">
+<div>
+<h1 class="text-display-lg font-display-lg text-on-surface">System Rollout Performance</h1>
+<p class="text-body-base text-on-surface-variant mt-stack-sm">Summary report for Clinical Leadership and IT Governance Board. Generated Nov 14, 2024.</p>
+</div>
+<div class="flex gap-stack-sm">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container/10 text-primary font-label-sm border border-primary/20">
+<span class="w-2 h-2 rounded-full bg-primary mr-2"></span>
+                    Operational: Go-Live Phase 1
+                </span>
+</div>
+</section>
+<!-- Bento Grid: Key Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Staff Adoption Card -->
+<div class="md:col-span-4 bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h3 class="text-label-sm text-on-surface-variant uppercase tracking-wider mb-stack-md">Staff Adoption Rate</h3>
+<div class="flex items-center justify-between">
+<div>
+<span class="text-data-point font-data-point text-primary">94.2%</span>
+<p class="text-label-sm text-on-surface-variant mt-1">+12% vs. Training Target</p>
+</div>
+<!-- Progress Ring -->
+<div class="relative w-16 h-16">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="10.2" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary scale-75" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+</div>
+</div>
+<div class="mt-6 space-y-2">
+<div class="flex justify-between text-body-base">
+<span class="text-on-surface-variant">Active Logins</span>
+<span class="font-semibold">1,240</span>
+</div>
+<div class="flex justify-between text-body-base">
+<span class="text-on-surface-variant">Avg. Session Time</span>
+<span class="font-semibold">42m</span>
+</div>
+</div>
+</div>
+<!-- System Stability Card -->
+<div class="md:col-span-8 bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col">
+<div class="flex justify-between items-start mb-stack-md">
+<h3 class="text-label-sm text-on-surface-variant uppercase tracking-wider">System Stability Index</h3>
+<div class="flex gap-2">
+<span class="bg-primary/5 text-primary text-[10px] px-2 py-0.5 rounded border border-primary/10">REAL-TIME</span>
+</div>
+</div>
+<div class="flex-grow flex items-end gap-1 h-32">
+<!-- Simulated Bar Chart -->
+<div class="bg-primary-container/20 w-full h-[85%] rounded-t-sm"></div>
+<div class="bg-primary-container/40 w-full h-[92%] rounded-t-sm"></div>
+<div class="bg-primary-container/60 w-full h-[88%] rounded-t-sm"></div>
+<div class="bg-primary-container/80 w-full h-[95%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[99%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[97%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[100%] rounded-t-sm"></div>
+<div class="bg-primary-container/90 w-full h-[96%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[98%] rounded-t-sm"></div>
+</div>
+<div class="mt-stack-md flex justify-between items-center border-t border-outline-variant pt-stack-md">
+<div class="flex gap-6">
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase">Uptime</p>
+<p class="text-body-base font-bold">99.99%</p>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase">Latency</p>
+<p class="text-body-base font-bold">14ms</p>
+</div>
+</div>
+<span class="text-label-sm text-primary flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">check_circle</span>
+                        No Critical Incidents
+                    </span>
+</div>
+</div>
+<!-- Data Migration Card -->
+<div class="md:col-span-5 bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h3 class="text-label-sm text-on-surface-variant uppercase tracking-wider mb-stack-md">Data Migration Success</h3>
+<div class="space-y-stack-md">
+<div>
+<div class="flex justify-between mb-1">
+<span class="text-body-base">Patient Records</span>
+<span class="text-body-base font-semibold">100%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[100%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="text-body-base">Lab Results (Last 5 Years)</span>
+<span class="text-body-base font-semibold">99.8%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[99.8%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="text-body-base">Historical Imaging</span>
+<span class="text-body-base font-semibold">96.4%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[96.4%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 flex items-center gap-2 text-label-sm text-on-surface-variant italic">
+<span class="material-symbols-outlined text-sm">info</span>
+                    3.6% imaging pending manual validation from secondary storage.
+                </div>
+</div>
+<!-- Departmental Readiness -->
+<div class="md:col-span-7 bg-white border border-outline-variant p-0 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Departmental Readiness Scores</h3>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">GO-LIVE TRACKING</span>
+</div>
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-label-sm uppercase text-on-surface-variant">
+<tr>
+<th class="px-6 py-3 font-semibold">Department</th>
+<th class="px-6 py-3 font-semibold">Staff Trained</th>
+<th class="px-6 py-3 font-semibold">Readiness</th>
+<th class="px-6 py-3 font-semibold">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 text-body-base font-medium">Emergency Dept (ED)</td>
+<td class="px-6 py-4 text-body-base">412 / 412</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-body-base font-semibold">98</span>
+<div class="w-12 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[98%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                                    READY
+                                </span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 text-body-base font-medium">Radiology</td>
+<td class="px-6 py-4 text-body-base">88 / 90</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-body-base font-semibold">92</span>
+<div class="w-12 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[92%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                                    READY
+                                </span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 text-body-base font-medium">Cardiology</td>
+<td class="px-6 py-4 text-body-base">156 / 160</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-body-base font-semibold">89</span>
+<div class="w-12 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[89%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
+                                    STABILIZING
+                                </span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 text-body-base font-medium">Intensive Care (ICU)</td>
+<td class="px-6 py-4 text-body-base">204 / 204</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-body-base font-semibold">99</span>
+<div class="w-12 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[99%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                                    READY
+                                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Gauge Section: System Health -->
+<div class="md:col-span-12 lg:col-span-4 bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h3 class="text-label-sm text-on-surface-variant uppercase tracking-wider mb-stack-md text-center">Global Performance Health</h3>
+<div class="relative flex flex-col items-center justify-center">
+<svg class="w-48 h-28" viewbox="0 0 100 60">
+<path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="#eaefed" stroke-linecap="round" stroke-width="8"></path>
+<path d="M10 50 A40 40 0 0 1 85 20" fill="none" stroke="#00685f" stroke-linecap="round" stroke-width="8"></path>
+</svg>
+<div class="text-center -mt-6">
+<p class="text-display-lg font-bold text-primary">EXCELLENT</p>
+<p class="text-label-sm text-on-surface-variant">System Response Score</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-stack-md mt-6">
+<div class="p-3 bg-surface-container-low rounded-lg text-center">
+<p class="text-[10px] uppercase text-on-surface-variant">API Load</p>
+<p class="text-body-base font-bold">Low</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg text-center">
+<p class="text-[10px] uppercase text-on-surface-variant">Concurrent</p>
+<p class="text-body-base font-bold">850+</p>
+</div>
+</div>
+</div>
+<!-- Leadership Summary/Notes -->
+<div class="md:col-span-12 lg:col-span-8 bg-surface-container-low border border-outline-variant p-card-padding rounded-xl">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-stack-sm flex items-center">
+<span class="material-symbols-outlined mr-2 text-primary">assignment_turned_in</span>
+                    Chief Medical Information Officer Notes
+                </h3>
+<p class="text-body-base text-on-surface-variant mb-6 leading-relaxed">
+                    The Phase 1 rollout across the Emergency Department and ICU has exceeded initial adoption benchmarks. Technical stability remains optimal with no priority-1 tickets reported in the first 12 hours. Staff feedback highlights the intuitive nature of the patient charting module. Recommendation is to proceed with the scheduled Phase 2 rollout for general wards tomorrow morning.
+                </p>
+<div class="flex items-center gap-4 border-t border-outline-variant pt-stack-md">
+<img alt="Dr. Sarah Jenkins" class="w-12 h-12 rounded-full object-cover grayscale opacity-80" data-alt="A professional close-up portrait of a female physician with a focused and confident expression, wearing a crisp white laboratory coat and a stethoscope around her neck. The setting is a brightly lit, modern clinical environment with soft teal and white tones in the background. The lighting is flattering and professional, emphasizing a sense of medical expertise and leadership authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKRgkGV5GzNvfiRUB6CUxFWOiT3oHwV_AVcdubK9TfvzsfW4k1uvbMp5yOPiYuoMnPjZvoHxQFuo1kVZHOc4PZf3S7WynrY_dQI2lz4inQTexgqc0HuRaXak78SUZJI1lfvKO2Ga9rO41W--a4DFAIq0pq_as6arLOM1NK-kHTc0Om_S8tvA8hraDb9TZVAQQuIyLZmUhK_KWPcw_oK9oqrQfjAHL9ZqunhRR3vYL89xKGk9oeVrFw1mgmHQOGDPuxQguMQdw7pZk"/>
+<div>
+<p class="text-body-base font-bold">Dr. Sarah Jenkins</p>
+<p class="text-label-sm text-on-surface-variant">Chief Medical Information Officer</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Leadership Sign-off Section -->
+<section class="mt-gutter pt-gutter border-t-2 border-dashed border-outline-variant">
+<div class="bg-white border border-outline p-8 rounded-xl shadow-lg">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="max-w-lg">
+<h2 class="text-headline-md font-headline-md mb-2">Executive Authorization</h2>
+<p class="text-body-base text-on-surface-variant">By signing this digital record, leadership acknowledges the performance metrics above and authorizes the transition from 'Hyper-care' to 'Steady-state' support protocols for Phase 1 departments.</p>
+</div>
+<div class="w-full md:w-auto flex flex-col sm:flex-row gap-4">
+<button class="px-8 py-3 bg-surface-container text-on-surface font-semibold rounded-lg hover:bg-surface-variant transition-colors active:scale-95 duration-150">
+                            Request Revision
+                        </button>
+<button class="px-8 py-3 bg-primary text-on-primary font-semibold rounded-lg shadow-md hover:opacity-90 transition-all active:scale-95 duration-150 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">draw</span>
+                            Approve &amp; Sign Report
+                        </button>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
+<div class="border-b-2 border-surface-container py-4">
+<p class="text-[10px] uppercase text-on-surface-variant mb-1">Chief Executive Officer</p>
+<p class="text-body-base italic text-on-surface-variant/40">Waiting for signature...</p>
+</div>
+<div class="border-b-2 border-surface-container py-4">
+<p class="text-[10px] uppercase text-on-surface-variant mb-1">Chief Information Officer</p>
+<p class="text-body-base font-medium flex items-center text-primary">
+<span class="material-symbols-outlined text-sm mr-2">verified</span>
+                             Marcus Thorne - Signed
+                        </p>
+</div>
+<div class="border-b-2 border-surface-container py-4">
+<p class="text-[10px] uppercase text-on-surface-variant mb-1">Director of Nursing</p>
+<p class="text-body-base italic text-on-surface-variant/40">Waiting for signature...</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-white/90 dark:bg-slate-900/90 backdrop-blur-md fixed bottom-0 w-full border-t border-slate-200 dark:border-slate-800 z-50 h-16 flex justify-around items-center shadow-[0_-4px_12px_rgba(0,0,0,0.04)] px-2 pb-safe">
+<div class="flex flex-col items-center justify-center text-teal-700 dark:text-teal-400 font-bold font-manrope text-[10px] scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+<span>Alerts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-medium font-manrope text-[10px] hover:text-teal-500">
+<span class="material-symbols-outlined">groups</span>
+<span>Roster</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-medium font-manrope text-[10px] hover:text-teal-500">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Schedule</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-medium font-manrope text-[10px] hover:text-teal-500">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span>Chat</span>
+</div>
+</nav>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 w-full mb-16 md:mb-0">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-6 max-w-7xl mx-auto font-manrope text-xs text-slate-500">
+<p>© 2024 Meditech Solutions. All clinical data encrypted.</p>
+<div class="flex gap-6 mt-4 md:mt-0">
+<a class="text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">Terms of Service</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

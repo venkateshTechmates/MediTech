@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClinicalNexus Suite - Model Retraining</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "secondary": "#565e74",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#005049",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "surface-container": "#eaefed",
+                        "primary": "#00685f",
+                        "outline-variant": "#bcc9c6",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#008378",
+                        "surface-bright": "#f5faf8",
+                        "surface-container-low": "#f0f5f2",
+                        "inverse-primary": "#6bd8cb",
+                        "background": "#f5faf8",
+                        "surface-container-high": "#e4e9e7",
+                        "on-surface": "#171d1c",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-variant": "#dee4e1",
+                        "outline": "#6d7a77",
+                        "secondary-fixed": "#dae2fd",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "secondary-container": "#dae2fd",
+                        "on-background": "#171d1c",
+                        "tertiary": "#924628",
+                        "inverse-surface": "#2c3130",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#89f5e7",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#00201d",
+                        "tertiary-container": "#b05e3d",
+                        "surface": "#f5faf8",
+                        "on-surface-variant": "#3d4947",
+                        "on-primary-container": "#f4fffc",
+                        "surface-tint": "#006a61",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#370e00",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "inverse-on-surface": "#edf2f0",
+                        "surface-dim": "#d6dbd9",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-highest": "#dee4e1",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "gutter": "20px",
+                        "card-padding": "20px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "body-base": ["Inter"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-base": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "data-point": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar -->
+<nav class="hidden md:flex bg-slate-50 dark:bg-slate-950 text-teal-600 dark:text-teal-400 font-manrope text-sm font-medium fixed left-0 top-0 h-screen w-64 border-r border-slate-200 dark:border-slate-800 flex-col h-full py-6 px-4 gap-2 z-50">
+<div class="flex items-center gap-3 px-4 mb-8">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-display-lg overflow-hidden">
+<img alt="Hospital Department Logo" class="w-full h-full object-cover" data-alt="A macro shot of a sleek, abstract medical cross logo etched into brushed steel. The lighting is cold, clean, and highly professional, reflecting a high-tech clinical environment. Minimalist, precise, and authoritative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzUbcBenFwGgYZ_AncGxJZht7LdEfTwwUAZj7ubHhWJcSw28GDXMJvTZ-WdC1GR6O8IHBO1a0gadg4yHDHnEDzemdicqkUMo0bXjJDIURIQ9tc-3VZEAZTI8L5-AeP1p4i49nSrYn_xzkhtoxZAwqr8X82xd2I40GJMxgRrFdorYfjVRZDTnyD_3B9AhYxVF7gCwnlW2l5lNiO_N4fTPyf8bnVb89Ztwh9AFvBIzVBQHT6ObOMZ6jCZ-VP5gbkg-3Vqa8dVFjm9ro"/>
+</div>
+<div>
+<div class="text-teal-700 dark:text-teal-500 font-bold tracking-tight">Central Hospital</div>
+<div class="text-xs text-slate-500 font-label-sm">Oncology Dept.</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 ease-in-out transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 ease-in-out transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="biotech">biotech</span>
+<span>Clinical Trials</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 ease-in-out transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="assignment_ind">assignment_ind</span>
+<span>Patient Records</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 ease-in-out transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_month">calendar_month</span>
+<span>Staff Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 ease-in-out transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 border-r-4 border-teal-600 transition-all duration-150 ease-in-out transform" href="#">
+<span class="material-symbols-outlined text-[20px] icon-fill" data-icon="monitoring">monitoring</span>
+<span>Analytics</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-1 pt-4 border-t border-slate-200 dark:border-slate-800">
+<button class="w-full bg-primary text-on-primary font-label-sm font-medium py-2 px-4 rounded-lg hover:bg-primary-container transition-colors duration-150 mb-2">Enroll Participant</button>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 ease-in-out transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 ease-in-out transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span>Log Out</span>
+</a>
+</div>
+</nav>
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 text-teal-600 dark:text-teal-400 font-manrope antialiased tracking-tight docked full-width top-0 z-40 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex justify-between items-center w-full px-6 h-16 sticky">
+<div class="flex items-center gap-4 flex-1">
+<div class="text-xl font-extrabold text-teal-700 dark:text-teal-500 hidden md:block">ClinicalNexus Suite</div>
+<div class="relative max-w-md w-full ml-4 hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]" data-icon="search">search</span>
+<input class="w-full bg-slate-50 border border-slate-200 rounded-full py-1.5 pl-10 pr-4 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-base text-on-surface placeholder:text-slate-400 transition-all duration-150" placeholder="Search models, runs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors duration-150 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors duration-150 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors duration-150 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+</button>
+<div class="h-6 w-px bg-slate-200 mx-2"></div>
+<button class="text-error font-label-sm font-medium hover:bg-error-container/20 px-3 py-1.5 rounded-lg transition-colors duration-150 cursor-pointer active:opacity-80 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning">warning</span>
+                    Emergency Alert
+                </button>
+<img alt="Chief Medical Officer profile photo" class="w-8 h-8 rounded-full ml-2 object-cover border border-slate-200" data-alt="A professional headshot of a confident female Chief Medical Officer wearing a white lab coat over a tailored blouse. The background is a slightly blurred, bright, modern clinical setting. Lighting is soft and flattering, exuding authority and competence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGr-tcz8m-BXnag9icyro7ghKMnTypppbrlx2aMjA_k15438m_Y0YOG3YQY4SXz82wRUMz6pH3Hrg0G4WvNfJJw2IVtLUdriSijeT3AsJPHJts_XYKgekjWkPcuTyuQLNZ4k-p9Nnu5IRLSxLs7W1o4E55xn0qaN3CpfjA-EPJT-zh4ufXk_wzWT_6miwPFXlN4Aip63gew5g_BUnjtEf5b2JZtebfrsWBpkrA2sPb7AVKsEPhvHTWFS56kmmLldTul2Zdjv4DIQs"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-container-padding pb-24 overflow-x-hidden">
+<div class="max-w-[1440px] mx-auto">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-1">Model Lifecycle Management</h1>
+<p class="font-body-base text-body-base text-on-surface-variant">Oversee retraining triggers, validate challengers, and promote models to staging.</p>
+</div>
+<button class="bg-primary text-on-primary font-label-sm font-medium px-4 py-2 rounded-lg shadow-sm hover:bg-primary-container transition-colors duration-150 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                        New Training Run
+                    </button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Active Models Status Panel (Col Span 4) -->
+<div class="col-span-12 xl:col-span-4 flex flex-col gap-gutter">
+<div class="bg-surface-lowest border border-surface-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding h-full bg-white">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Active Deployments</h2>
+<div class="flex flex-col gap-stack-sm">
+<!-- Model Card 1 -->
+<div class="border border-surface-variant rounded-lg p-3 hover:bg-surface-container-lowest transition-colors duration-150 bg-white">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="font-label-sm text-label-sm font-semibold text-on-surface">Sepsis Predictor V2</div>
+<div class="font-label-sm text-[11px] text-on-surface-variant mt-0.5">ID: M-SEP-203</div>
+</div>
+<span class="inline-flex items-center gap-1 bg-surface-container text-primary font-label-sm text-[10px] px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                            Healthy
+                                        </span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<div>
+<div class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">F1 Score</div>
+<div class="font-data-point text-[16px] text-on-surface">0.89</div>
+</div>
+<div>
+<div class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Retrain Trigger</div>
+<div class="font-label-sm text-[12px] text-on-surface mt-1">Scheduled (7d)</div>
+</div>
+</div>
+</div>
+<!-- Model Card 2 (Degrading) -->
+<div class="border border-error-container rounded-lg p-3 bg-[#fff8f7] transition-colors duration-150">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="font-label-sm text-label-sm font-semibold text-on-surface">Readmission Risk V1.4</div>
+<div class="font-label-sm text-[11px] text-on-surface-variant mt-0.5">ID: M-RAD-140</div>
+</div>
+<span class="inline-flex items-center gap-1 bg-error-container text-on-error-container font-label-sm text-[10px] px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                            Drift Detected
+                                        </span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<div>
+<div class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Recall</div>
+<div class="font-data-point text-[16px] text-error flex items-center gap-1">
+                                                0.72 <span class="material-symbols-outlined text-[14px]" data-icon="trending_down">trending_down</span>
+</div>
+</div>
+<div>
+<div class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Retrain Trigger</div>
+<div class="font-label-sm text-[12px] text-error mt-1 font-medium">Performance Drop</div>
+</div>
+</div>
+<button class="w-full mt-3 bg-surface text-on-surface font-label-sm text-[11px] font-medium py-1.5 border border-surface-variant rounded hover:bg-surface-container transition-colors duration-150">Initiate Retraining</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Challenger vs Champion View (Col Span 8) -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-gutter">
+<div class="bg-surface-lowest border border-surface-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding flex-1 bg-white">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">Validation: Sepsis Predictor</h2>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-[11px] text-on-surface-variant">Run ID: R-8892</span>
+<span class="inline-flex items-center gap-1 bg-secondary-container text-on-secondary-fixed-variant font-label-sm text-[10px] px-2 py-0.5 rounded-full">Evaluation</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<!-- Champion Column -->
+<div class="border border-surface-variant rounded-lg p-4 bg-surface/50">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="emoji_events">emoji_events</span>
+<h3 class="font-label-sm font-semibold text-[14px] text-on-surface">Champion (V2.0)</h3>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between font-label-sm text-[12px] mb-1">
+<span class="text-on-surface-variant">Precision</span>
+<span class="font-medium">0.88</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 88%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-[12px] mb-1">
+<span class="text-on-surface-variant">Recall</span>
+<span class="font-medium">0.85</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-[12px] mb-1">
+<span class="text-on-surface-variant">F1 Score</span>
+<span class="font-medium">0.86</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 86%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Challenger Column -->
+<div class="border-2 border-primary-fixed-dim rounded-lg p-4 bg-surface-bright shadow-sm relative">
+<div class="absolute -top-3 right-4 bg-primary text-on-primary font-label-sm text-[10px] px-2 py-0.5 rounded-full shadow-sm">Promising Candidate</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary-container text-[20px]" data-icon="psychology">psychology</span>
+<h3 class="font-label-sm font-semibold text-[14px] text-on-surface">Challenger (V2.1-rc1)</h3>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between font-label-sm text-[12px] mb-1">
+<span class="text-on-surface-variant">Precision</span>
+<span class="font-medium text-primary-container flex items-center gap-1">0.91 <span class="material-symbols-outlined text-[12px]" data-icon="arrow_upward">arrow_upward</span></span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-primary-container h-1.5 rounded-full" style="width: 91%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-[12px] mb-1">
+<span class="text-on-surface-variant">Recall</span>
+<span class="font-medium text-primary-container flex items-center gap-1">0.87 <span class="material-symbols-outlined text-[12px]" data-icon="arrow_upward">arrow_upward</span></span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-primary-container h-1.5 rounded-full" style="width: 87%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-[12px] mb-1">
+<span class="text-on-surface-variant">F1 Score</span>
+<span class="font-medium text-primary-container flex items-center gap-1">0.89 <span class="material-symbols-outlined text-[12px]" data-icon="arrow_upward">arrow_upward</span></span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-primary-container h-1.5 rounded-full" style="width: 89%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-6 flex justify-end gap-3 pt-4 border-t border-surface-variant">
+<button class="px-4 py-2 text-on-surface-variant font-label-sm font-medium border border-surface-variant rounded-lg hover:bg-surface-container transition-colors duration-150">Discard Challenger</button>
+<button class="px-4 py-2 bg-primary text-on-primary font-label-sm font-medium rounded-lg hover:bg-primary-container transition-colors duration-150 flex items-center gap-2">
+                                    Promote to Staging
+                                    <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

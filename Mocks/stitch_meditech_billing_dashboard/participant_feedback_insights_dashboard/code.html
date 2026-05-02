@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "outline": "#6d7a77",
+                    "on-error": "#ffffff",
+                    "secondary": "#565e74",
+                    "error-container": "#ffdad6",
+                    "background": "#f5faf8",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-container": "#eaefed",
+                    "secondary-container": "#dae2fd",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#924628",
+                    "primary": "#00685f",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#fffbff",
+                    "primary-fixed": "#89f5e7",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "surface-container-low": "#f0f5f2",
+                    "surface-container-highest": "#dee4e1",
+                    "surface-variant": "#dee4e1",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#bcc9c6",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "secondary-fixed": "#dae2fd",
+                    "on-surface-variant": "#3d4947",
+                    "inverse-primary": "#6bd8cb",
+                    "inverse-surface": "#2c3130",
+                    "surface": "#f5faf8",
+                    "on-background": "#171d1c",
+                    "surface-dim": "#d6dbd9",
+                    "on-secondary-container": "#5c647a",
+                    "on-tertiary-fixed": "#370e00",
+                    "on-primary-fixed-variant": "#005049",
+                    "inverse-on-surface": "#edf2f0",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-primary-fixed": "#00201d",
+                    "surface-bright": "#f5faf8",
+                    "surface-container-high": "#e4e9e7",
+                    "surface-tint": "#006a61",
+                    "primary-container": "#008378",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#171d1c",
+                    "on-primary-container": "#f4fffc",
+                    "tertiary-container": "#b05e3d",
+                    "on-tertiary-fixed-variant": "#773215"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "gutter": "20px",
+                    "container-padding": "24px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "data-point": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-base": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f5faf8; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+        .clinical-card { background: white; border: 1px solid #E2E8F0; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border-radius: 0.75rem; padding: 20px; }
+    </style>
+</head>
+<body class="text-on-background bg-background font-body-base">
+<!-- Top Navigation Bar -->
+<header class="bg-white dark:bg-slate-900 docked full-width top-0 z-40 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex justify-between items-center w-full px-6 h-16 sticky">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-extrabold text-teal-700 dark:text-teal-500 font-manrope antialiased tracking-tight">ClinicalNexus Suite</h1>
+<div class="hidden md:flex gap-6 items-center">
+<nav class="flex gap-4">
+<span class="text-teal-600 dark:text-teal-400 font-semibold cursor-pointer active:opacity-80 transition-colors duration-150">Insights</span>
+<span class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 cursor-pointer px-2 py-1 rounded">Protocols</span>
+<span class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 cursor-pointer px-2 py-1 rounded">Ethics Portal</span>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-semibold text-sm flex items-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-[18px]">emergency_home</span> Emergency Alert
+            </button>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer p-2 rounded-full hover:bg-slate-100">notifications</span>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer p-2 rounded-full hover:bg-slate-100">settings</span>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer p-2 rounded-full hover:bg-slate-100">help</span>
+</div>
+<img alt="Chief Medical Officer" class="w-8 h-8 rounded-full border border-teal-200 object-cover" data-alt="A professional headshot of a mature medical researcher with silver hair and glasses, wearing a clinical lab coat over a formal blue shirt. The background is a soft-focus laboratory environment with high-key professional lighting, conveying expertise and authority in a modern clinical setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMmMJVvCut7F57GtdVphTgGGGQunjZK30mgfxlS1mr9Cr230JLi8pUgMdTVUjmLCa6ssDZYLF7oAOthp7-P8eJnNOS4rJKPYJYpe3hqXJ6MM7qKMbzoKAIxw-ZrQCYrLb_eAEFUgiqvHUWRx-6YXBCh6Ea5cJIC4El9arCRjo-ncoL602CaZqnt-GmV3qr80UhQw2Foap6i6t083YcfrKJIRWRyZRMZEPdXfAXZ49laCx4RwC1rl-nBXSa8ljp7t3vOM_ymMhUniE"/>
+</div>
+</header>
+<div class="flex">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col py-6 px-4 gap-2">
+<div class="px-2 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-teal-700">apartment</span>
+</div>
+<div>
+<p class="text-teal-700 font-bold font-manrope text-sm">Central Hospital</p>
+<p class="text-slate-500 text-xs">Oncology Dept.</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-manrope text-sm font-medium">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 border-r-4 border-teal-600 transition-all duration-150 cursor-pointer rounded-l-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">biotech</span>
+<span class="font-manrope text-sm font-medium">Clinical Trials</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">assignment_ind</span>
+<span class="font-manrope text-sm font-medium">Patient Records</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-manrope text-sm font-medium">Staff Schedule</span>
+</div>
+</nav>
+<button class="mt-4 bg-teal-600 text-white rounded-lg py-2 font-semibold text-sm hover:bg-teal-700 transition-colors shadow-sm">
+                Enroll Participant
+            </button>
+<div class="mt-auto border-t border-slate-200 pt-4 flex flex-col gap-1">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="text-sm font-medium">Support</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Log Out</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 p-container-padding overflow-y-auto">
+<header class="mb-8">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-label-sm font-label-sm text-teal-600 mb-1">POST-TRIAL ANALYSIS</p>
+<h2 class="text-display-lg font-display-lg text-on-background">Participant Feedback Dashboard</h2>
+<p class="text-body-base font-body-base text-on-surface-variant mt-2">Study: CT-2024-ONC-09 | Immunotherapy Phase II</p>
+</div>
+<div class="flex gap-3">
+<button class="border border-outline-variant px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 bg-white hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-[18px]">file_download</span> Export Report
+                        </button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 hover:opacity-95 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">share</span> Share Findings
+                        </button>
+</div>
+</div>
+</header>
+<!-- Top Bento Grid: Aggregate Metrics -->
+<div class="bento-grid mb-8">
+<!-- NPS Metric -->
+<div class="col-span-3 clinical-card flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-sm font-label-sm text-on-surface-variant">NET PROMOTER SCORE</span>
+<span class="material-symbols-outlined text-teal-600">trending_up</span>
+</div>
+<h3 class="text-data-point font-data-point text-primary">78</h3>
+</div>
+<div class="mt-4">
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 78%"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant mt-2 font-medium">EXCELLENT RANGE (+2.4% vs prev month)</p>
+</div>
+</div>
+<!-- Ease of Visit -->
+<div class="col-span-3 clinical-card">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-sm font-label-sm text-on-surface-variant">EASE OF VISIT SCORE</span>
+<span class="material-symbols-outlined text-teal-600">handshake</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-data-point font-data-point text-primary">4.2</h3>
+<span class="text-body-base text-on-surface-variant">/ 5.0</span>
+</div>
+<div class="mt-4 flex gap-1">
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-outline-variant text-[14px]">star</span>
+</div>
+</div>
+<!-- Patient Reported Outcomes -->
+<div class="col-span-6 clinical-card bg-primary-container/10 border-primary/20">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-label-sm font-label-sm text-primary">OUTCOME MEASURES (PROMs)</span>
+<h4 class="font-headline-md text-primary-fixed-variant mt-1">Symptom Management Success</h4>
+</div>
+<span class="material-symbols-outlined text-primary">insights</span>
+</div>
+<div class="flex justify-between items-center mt-6">
+<div class="text-center">
+<p class="text-display-lg text-primary leading-none">92%</p>
+<p class="text-[10px] font-bold text-on-surface-variant mt-2">PAIN CONTROL</p>
+</div>
+<div class="h-12 w-[1px] bg-primary/20"></div>
+<div class="text-center">
+<p class="text-display-lg text-primary leading-none">88%</p>
+<p class="text-[10px] font-bold text-on-surface-variant mt-2">MOBILITY</p>
+</div>
+<div class="h-12 w-[1px] bg-primary/20"></div>
+<div class="text-center">
+<p class="text-display-lg text-primary leading-none">74%</p>
+<p class="text-[10px] font-bold text-on-surface-variant mt-2">SLEEP QUALITY</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Section: AI Insight and Visual Graph Area -->
+<div class="bento-grid mb-8">
+<!-- Research Insight Card (AI) -->
+<div class="col-span-5 clinical-card bg-gradient-to-br from-white to-teal-50/30 border-teal-200 relative overflow-hidden">
+<div class="absolute top-[-20px] right-[-20px] w-24 h-24 bg-teal-500/5 rounded-full blur-3xl"></div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-teal-600">psychology</span>
+<h4 class="text-headline-md font-headline-md text-teal-700">AI Research Insight</h4>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-white/60 rounded-lg border border-teal-100">
+<p class="text-body-base text-on-surface-variant leading-relaxed">
+<span class="font-bold text-teal-700">Travel Complexity:</span> 30% of participants found the travel reimbursement process complex, leading to a 12% delay in follow-up visits.
+                            </p>
+</div>
+<div class="p-4 bg-white/60 rounded-lg border border-teal-100">
+<p class="text-body-base text-on-surface-variant leading-relaxed">
+<span class="font-bold text-teal-700">Communication:</span> Direct messaging with clinical coordinators increased retention rates by 15% compared to telephone-only protocols.
+                            </p>
+</div>
+<div class="p-4 bg-white/60 rounded-lg border border-teal-100">
+<p class="text-body-base text-on-surface-variant leading-relaxed">
+<span class="font-bold text-teal-700">Side Effect Reporting:</span> Digital journal entries are 40% more detailed than weekly phone consultations.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Sentiment Over Time Chart Placeholder -->
+<div class="col-span-7 clinical-card flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-headline-md font-headline-md">Feedback Sentiment Distribution</h4>
+<div class="flex gap-2">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Positive</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Neutral</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Critical</span>
+</div>
+</div>
+</div>
+<div class="flex-1 flex items-end justify-between gap-4 px-4 pb-2">
+<!-- Bar chart visualization -->
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex gap-1 h-32 items-end">
+<div class="bg-teal-500 w-full" style="height: 70%"></div>
+<div class="bg-slate-300 w-full" style="height: 20%"></div>
+<div class="bg-error w-full" style="height: 10%"></div>
+</div>
+<span class="text-[10px] text-center font-medium mt-1">Week 1</span>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex gap-1 h-32 items-end">
+<div class="bg-teal-500 w-full" style="height: 65%"></div>
+<div class="bg-slate-300 w-full" style="height: 25%"></div>
+<div class="bg-error w-full" style="height: 10%"></div>
+</div>
+<span class="text-[10px] text-center font-medium mt-1">Week 2</span>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex gap-1 h-32 items-end">
+<div class="bg-teal-500 w-full" style="height: 80%"></div>
+<div class="bg-slate-300 w-full" style="height: 15%"></div>
+<div class="bg-error w-full" style="height: 5%"></div>
+</div>
+<span class="text-[10px] text-center font-medium mt-1">Week 3</span>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex gap-1 h-32 items-end">
+<div class="bg-teal-500 w-full" style="height: 75%"></div>
+<div class="bg-slate-300 w-full" style="height: 10%"></div>
+<div class="bg-error w-full" style="height: 15%"></div>
+</div>
+<span class="text-[10px] text-center font-medium mt-1">Week 4</span>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<div class="flex gap-1 h-32 items-end">
+<div class="bg-teal-500 w-full" style="height: 85%"></div>
+<div class="bg-slate-300 w-full" style="height: 10%"></div>
+<div class="bg-error w-full" style="height: 5%"></div>
+</div>
+<span class="text-[10px] text-center font-medium mt-1">Week 5</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Detailed Feedback Entries -->
+<section class="clinical-card">
+<div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+<h4 class="text-headline-md font-headline-md">Detailed Participant Feedback</h4>
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-lg text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search entries, keywords, or participant IDs..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-slate-100">
+<th class="pb-4 px-4 text-label-sm font-label-sm text-on-surface-variant">PARTICIPANT ID</th>
+<th class="pb-4 px-4 text-label-sm font-label-sm text-on-surface-variant">DATE SUBMITTED</th>
+<th class="pb-4 px-4 text-label-sm font-label-sm text-on-surface-variant">FEEDBACK CONTENT</th>
+<th class="pb-4 px-4 text-label-sm font-label-sm text-on-surface-variant">SENTIMENT</th>
+<th class="pb-4 px-4 text-label-sm font-label-sm text-on-surface-variant text-right">ACTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="py-4 px-4 font-medium text-primary">#P-00892</td>
+<td class="py-4 px-4 text-slate-500 text-sm">Oct 24, 2023</td>
+<td class="py-4 px-4">
+<p class="text-body-base text-on-surface line-clamp-1 max-w-md">The staff at the clinic were exceptionally helpful during the infusion process, although the parking reimbursement took forever.</p>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-100 text-teal-700 text-[10px] font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-700"></span> Positive
+                                    </span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="text-primary hover:underline text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">View Details</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="py-4 px-4 font-medium text-primary">#P-00914</td>
+<td class="py-4 px-4 text-slate-500 text-sm">Oct 22, 2023</td>
+<td class="py-4 px-4">
+<p class="text-body-base text-on-surface line-clamp-1 max-w-md">I had significant difficulty navigating the digital journal app on my older iPhone. Needs better instructions.</p>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-error text-[10px] font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Critical
+                                    </span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="text-primary hover:underline text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">View Details</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="py-4 px-4 font-medium text-primary">#P-00845</td>
+<td class="py-4 px-4 text-slate-500 text-sm">Oct 21, 2023</td>
+<td class="py-4 px-4">
+<p class="text-body-base text-on-surface line-clamp-1 max-w-md">The treatment is working well so far. No major side effects to report this week. Regular checkups are quick.</p>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Neutral
+                                    </span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="text-primary hover:underline text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">View Details</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="py-4 px-4 font-medium text-primary">#P-00722</td>
+<td class="py-4 px-4 text-slate-500 text-sm">Oct 20, 2023</td>
+<td class="py-4 px-4">
+<p class="text-body-base text-on-surface line-clamp-1 max-w-md">The travel reimbursement system is so frustrating. I've been waiting for three weeks for my gas vouchers.</p>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-error text-[10px] font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Critical
+                                    </span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="text-primary hover:underline text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">View Details</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-6 flex justify-between items-center">
+<p class="text-label-sm text-on-surface-variant">Showing 1-4 of 124 participant entries</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-slate-50 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-slate-50">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

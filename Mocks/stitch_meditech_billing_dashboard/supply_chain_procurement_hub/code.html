@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech | Supply Chain &amp; Procurement Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#bcc9c6",
+                    "surface-tint": "#006a61",
+                    "inverse-surface": "#2c3130",
+                    "on-secondary-container": "#5c647a",
+                    "on-background": "#171d1c",
+                    "surface-container-highest": "#dee4e1",
+                    "on-secondary": "#ffffff",
+                    "primary": "#00685f",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#008378",
+                    "secondary": "#565e74",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "on-primary-fixed-variant": "#005049",
+                    "on-primary-fixed": "#00201d",
+                    "background": "#f5faf8",
+                    "tertiary-container": "#b05e3d",
+                    "surface-container-low": "#f0f5f2",
+                    "surface": "#f5faf8",
+                    "outline": "#6d7a77",
+                    "on-surface-variant": "#3d4947",
+                    "inverse-primary": "#6bd8cb",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-primary-container": "#f4fffc",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "secondary-container": "#dae2fd",
+                    "tertiary-fixed": "#ffdbce",
+                    "surface-bright": "#f5faf8",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#dee4e1",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d6dbd9",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-container-high": "#e4e9e7",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "primary-fixed": "#89f5e7",
+                    "secondary-fixed": "#dae2fd",
+                    "inverse-on-surface": "#edf2f0",
+                    "on-tertiary-container": "#fffbff",
+                    "tertiary": "#924628",
+                    "surface-container": "#eaefed",
+                    "on-surface": "#171d1c",
+                    "on-secondary-fixed": "#131b2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "20px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "container-padding": "24px",
+                    "gutter": "20px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Manrope"],
+                    "data-point": ["Inter"],
+                    "body-base": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #bcc9c6; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-base text-body-base">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700 dark:text-teal-400">Meditech</span>
+<nav class="hidden md:flex items-center gap-6 h-16">
+<a class="text-teal-700 dark:text-teal-400 font-bold border-b-2 border-teal-600 h-full flex items-center px-1" href="#">Inventory</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 h-full flex items-center px-1" href="#">Procurement</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 h-full flex items-center px-1" href="#">Logistics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary w-64 text-sm" placeholder="Search SKU or PO#" type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors"><span class="material-symbols-outlined">help</span></button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="User profile" data-alt="A professional headshot of a healthcare administrator in a bright clinical office setting. The lighting is soft and natural, emphasizing a trustworthy and expert personality. The color palette is composed of soft teals and clean whites, aligning perfectly with a modern medical brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk3qErByQKI-xw51-oupIIMcfG60kyHhgDfQjYDrySYI1RGZHA33KRR63C1ZDkHleCiP_fqdQd9eMoCb_27eOuOdVea9X4caykO1OuZ37caBqJhAYU7k5N1wqsHpU-gBbVFbZILbQLRmqdQSSgdmYvegisYZfQ8s_Q-A9HqueoYra4dKg_2hOfqmSaydAvgcmjlYQSl-c-VL0JMbfKCSyU7OqROLEiEY7ZcANnmKF5AZt_S_lCQSvAsNVsapbhB7xSSPZlWPB3jOw"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 h-screen w-64 border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 z-30 pt-20">
+<div class="mb-6 px-2">
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-2">Main Menu</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 rounded-md border-l-4 border-teal-600 font-['Manrope'] text-[13px] font-medium active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span> Executive Dashboard
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 font-['Manrope'] text-[13px] font-medium active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">analytics</span> Patient Flow
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 font-['Manrope'] text-[13px] font-medium active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">assignment_ind</span> Clinical Records
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 font-['Manrope'] text-[13px] font-medium active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">hub</span> SDOH Directory
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 font-['Manrope'] text-[13px] font-medium active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">groups</span> Staff Analytics
+        </a>
+<div class="mt-auto pt-4 border-t border-slate-200">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200 font-['Manrope'] text-[13px] font-medium active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span> System Settings
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-container-padding max-w-[1600px] mx-auto">
+<!-- Page Header -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Supply Chain Hub</h1>
+<p class="text-on-surface-variant font-body-base">Centralized oversight for Global Inventory and Procurement Logistics.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-4 py-2 bg-white border border-outline-variant text-primary font-medium rounded-lg hover:bg-surface-container-low transition-colors text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Report
+                    </button>
+<button class="px-4 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary-container transition-all text-sm flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span> New Purchase Order
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Section 1: Critical Shortage Alerts (High Priority) -->
+<div class="col-span-12 lg:col-span-4 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-outline-variant flex justify-between items-center bg-error-container/10">
+<h2 class="font-headline-md text-headline-md text-on-error-container flex items-center gap-2">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span> Critical Shortages
+                        </h2>
+<span class="bg-error text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Action Required</span>
+</div>
+<div class="p-card-padding space-y-stack-md">
+<!-- Shortage Item 1 -->
+<div class="flex items-start gap-4 p-3 bg-surface-container-lowest rounded-lg border-l-4 border-error">
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<p class="font-semibold text-on-surface">Epinephrine 1mg/mL</p>
+<p class="text-error font-bold text-sm">24h Supply</p>
+</div>
+<p class="text-label-sm text-on-surface-variant mb-3">Critical shortage reported at North Wing ICU.</p>
+<div class="flex gap-2">
+<button class="text-xs font-bold text-primary hover:underline">Re-route Stock</button>
+<span class="text-outline-variant text-xs">•</span>
+<button class="text-xs font-bold text-primary hover:underline">Emergency Order</button>
+</div>
+</div>
+</div>
+<!-- Shortage Item 2 -->
+<div class="flex items-start gap-4 p-3 bg-surface-container-lowest rounded-lg border-l-4 border-error">
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<p class="font-semibold text-on-surface">Nitrile Gloves (M)</p>
+<p class="text-error font-bold text-sm">3 Day Supply</p>
+</div>
+<p class="text-label-sm text-on-surface-variant mb-3">Usage spiked +40% in Emergency Department.</p>
+<div class="flex gap-2">
+<button class="text-xs font-bold text-primary hover:underline">Distribute</button>
+<span class="text-outline-variant text-xs">•</span>
+<button class="text-xs font-bold text-primary hover:underline">Audit Usage</button>
+</div>
+</div>
+</div>
+<!-- Shortage Item 3 -->
+<div class="flex items-start gap-4 p-3 bg-surface-container-lowest rounded-lg border-l-4 border-tertiary-container">
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<p class="font-semibold text-on-surface">Sterile Syringes 10cc</p>
+<p class="text-tertiary font-bold text-sm">7 Day Supply</p>
+</div>
+<p class="text-label-sm text-on-surface-variant mb-3">Delayed shipment from Vendor: GlobalMed.</p>
+<div class="flex gap-2">
+<button class="text-xs font-bold text-primary hover:underline">Track PO</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Global Inventory Status (Large Center) -->
+<div class="col-span-12 lg:col-span-8 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md">Inventory Analytics: High-Burn Consumables</h2>
+<div class="flex gap-2">
+<select class="text-xs border-outline-variant rounded-md bg-white text-on-surface-variant">
+<option>All Locations</option>
+<option>Main Campus</option>
+<option>West Satellite</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md mb-8">
+<div class="p-4 bg-surface-container-low rounded-xl flex items-center gap-4">
+<div class="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">inventory_2</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Global SKUs</p>
+<p class="text-data-point font-data-point">12,482</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl flex items-center gap-4">
+<div class="h-12 w-12 bg-tertiary/10 rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[28px]">speed</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Avg Burn Rate</p>
+<p class="text-data-point font-data-point">84% <span class="text-sm font-normal text-error">↑ 4%</span></p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl flex items-center gap-4">
+<div class="h-12 w-12 bg-surface-tint/10 rounded-full flex items-center justify-center text-surface-tint">
+<span class="material-symbols-outlined text-[28px]">local_shipping</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">In-Transit Value</p>
+<p class="text-data-point font-data-point">$1.2M</p>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-outline-variant text-on-surface-variant text-label-sm">
+<th class="pb-3 font-semibold">ITEM / SKU</th>
+<th class="pb-3 font-semibold">STATUS</th>
+<th class="pb-3 font-semibold">ON HAND</th>
+<th class="pb-3 font-semibold">DAILY BURN</th>
+<th class="pb-3 font-semibold">PROJECTED RUN-OUT</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="py-4">
+<p class="font-semibold">N95 Respirators (3M)</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-tighter">SKU: RES-95-X20</p>
+</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary">
+<span class="h-1.5 w-1.5 rounded-full bg-primary"></span> STABLE
+                                        </span>
+</td>
+<td class="py-4 font-data-point text-sm">45,000</td>
+<td class="py-4 font-data-point text-sm">2,100</td>
+<td class="py-4">
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 75%"></div>
+</div>
+<p class="text-[10px] mt-1 text-on-surface-variant">21 Days Remaining</p>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="py-4">
+<p class="font-semibold">IV Saline 500mL</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-tighter">SKU: IV-SAL-500</p>
+</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-tertiary/10 text-tertiary">
+<span class="h-1.5 w-1.5 rounded-full bg-tertiary"></span> MONITOR
+                                        </span>
+</td>
+<td class="py-4 font-data-point text-sm">8,200</td>
+<td class="py-4 font-data-point text-sm">950</td>
+<td class="py-4">
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 32%"></div>
+</div>
+<p class="text-[10px] mt-1 text-on-surface-variant">8 Days Remaining</p>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="py-4">
+<p class="font-semibold">Surgical Gowns (L)</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-tighter">SKU: SURG-GN-02</p>
+</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary">
+<span class="h-1.5 w-1.5 rounded-full bg-primary"></span> STABLE
+                                        </span>
+</td>
+<td class="py-4 font-data-point text-sm">12,500</td>
+<td class="py-4 font-data-point text-sm">400</td>
+<td class="py-4">
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 90%"></div>
+</div>
+<p class="text-[10px] mt-1 text-on-surface-variant">31+ Days Remaining</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section 3: Pending PO Tracking & Vendor Ratings (Bottom Left) -->
+<div class="col-span-12 lg:col-span-7 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<h2 class="font-headline-md text-headline-md mb-6">Active Procurement &amp; Vendor Health</h2>
+<div class="space-y-4">
+<!-- PO Entry 1 -->
+<div class="flex items-center justify-between p-4 border border-outline-variant rounded-lg hover:border-primary transition-colors">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 bg-surface-container flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-slate-500">description</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">PO-2024-8841 (Advanced Bio)</p>
+<p class="text-label-sm text-on-surface-variant">ETA: Nov 14 • $42,500.00</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-label-sm text-on-surface-variant">Vendor Performance</p>
+<div class="flex text-surface-tint">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded">SHIPPED</span>
+</div>
+</div>
+<!-- PO Entry 2 -->
+<div class="flex items-center justify-between p-4 border border-outline-variant rounded-lg hover:border-primary transition-colors">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 bg-surface-container flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-slate-500">description</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">PO-2024-9012 (MedSupply Co)</p>
+<p class="text-label-sm text-on-surface-variant">ETA: Nov 18 • $12,900.00</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-label-sm text-on-surface-variant">Vendor Performance</p>
+<div class="flex text-surface-tint">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+<span class="bg-surface-container-highest text-on-surface-variant text-[10px] font-bold px-2 py-1 rounded">PENDING</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4: Logistics & Distribution (Bottom Right) -->
+<div class="col-span-12 lg:col-span-5 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding flex justify-between items-center bg-surface-container-low border-b border-outline-variant">
+<h2 class="font-headline-md text-headline-md">Unit Distribution Map</h2>
+<span class="text-xs font-bold text-primary flex items-center gap-1 cursor-pointer">Live View <span class="h-2 w-2 rounded-full bg-primary inline-block"></span></span>
+</div>
+<div class="relative h-64 w-full bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="A highly detailed and modern digital map visualization showing real-time logistics paths within a hospital campus. Glowing teal and orange lines represent supply routes. The aesthetic is clean, clinical, and high-tech, with a soft blur on the background elements to emphasize the data overlay." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQl72sGse89m3d0gUAKi59xOpd5BWw47hAmAqQ26Dfckkk2jddAGV4Xw51RiC_GIprwVLYjcFvT16Ct4W5Ek6f4LKVM6BMkBkZJbafo4oEaCAdeFKbCcf90kSNa9P6elwBA8Bfpp_wTtZooGQm1nkyKBfZ0jO4Qhv_nDHIZQ6dSc2bp5-6rxc-7OdBmoiPJQSNLfSvZlXq2GR5V6pYv9mdB899FbUcVMqo5nnho7MDlTtP9eE04d4Pjv_DGv6mqz2EaJQ-Pjhv3YY"/>
+<!-- Simulated Overlay Pointers -->
+<div class="absolute top-1/4 left-1/3 p-2 bg-white rounded-lg shadow-lg border border-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">local_shipping</span>
+<span class="text-[10px] font-bold">Truck #42 - On Route</span>
+</div>
+</div>
+<div class="p-card-padding">
+<div class="flex justify-between items-center mb-4">
+<p class="font-semibold">Warehouse Velocity</p>
+<p class="text-xs text-on-surface-variant">Daily Average</p>
+</div>
+<div class="space-y-stack-md">
+<div>
+<div class="flex justify-between text-label-sm mb-1">
+<span>Main Warehouse to ICU</span>
+<span class="font-bold">14 mins</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full">
+<div class="bg-primary h-full" style="width: 85%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-sm mb-1">
+<span>South Satellite to Surgery</span>
+<span class="font-bold">22 mins</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full">
+<div class="bg-primary h-full" style="width: 60%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick action -->
+<button class="fixed bottom-8 right-8 h-14 w-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

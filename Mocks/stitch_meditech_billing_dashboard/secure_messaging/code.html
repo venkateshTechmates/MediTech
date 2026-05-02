@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech Mobile - Secure Messaging</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#171d1c",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-tint": "#006a61",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "primary-fixed": "#89f5e7",
+                        "on-secondary": "#ffffff",
+                        "outline": "#6d7a77",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#3d4947",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "primary-container": "#008378",
+                        "surface-bright": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary-container": "#f4fffc",
+                        "tertiary": "#924628",
+                        "secondary": "#565e74",
+                        "surface-variant": "#dee4e1",
+                        "on-secondary-container": "#5c647a",
+                        "inverse-surface": "#2c3130",
+                        "on-background": "#171d1c",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eaefed",
+                        "surface-dim": "#d6dbd9",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-container-highest": "#dee4e1",
+                        "secondary-container": "#dae2fd",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-primary-fixed": "#00201d",
+                        "background": "#f5faf8",
+                        "primary": "#00685f",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-container-high": "#e4e9e7",
+                        "outline-variant": "#bcc9c6",
+                        "on-primary-fixed-variant": "#005049",
+                        "surface": "#f5faf8",
+                        "surface-container-low": "#f0f5f2",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "secondary-fixed-dim": "#bec6e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "20px",
+                        "container-padding": "24px",
+                        "card-padding": "20px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "data-point": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-base antialiased min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full border-b border-slate-200 bg-white z-50 flex justify-between items-center px-4 h-16 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container border border-outline-variant">
+<img alt="Doctor profile photo" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a medical doctor in a clinical setting. The lighting is soft and even, highlighting a warm yet authoritative expression. The doctor is wearing a clean white lab coat over a professional shirt. The background is a blurred hospital corridor with soft teal and white tones, maintaining the minimalist medical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt6ysBEYzSprj9gKGOUFiTJM6MbMq1hNlqSzGAPqDdFrHbhUWGfU0JuuSl2JsFKFVPXb3HYm5LeJodDFhOTxfLVylIV5ISFJtkQkdDNKN4KuzwG4fHVUa5jO4jx3zbuncpOBSJMG9LEXO2YrgGSU2hnNgB-45y-srbN02RqirR2J0G_VjsbMzOo6RjkD3xqSiheXDiy0xZsByCAbJVpvabeXa0nGoQ_XTSKjMX3R4OcAysUFoM8NnPIxlxoRvnRoNEPO8DRgT0fq8"/>
+</div>
+<span class="font-manrope text-lg font-bold text-teal-600">Meditech Mobile</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-teal-600">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-16 pb-24 max-w-md mx-auto h-screen flex flex-col">
+<!-- Thread List Section (Horizontal Scroll for Patients) -->
+<section class="bg-white px-4 py-4 border-b border-slate-100 shrink-0">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Active Threads</h2>
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded-full text-label-sm font-label-sm">2 Action Required</span>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-2">
+<!-- Patient Thread Item (Active/High Priority) -->
+<div class="flex flex-col items-center gap-2 shrink-0 group">
+<div class="relative">
+<div class="w-14 h-14 rounded-full border-2 border-primary p-0.5">
+<img alt="Patient Profile" class="w-full h-full rounded-full object-cover" data-alt="A detailed headshot of a middle-aged woman looking calmly into the camera, representing a patient profile. The lighting is bright and natural, casting soft shadows. The background is a clean, neutral domestic setting with soft focus. The overall color palette is warm and high-key, aligning with a professional healthcare application interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsdn3otAkzGSKNe65O026LX_iITqOVCPmJ_rBykRPic7AcV2egny98-4NbMoHYdLbwXdE5wtikIGHQYTYQRJdp3uuif6YNZN0C3gJN5mJ1ootR-rzptzlQ0MSTElBhUyzY0tT_NGQhWhCdxJd5p8dIB8Lg8pE30kYceE5HJzenEWAhgELaBwgpmWIB-hCBk7EWM6TJUjun_aGHbPX9wrGGo0c3vXTnJ3SZMTIV74oZE6axlU6ZZqldJNSKggmgPrbV384K5q-hl20"/>
+</div>
+<div class="absolute -top-1 -right-1 bg-error w-4 h-4 rounded-full border-2 border-white"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">L. Miller</span>
+</div>
+<!-- Regular Thread Items -->
+<div class="flex flex-col items-center gap-2 shrink-0">
+<div class="w-14 h-14 rounded-full border-2 border-transparent p-0.5">
+<img alt="Patient Profile" class="w-full h-full rounded-full object-cover opacity-80" data-alt="A portrait of an older gentleman with a gentle smile, captured in a brightly lit room. The focus is sharp on his features, showing professional medical photography standards. The background is a soft, out-of-focus window with natural daylight. The color grade is cool and clean, fitting a modern clinical design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0T8-zxGQQraQoz5iVfbY04puwiosRM2lbkrLIRmUcx_G6kjCs6L-WTOo_BczBkcy0P548aGZhoaQisSwf_mHMsgTdGLQvkpY152OYSJbYg-tXsIVow6HaKcjcmTpi1N3bE1I7wsEME23Mq6IIARIdAlpjgH3vmv7lqdXK1maDhuuA0cN2l7luzhuv0IJcx8G_0laAAsDT4yJ5cXYpQX1WfWokXKVD3co7XD09wYInRvMdJQBWmlLWgbgHcGNi23YYPWvk8VJNo1Q"/>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">J. Chen</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0">
+<div class="w-14 h-14 rounded-full border-2 border-transparent p-0.5">
+<img alt="Patient Profile" class="w-full h-full rounded-full object-cover opacity-80" data-alt="A clear, high-resolution portrait of a young woman with a neutral expression, suitable for a healthcare identity system. The environment is clean and clinical with soft, professional overhead lighting. The colors are muted and professional, emphasizing a sense of security and medical clarity within the app's visual language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-42JRFHWjgPS5BuoacmJ7hwxtZW_M3NIcJ6tON_vIuMCJ64a9kdchI79ZvcxOf-uF_5kyvhEd-4T4Chgs9nkO_eApP1GicdmJuNgGu1MgHYzMJ5Q4ov1A6jnw2T9zIHosIPv0nVrbSmMaQc5Cz9JepLW-79dwupsswy56AWAFKU1DWaTkWbVPESAnxz7JT6PvjY8miJWccFEpWrNjmQ9RPhktX9kfOcbAQ3_FJU0PvbA_IwbMWWcaEgFmbMYV_ouqXuEceIYJD9I"/>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">S. Gupta</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0">
+<div class="w-14 h-14 rounded-full border-2 border-transparent p-0.5">
+<img alt="Patient Profile" class="w-full h-full rounded-full object-cover opacity-80" data-alt="A professional portrait of a senior man against a light grey background, representing a medical patient record. The lighting is crisp and detailed, showing a high level of photographic quality. The color palette follows a strict clinical minimalist theme with soft whites and light grays, ensuring integration with a medical UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX1Gk_D3LwGRMANXKmfNoGP3pbpZKGP3rUsxDLzjV1hl9ocOXNX8eOACkygd3P7z_T_0HqyUmW4TT_Gg7zX--gpSqo_OYBQxFaMVKrIqx0uae_eay2nWQZl9s-UTws4AMcvH95GxhQNp0hECIml_mzIdIM_hTqeTZ89EQYOzMcCNa5pZMEAEOvCYnOl4iCHOddue5m68OKzIcCRShpTHq6u3C4VwlF79U4Rc48hqEpzHQT-Q8LktHZyFz-1U5YIryh0cnWkc0ZVms"/>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">M. Ross</span>
+</div>
+</div>
+</section>
+<!-- Chat View -->
+<section class="flex-1 overflow-y-auto p-4 space-y-stack-md bg-surface-bright">
+<div class="text-center mb-6">
+<span class="text-label-sm font-label-sm text-slate-400 bg-slate-100 px-3 py-1 rounded-full">Today, 09:42 AM</span>
+</div>
+<!-- Urgent Flag Message -->
+<div class="flex gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px] text-on-secondary-container">person</span>
+</div>
+<div class="space-y-1 max-w-[85%]">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Dr. Sarah Jenkins</span>
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl rounded-tl-none shadow-sm space-y-2">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[18px]">priority_high</span>
+<span class="text-label-sm font-bold uppercase tracking-wider">High Priority</span>
+</div>
+<p class="text-body-base font-body-base">Review requested for Laura Miller. Post-op X-rays are in. Please confirm alignment of the tibial plate before we proceed with the discharge plan.</p>
+</div>
+</div>
+</div>
+<!-- Attachment Bubble -->
+<div class="flex gap-3 justify-end">
+<div class="space-y-1 max-w-[85%] flex flex-col items-end">
+<span class="text-label-sm font-label-sm text-on-surface-variant">You</span>
+<div class="bg-primary-container text-on-primary-container p-3 rounded-xl rounded-tr-none shadow-sm">
+<p class="text-body-base font-body-base mb-3">Checking the scans now. One moment.</p>
+<div class="rounded-lg overflow-hidden border border-white/20 bg-black/10">
+<img alt="X-ray Attachment" class="w-full h-auto" data-alt="A high-contrast medical X-ray showing a human tibia with a metallic surgical plate and screws clearly visible. The image is presented in a clinical monochrome style, typical of a professional medical imaging viewer. The lighting emphasizes the density of the bone and the sharp outlines of the hardware. The overall atmosphere is technical and precise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYqbSw7pF2-3YS-g4tHvR8D-BFtc7L8MQvEeNCFeSLPJoSpMsF4ie4LlgCTN1TipNg8jyoPPKeMzOSpPjsVcyJdYoC5-meIPn0RFfIEJx2vb1KexpcBv9Y8EM_yP0zF5bDWcaT-zcbpSMf3ifKp2Dzm9AA-5eyDc3rmlvL4735LQLd3eShC0Xzo_FtawehNICBYPhh-0uiTSNwSqn6tINDsE7l8BbG5rIKLAFJe08JYS4l8pbu95ezkyfhxMmQX7ZFasJBcDjGNl0"/>
+<div class="p-2 flex justify-between items-center bg-black/20 backdrop-blur-sm">
+<span class="text-label-sm text-white/90">tibia_post_op_02.dicom</span>
+<span class="material-symbols-outlined text-white text-[20px]">download</span>
+</div>
+</div>
+</div>
+<span class="text-[10px] text-slate-400 mt-1">Read 10:05 AM</span>
+</div>
+</div>
+<!-- Inbound Message -->
+<div class="flex gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px] text-on-secondary-container">person</span>
+</div>
+<div class="space-y-1 max-w-[85%]">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Nurse Robert K.</span>
+<div class="bg-white border border-outline-variant p-3 rounded-xl rounded-tl-none shadow-sm">
+<p class="text-body-base font-body-base">Patient's vitals are stable. Pain levels are 3/10. Ready for discharge once the scan is cleared.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Message Input -->
+<div class="bg-white border-t border-slate-200 p-4 shrink-0">
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-400 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<div class="flex-1 relative">
+<input class="w-full bg-surface-container-low border-outline-variant rounded-full py-2.5 px-4 text-body-base font-body-base focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition-all outline-none" placeholder="Type a secure message..." type="text"/>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shadow-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] pb-safe">
+<div class="flex flex-col items-center justify-center text-slate-500 px-3 py-1 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-manrope text-[10px] font-medium">Schedule</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 px-3 py-1 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-manrope text-[10px] font-medium">Patients</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 px-3 py-1 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">emergency_home</span>
+<span class="font-manrope text-[10px] font-medium">Alerts</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-teal-50 text-teal-700 rounded-xl px-3 py-1 scale-100 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span class="font-manrope text-[10px] font-medium">Chat</span>
+</div>
+</nav>
+</body></html>

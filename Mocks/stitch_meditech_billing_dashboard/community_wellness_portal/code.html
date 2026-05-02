@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#773215",
+                      "primary-fixed-dim": "#6bd8cb",
+                      "on-primary-fixed-variant": "#005049",
+                      "error-container": "#ffdad6",
+                      "secondary": "#565e74",
+                      "error": "#ba1a1a",
+                      "primary-container": "#008378",
+                      "surface-bright": "#f5faf8",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#bcc9c6",
+                      "surface-container": "#eaefed",
+                      "primary": "#00685f",
+                      "on-surface": "#171d1c",
+                      "on-secondary-fixed": "#131b2e",
+                      "surface-variant": "#dee4e1",
+                      "inverse-primary": "#6bd8cb",
+                      "background": "#f5faf8",
+                      "surface-container-high": "#e4e9e7",
+                      "surface-container-low": "#f0f5f2",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "secondary-container": "#dae2fd",
+                      "on-background": "#171d1c",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "outline": "#6d7a77",
+                      "secondary-fixed": "#dae2fd",
+                      "on-tertiary-container": "#fffbff",
+                      "tertiary": "#924628",
+                      "inverse-surface": "#2c3130",
+                      "on-surface-variant": "#3d4947",
+                      "on-primary-container": "#f4fffc",
+                      "tertiary-container": "#b05e3d",
+                      "surface": "#f5faf8",
+                      "on-primary-fixed": "#00201d",
+                      "primary-fixed": "#89f5e7",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "inverse-on-surface": "#edf2f0",
+                      "on-tertiary-fixed": "#370e00",
+                      "surface-tint": "#006a61",
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#dee4e1",
+                      "on-secondary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#5c647a",
+                      "surface-dim": "#d6dbd9",
+                      "tertiary-fixed": "#ffdbce"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-sm": "8px",
+                      "stack-md": "16px",
+                      "container-padding": "24px",
+                      "gutter": "20px",
+                      "card-padding": "20px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Manrope"],
+                      "headline-md": ["Manrope"],
+                      "label-sm": ["Inter"],
+                      "body-base": ["Inter"],
+                      "data-point": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-base antialiased min-h-screen pb-24">
+<!-- TopAppBar from JSON -->
+<header class="flex justify-between items-center px-4 h-16 w-full z-50 fixed top-0 w-full border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm dark:shadow-none transition-colors duration-150 ease-in-out">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a friendly female healthcare professional with a stethoscope around her neck, smiling warmly. The setting is a bright, modern medical clinic with soft teal accents and clean white walls. The lighting is high-key and optimistic, reflecting a clinical-minimalist aesthetic that emphasizes trust and professional expertise in a contemporary community wellness environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZl8Tm5n2PwHCerj5vLbHb1ALYiB1v9q2JoqmQnOD5e-6dMLkfpcCsvU6wIX0A_DXuH7q6A2-cyKTMW-L8IVoEoYtg6M8Q-gnFP14ZINAI33wLQ_xn8ywg0GFUCxxWpVQ4Pj4MOpNnt5af0dT1kkVqoHX4ApnGtifFW_1SRJ7abZeq1K31NC4FYEzaEQM9pPzznieHNhpDjukvPpJI-sij1k_uKPCyhvJoGgqLwzimdh5Zgo-trRZWE04NaRMYphXICwsrr0dYSWM"/>
+</div>
+<span class="text-lg font-bold text-teal-600 dark:text-teal-400 font-manrope tracking-tight">Meditech Mobile</span>
+</div>
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 ease-in-out">
+<span class="material-symbols-outlined text-teal-600 dark:text-teal-400" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-20 px-container-padding space-y-gutter">
+<!-- Search & Filter Section -->
+<section class="space-y-stack-sm">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-14 pl-12 pr-4 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all font-body-base text-body-base" placeholder="Search programs, clinics, or classes..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<span class="px-4 py-2 rounded-full bg-primary text-on-primary text-label-sm font-label-sm whitespace-nowrap">All Programs</span>
+<span class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm border border-outline-variant whitespace-nowrap">Vaccination</span>
+<span class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm border border-outline-variant whitespace-nowrap">Wellness Classes</span>
+<span class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm border border-outline-variant whitespace-nowrap">Screenings</span>
+</div>
+</section>
+<!-- Bento Grid: Health To-Do & Featured -->
+<section class="grid grid-cols-12 gap-4">
+<!-- Health To-Do Card -->
+<div class="col-span-12 bg-white dark:bg-slate-900 rounded-xl p-card-padding border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Health To-Do</h2>
+<span class="text-label-sm font-label-sm text-primary uppercase tracking-wider">3 Pending</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-4 p-3 rounded-lg bg-surface-container-low border border-outline-variant/30">
+<div class="flex-shrink-0 w-6 h-6 border-2 border-primary rounded-md flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="check" data-weight="fill">check</span>
+</div>
+<div class="flex-1">
+<p class="font-body-base text-body-base font-semibold">Annual Wellness Check</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Recommended based on your profile</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg border border-outline-variant/30">
+<div class="flex-shrink-0 w-6 h-6 border-2 border-outline rounded-md"></div>
+<div class="flex-1">
+<p class="font-body-base text-body-base font-semibold">Flu Vaccination Site</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Available at Central Clinic</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg border border-outline-variant/30">
+<div class="flex-shrink-0 w-6 h-6 border-2 border-outline rounded-md"></div>
+<div class="flex-1">
+<p class="font-body-base text-body-base font-semibold">Community Yoga RSVP</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Session starts Saturday, 9:00 AM</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Access: Find Clinic Map -->
+<div class="col-span-12 md:col-span-7 relative h-48 rounded-xl overflow-hidden border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, minimalist digital map interface showing a stylized city grid with several teal location pins indicating medical clinics. The map uses a light mode aesthetic with soft gray roads and subtle green park areas. One pin is highlighted with a soft pulsing outer ring, representing the nearest clinic. The overall design is modern, professional, and focuses on clarity and ease of navigation for community members." data-location="Austin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNGsmkVMhQGJyFD2vXuJDOIy1iToWAcoMLFlwCTJzSsbAB6ONpXImc66t2ZmJKMNu6pahMQrFZqRoTEwsP5MsZa4T3y7RlCdlLfG9Z8XrYV1Q8gQgW699maxUhjQqJojlY0WI_kF-WVaivd5BTe0l_p1Q6qWdYcrVBxEcaINuxyV55Mlxr0GZPZ1LqcTzYBw84YNRjd7BQZVK0B1jbN61a1WEF_xhd5OvxGy7JntwvT16dkuwpM09bXVwuLkbTw4uWDvj4joY8PBM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex items-end justify-between text-white">
+<div>
+<h3 class="font-headline-md text-headline-md leading-tight">Find Nearest Clinic</h3>
+<p class="text-label-sm font-label-sm opacity-90">4 locations near your current spot</p>
+</div>
+<div class="bg-primary p-2 rounded-full shadow-lg">
+<span class="material-symbols-outlined" data-icon="near_me">near_me</span>
+</div>
+</div>
+</div>
+<!-- Wellness Class Teaser -->
+<div class="col-span-12 md:col-span-5 bg-tertiary-container text-on-tertiary-container rounded-xl p-card-padding flex flex-col justify-between shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="park">park</span>
+<span class="text-label-sm font-label-sm font-bold uppercase tracking-widest">New Program</span>
+</div>
+<h3 class="font-display-lg text-[24px] leading-tight mb-2">Mindful Mornings</h3>
+<p class="text-body-base font-body-base opacity-90">Free community meditation in the park.</p>
+</div>
+<button class="mt-4 w-full py-3 bg-white text-tertiary font-semibold rounded-lg text-body-base hover:bg-surface transition-colors">Join Today</button>
+</div>
+</section>
+<!-- Directory Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">Browse Directory</h2>
+<button class="text-primary font-semibold text-body-base flex items-center gap-1">
+                    See All <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="space-y-3">
+<!-- Program Item 1 -->
+<div class="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-xl border border-outline-variant hover:bg-surface-container transition-colors cursor-pointer">
+<div class="w-12 h-12 bg-secondary-container text-on-secondary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="vaccines">vaccines</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-base font-bold text-on-surface">Community Vaccine Drive</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Central Plaza • Oct 24-26</p>
+</div>
+<div class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-label-sm font-bold border border-teal-200">Open</div>
+</div>
+<!-- Program Item 2 -->
+<div class="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-xl border border-outline-variant hover:bg-surface-container transition-colors cursor-pointer">
+<div class="w-12 h-12 bg-tertiary-fixed text-on-tertiary-fixed rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="nutrition">nutrition</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-base font-bold text-on-surface">Nutrition for Families</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Virtual Workshop • Wednesday</p>
+</div>
+<div class="px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-label-sm font-bold border border-slate-200">Full</div>
+</div>
+<!-- Program Item 3 -->
+<div class="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-xl border border-outline-variant hover:bg-surface-container transition-colors cursor-pointer">
+<div class="w-12 h-12 bg-primary-fixed text-on-primary-fixed rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-base font-bold text-on-surface">Teen Mental Health Peer Support</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Youth Center • Weekly</p>
+</div>
+<div class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-label-sm font-bold border border-teal-200">Open</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar from JSON -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-600 dark:hover:text-teal-400 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-manrope text-[10px] font-medium">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-manrope text-[10px] font-medium">Patients</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-600 dark:hover:text-teal-400 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_home">emergency_home</span>
+<span class="font-manrope text-[10px] font-medium">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-600 dark:hover:text-teal-400 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-manrope text-[10px] font-medium">Chat</span>
+</a>
+</nav>
+<!-- Contextual FAB for Community Portal -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary-container transition-all active:scale-90 z-40">
+<span class="material-symbols-outlined text-[28px]" data-icon="add_circle">add_circle</span>
+</button>
+</body></html>

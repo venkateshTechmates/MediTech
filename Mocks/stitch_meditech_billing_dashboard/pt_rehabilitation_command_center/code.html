@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#bcc9c6",
+                      "surface-tint": "#006a61",
+                      "inverse-surface": "#2c3130",
+                      "on-secondary-container": "#5c647a",
+                      "on-background": "#171d1c",
+                      "surface-container-highest": "#dee4e1",
+                      "on-secondary": "#ffffff",
+                      "primary": "#00685f",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#008378",
+                      "secondary": "#565e74",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "on-primary-fixed-variant": "#005049",
+                      "on-primary-fixed": "#00201d",
+                      "background": "#f5faf8",
+                      "tertiary-container": "#b05e3d",
+                      "surface-container-low": "#f0f5f2",
+                      "surface": "#f5faf8",
+                      "outline": "#6d7a77",
+                      "on-surface-variant": "#3d4947",
+                      "inverse-primary": "#6bd8cb",
+                      "on-tertiary-fixed-variant": "#773215",
+                      "on-primary-container": "#f4fffc",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "secondary-container": "#dae2fd",
+                      "tertiary-fixed": "#ffdbce",
+                      "surface-bright": "#f5faf8",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#dee4e1",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#d6dbd9",
+                      "primary-fixed-dim": "#6bd8cb",
+                      "on-tertiary-fixed": "#370e00",
+                      "surface-container-high": "#e4e9e7",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "primary-fixed": "#89f5e7",
+                      "secondary-fixed": "#dae2fd",
+                      "inverse-on-surface": "#edf2f0",
+                      "on-tertiary-container": "#fffbff",
+                      "tertiary": "#924628",
+                      "surface-container": "#eaefed",
+                      "on-surface": "#171d1c",
+                      "on-secondary-fixed": "#131b2e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "card-padding": "20px",
+                      "stack-sm": "8px",
+                      "stack-md": "16px",
+                      "container-padding": "24px",
+                      "gutter": "20px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Manrope"],
+                      "data-point": ["Inter"],
+                      "body-base": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-md": ["Manrope"]
+              },
+              "fontSize": {
+                      "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f5faf8;
+            color: #171d1c;
+        }
+    </style>
+</head>
+<body class="font-body-base text-body-base antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700">Meditech</span>
+<div class="hidden md:flex items-center space-x-6">
+<nav class="flex items-center gap-6">
+<a class="text-teal-700 font-bold border-b-2 border-teal-600 px-1 py-5" href="#">Rehab Command</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1" href="#">Patients</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1" href="#">Schedules</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-slate-500 p-2 hover:bg-slate-50 rounded-full cursor-pointer">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-slate-500 p-2 hover:bg-slate-50 rounded-full cursor-pointer">help</span>
+<div class="flex items-center gap-2 pl-4 border-l border-slate-200">
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover" data-alt="A professional portrait of a female physical therapist wearing a white medical coat and a stethoscope around her neck. She has a confident and caring expression, set against a bright, clean, minimalist clinical background with soft teal accents. The lighting is bright and even, conveying a modern and trustworthy healthcare environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6S-OUSMlcH6jBjjh0rqopcfczGVS04Xeztz7VIP-Jnw5pSiO7xWioYUjo4JQPHLCME9SUo4tG813VEHYSsUIsdLbymheZciM7OJa3F4dnM5kz3rppsTPSy3Dy8ODP1sgVHMP5m3Q5ex_7bQZux1tDvGF8H-R4-gHCRaa_2mxHOLDI9SOvUEzTPdWpQCG-CTXOInseg3xS_EaXy-g3spxYwqTPM4elp18XNf4kkyyGEwZrkUAl7BgZhHyRePq5n0GPGdUP8zBFHSM"/>
+<span class="material-symbols-outlined text-slate-500">account_circle</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 flex flex-col py-6 px-4 space-y-2 bg-slate-50 border-r border-slate-200 font-['Manrope'] text-[13px] font-medium">
+<div class="mb-6 px-2">
+<div class="text-lg font-black text-slate-900">Meditech</div>
+<div class="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Health Systems v4.2</div>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Patient Flow</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Clinical Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>SDOH Directory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Staff Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>System Settings</span>
+</a>
+<div class="mt-auto pt-4 border-t border-slate-200">
+<div class="bg-primary-container/10 p-4 rounded-xl border border-primary-container/20">
+<p class="text-primary font-bold mb-1">Shift Protocol</p>
+<p class="text-slate-500 text-[11px] leading-tight">Current Unit: Wing B Rehab. Capacity: 94%</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-container-padding">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-background">Physical Therapy Command</h1>
+<p class="text-on-surface-variant mt-1">Real-time mobility oversight &amp; rehabilitation analytics</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-white px-4 py-2 rounded-lg border border-outline-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">calendar_today</span>
+<span class="font-label-sm text-label-sm">October 24, 2023</span>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-sm text-label-sm shadow-sm hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                    New Session
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Gait Analysis Visualization (Large) -->
+<div class="col-span-12 lg:col-span-8 bg-white rounded-xl border border-outline-variant p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="font-headline-md text-headline-md">Gait Analysis &amp; Mobility Progression</h2>
+<span class="text-label-sm text-on-surface-variant">Aggregate Ward Progression Index (WPI)</span>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded text-label-sm bg-surface-container-low text-primary font-bold">Stride</button>
+<button class="px-3 py-1 rounded text-label-sm text-on-surface-variant hover:bg-surface-container-low">Symmetry</button>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 relative">
+<!-- Fake Graph Visualization -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
+<div class="border-t border-outline"></div>
+<div class="border-t border-outline"></div>
+<div class="border-t border-outline"></div>
+<div class="border-t border-outline"></div>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-32">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-24 transition-all group-hover:h-28"></div>
+</div>
+<span class="text-[10px] font-bold text-outline">MON</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-32">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-16 transition-all group-hover:h-20"></div>
+</div>
+<span class="text-[10px] font-bold text-outline">TUE</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-32">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-20 transition-all group-hover:h-24"></div>
+</div>
+<span class="text-[10px] font-bold text-outline">WED</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-32">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-28 transition-all group-hover:h-30"></div>
+</div>
+<span class="text-[10px] font-bold text-outline">THU</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-32">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-22 transition-all group-hover:h-26"></div>
+</div>
+<span class="text-[10px] font-bold text-outline">FRI</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-32">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-32 transition-all group-hover:h-32"></div>
+</div>
+<span class="text-[10px] font-bold text-outline">SAT</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group h-32">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-12 transition-all group-hover:h-16"></div>
+</div>
+<span class="text-[10px] font-bold text-outline">SUN</span>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-3 gap-4">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="text-label-sm text-on-surface-variant mb-1">Avg. Step Length</div>
+<div class="font-data-point text-data-point text-primary">64.2 <span class="text-sm font-normal text-on-surface-variant">cm</span></div>
+<div class="text-[11px] text-primary flex items-center gap-1 mt-1 font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span> +4.2% from last week
+                        </div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="text-label-sm text-on-surface-variant mb-1">Cadence</div>
+<div class="font-data-point text-data-point text-primary">98 <span class="text-sm font-normal text-on-surface-variant">steps/min</span></div>
+<div class="text-[11px] text-error flex items-center gap-1 mt-1 font-bold">
+<span class="material-symbols-outlined text-sm">trending_down</span> -1.2% variance
+                        </div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="text-label-sm text-on-surface-variant mb-1">Stance Phase</div>
+<div class="font-data-point text-data-point text-primary">61% <span class="text-sm font-normal text-on-surface-variant">of cycle</span></div>
+<div class="text-[11px] text-secondary flex items-center gap-1 mt-1 font-bold">
+<span class="material-symbols-outlined text-sm">check_circle</span> Within target range
+                        </div>
+</div>
+</div>
+</div>
+<!-- FIM Scoring Trends -->
+<div class="col-span-12 lg:col-span-4 bg-white rounded-xl border border-outline-variant p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="mb-6">
+<h2 class="font-headline-md text-headline-md">FIM Scoring Trends</h2>
+<p class="text-label-sm text-on-surface-variant">Functional Independence Measure</p>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-label-sm font-bold">Self-Care</span>
+<span class="text-label-sm text-primary font-bold">5.8 / 7.0</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 82%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-label-sm font-bold">Sphincter Control</span>
+<span class="text-label-sm text-primary font-bold">6.1 / 7.0</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 87%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-label-sm font-bold">Mobility (Transfers)</span>
+<span class="text-label-sm text-error font-bold">3.4 / 7.0</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 48%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-label-sm font-bold">Locomotion</span>
+<span class="text-label-sm text-primary font-bold">4.2 / 7.0</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 60%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-label-sm font-bold">Communication</span>
+<span class="text-label-sm text-primary font-bold">6.8 / 7.0</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 97%"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 bg-surface-container-low p-4 rounded-xl border border-dashed border-outline">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-label-sm text-on-surface-variant leading-relaxed">
+<span class="font-bold">Observation:</span> Locomotion scores have improved by 15% following intensive treadmill gait training.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Equipment Utilization (Wide) -->
+<div class="col-span-12 lg:col-span-4 bg-white rounded-xl border border-outline-variant p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-headline-md">Equipment Hub</h2>
+<span class="text-[10px] font-bold uppercase text-primary px-2 py-1 bg-primary/10 rounded">Live Status</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">pool</span>
+</div>
+<div>
+<div class="text-label-sm font-bold">Hydrotherapy Pool</div>
+<div class="text-[10px] text-on-surface-variant">3/4 Slots Occupied</div>
+</div>
+</div>
+<div class="text-xs font-bold text-primary">75%</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">fitness_center</span>
+</div>
+<div>
+<div class="text-label-sm font-bold">Functional Gym</div>
+<div class="text-[10px] text-on-surface-variant">12/15 Capacity</div>
+</div>
+</div>
+<div class="text-xs font-bold text-primary">80%</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">precision_manufacturing</span>
+</div>
+<div>
+<div class="text-label-sm font-bold">Exoskeleton Suite</div>
+<div class="text-[10px] text-on-surface-variant">All Units In Use</div>
+</div>
+</div>
+<div class="text-xs font-bold text-error">100%</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">directions_run</span>
+</div>
+<div>
+<div class="text-label-sm font-bold">Anti-Gravity Treadmill</div>
+<div class="text-[10px] text-on-surface-variant">1/2 Available</div>
+</div>
+</div>
+<div class="text-xs font-bold text-primary">50%</div>
+</div>
+</div>
+</div>
+<!-- Milestone Tracking & Patient Goals (Bento Large) -->
+<div class="col-span-12 lg:col-span-8 bg-white rounded-xl border border-outline-variant p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-headline-md">Active Rehab Milestones</h2>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-[11px] font-bold">On Track</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="w-3 h-3 rounded-full bg-tertiary-container"></div>
+<span class="text-[11px] font-bold">Delayed</span>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead>
+<tr class="border-b border-outline-variant">
+<th class="text-left py-4 text-label-sm text-on-surface-variant font-bold">Patient</th>
+<th class="text-left py-4 text-label-sm text-on-surface-variant font-bold">Current Milestone</th>
+<th class="text-left py-4 text-label-sm text-on-surface-variant font-bold">Target Date</th>
+<th class="text-left py-4 text-label-sm text-on-surface-variant font-bold">Status</th>
+<th class="text-right py-4 text-label-sm text-on-surface-variant font-bold">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container overflow-hidden">
+<img alt="Patient" class="w-full h-full object-cover" data-alt="A clean, minimalist close-up portrait of an elderly woman with silver hair and gentle wrinkles. She has a peaceful and resilient expression. The photo is taken in a soft-lit medical rehabilitation clinic with a palette of warm grays and teal accents in the background, conveying dignity and medical progress." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZsfqZmVtYuvjNUIfVhowCy0PRn_ApTwaA44J8YW4HYlq6OfK3oE4jBx7s-1jFhlLBLwQ4vD3sBYJlE5OhyDIOKCTC-wnhAf_ialqjURPkYyOuichE_M2FjvGfZtEMbg2boQ_K_XcahHzoJuTTmptl7-XoR5syBMo-yI0Vs96xYm2mT58w8bwwyX_VAbbDMlZdox1b6L4_LgGfw-iphktZ1h-9QPk-GGYV1anU6DvVYFxabDI6wOzdPm7CpdRFRNOkfxBanyGYtds"/>
+</div>
+<div>
+<div class="text-label-sm font-bold">Elena Rodriguez</div>
+<div class="text-[11px] text-on-surface-variant">Post-Op Knee Replacement</div>
+</div>
+</div>
+</td>
+<td class="py-4">
+<div class="text-label-sm font-medium">90° Active Flexion</div>
+</td>
+<td class="py-4 text-label-sm">Oct 28, 2023</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">
+<span class="w-1 h-1 rounded-full bg-primary"></span> ON TRACK
+                                    </span>
+</td>
+<td class="py-4 text-right">
+<button class="p-2 hover:bg-white rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container overflow-hidden">
+<img alt="Patient" class="w-full h-full object-cover" data-alt="A close-up portrait of a middle-aged man with dark hair and a determined gaze. He is sitting in a brightly lit, modern physical therapy gym. The background is slightly blurred, showing medical equipment like parallel bars in soft teal and white tones. The overall aesthetic is professional, clean, and optimistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJqc54Yb4ocJjqm_TySRRaU3nIapZd4j3DxcEjf1k3ylFIKt_bZsKr4By5CNSkOHc5jOQ_80T-VcusLuWZ2udN82q2t2ZhdbimgHDrac7rGIsIgWwuwUArA5Fzz-dHV-iTodeNIVKnXdMVHQOGxkthwzmE9FMBq-Kr4kDWj_JkARsRhBhUw-gdsazd9oFTDD4e9Ss1hgnHuPZ5vC3-vO59lKffxFOwPqtHTyZyQaJg21InmcfDE9eIq_OAgA4kmu96eiKiWpko2zE"/>
+</div>
+<div>
+<div class="text-label-sm font-bold">Marcus Chen</div>
+<div class="text-[11px] text-on-surface-variant">Stroke Rehabilitation</div>
+</div>
+</div>
+</td>
+<td class="py-4">
+<div class="text-label-sm font-medium">Unassisted Stand (10s)</div>
+</td>
+<td class="py-4 text-label-sm">Oct 26, 2023</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/10 text-tertiary-container text-[10px] font-bold">
+<span class="w-1 h-1 rounded-full bg-tertiary-container"></span> DELAYED
+                                    </span>
+</td>
+<td class="py-4 text-right">
+<button class="p-2 hover:bg-white rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container overflow-hidden">
+<img alt="Patient" class="w-full h-full object-cover" data-alt="A portrait of a young woman with a focused, resilient expression. She is in a high-tech rehabilitation center with glowing indicators and glass surfaces. The lighting is crisp and modern, featuring a color palette of teal, white, and soft gray. The environment looks clinical but advanced and comfortable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6_id9r2ghDrpFrKx4ERSvXNHf-DaYkEk7SA7z5scDVNVHAv8I0G5gcO1GBLSTquJRJRg4EhUA_AXQcMM1MK2HFN16qox7sSYRg7KRl1fWcQE9GNxAFTQqOWscqpg-r66erZ2IJkQnDUSbcqsAiVzCtsHSLAEdFmyafu-AhK9zMfyecA4tVWUCLmZSfov13CccB1ynYkhMJLs5S4Z9Qxuy4JpLdkbuQ6toxbOBsFasWNw6DpazBCw0plb-AyLUF4mzJsPsD9akwvc"/>
+</div>
+<div>
+<div class="text-label-sm font-bold">Sarah Jenkins</div>
+<div class="text-[11px] text-on-surface-variant">Spinal Cord Injury L4-L5</div>
+</div>
+</div>
+</td>
+<td class="py-4">
+<div class="text-label-sm font-medium">Parallel Bar Walk (5m)</div>
+</td>
+<td class="py-4 text-label-sm">Oct 30, 2023</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">
+<span class="w-1 h-1 rounded-full bg-primary"></span> ON TRACK
+                                    </span>
+</td>
+<td class="py-4 text-right">
+<button class="p-2 hover:bg-white rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Stat Cards Cluster -->
+<div class="col-span-12 grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<span class="text-label-sm text-on-surface-variant uppercase font-bold tracking-widest">Total Active Patients</span>
+<div class="mt-2 flex items-end justify-between">
+<span class="text-display-lg font-display-lg text-primary">142</span>
+<span class="text-xs text-primary bg-primary/10 px-2 py-1 rounded">+12%</span>
+</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<span class="text-label-sm text-on-surface-variant uppercase font-bold tracking-widest">Successful Discharges</span>
+<div class="mt-2 flex items-end justify-between">
+<span class="text-display-lg font-display-lg text-primary">28</span>
+<span class="text-xs text-secondary bg-secondary/10 px-2 py-1 rounded">Target: 30</span>
+</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<span class="text-label-sm text-on-surface-variant uppercase font-bold tracking-widest">Avg. Rehab Duration</span>
+<div class="mt-2 flex items-end justify-between">
+<span class="text-display-lg font-display-lg text-primary">18.4</span>
+<span class="text-xs text-on-surface-variant font-medium">Days</span>
+</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<span class="text-label-sm text-on-surface-variant uppercase font-bold tracking-widest">Clinician Availability</span>
+<div class="mt-2 flex items-end justify-between">
+<span class="text-display-lg font-display-lg text-error">14%</span>
+<span class="text-xs text-error font-bold flex items-center gap-1">Low</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick entry -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 transition-transform active:scale-95 group">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-90 transition-transform">add</span>
+</button>
+</div>
+</body></html>

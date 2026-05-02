@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech | Infection Control &amp; Bio-Surveillance Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "secondary-fixed": "#dae2fd",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#fffbff",
+                    "background": "#f5faf8",
+                    "surface": "#f5faf8",
+                    "on-primary-fixed-variant": "#005049",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#dee4e1",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bcc9c6",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "surface-tint": "#006a61",
+                    "surface-container": "#eaefed",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#565e74",
+                    "on-error-container": "#93000a",
+                    "outline": "#6d7a77",
+                    "primary-container": "#008378",
+                    "tertiary": "#924628",
+                    "surface-container-highest": "#dee4e1",
+                    "secondary-container": "#dae2fd",
+                    "inverse-surface": "#2c3130",
+                    "on-primary-fixed": "#00201d",
+                    "on-tertiary-fixed": "#370e00",
+                    "on-surface": "#171d1c",
+                    "on-surface-variant": "#3d4947",
+                    "on-secondary-fixed": "#131b2e",
+                    "on-secondary-container": "#5c647a",
+                    "surface-container-high": "#e4e9e7",
+                    "surface-container-low": "#f0f5f2",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#6bd8cb",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d6dbd9",
+                    "on-primary-container": "#f4fffc",
+                    "tertiary-fixed": "#ffdbce",
+                    "primary-fixed": "#89f5e7",
+                    "tertiary-container": "#b05e3d",
+                    "inverse-on-surface": "#edf2f0",
+                    "error-container": "#ffdad6",
+                    "primary": "#00685f",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-background": "#171d1c",
+                    "surface-bright": "#f5faf8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "gutter": "20px",
+                    "container-padding": "24px",
+                    "stack-md": "16px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Manrope"],
+                    "body-base": ["Inter"],
+                    "data-point": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .heatmap-grid {
+            background-image: radial-gradient(circle, rgba(0, 106, 97, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base text-body-base">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700">Meditech</span>
+<div class="hidden md:flex items-center space-x-6">
+<a class="text-teal-700 font-bold border-b-2 border-teal-600 px-1 py-5" href="#">Bio-Surveillance</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1" href="#">Institutional Care</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1" href="#">Lab Results</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-1.5 rounded-full bg-slate-100 border-none text-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search facilities..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden border border-outline-variant">
+<img alt="User profile" class="h-full w-full object-cover" data-alt="A professional headshot of a female clinical researcher in a crisp white lab coat, set against a blurred medical facility background. The lighting is soft and natural, emphasizing a calm and professional atmosphere. The image uses a clean, high-key aesthetic consistent with a modern healthcare application interface, featuring soft teal and neutral slate tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHMiBh1AbnXtyG3NWX1cdBcxT2hPQaqRma4OFdMwXchqsEORooKCxlJSFRlO9fg7P07I5nscUlep4rPPvHwTBGfKdwGq3btjouTNJNcFF7ltHP9aXENrVu5Bs1odzRuw1uI3VPepJztTVeUMw71JBKiSm6Xf_9u9pn8yF8Y6QDjr-OlvRzxT_YCL6_9uyNGE6-CC4_XEM_WBY9X-avfwndWUdo7u4aElSVYBzSe_ruxFvNMJ6id_ND-6eTVmDqn4E6G50Rgs6G06c"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 bg-slate-50 border-r border-slate-200 w-64 pt-20 font-['Manrope'] text-[13px] font-medium z-30">
+<div class="mb-6 px-2">
+<h2 class="text-lg font-black text-slate-900">Meditech</h2>
+<p class="text-xs text-slate-500">Health Systems v4.2</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+            Executive Dashboard
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+            Patient Flow
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined">assignment_ind</span>
+            Clinical Records
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined">hub</span>
+            SDOH Directory
+        </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined">groups</span>
+            Staff Analytics
+        </a>
+<div class="pt-4 mt-4 border-t border-slate-200">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                System Settings
+            </a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="ml-64 pt-20 p-container-padding">
+<!-- Header & Top Stats -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex text-label-sm font-label-sm text-slate-500 mb-2 items-center gap-1">
+<span>Facility Intelligence</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Bio-Surveillance Hub</span>
+</nav>
+<h1 class="text-display-lg font-display-lg text-on-surface">Bio-Surveillance &amp; HAI Monitoring</h1>
+<p class="text-on-surface-variant max-w-2xl">Real-time tracking of healthcare-associated infections, compliance benchmarks, and antimicrobial utilization across West Wing facilities.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline rounded-lg text-label-sm font-label-sm bg-white hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                    Last 24 Hours
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg text-label-sm font-label-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Export Report
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Key Performance Indicators -->
+<div class="col-span-12 lg:col-span-3 space-y-gutter">
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-sm font-label-sm text-slate-500">MRSA Positive Rate</span>
+<span class="px-2 py-0.5 bg-red-100 text-red-700 text-[10px] font-bold rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                            +1.2%
+                        </span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">3.4%</div>
+<div class="mt-2 text-label-sm text-slate-400">vs. 2.2% baseline</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-sm font-label-sm text-slate-500">Hand Hygiene Compliance</span>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600"></span>
+                            Target Met
+                        </span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">92.8%</div>
+<div class="mt-2 text-label-sm text-slate-400">Institutional target: 90%</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-sm font-label-sm text-slate-500">Antibiotic Stewardship Index</span>
+<span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 text-[10px] font-bold rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-600"></span>
+                            Review Req.
+                        </span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">0.84</div>
+<div class="mt-2 text-label-sm text-slate-400">Optimal range: 0.85 - 1.0</div>
+</div>
+</div>
+<!-- Heatmap / Floor Plan Visualization -->
+<div class="col-span-12 lg:col-span-6 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] relative overflow-hidden">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-headline-md font-headline-md text-on-surface">Active Infection Heatmap</h3>
+<div class="flex items-center gap-4 text-label-sm font-label-sm">
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500/20 border border-red-500"></span> Critical</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-yellow-500/20 border border-yellow-500"></span> Monitored</div>
+</div>
+</div>
+<div class="aspect-video bg-surface-container-low rounded-lg relative border border-outline-variant heatmap-grid p-6">
+<!-- Symbolic Floor Plan Representation -->
+<div class="grid grid-cols-4 grid-rows-3 gap-4 h-full">
+<div class="border border-outline-variant rounded bg-white flex flex-col p-2">
+<span class="text-[10px] text-slate-400 font-bold">ICU A</span>
+<div class="mt-auto flex gap-1">
+<div class="w-2 h-2 rounded-full bg-red-500"></div>
+<div class="w-2 h-2 rounded-full bg-red-500"></div>
+</div>
+</div>
+<div class="border border-outline-variant rounded bg-white flex flex-col p-2 relative">
+<span class="text-[10px] text-slate-400 font-bold">ICU B</span>
+<div class="absolute inset-0 bg-red-400/10 animate-pulse rounded"></div>
+</div>
+<div class="border border-outline-variant rounded bg-white flex flex-col p-2">
+<span class="text-[10px] text-slate-400 font-bold">POST-OP</span>
+</div>
+<div class="border border-outline-variant rounded bg-white flex flex-col p-2">
+<span class="text-[10px] text-slate-400 font-bold">TRIAGE</span>
+</div>
+<div class="col-span-2 border border-outline-variant rounded bg-white flex flex-col p-2">
+<span class="text-[10px] text-slate-400 font-bold">SURGICAL SUITE 1-4</span>
+</div>
+<div class="border border-outline-variant rounded bg-white flex flex-col p-2">
+<span class="text-[10px] text-slate-400 font-bold">NICU</span>
+<div class="mt-auto flex gap-1">
+<div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+</div>
+</div>
+<div class="border border-outline-variant rounded bg-white flex flex-col p-2">
+<span class="text-[10px] text-slate-400 font-bold">PHARMACY</span>
+</div>
+<div class="border border-outline-variant rounded bg-white flex flex-col p-2">
+<span class="text-[10px] text-slate-400 font-bold">GEN MED 1</span>
+</div>
+<div class="border border-outline-variant rounded bg-white flex flex-col p-2">
+<span class="text-[10px] text-slate-400 font-bold">GEN MED 2</span>
+</div>
+<div class="border border-outline-variant rounded bg-white flex flex-col p-2">
+<span class="text-[10px] text-slate-400 font-bold">DIALYSIS</span>
+</div>
+<div class="border border-outline-variant rounded bg-white flex flex-col p-2">
+<span class="text-[10px] text-slate-400 font-bold">RADIOLOGY</span>
+</div>
+</div>
+<!-- Decorative overlay for heatmap feel -->
+<div class="absolute top-1/4 left-1/4 w-32 h-32 bg-red-500/20 blur-3xl rounded-full"></div>
+<div class="absolute bottom-1/3 right-1/4 w-24 h-24 bg-teal-500/10 blur-2xl rounded-full"></div>
+</div>
+<div class="mt-6 flex items-center justify-between p-3 bg-surface-container rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-red-600">emergency_home</span>
+<div>
+<p class="text-label-sm font-bold text-on-surface">Clustering Detected: ICU-B</p>
+<p class="text-[11px] text-slate-500">3 new C. diff cases reported in last 6 hours.</p>
+</div>
+</div>
+<button class="text-primary font-bold text-label-sm hover:underline">View Ward Profile</button>
+</div>
+</div>
+<!-- Antibiotic Stewardship & Hygiene -->
+<div class="col-span-12 lg:col-span-3 space-y-gutter">
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] h-full">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-6">Hygiene Compliance</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-label-sm mb-2">
+<span class="text-slate-600">Nursing Staff</span>
+<span class="font-bold text-on-surface">96.4%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[96.4%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-sm mb-2">
+<span class="text-slate-600">Physicians</span>
+<span class="font-bold text-on-surface">88.2%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-yellow-500 h-full w-[88.2%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-sm mb-2">
+<span class="text-slate-600">Support Services</span>
+<span class="font-bold text-on-surface">91.0%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[91%]"></div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-100">
+<h4 class="text-label-sm font-bold text-on-surface mb-3 uppercase tracking-wider">Top Antimicrobials</h4>
+<div class="space-y-3">
+<div class="flex items-center justify-between py-2 border-b border-slate-50">
+<span class="text-label-sm">Vancomycin</span>
+<span class="text-label-sm font-mono bg-slate-100 px-2 rounded">420 DDD</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-slate-50">
+<span class="text-label-sm">Piperacillin</span>
+<span class="text-label-sm font-mono bg-slate-100 px-2 rounded">315 DDD</span>
+</div>
+<div class="flex items-center justify-between py-2">
+<span class="text-label-sm">Meropenem</span>
+<span class="text-label-sm font-mono bg-red-50 text-red-700 px-2 rounded">112 DDD ↑</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed HAI Log Table -->
+<div class="col-span-12 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-card-padding py-4 border-b border-outline-variant flex justify-between items-center">
+<h3 class="text-headline-md font-headline-md text-on-surface">Healthcare-Associated Infections Log</h3>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded hover:bg-slate-50"><span class="material-symbols-outlined text-[20px]">filter_list</span></button>
+<button class="p-2 border border-outline-variant rounded hover:bg-slate-50"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 text-label-sm text-slate-500">
+<tr>
+<th class="px-card-padding py-3 font-semibold">Incident ID</th>
+<th class="px-card-padding py-3 font-semibold">Patient Initials</th>
+<th class="px-card-padding py-3 font-semibold">Location</th>
+<th class="px-card-padding py-3 font-semibold">Pathogen</th>
+<th class="px-card-padding py-3 font-semibold">Infection Type</th>
+<th class="px-card-padding py-3 font-semibold">Status</th>
+<th class="px-card-padding py-3 font-semibold">Detection Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4 text-label-sm font-mono">HAI-9201</td>
+<td class="px-card-padding py-4 text-label-sm">R.K.</td>
+<td class="px-card-padding py-4 text-label-sm">ICU-B, Bed 04</td>
+<td class="px-card-padding py-4 text-label-sm font-semibold text-error">C. difficile</td>
+<td class="px-card-padding py-4 text-label-sm">Gastrointestinal</td>
+<td class="px-card-padding py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-red-100 text-red-700">
+<span class="w-1 h-1 rounded-full bg-red-600"></span> Isolation Active
+                                    </span>
+</td>
+<td class="px-card-padding py-4 text-label-sm text-slate-500">Oct 24, 08:22 AM</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4 text-label-sm font-mono">HAI-9198</td>
+<td class="px-card-padding py-4 text-label-sm">A.M.</td>
+<td class="px-card-padding py-4 text-label-sm">Surgical, Rm 212</td>
+<td class="px-card-padding py-4 text-label-sm font-semibold">S. aureus (MRSA)</td>
+<td class="px-card-padding py-4 text-label-sm">Surgical Site</td>
+<td class="px-card-padding py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-yellow-100 text-yellow-700">
+<span class="w-1 h-1 rounded-full bg-yellow-600"></span> Lab Review
+                                    </span>
+</td>
+<td class="px-card-padding py-4 text-label-sm text-slate-500">Oct 23, 11:45 PM</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4 text-label-sm font-mono">HAI-9192</td>
+<td class="px-card-padding py-4 text-label-sm">L.T.</td>
+<td class="px-card-padding py-4 text-label-sm">General Med, Bed 12</td>
+<td class="px-card-padding py-4 text-label-sm font-semibold">E. coli</td>
+<td class="px-card-padding py-4 text-label-sm">UTI (CAUTI)</td>
+<td class="px-card-padding py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-green-100 text-green-700">
+<span class="w-1 h-1 rounded-full bg-green-600"></span> Resolved
+                                    </span>
+</td>
+<td class="px-card-padding py-4 text-label-sm text-slate-500">Oct 23, 09:12 AM</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Secondary Information Section (Asymmetric) -->
+<div class="grid grid-cols-12 gap-gutter mt-gutter">
+<div class="col-span-12 lg:col-span-8 bg-surface-container-low p-card-padding rounded-xl border border-outline-variant flex gap-8 items-center">
+<div class="w-1/3 rounded-lg overflow-hidden h-40">
+<img alt="Laboratory microscope" class="w-full h-full object-cover" data-alt="A high-precision laboratory environment featuring an advanced digital microscope and stainless steel equipment. The scene is illuminated with professional, clinical lighting that highlights the sterile, high-tech nature of the facility. The color palette consists of soft teals, pristine whites, and cool gray tones, evoking a sense of scientific accuracy and healthcare innovation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKkDMWwGsdkgBh3N6Qu5axJr_rtjzs8vvRlCGDP7ZP8qoeHoZX7xmHKZHnd386O1gme2YrxjKtZqg7o83s8aNn9WjWQBSu5eoRXk3TE7M4rPDjUQZWf-ePXUp98pQnFaZdgHB__pd3uhwUutF5v-V0nsgd48UZZXD-urXFAk4j9h8NPPYYw9FE8qClJlHHxpPi_x-LI84x7mzD_2A9DyBJTASeXr65VC8yZLfpqeNjS20HMX_zCGatNElivGyOjojjnNsrqHhT2uA"/>
+</div>
+<div class="flex-1">
+<h4 class="text-headline-md font-headline-md text-primary mb-2">Automated Environmental Screening</h4>
+<p class="text-body-base text-slate-600 mb-4">New air filtration data suggests a 15% increase in particulate matter in the North Wing. Recommendation: Trigger UV-C sterilization cycle for HVAC systems.</p>
+<button class="px-4 py-2 border border-primary text-primary rounded-lg text-label-sm font-bold hover:bg-primary/5">Schedule Maintenance</button>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-primary text-on-primary p-card-padding rounded-xl flex flex-col justify-between">
+<div>
+<h4 class="text-headline-md font-headline-md mb-2">Stewardship Alert</h4>
+<p class="text-body-base opacity-90">Broad-spectrum antibiotic use in Gen Med 2 is exceeding regional benchmarks. Review antimicrobial policy for current inpatient census.</p>
+</div>
+<div class="mt-6 flex items-center justify-between">
+<span class="text-display-lg font-display-lg">24h</span>
+<span class="material-symbols-outlined text-[48px] opacity-20">shield_with_heart</span>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB (Suppressed based on screen relevance check - not primary action here) -->
+</body></html>

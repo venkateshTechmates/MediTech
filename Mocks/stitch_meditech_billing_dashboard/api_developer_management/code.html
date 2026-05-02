@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech API Management &amp; Developer Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eaefed",
+                        "secondary": "#565e74",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-background": "#171d1c",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed": "#131b2e",
+                        "primary-fixed": "#89f5e7",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-bright": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-primary-container": "#f4fffc",
+                        "surface-container-highest": "#dee4e1",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "surface-variant": "#dee4e1",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-primary": "#ffffff",
+                        "background": "#f5faf8",
+                        "on-primary-fixed-variant": "#005049",
+                        "inverse-primary": "#6bd8cb",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d6dbd9",
+                        "secondary-container": "#dae2fd",
+                        "surface-container-low": "#f0f5f2",
+                        "on-primary-fixed": "#00201d",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "secondary-fixed": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "tertiary": "#924628",
+                        "primary": "#00685f",
+                        "primary-container": "#008378",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#3d4947",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f5faf8",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-high": "#e4e9e7",
+                        "inverse-surface": "#2c3130",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-tertiary-fixed": "#370e00",
+                        "outline": "#6d7a77",
+                        "outline-variant": "#bcc9c6",
+                        "on-surface": "#171d1c",
+                        "surface-tint": "#006a61"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "gutter": "20px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "data-point": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .thin-scrollbar::-webkit-scrollbar { width: 4px; }
+        .thin-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .thin-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-base min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md font-manrope antialiased shadow-sm docked full-width top-0 border-b z-50 border-slate-200 dark:border-slate-800 flex justify-between items-center w-full px-6 h-16 sticky top-0">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700 dark:text-teal-500">Meditech</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors px-3 py-1 rounded-lg" href="#">Clinical</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors px-3 py-1 rounded-lg" href="#">Diagnostics</a>
+<a class="text-teal-600 dark:text-teal-400 font-semibold px-3 py-1 rounded-lg bg-teal-50 dark:bg-teal-900/20" href="#">Operations</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors px-3 py-1 rounded-lg" href="#">Finance</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-teal-500/20" placeholder="Search API docs..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:opacity-80"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:opacity-80"><span class="material-symbols-outlined">help_outline</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:opacity-80"><span class="material-symbols-outlined">account_circle</span></button>
+</div>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-16 h-[calc(100vh-64px)] w-64 py-4 bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 font-manrope text-sm font-medium z-40">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-lg bg-teal-100 dark:bg-teal-900 flex items-center justify-center text-teal-600">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<div>
+<div class="text-lg font-bold text-slate-900 dark:text-white">Developer Portal</div>
+<div class="text-xs text-slate-500">v2.4.0 Production</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 border-r-4 border-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">key</span>
+<span>API Key Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-teal-600 dark:hover:text-teal-400 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Endpoint Documentation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-teal-600 dark:hover:text-teal-400 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">speed</span>
+<span>Rate Limiting</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-teal-600 dark:hover:text-teal-400 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">webhook</span>
+<span>Webhooks</span>
+</a>
+</nav>
+<div class="px-3 mt-auto space-y-1 border-t border-slate-200 dark:border-slate-800 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>System Status</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<div class="mt-4 px-4">
+<button class="w-full py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg font-bold text-xs uppercase tracking-wider transition-colors active:scale-95">
+                        Emergency Portal
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 p-6 overflow-y-auto">
+<div class="max-w-7xl mx-auto space-y-6">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<nav class="flex items-center gap-2 text-xs text-slate-400 mb-2 uppercase tracking-widest font-bold">
+<span>Operations</span>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<span class="text-teal-600">API Portal</span>
+</nav>
+<h1 class="font-display-lg text-display-lg text-on-surface">System Access &amp; Connectivity</h1>
+<p class="text-body-base text-secondary mt-1">Manage secure programmatic interfaces and monitor real-time integration traffic.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all shadow-sm">
+<span class="material-symbols-outlined text-lg">download</span> Export Logs
+                        </button>
+<button class="px-4 py-2 bg-primary hover:bg-teal-700 text-on-primary rounded-lg text-sm font-semibold flex items-center gap-2 transition-all shadow-md active:scale-95">
+<span class="material-symbols-outlined text-lg">add</span> Generate New Key
+                        </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- API Key Management & Rotation Logs (6 cols) -->
+<div class="md:col-span-8 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col">
+<div class="p-card-padding border-b border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-teal-600">key</span>
+<h2 class="font-headline-md text-headline-md">Active API Keys</h2>
+</div>
+<div class="flex gap-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold">
+<span class="h-1.5 w-1.5 rounded-full bg-teal-500 animate-pulse"></span> 3 Keys Active
+                                </span>
+</div>
+</div>
+<div class="flex-1 overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 border-b border-slate-100">
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Key Name / Description</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Last Rotated</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Status</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold text-slate-900">Clinical_Query_Prod</div>
+<div class="text-xs text-slate-400 font-mono">med_live_83k...f92</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm text-slate-600">2024-05-12</div>
+<div class="text-[10px] text-slate-400">14 days ago</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-teal-100 text-teal-700 text-xs font-medium">Valid</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 hover:bg-slate-100 rounded text-slate-400 transition-colors"><span class="material-symbols-outlined text-lg">sync_lock</span></button>
+<button class="p-1.5 hover:bg-slate-100 rounded text-slate-400 transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold text-slate-900">Lab_Sync_Service</div>
+<div class="text-xs text-slate-400 font-mono">med_live_21j...a44</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm text-slate-600 italic">Never</div>
+<div class="text-[10px] text-error font-semibold">Immediate rotation recommended</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-medium">Warning</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 hover:bg-slate-100 rounded text-slate-400 transition-colors"><span class="material-symbols-outlined text-lg">sync_lock</span></button>
+<button class="p-1.5 hover:bg-slate-100 rounded text-slate-400 transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-slate-50/80 border-t border-slate-100">
+<div class="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
+<span class="material-symbols-outlined text-sm">history</span> Rotation Logs
+                            </div>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-xs py-1 border-b border-slate-200/50">
+<span class="text-slate-600 font-medium">Key <span class="font-mono">Billing_Agent</span> rotated by <span class="text-teal-600">admin_jsmith</span></span>
+<span class="text-slate-400">May 24, 14:22</span>
+</div>
+<div class="flex items-center justify-between text-xs py-1">
+<span class="text-slate-600 font-medium">New key <span class="font-mono">Radiology_Portal</span> generated</span>
+<span class="text-slate-400">May 21, 09:10</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Docs Links (4 cols) -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<div class="bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<h3 class="font-headline-md text-headline-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600">menu_book</span> Documentation
+                            </h3>
+<div class="grid grid-cols-1 gap-3">
+<a class="group flex items-center justify-between p-3 rounded-lg border border-slate-100 hover:border-teal-200 hover:bg-teal-50 transition-all" href="#">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-slate-100 group-hover:bg-teal-100 flex items-center justify-center text-slate-500 group-hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined text-xl">dataset</span>
+</div>
+<span class="text-sm font-semibold text-slate-700">Patient Data Schema</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-teal-500 group-hover:translate-x-1 transition-all">arrow_forward</span>
+</a>
+<a class="group flex items-center justify-between p-3 rounded-lg border border-slate-100 hover:border-teal-200 hover:bg-teal-50 transition-all" href="#">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-slate-100 group-hover:bg-teal-100 flex items-center justify-center text-slate-500 group-hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined text-xl">security</span>
+</div>
+<span class="text-sm font-semibold text-slate-700">OAuth2.0 Guide</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-teal-500 group-hover:translate-x-1 transition-all">arrow_forward</span>
+</a>
+<a class="group flex items-center justify-between p-3 rounded-lg border border-slate-100 hover:border-teal-200 hover:bg-teal-50 transition-all" href="#">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-slate-100 group-hover:bg-teal-100 flex items-center justify-center text-slate-500 group-hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined text-xl">api</span>
+</div>
+<span class="text-sm font-semibold text-slate-700">FHIR R4 Reference</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-teal-500 group-hover:translate-x-1 transition-all">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Webhook Card -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-card-padding shadow-md">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined">webhook</span> Webhooks
+                                </h3>
+<div class="bg-white/20 px-2 py-0.5 rounded text-[10px] font-bold uppercase">Live</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between text-xs opacity-90">
+<span>Active Listeners</span>
+<span class="font-bold">12</span>
+</div>
+<div class="flex justify-between text-xs opacity-90">
+<span>Success Rate (24h)</span>
+<span class="font-bold">99.98%</span>
+</div>
+<div class="h-2 w-full bg-black/10 rounded-full overflow-hidden">
+<div class="h-full bg-white rounded-full" style="width: 92%"></div>
+</div>
+<button class="w-full py-2 bg-white text-teal-700 rounded-lg text-sm font-bold shadow-sm hover:bg-teal-50 transition-colors">View Event Monitor</button>
+</div>
+</div>
+</div>
+<!-- Rate Limiting Configuration (5 cols) -->
+<div class="md:col-span-5 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600">speed</span> Rate Control
+                            </h3>
+<button class="text-xs font-bold text-teal-600 hover:underline">Edit Policy</button>
+</div>
+<div class="space-y-6">
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<label class="text-sm font-semibold text-slate-700">Global Request Limit</label>
+<span class="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-600">10k / min</span>
+</div>
+<input class="w-full h-1.5 bg-slate-100 accent-teal-600 rounded-lg appearance-none cursor-pointer" type="range"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
+<div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Burstable</div>
+<div class="text-lg font-bold text-slate-700">Allowed</div>
+</div>
+<div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
+<div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Queueing</div>
+<div class="text-lg font-bold text-slate-700">LIFO</div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-teal-50/50 border border-teal-100">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-teal-600 text-sm">info</span>
+<span class="text-xs font-bold text-teal-700 uppercase">Current Load</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-2xl font-bold text-teal-800">42%</span>
+<span class="text-xs text-teal-600 mb-1">Avg 4,200 req/min</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Webhook Event Monitor (7 cols) -->
+<div class="md:col-span-7 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col">
+<div class="p-card-padding border-b border-slate-100 flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600">monitor_heart</span> Real-time Events
+                            </h3>
+<div class="flex items-center gap-2">
+<div class="h-2 w-2 bg-emerald-500 rounded-full animate-pulse"></div>
+<span class="text-xs font-semibold text-slate-500">Live Stream</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto max-h-[320px] thin-scrollbar font-mono text-[11px]">
+<div class="divide-y divide-slate-50">
+<div class="p-4 hover:bg-slate-50 transition-colors flex gap-4">
+<span class="text-emerald-600 shrink-0">200 OK</span>
+<span class="text-slate-400 shrink-0">14:55:01</span>
+<span class="text-slate-700 truncate underline cursor-pointer decoration-slate-300">POST /v1/callbacks/patient_admit</span>
+<span class="ml-auto text-slate-400">24ms</span>
+</div>
+<div class="p-4 hover:bg-slate-50 transition-colors flex gap-4">
+<span class="text-emerald-600 shrink-0">200 OK</span>
+<span class="text-slate-400 shrink-0">14:54:58</span>
+<span class="text-slate-700 truncate underline cursor-pointer decoration-slate-300">POST /v1/callbacks/lab_results_ready</span>
+<span class="ml-auto text-slate-400">18ms</span>
+</div>
+<div class="p-4 hover:bg-slate-50 transition-colors flex gap-4 bg-red-50/30">
+<span class="text-red-600 shrink-0">503 ERR</span>
+<span class="text-slate-400 shrink-0">14:54:42</span>
+<span class="text-slate-700 truncate underline cursor-pointer decoration-red-300">POST /v1/callbacks/billing_update</span>
+<span class="ml-auto text-red-400">TIMEOUT</span>
+</div>
+<div class="p-4 hover:bg-slate-50 transition-colors flex gap-4">
+<span class="text-emerald-600 shrink-0">200 OK</span>
+<span class="text-slate-400 shrink-0">14:54:30</span>
+<span class="text-slate-700 truncate underline cursor-pointer decoration-slate-300">POST /v1/callbacks/patient_admit</span>
+<span class="ml-auto text-slate-400">31ms</span>
+</div>
+<div class="p-4 hover:bg-slate-50 transition-colors flex gap-4">
+<span class="text-emerald-600 shrink-0">200 OK</span>
+<span class="text-slate-400 shrink-0">14:54:12</span>
+<span class="text-slate-700 truncate underline cursor-pointer decoration-slate-300">POST /v1/callbacks/medication_change</span>
+<span class="ml-auto text-slate-400">12ms</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full border-t bg-white dark:bg-slate-950 border-slate-100 dark:border-slate-900 flex flex-col md:flex-row justify-between items-center py-6 px-8 mt-auto font-manrope text-xs text-slate-500">
+<div class="flex items-center gap-6 mb-4 md:mb-0">
+<span class="font-bold text-teal-600">Meditech Portal</span>
+<span>© 2024 Meditech Healthcare Systems. All rights reserved.</span>
+</div>
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">System Status</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors underline text-teal-600" href="#">Direct Support</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Privacy Protocol</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Compliance</a>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 w-full rounded-t-lg border-t z-50 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex justify-around items-center h-16 px-4 pb-safe shadow-[0_-4px_12px_rgba(0,0,0,0.04)] font-manrope text-[10px] font-bold uppercase tracking-wider">
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-50 dark:active:bg-slate-800 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">emergency_home</span>
+<span>Alerts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-400 active:bg-slate-50 dark:active:bg-slate-800 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">terminal</span>
+<span>API</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-50 dark:active:bg-slate-800 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">person_search</span>
+<span>Patients</span>
+</button>
+</nav>
+</body></html>

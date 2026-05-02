@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech - Clinical Trial Recruitment Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#00201d",
+                      "surface-bright": "#f5faf8",
+                      "primary": "#00685f",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#bcc9c6",
+                      "tertiary-container": "#b05e3d",
+                      "surface-dim": "#d6dbd9",
+                      "surface-container-high": "#e4e9e7",
+                      "on-secondary-container": "#5c647a",
+                      "surface-tint": "#006a61",
+                      "surface-container-highest": "#dee4e1",
+                      "on-secondary-fixed": "#131b2e",
+                      "surface-variant": "#dee4e1",
+                      "outline": "#6d7a77",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "tertiary": "#924628",
+                      "on-tertiary-container": "#fffbff",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-background": "#171d1c",
+                      "on-error-container": "#93000a",
+                      "on-primary-container": "#f4fffc",
+                      "error-container": "#ffdad6",
+                      "surface": "#f5faf8",
+                      "primary-fixed-dim": "#6bd8cb",
+                      "on-surface": "#171d1c",
+                      "background": "#f5faf8",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#008378",
+                      "surface-container": "#eaefed",
+                      "secondary-container": "#dae2fd",
+                      "on-primary-fixed-variant": "#005049",
+                      "tertiary-fixed": "#ffdbce",
+                      "inverse-primary": "#6bd8cb",
+                      "secondary-fixed": "#dae2fd",
+                      "on-tertiary-fixed": "#370e00",
+                      "surface-container-low": "#f0f5f2",
+                      "inverse-surface": "#2c3130",
+                      "on-surface-variant": "#3d4947",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed-variant": "#773215",
+                      "inverse-on-surface": "#edf2f0",
+                      "secondary": "#565e74",
+                      "primary-fixed": "#89f5e7"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-sm": "8px",
+                      "container-padding": "24px",
+                      "stack-md": "16px",
+                      "gutter": "20px",
+                      "card-padding": "20px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "headline-md": ["Manrope"],
+                      "body-base": ["Inter"],
+                      "display-lg": ["Manrope"],
+                      "data-point": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .thin-border { border: 1px solid #E2E8F0; }
+        .soft-elevation { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-base">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 z-40 bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 w-64">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" data-icon="medical_services">medical_services</span>
+</div>
+<div>
+<p class="font-headline-md text-sm font-bold text-on-surface leading-tight">Meditech Enterprise</p>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Health Management</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active Tab: Clinical -->
+<a class="flex items-center gap-3 px-4 py-3 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-400 rounded-lg cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Clinical</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="settings_accessibility">settings_accessibility</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Operations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Diagnostics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Finance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">AI Insights</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Population Health</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4 pt-6 border-t border-slate-200">
+<button class="w-full py-2.5 bg-error text-white font-label-sm text-[11px] uppercase tracking-widest rounded-lg flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+                Emergency Override
+            </button>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="contact_support">contact_support</span>
+<span class="font-manrope text-xs font-semibold uppercase">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="manage_accounts">manage_accounts</span>
+<span class="font-manrope text-xs font-semibold uppercase">Account</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-6 h-16 bg-white border-b border-slate-200 shadow-sm">
+<div class="flex items-center gap-6">
+<span class="text-xl font-extrabold tracking-tight text-teal-600">Meditech</span>
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Search trials or cohorts..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-slate-200 ml-2">
+<img alt="Medical Practitioner Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a medical researcher in a modern clinical setting. The individual is wearing a crisp white laboratory coat over a business-casual teal shirt. The background is a softly blurred, high-tech medical laboratory with glass partitions and subtle teal lighting accents, evoking an atmosphere of professional trust and scientific expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaWW4ooOP4AIokmFbfCYTyiypB5Giz-EcN7A8ScTp1RXGYkYR2YkE1RRi8OoUSEiU5dXZwQEo148Vi2I0m3pPc7VLYCUvtZSnH5O8x-DHHp3RLRu9dNPtQo19KaMtdcGQS1Zdh-kEGfaEX3--mYraipMJ9xwYQl6olBblaI93L7q8v1GVdBnmtckGm4K36LdHVdqIzJFnn1hgy9oJQX0PmijaimA7TB5VBUPGW-5ggT3bA_KTw3FUFRmtzgEx0qaOmKhimFF57zsw"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="p-6 space-y-6">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-on-surface">Participant Recruitment Analytics</h1>
+<p class="text-on-surface-variant font-body-base mt-1">Trial Phase III: COVID-19 mRNA Respiratory Study (COV-301)</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 thin-border bg-white rounded-lg font-label-sm flex items-center gap-2 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                        Filters
+                    </button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg font-label-sm flex items-center gap-2 shadow-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="file_download">file_download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- Key Metrics Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-white p-card-padding thin-border soft-elevation rounded-xl">
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider">Total Leads</p>
+<div class="flex items-end justify-between mt-stack-sm">
+<p class="font-data-point text-primary">12,842</p>
+<span class="text-primary text-[10px] font-bold bg-teal-50 px-2 py-0.5 rounded-full">+12.5%</span>
+</div>
+</div>
+<div class="bg-white p-card-padding thin-border soft-elevation rounded-xl">
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider">Pre-Screened</p>
+<div class="flex items-end justify-between mt-stack-sm">
+<p class="font-data-point text-on-surface">8,401</p>
+<span class="text-on-surface-variant text-[10px] font-bold bg-slate-100 px-2 py-0.5 rounded-full">65.4%</span>
+</div>
+</div>
+<div class="bg-white p-card-padding thin-border soft-elevation rounded-xl">
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider">Randomized</p>
+<div class="flex items-end justify-between mt-stack-sm">
+<p class="font-data-point text-primary-container">3,250</p>
+<div class="flex items-center gap-1">
+<div class="w-1.5 h-1.5 bg-primary-container rounded-full"></div>
+<span class="text-primary-container text-[11px] font-bold">Goal: 4k</span>
+</div>
+</div>
+</div>
+<div class="bg-white p-card-padding thin-border soft-elevation rounded-xl">
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider">Dropout Rate</p>
+<div class="flex items-end justify-between mt-stack-sm">
+<p class="font-data-point text-error">4.2%</p>
+<span class="text-error text-[10px] font-bold bg-error-container/20 px-2 py-0.5 rounded-full">-0.8%</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Heatmap (Large) -->
+<div class="col-span-12 lg:col-span-8 bg-white thin-border soft-elevation rounded-xl overflow-hidden flex flex-col">
+<div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+<h2 class="font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="map">map</span>
+                            Geographic Participant Distribution
+                        </h2>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-slate-100 text-[10px] font-bold rounded">GLOBAL VIEW</span>
+<span class="px-2 py-1 bg-teal-50 text-teal-700 text-[10px] font-bold rounded">US CENTERS</span>
+</div>
+</div>
+<div class="flex-1 min-h-[400px] relative">
+<img class="w-full h-full object-cover" data-alt="A sophisticated data visualization heatmap overlaid on a minimalist world map background. The map shows dense clusters of recruitment activity in the United States, Europe, and parts of Asia, using varying shades of teal and professional slate. The visual style is clean and technical, featuring thin white borders and a light-mode aesthetic that fits perfectly within a modern medical clinical interface." data-location="United States" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9LTCsaobwZh2c5ckyizOI2yhgE4L30rD6_0Dp4MwMWNfxjUb__uizxo89grB476fcd3olIEftdc9CwmIGENb17gdlKXgAqHKzU2qvu-WMy-5lla4hHBoO3tSAmLRHIimySEVwADVbrK3uNYgOrjR2ibahkKnYqL2RycxjgCAbHAaIlpIvSXmD84udEHZniUg5fZu9BOSpo51IYkGvNCisOgnEIcvE8O77wd-_uHF7EhggTe-UpdkkZQwNds0mroE7XkJmNgpeU-U"/>
+<div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur px-4 py-3 rounded-lg border border-slate-200 space-y-2">
+<p class="font-label-sm text-xs font-bold uppercase tracking-wider">Top Regions</p>
+<div class="space-y-1">
+<div class="flex justify-between items-center gap-8">
+<span class="text-xs">North America</span>
+<span class="text-xs font-bold">42%</span>
+</div>
+<div class="w-full bg-slate-200 h-1 rounded-full">
+<div class="bg-primary h-full w-[42%] rounded-full"></div>
+</div>
+<div class="flex justify-between items-center gap-8">
+<span class="text-xs">Western Europe</span>
+<span class="text-xs font-bold">28%</span>
+</div>
+<div class="w-full bg-slate-200 h-1 rounded-full">
+<div class="bg-primary h-full w-[28%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Conversion Funnel (Medium) -->
+<div class="col-span-12 lg:col-span-4 bg-white thin-border soft-elevation rounded-xl flex flex-col">
+<div class="px-6 py-4 border-b border-slate-100">
+<h2 class="font-headline-md text-on-surface">Demographic Funneling</h2>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-center space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-semibold uppercase text-slate-500">
+<span>Total Reach</span>
+<span>100%</span>
+</div>
+<div class="w-full h-8 bg-primary/10 rounded-lg flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-primary opacity-5"></div>
+<span class="relative font-bold text-primary">24.5k Reach</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-semibold uppercase text-slate-500">
+<span>Screening Pass</span>
+<span>34%</span>
+</div>
+<div class="w-full h-8 bg-primary/20 rounded-lg flex items-center justify-center relative overflow-hidden mx-auto" style="width: 80%">
+<div class="absolute inset-0 bg-primary opacity-10"></div>
+<span class="relative font-bold text-primary">8.4k Screened</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-semibold uppercase text-slate-500">
+<span>Consent Signed</span>
+<span>18%</span>
+</div>
+<div class="w-full h-8 bg-primary/40 rounded-lg flex items-center justify-center relative overflow-hidden mx-auto" style="width: 60%">
+<div class="absolute inset-0 bg-primary opacity-20"></div>
+<span class="relative font-bold text-white">4.4k Consented</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-semibold uppercase text-slate-500">
+<span>Randomized</span>
+<span>13%</span>
+</div>
+<div class="w-full h-8 bg-primary rounded-lg flex items-center justify-center relative overflow-hidden mx-auto" style="width: 40%">
+<span class="relative font-bold text-white">3.2k Enrolled</span>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-100">
+<p class="text-xs text-on-surface-variant leading-relaxed">
+<span class="font-bold text-primary">Insight:</span> Drop-off is highest during the clinical screening phase in Asia-Pacific sites. Recommendation: Simplify digital pre-screeners.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Conversion Tracking Chart (Medium) -->
+<div class="col-span-12 lg:col-span-6 bg-white thin-border soft-elevation rounded-xl">
+<div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+<h2 class="font-headline-md text-on-surface">Recruitment Velocity</h2>
+<select class="text-xs font-semibold py-1 px-2 rounded bg-slate-50 border-slate-200 outline-none">
+<option>Last 30 Days</option>
+<option>Last 90 Days</option>
+</select>
+</div>
+<div class="p-6">
+<div class="flex items-end gap-3 h-48">
+<div class="flex-1 bg-slate-50 rounded-t-sm relative group">
+<div class="absolute bottom-0 w-full bg-primary/20 rounded-t-sm transition-all duration-500" style="height: 40%"></div>
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm opacity-0 group-hover:opacity-100" style="height: 40%"></div>
+</div>
+<div class="flex-1 bg-slate-50 rounded-t-sm relative group">
+<div class="absolute bottom-0 w-full bg-primary/20 rounded-t-sm transition-all duration-500" style="height: 55%"></div>
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm opacity-0 group-hover:opacity-100" style="height: 55%"></div>
+</div>
+<div class="flex-1 bg-slate-50 rounded-t-sm relative group">
+<div class="absolute bottom-0 w-full bg-primary/20 rounded-t-sm transition-all duration-500" style="height: 75%"></div>
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm opacity-0 group-hover:opacity-100" style="height: 75%"></div>
+</div>
+<div class="flex-1 bg-slate-50 rounded-t-sm relative group">
+<div class="absolute bottom-0 w-full bg-primary/20 rounded-t-sm transition-all duration-500" style="height: 60%"></div>
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm opacity-0 group-hover:opacity-100" style="height: 60%"></div>
+</div>
+<div class="flex-1 bg-slate-50 rounded-t-sm relative group">
+<div class="absolute bottom-0 w-full bg-primary/20 rounded-t-sm transition-all duration-500" style="height: 85%"></div>
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm opacity-0 group-hover:opacity-100" style="height: 85%"></div>
+</div>
+<div class="flex-1 bg-slate-50 rounded-t-sm relative group">
+<div class="absolute bottom-0 w-full bg-primary/20 rounded-t-sm transition-all duration-500" style="height: 95%"></div>
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm opacity-0 group-hover:opacity-100" style="height: 95%"></div>
+</div>
+<div class="flex-1 bg-primary/10 rounded-t-sm relative border-l border-r border-t border-primary border-dashed">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold text-primary">FORECAST</div>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-bold text-slate-400 px-1">
+<span>WK 1</span>
+<span>WK 2</span>
+<span>WK 3</span>
+<span>WK 4</span>
+<span>WK 5</span>
+<span>WK 6</span>
+<span>WK 7 (PROJ)</span>
+</div>
+</div>
+</div>
+<!-- Demographic Distribution (Small) -->
+<div class="col-span-12 lg:col-span-6 bg-white thin-border soft-elevation rounded-xl">
+<div class="px-6 py-4 border-b border-slate-100">
+<h2 class="font-headline-md text-on-surface">Age &amp; Gender Parity</h2>
+</div>
+<div class="p-6 grid grid-cols-2 gap-8">
+<div class="space-y-4">
+<p class="text-xs font-bold uppercase tracking-widest text-slate-500">Gender Ratio</p>
+<div class="relative pt-1">
+<div class="flex mb-2 items-center justify-between">
+<div>
+<span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-teal-600 bg-teal-200/30">Female</span>
+</div>
+<div class="text-right">
+<span class="text-xs font-semibold inline-block text-teal-600">52%</span>
+</div>
+</div>
+<div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-slate-100">
+<div class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-primary" style="width:52%"></div>
+<div class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-slate-300" style="width:48%"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-semibold text-slate-400">Target: 50/50 Split</span>
+<span class="text-[10px] font-semibold text-primary">Within Variance</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<p class="text-xs font-bold uppercase tracking-widest text-slate-500">Age Bracket</p>
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<div class="w-20 text-[10px] font-bold text-slate-500">18-35</div>
+<div class="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary-fixed-dim h-full" style="width: 30%"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-20 text-[10px] font-bold text-slate-500">36-55</div>
+<div class="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 45%"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-20 text-[10px] font-bold text-slate-500">55+</div>
+<div class="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-primary-fixed-dim h-full" style="width: 25%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Table -->
+<div class="col-span-12 bg-white thin-border soft-elevation rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+<h2 class="font-headline-md text-on-surface">Recent Enrollment Status</h2>
+<button class="text-primary font-label-sm text-xs hover:underline">View All Candidates</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 text-[10px] uppercase tracking-widest text-slate-500 font-bold">
+<th class="px-6 py-4">Participant ID</th>
+<th class="px-6 py-4">Location</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">Screening Score</th>
+<th class="px-6 py-4">Conversion Time</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 font-body-base text-sm">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-semibold">#PT-4402</td>
+<td class="px-6 py-4">Berlin, DE</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 px-2 py-0.5 bg-primary/10 text-primary rounded-full text-xs font-bold w-fit">
+<div class="w-1.5 h-1.5 bg-primary rounded-full"></div>
+                                            Randomized
+                                        </span>
+</td>
+<td class="px-6 py-4">98/100</td>
+<td class="px-6 py-4">4 days</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-semibold">#PT-4403</td>
+<td class="px-6 py-4">Chicago, US</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 px-2 py-0.5 bg-secondary-container/50 text-secondary rounded-full text-xs font-bold w-fit">
+<div class="w-1.5 h-1.5 bg-secondary rounded-full"></div>
+                                            Pending Lab
+                                        </span>
+</td>
+<td class="px-6 py-4">84/100</td>
+<td class="px-6 py-4">12 days</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-semibold">#PT-4404</td>
+<td class="px-6 py-4">Seoul, KR</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 px-2 py-0.5 bg-error-container/30 text-error rounded-full text-xs font-bold w-fit">
+<div class="w-1.5 h-1.5 bg-error rounded-full"></div>
+                                            Excluded
+                                        </span>
+</td>
+<td class="px-6 py-4">62/100</td>
+<td class="px-6 py-4">--</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-auto p-6 text-center text-slate-400 text-[10px] font-bold uppercase tracking-widest border-t border-slate-100">
+            Meditech Enterprise Clinical Intelligence System © 2024. All Participant Data Encrypted (HIPAA/GDPR Compliant).
+        </footer>
+</main>
+</body></html>

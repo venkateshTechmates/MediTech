@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#006a61",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#dae2fd",
+                    "on-secondary-fixed": "#131b2e",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-secondary-container": "#5c647a",
+                    "on-primary-container": "#f4fffc",
+                    "inverse-primary": "#6bd8cb",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#3d4947",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "surface-container-highest": "#dee4e1",
+                    "surface-container": "#eaefed",
+                    "secondary": "#565e74",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#dae2fd",
+                    "outline-variant": "#bcc9c6",
+                    "inverse-on-surface": "#edf2f0",
+                    "background": "#f5faf8",
+                    "surface": "#f5faf8",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "outline": "#6d7a77",
+                    "on-surface": "#171d1c",
+                    "surface-dim": "#d6dbd9",
+                    "on-error-container": "#93000a",
+                    "on-background": "#171d1c",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-primary-fixed": "#00201d",
+                    "tertiary": "#924628",
+                    "surface-container-high": "#e4e9e7",
+                    "on-tertiary-fixed": "#370e00",
+                    "primary-fixed": "#89f5e7",
+                    "on-primary-fixed-variant": "#005049",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#2c3130",
+                    "surface-container-low": "#f0f5f2",
+                    "primary-container": "#008378",
+                    "primary": "#00685f",
+                    "surface-bright": "#f5faf8",
+                    "surface-variant": "#dee4e1",
+                    "on-tertiary-container": "#fffbff",
+                    "tertiary-container": "#b05e3d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "20px",
+                    "container-padding": "24px",
+                    "gutter": "20px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "data-point": ["Inter"],
+                    "body-base": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none fixed top-0 w-full z-50">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold text-teal-700 dark:text-teal-500 font-manrope">Meditech Emergency</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">emergency_share</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container text-xs font-bold">
+                    AD
+                </div>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-padding max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Departmental Launch Readiness</h1>
+<p class="font-body-base text-on-surface-variant mt-1">Global deployment oversight and operational synchronization.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-4 py-2 rounded-lg border border-outline text-primary font-label-sm hover:bg-surface-container transition-colors">
+                    Download Report
+                </button>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-sm hover:opacity-90 shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+                    Execute Global Launch
+                </button>
+</div>
+</div>
+<!-- Global Summary Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-gutter">
+<div class="bg-surface-container-lowest p-card-padding rounded-xl border border-outline-variant shadow-sm col-span-1 md:col-span-2">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">Overall Training Velocity</span>
+<span class="material-symbols-outlined text-primary">trending_up</span>
+</div>
+<div class="flex items-end gap-2 mb-2">
+<span class="font-data-point text-data-point text-on-surface">84.2%</span>
+<span class="text-primary text-sm font-medium mb-1">+12.4% vs last week</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-card-padding rounded-xl border border-outline-variant shadow-sm">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider block mb-4">Pending Syncs</span>
+<span class="font-data-point text-data-point text-on-surface">14</span>
+<div class="mt-4 flex -space-x-2">
+<div class="h-6 w-6 rounded-full bg-secondary-container border-2 border-white flex items-center justify-center text-[10px] font-bold">ER</div>
+<div class="h-6 w-6 rounded-full bg-tertiary-fixed border-2 border-white flex items-center justify-center text-[10px] font-bold">CA</div>
+<div class="h-6 w-6 rounded-full bg-primary-fixed border-2 border-white flex items-center justify-center text-[10px] font-bold">RA</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-card-padding rounded-xl border border-outline-variant shadow-sm">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider block mb-4">Data Migration</span>
+<span class="font-data-point text-data-point text-on-surface">99.8%</span>
+<span class="block font-label-sm text-on-surface-variant mt-2">Accuracy Verified</span>
+</div>
+</div>
+<!-- Department Cards -->
+<div class="space-y-gutter">
+<!-- Cardiology -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-card-padding border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">cardiology</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md">Cardiology Department</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="h-2 w-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-on-surface-variant">Systems Pre-validated</span>
+</div>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-sm flex items-center gap-2 hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                        Notify Head
+                    </button>
+</div>
+<div class="p-card-padding grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Staff Training -->
+<div class="flex items-center gap-4">
+<div class="relative h-20 w-20">
+<svg class="h-20 w-20">
+<circle class="text-surface-container-highest" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary progress-ring__circle" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="20" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-bold text-sm">90%</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant">Staff Training</p>
+<p class="font-headline-md text-on-surface">Completed</p>
+</div>
+</div>
+<!-- Device Integration -->
+<div class="flex items-center gap-4">
+<div class="relative h-20 w-20">
+<svg class="h-20 w-20">
+<circle class="text-surface-container-highest" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-tertiary progress-ring__circle" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="50" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-bold text-sm">75%</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant">Device Integration</p>
+<p class="font-headline-md text-on-surface">In Progress</p>
+</div>
+</div>
+<!-- Data Accuracy -->
+<div class="flex items-center gap-4">
+<div class="relative h-20 w-20">
+<svg class="h-20 w-20">
+<circle class="text-surface-container-highest" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary progress-ring__circle" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="2" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-bold text-sm">99%</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant">Migration Accuracy</p>
+<p class="font-headline-md text-on-surface">Verified</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Radiology -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-card-padding border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">radiology</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Radiology Department</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="h-2 w-2 rounded-full bg-error"></span>
+<span class="font-label-sm text-on-surface-variant">Calibration Pending</span>
+</div>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-sm flex items-center gap-2 hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                        Notify Head
+                    </button>
+</div>
+<div class="p-card-padding grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex items-center gap-4">
+<div class="relative h-20 w-20">
+<svg class="h-20 w-20">
+<circle class="text-surface-container-highest" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary progress-ring__circle" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="100" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-bold text-sm">50%</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant">Staff Training</p>
+<p class="font-headline-md text-on-surface">Partial</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative h-20 w-20">
+<svg class="h-20 w-20">
+<circle class="text-surface-container-highest" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary progress-ring__circle" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="40" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-bold text-sm">80%</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant">Device Integration</p>
+<p class="font-headline-md text-on-surface">Near Ready</p>
+</div>
+</div>
+<div class="flex items-center gap-4 opacity-50">
+<div class="relative h-20 w-20">
+<svg class="h-20 w-20">
+<circle class="text-surface-container-highest" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="6"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-bold text-sm">0%</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant">Migration Accuracy</p>
+<p class="font-headline-md text-on-surface">Queued</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Emergency Room (ER) -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-card-padding border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 rounded-lg bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined">emergency</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md">Emergency Room</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="h-2 w-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-on-surface-variant">Operational Live Test Passed</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span> Ready
+                        </span>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-sm flex items-center gap-2 hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                            Notify Head
+                        </button>
+</div>
+</div>
+<div class="p-card-padding grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex items-center gap-4">
+<div class="relative h-20 w-20">
+<svg class="h-20 w-20">
+<circle class="text-surface-container-highest" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary progress-ring__circle" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="0" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-bold text-sm">100%</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant">Staff Training</p>
+<p class="font-headline-md text-on-surface">Certified</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative h-20 w-20">
+<svg class="h-20 w-20">
+<circle class="text-surface-container-highest" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary progress-ring__circle" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="10" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-bold text-sm">95%</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant">Device Integration</p>
+<p class="font-headline-md text-on-surface">Validated</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative h-20 w-20">
+<svg class="h-20 w-20">
+<circle class="text-surface-container-highest" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary progress-ring__circle" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="0" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-bold text-sm">100%</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant">Migration Accuracy</p>
+<p class="font-headline-md text-on-surface">Perfect Sync</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Launch Visual Section (Asymmetric / Modern) -->
+<div class="mt-gutter grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8 bg-surface-container rounded-xl p-card-padding flex flex-col justify-between min-h-[300px] overflow-hidden relative border border-outline-variant">
+<div class="relative z-10">
+<h3 class="font-display-lg text-headline-md text-on-surface">Facility Blueprint Mapping</h3>
+<p class="font-body-base text-on-surface-variant mt-2 max-w-md">Real-time overlay of digital infrastructure health across the main hospital campus. Blue nodes indicate active synchronization.</p>
+</div>
+<div class="absolute right-0 bottom-0 top-0 w-1/2 opacity-30 md:opacity-100">
+<img alt="Abstract medical blueprint" class="h-full w-full object-cover" data-alt="A clean, high-tech architectural blueprint of a modern hospital wing presented as a digital wireframe. The aesthetic is clinical and futuristic, featuring thin glowing teal lines against a soft white background. The lighting is bright and professional, evoking a sense of precision, safety, and advanced medical technology. The overall mood is organized and technologically sophisticated, aligning with a premium healthcare brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnIJsna-p4I9SWBt4HFN2fY1zQGTSoSJnzmLfdI4_U7iFLkh18QJw0Wc9NLSinHFW_EeD3aIcALF7p-QHFozxaeoJKtB8ULrsllCcptyF_gJqoxC0iVdKM88VcgF7PN4pDVfH1hSlr5qctNsVV4Ve0N8EyUB11ig68WzXZ3Vak5FY2VXbUVlVEYg16yZody-j3VZiXy-P4NZK3lA4zi7Xu3zna3WjWAVmvTqOljqEoaqUkoa_ArpEXnX0WJw6Xr_KWW5-hDektl-g"/>
+</div>
+<div class="relative z-10 mt-8">
+<button class="px-6 py-3 bg-white text-primary border border-primary rounded-lg font-label-sm hover:bg-primary hover:text-white transition-all shadow-sm">
+                        View Network Topology
+                    </button>
+</div>
+</div>
+<div class="md:col-span-4 space-y-gutter">
+<div class="bg-tertiary-container p-card-padding rounded-xl text-on-tertiary-container">
+<span class="material-symbols-outlined mb-4">warning</span>
+<h4 class="font-headline-md mb-2">Radiology Risk</h4>
+<p class="text-sm opacity-90">Delayed training in the Radiology department may impact the Q4 launch timeline. We recommend immediate intervention.</p>
+</div>
+<div class="bg-primary-container p-card-padding rounded-xl text-on-primary-container">
+<span class="material-symbols-outlined mb-4" style="font-variation-settings: 'FILL' 1;">stars</span>
+<h4 class="font-headline-md mb-2">Best Practice</h4>
+<p class="text-sm opacity-90">ER has achieved a 100% training record. Their peer-to-peer mentoring model is being documented for other wings.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full border-t border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md z-50 md:hidden">
+<div class="flex justify-around items-center h-16 pb-safe px-2">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-medium font-manrope text-[10px]" href="#">
+<span class="material-symbols-outlined">emergency_home</span>
+                Alerts
+            </a>
+<a class="flex flex-col items-center justify-center text-teal-700 dark:text-teal-400 font-bold font-manrope text-[10px]" href="#">
+<span class="material-symbols-outlined scale-110 transition-transform duration-200">groups</span>
+                Roster
+            </a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-medium font-manrope text-[10px]" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                Schedule
+            </a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-medium font-manrope text-[10px]" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+                Chat
+            </a>
+</div>
+</nav>
+<!-- Footer (Web Only) -->
+<footer class="hidden md:block w-full border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-6 max-w-7xl mx-auto">
+<p class="font-manrope text-xs text-slate-500">© 2024 Meditech Solutions. All clinical data encrypted.</p>
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-teal-500 transition-colors duration-200 font-manrope text-xs" href="#">Privacy Policy</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors duration-200 font-manrope text-xs" href="#">Terms of Service</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors duration-200 font-manrope text-xs" href="#">Investigator Portal</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors duration-200 font-manrope text-xs" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

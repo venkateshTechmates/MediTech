@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Appointments - Meditech Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#924628",
+                        "surface-container": "#eaefed",
+                        "surface-variant": "#dee4e1",
+                        "primary-container": "#008378",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#fffbff",
+                        "on-surface": "#171d1c",
+                        "on-primary": "#ffffff",
+                        "background": "#f5faf8",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#89f5e7",
+                        "on-primary-fixed-variant": "#005049",
+                        "surface-tint": "#006a61",
+                        "inverse-primary": "#6bd8cb",
+                        "on-primary-container": "#f4fffc",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2c3130",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-container-highest": "#dee4e1",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f5faf8",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-surface-variant": "#3d4947",
+                        "outline": "#6d7a77",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "surface-dim": "#d6dbd9",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-background": "#171d1c",
+                        "primary": "#00685f",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-low": "#f0f5f2",
+                        "outline-variant": "#bcc9c6",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "on-primary-fixed": "#00201d",
+                        "surface-container-high": "#e4e9e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "card-padding": "20px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "data-point": ["Inter"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f5faf8;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+<body class="font-body-base text-on-background">
+<!-- TopNavBar -->
+<header class="bg-white dark:bg-slate-900 text-teal-600 dark:text-teal-400 font-manrope antialiased docked full-width top-0 border-b border-slate-200 dark:border-slate-800 shadow-sm flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="text-lg font-bold tracking-tight text-teal-700 dark:text-teal-400">Meditech Portal</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<img alt="Patient Profile" class="h-8 w-8 rounded-full border border-teal-100" data-alt="A professional headshot of a female patient with a warm, friendly expression, set against a soft-focus clinical background. The lighting is bright and natural, reflecting a modern healthcare environment. The color palette is clean, emphasizing the teal and white tones of the Meditech brand system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ5Bd10MvxvDZf-6SjeEQGu62W6pH-PkAUuPIfvyJayulMiHTo-iK8nIhf_LV1IXC6TtOwYsevjdGktCFILBPj6tfMaDGbvNTgw0_opClMVvS5Ul6oMQMgLDel0SCkET0BdZPEewr8K836ue96fqtsLU377QKvZwT6ssVyB8cCU6yTnDlqamtAMdzewHn7Kd-H6DFHZDtBxaErkA4LgwHGchmgi46xVQ-H06xR4tLOJ1ixtLt2WQeWAVvhe5X6EWC3ufOPuoprMU8"/>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-16 h-[calc(100vh-64px)] py-4 bg-slate-50 dark:bg-slate-950 text-teal-600 dark:text-teal-400 font-manrope text-sm font-medium h-screen w-64 border-r border-slate-200 dark:border-slate-800 flat no shadows">
+<div class="px-6 mb-8">
+<p class="font-bold text-on-surface">Alex Johnson</p>
+<p class="text-xs text-slate-500">MRN: 882-9910</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-6 py-3 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 border-r-4 border-teal-600 transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+                    Appointments
+                </a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                    Health Records
+                </a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+                    Billing
+                </a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+                    Messages
+                </a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 bg-primary text-white rounded-lg font-semibold shadow-sm hover:opacity-90 transition-all">
+                    Schedule Visit
+                </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 p-container-padding pb-32">
+<div class="max-w-6xl mx-auto space-y-stack-md">
+<!-- Page Header -->
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">My Appointments</h1>
+<p class="text-secondary font-body-base">Manage your healthcare schedule and review past visits.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline text-primary font-semibold rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-2 px-5 py-2 bg-primary text-white font-semibold rounded-lg shadow-sm hover:opacity-90 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                            Book New Appointment
+                        </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Upcoming Appointments (Span 8) -->
+<section class="col-span-12 xl:col-span-8 space-y-stack-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Upcoming Visits</h2>
+<div class="space-y-4">
+<!-- Appointment Card 1 -->
+<div class="bg-white p-card-padding border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col md:flex-row justify-between gap-6 hover:border-teal-200 transition-colors">
+<div class="flex gap-5">
+<div class="flex flex-col items-center justify-center w-20 h-20 bg-primary-container text-white rounded-lg">
+<span class="font-headline-md text-headline-md">24</span>
+<span class="font-label-sm text-label-sm uppercase">Oct</span>
+</div>
+<div class="space-y-1">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-50 text-teal-700">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-600 mr-1.5"></span>
+                                            Cardiology
+                                        </span>
+<h3 class="font-headline-md text-headline-md">Dr. Sarah Mitchell</h3>
+<div class="flex items-center gap-4 text-secondary text-body-base">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                                                09:30 AM (45 min)
+                                            </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                                                Main Campus, Wing B
+                                            </div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 text-primary font-semibold hover:bg-teal-50 rounded-lg transition-colors">Reschedule</button>
+<button class="px-4 py-2 text-error font-semibold hover:bg-error-container/20 rounded-lg transition-colors">Cancel</button>
+</div>
+</div>
+<!-- Appointment Card 2 -->
+<div class="bg-white p-card-padding border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col md:flex-row justify-between gap-6 hover:border-teal-200 transition-colors">
+<div class="flex gap-5">
+<div class="flex flex-col items-center justify-center w-20 h-20 bg-surface-container text-secondary rounded-lg">
+<span class="font-headline-md text-headline-md">02</span>
+<span class="font-label-sm text-label-sm uppercase">Nov</span>
+</div>
+<div class="space-y-1">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-1.5"></span>
+                                            Dermatology
+                                        </span>
+<h3 class="font-headline-md text-headline-md">Dr. James Wilson</h3>
+<div class="flex items-center gap-4 text-secondary text-body-base">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                                                02:00 PM (30 min)
+                                            </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="videocam">videocam</span>
+                                                Virtual Consultation
+                                            </div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 text-primary font-semibold hover:bg-teal-50 rounded-lg transition-colors">Reschedule</button>
+<button class="px-4 py-2 text-error font-semibold hover:bg-error-container/20 rounded-lg transition-colors">Cancel</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Booking & Calendar View (Span 4) -->
+<aside class="col-span-12 xl:col-span-4 space-y-stack-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Book New</h2>
+<div class="bg-white border border-slate-200 rounded-xl p-card-padding shadow-sm space-y-5">
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Select Department</label>
+<select class="w-full border-outline-variant rounded-lg focus:ring-primary focus:border-primary text-body-base">
+<option>General Medicine</option>
+<option>Cardiology</option>
+<option>Dermatology</option>
+<option>Pediatrics</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Preferred Specialist</label>
+<div class="flex items-center gap-3 p-3 border border-outline-variant rounded-lg hover:bg-slate-50 cursor-pointer">
+<img alt="Doctor Thumbnail" class="w-10 h-10 rounded-full" data-alt="A portrait of a male doctor in a professional white medical coat, wearing a stethoscope. He has a confident and empathetic smile. The background is a brightly lit, clean hospital office with modern clinical equipment. The style is sharp, professional, and consistent with the medical corporate theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC698Ry8CvbbsIvTGa944B23JMLyUhoJ7_bWJ_fZGwFplAqskn6QwLKpqkXRD4d9l6v1MwxWK-lZXKYcfomRJ7LWEwM07fzNcdzlTRoSM1l7ZFRzhdFqUplcL6_PRQT35az9tuIBoH0sxVxQIGpGkk67wMb3mdnFtJbBN-5TyxzgG6zBG48oug84y-M4n9z7fYKRjwfFaYoj5f80W3ouyDV6cfJtXXJd96ifbQnZaw3G52EV3dx-YchCALYdWU-FPUoKWx9K5Searg"/>
+<div>
+<p class="font-semibold text-sm">Dr. Robert Chen</p>
+<p class="text-xs text-secondary">Ear, Nose &amp; Throat</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-slate-400" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Available Slots (Oct 28)</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2 text-xs font-semibold border border-outline-variant rounded-md hover:bg-primary-container hover:text-white transition-all">08:00</button>
+<button class="py-2 text-xs font-semibold bg-primary-container text-white border-primary-container rounded-md">10:15</button>
+<button class="py-2 text-xs font-semibold border border-outline-variant rounded-md hover:bg-primary-container hover:text-white transition-all">11:30</button>
+<button class="py-2 text-xs font-semibold border border-outline-variant rounded-md hover:bg-primary-container hover:text-white transition-all">14:00</button>
+<button class="py-2 text-xs font-semibold border border-outline-variant rounded-md hover:bg-primary-container hover:text-white transition-all">15:45</button>
+<button class="py-2 text-xs font-semibold border border-outline-variant rounded-md hover:bg-primary-container hover:text-white transition-all">16:30</button>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-white font-bold rounded-lg shadow-sm hover:opacity-90 active:scale-95 transition-all">Confirm Booking</button>
+</div>
+<!-- Mini Promo -->
+<div class="relative overflow-hidden bg-primary rounded-xl p-card-padding text-white">
+<div class="relative z-10">
+<p class="text-xs font-semibold uppercase tracking-widest opacity-80 mb-1">Telehealth Ready</p>
+<h3 class="font-headline-md text-headline-md mb-2">Virtual Care Anytime</h3>
+<p class="text-sm opacity-90 mb-4">Book a virtual visit for follow-ups and prescriptions.</p>
+<button class="px-4 py-2 bg-white text-primary font-bold rounded-lg text-sm">Learn More</button>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="medical_services">medical_services</span>
+</div>
+</div>
+</aside>
+<!-- History (Span 12) -->
+<section class="col-span-12 space-y-stack-md mt-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">Past Visits</h2>
+<button class="text-primary font-semibold text-sm hover:underline">View All History</button>
+</div>
+<div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 border-b border-slate-200">
+<tr>
+<th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Date</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Specialist</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Department</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider text-right">Summary</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-data-point text-sm text-on-surface">Sept 12, 2024</td>
+<td class="px-6 py-4 font-semibold text-sm">Dr. Emily Blunt</td>
+<td class="px-6 py-4 text-sm text-secondary">Ophthalmology</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded-full text-xs font-medium">Completed</span>
+</td>
+<td class="px-6 py-4 text-right">
+<a class="inline-flex items-center gap-1 text-primary font-semibold text-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+                                                PDF
+                                            </a>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-data-point text-sm text-on-surface">Aug 05, 2024</td>
+<td class="px-6 py-4 font-semibold text-sm">Dr. Robert Chen</td>
+<td class="px-6 py-4 text-sm text-secondary">ENT</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded-full text-xs font-medium">Completed</span>
+</td>
+<td class="px-6 py-4 text-right">
+<a class="inline-flex items-center gap-1 text-primary font-semibold text-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+                                                PDF
+                                            </a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-white/80 backdrop-blur-md rounded-t-xl border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center text-slate-400 dark:text-slate-500 text-[10px] font-manrope uppercase tracking-wider scale-90 active:scale-100 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+            Home
+        </a>
+<a class="flex flex-col items-center text-teal-600 dark:text-teal-400 font-bold text-[10px] font-manrope uppercase tracking-wider scale-90 active:scale-100 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="event" style="font-variation-settings: 'FILL' 1;">event</span>
+            Calendar
+        </a>
+<a class="flex flex-col items-center text-slate-400 dark:text-slate-500 text-[10px] font-manrope uppercase tracking-wider scale-90 active:scale-100 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+            Records
+        </a>
+<a class="flex flex-col items-center text-slate-400 dark:text-slate-500 text-[10px] font-manrope uppercase tracking-wider scale-90 active:scale-100 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+            Wallet
+        </a>
+</nav>
+<!-- Footer -->
+<footer class="w-full py-8 border-t border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 flex flex-col md:flex-row justify-between items-center px-8 gap-4 lg:ml-64 lg:w-[calc(100%-16rem)]">
+<span class="text-xs font-manrope text-slate-500">© 2024 Meditech Health Ecosystem. All Rights Reserved.</span>
+<div class="flex gap-6">
+<a class="text-xs font-manrope text-slate-500 hover:text-teal-600 dark:hover:text-teal-400 underline underline-offset-4 opacity-100" href="#">Privacy Policy</a>
+<a class="text-xs font-manrope text-slate-500 hover:text-teal-600 dark:hover:text-teal-400 underline underline-offset-4 opacity-100" href="#">Terms of Service</a>
+<a class="text-xs font-manrope text-slate-500 hover:text-teal-600 dark:hover:text-teal-400 underline underline-offset-4 opacity-100" href="#">Patient Rights</a>
+<a class="text-xs font-manrope text-slate-500 hover:text-teal-600 dark:hover:text-teal-400 underline underline-offset-4 opacity-100" href="#">Support</a>
+</div>
+</footer>
+</body></html>

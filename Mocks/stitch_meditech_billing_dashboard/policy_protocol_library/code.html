@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#edf2f0",
+                    "primary-container": "#008378",
+                    "on-surface": "#171d1c",
+                    "tertiary": "#924628",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "surface-dim": "#d6dbd9",
+                    "inverse-primary": "#6bd8cb",
+                    "on-tertiary-container": "#fffbff",
+                    "on-surface-variant": "#3d4947",
+                    "surface-container-highest": "#dee4e1",
+                    "primary": "#00685f",
+                    "on-tertiary-fixed": "#370e00",
+                    "tertiary-fixed": "#ffdbce",
+                    "surface-container-low": "#f0f5f2",
+                    "surface-container-high": "#e4e9e7",
+                    "surface-container": "#eaefed",
+                    "outline": "#6d7a77",
+                    "on-secondary-container": "#5c647a",
+                    "surface-variant": "#dee4e1",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "secondary-fixed": "#dae2fd",
+                    "surface-bright": "#f5faf8",
+                    "on-primary-fixed-variant": "#005049",
+                    "on-primary-fixed": "#00201d",
+                    "on-error": "#ffffff",
+                    "secondary": "#565e74",
+                    "error-container": "#ffdad6",
+                    "on-background": "#171d1c",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#dae2fd",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface": "#f5faf8",
+                    "inverse-surface": "#2c3130",
+                    "on-primary-container": "#f4fffc",
+                    "primary-fixed": "#89f5e7",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "surface-tint": "#006a61",
+                    "background": "#f5faf8",
+                    "outline-variant": "#bcc9c6",
+                    "tertiary-container": "#b05e3d",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "gutter": "20px",
+                    "container-padding": "24px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "data-point": ["Inter"],
+                    "body-base": ["Inter"],
+                    "headline-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-surface antialiased">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-64 bg-slate-50 border-r border-slate-200 flex flex-col h-full p-4 gap-2 z-50">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h2 class="font-manrope text-teal-600 font-bold leading-tight">City General</h2>
+<p class="text-xs text-slate-500">Central Portal</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="text-slate-400 text-[10px] uppercase font-bold tracking-wider px-3 mb-2">Main Menu</div>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 transition-transform duration-200 hover:translate-x-1 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">dashboard_customize</span>
+<span class="font-label-sm">Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 text-teal-700 font-semibold rounded-lg cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="font-label-sm">Clinical Systems</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 transition-transform duration-200 hover:translate-x-1 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm">Finance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 transition-transform duration-200 hover:translate-x-1 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-label-sm">Diagnostics</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-200 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 transition-transform duration-200 hover:translate-x-1 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm">System Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 transition-transform duration-200 hover:translate-x-1 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-sm">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 flex justify-between items-center px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-full text-body-base focus:ring-2 focus:ring-teal-600/20" placeholder="Search policies, SOPs, or guidelines..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 text-slate-500 hover:text-teal-600 transition-colors font-label-sm">
+<span class="material-symbols-outlined">help</span>
+                Help Center
+            </button>
+<div class="relative">
+<span class="material-symbols-outlined text-slate-500 hover:text-teal-600 cursor-pointer">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-200">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">Dr. Sarah Jenkins</p>
+<p class="text-[10px] text-slate-500">Administrator Profile</p>
+</div>
+<img class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed" data-alt="A professional headshot of a female hospital administrator in her late 40s wearing a clinical white coat. The background is a brightly lit, modern hospital corridor with soft teal and white color tones. The lighting is flattering and high-key, reflecting a professional and authoritative yet approachable medical environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHi2o_aH3ln__QiGsBJPsf0MQ_Vc3rqc4_4TMKWF_wxrDWN7VL9POlkjXVICN1eXL2cIbwBgkm-c8nx75QnlCAOMqAC2paFgAA9daa5F89Dcay9jh9aiYH5SJfLeR-0uiE1AgJRYTbsfFXdUMz9SP4FiQi4qblug73gau7ZhbppdOk7WJrfU2Jw8AfWf4R7p1eNjiElT-JFicJZG59Cqn81K_z0B3D1LPXTZ3hrEBdDUKdOCMiSCeE2sydhbo5j7aBiveSBUrfoBI"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-8 pb-12">
+<!-- Header Section -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-2 text-label-sm text-slate-400 mb-2">
+<span>Clinical Systems</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-teal-600 font-semibold">Policy &amp; Protocol Library</span>
+</nav>
+<h1 class="font-display-lg text-display-lg text-on-surface">Policy &amp; Protocol Library</h1>
+<p class="text-slate-500 mt-1">Centralized document management for hospital-wide clinical safety.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-slate-200 bg-white rounded-lg hover:bg-slate-50 transition-all font-label-sm text-slate-600">
+<span class="material-symbols-outlined">filter_list</span>
+                    Advanced Filter
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-container transition-all font-label-sm shadow-sm active:scale-95">
+<span class="material-symbols-outlined">upload_file</span>
+                    Upload Protocol
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Urgent Action Required (Wide Bento Item) -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-teal-50 rounded-bl-full -mr-16 -mt-16 opacity-50"></div>
+<div class="flex items-center gap-3 mb-6 relative">
+<div class="p-2 bg-tertiary-fixed text-tertiary rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+</div>
+<h3 class="font-headline-md text-headline-md">Pending Acknowledgments</h3>
+<span class="ml-auto bg-error text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-tighter">3 Required</span>
+</div>
+<div class="space-y-4">
+<div class="group flex items-center gap-4 p-4 rounded-xl border border-slate-100 hover:border-teal-200 hover:bg-teal-50/30 transition-all cursor-pointer">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-semibold text-teal-900">CP-2024-009: Emergency Triage Protocol (v4.2)</h4>
+<span class="bg-teal-100 text-teal-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Urgent</span>
+</div>
+<p class="text-sm text-slate-500">Updated procedures for high-flow respiratory distress handling in ER environments.</p>
+</div>
+<button class="px-4 py-2 bg-teal-600 text-white text-xs font-bold rounded-lg group-hover:bg-teal-700 transition-colors">Read &amp; Sign</button>
+</div>
+<div class="group flex items-center gap-4 p-4 rounded-xl border border-slate-100 hover:border-teal-200 hover:bg-teal-50/30 transition-all cursor-pointer">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-semibold text-teal-900">HS-2024-012: Biohazard Waste Disposal Revision</h4>
+</div>
+<p class="text-sm text-slate-500">Mandatory update to sharps container tracking and disposal schedules.</p>
+</div>
+<button class="px-4 py-2 bg-teal-600 text-white text-xs font-bold rounded-lg group-hover:bg-teal-700 transition-colors">Read &amp; Sign</button>
+</div>
+</div>
+</div>
+<!-- Stats Card (Bento Item) -->
+<div class="col-span-12 lg:col-span-4 bg-primary-container text-white rounded-xl p-card-padding shadow-lg flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md mb-2">Library Health</h3>
+<p class="text-teal-100 text-sm opacity-80">98.2% Compliance rate across all clinical staff members.</p>
+</div>
+<div class="mt-8 space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-sm text-teal-50 opacity-90">Total Policies</span>
+<span class="font-data-point text-3xl font-bold">1,422</span>
+</div>
+<div class="w-full bg-teal-900/30 h-1.5 rounded-full overflow-hidden">
+<div class="bg-white h-full w-[98%]"></div>
+</div>
+<div class="flex gap-4">
+<div class="flex-1 bg-white/10 p-3 rounded-lg">
+<p class="text-[10px] uppercase font-bold opacity-60">Verified</p>
+<p class="text-xl font-bold">1.2k</p>
+</div>
+<div class="flex-1 bg-white/10 p-3 rounded-lg">
+<p class="text-[10px] uppercase font-bold opacity-60">Drafts</p>
+<p class="text-xl font-bold">14</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Library Navigation (Sidebar/Category Filter) -->
+<div class="col-span-12 lg:col-span-3 space-y-4">
+<div class="bg-white border border-slate-200 rounded-xl p-card-padding">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Categories</h4>
+<div class="space-y-1">
+<button class="w-full text-left px-3 py-2 rounded-lg bg-teal-50 text-teal-700 font-semibold text-sm flex items-center justify-between">
+                            All Protocols
+                            <span class="text-[10px] bg-teal-200 px-1.5 py-0.5 rounded-full">142</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors text-sm flex items-center justify-between">
+                            Cardiology
+                            <span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded-full">24</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors text-sm flex items-center justify-between">
+                            Critical Care
+                            <span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded-full">31</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors text-sm flex items-center justify-between">
+                            Infection Control
+                            <span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded-full">18</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors text-sm flex items-center justify-between">
+                            Pharmacy
+                            <span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded-full">45</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors text-sm flex items-center justify-between">
+                            Oncology
+                            <span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded-full">12</span>
+</button>
+</div>
+</div>
+<div class="bg-white border border-slate-200 rounded-xl p-card-padding">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Version History</h4>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="w-2 h-2 rounded-full bg-teal-500 mt-1.5 shrink-0"></div>
+<div>
+<p class="text-xs font-bold">New Version Live</p>
+<p class="text-[10px] text-slate-500">Pharmacy Sop v3.1</p>
+<p class="text-[10px] text-slate-400">2 hours ago</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-2 h-2 rounded-full bg-slate-200 mt-1.5 shrink-0"></div>
+<div>
+<p class="text-xs font-bold">Archived</p>
+<p class="text-[10px] text-slate-500">Radiology v1.2</p>
+<p class="text-[10px] text-slate-400">Yesterday</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Protocols List (Main Canvas Bento Item) -->
+<div class="col-span-12 lg:col-span-9 bg-white border border-slate-200 rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+<h3 class="font-headline-md">Active Protocols</h3>
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-500">Sort by:</span>
+<select class="bg-transparent border-none text-xs font-bold text-teal-600 focus:ring-0 cursor-pointer">
+<option>Last Modified</option>
+<option>Document Name</option>
+<option>Compliance Status</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-white">
+<th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Document Name</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Version</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Last Update</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Compliance</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1 -->
+<tr class="hover:bg-teal-50/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-slate-100 rounded text-slate-400 group-hover:bg-teal-100 group-hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Post-Op Wound Care Guideline</p>
+<p class="text-[10px] text-slate-400">Critical Care / Surgery</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 font-label-sm">v5.2.0</td>
+<td class="px-6 py-4 text-sm text-slate-600 font-label-sm">Oct 12, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full text-xs font-medium bg-teal-100 text-teal-800">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-teal-50/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-slate-100 rounded text-slate-400 group-hover:bg-teal-100 group-hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Medication Reconciliation Protocol</p>
+<p class="text-[10px] text-slate-400">Pharmacy / General Medicine</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 font-label-sm">v2.1.4</td>
+<td class="px-6 py-4 text-sm text-slate-600 font-label-sm">Nov 05, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full text-xs font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                                        Reviewing
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-teal-50/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-slate-100 rounded text-slate-400 group-hover:bg-teal-100 group-hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Hand Hygiene &amp; PPE Standard</p>
+<p class="text-[10px] text-slate-400">Infection Control</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 font-label-sm">v8.0.1</td>
+<td class="px-6 py-4 text-sm text-slate-600 font-label-sm">Jan 14, 2024</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full text-xs font-medium bg-teal-100 text-teal-800">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-teal-50/20 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-slate-100 rounded text-slate-400 group-hover:bg-teal-100 group-hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Neonatal Resuscitation SOP</p>
+<p class="text-[10px] text-slate-400">Pediatrics</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 font-label-sm">v3.0.0</td>
+<td class="px-6 py-4 text-sm text-slate-600 font-label-sm">Feb 21, 2024</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full text-xs font-medium bg-teal-100 text-teal-800">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 bg-slate-50/30 border-t border-slate-100 flex items-center justify-between">
+<p class="text-xs text-slate-500">Showing <span class="font-bold text-on-surface">1-4</span> of 142 protocols</p>
+<div class="flex gap-2">
+<button class="p-2 rounded border border-slate-200 text-slate-400 hover:bg-white disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 rounded border border-slate-200 text-slate-600 hover:bg-white">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Compliance Heatmap (Bento Item) -->
+<div class="col-span-12 bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-1">
+<h3 class="font-headline-md mb-2">Departmental Compliance</h3>
+<p class="text-sm text-slate-500 mb-6">Real-time tracking of policy acknowledgment status by hospital unit.</p>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold">ICU</span>
+<span class="text-xs font-bold text-teal-600">100%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full">
+<div class="bg-teal-500 h-full w-full rounded-full"></div>
+</div>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xs font-semibold">ER</span>
+<span class="text-xs font-bold text-teal-600">92%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full">
+<div class="bg-teal-500 h-full w-[92%] rounded-full"></div>
+</div>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xs font-semibold">Surgery</span>
+<span class="text-xs font-bold text-teal-600">84%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full">
+<div class="bg-teal-500 h-full w-[84%] rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="md:col-span-2 relative min-h-[200px] rounded-xl overflow-hidden group">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A macro shot of a sleek, high-end medical digital dashboard displayed on a large high-resolution screen in a sterile hospital environment. The interface shows detailed medical compliance data with teal and soft gray color palettes, minimal thin-stroke data visualizations, and clean typography. The lighting is cold, professional, and clinical, emphasizing the technological accuracy of the MedCore Admin system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgS4aE9I7yRzI4oRTxS44vbkyiqKdjC85s-1PSAKp7bI02fW9erOvN1j71gwhrzhugKk2Pm4WkDucppsEKOX-z6PCaWFeVPKH0c5ChqrUKw4se9nK8Qy1OOka9LRFNTkYuZs-NWv8GeLKzWBhhcY_COr05vhgrOCyQm6xZMcXSrQD5gvGcEXMnHaKMBIdhh5VGjhl3cZ6mjzT0z6ZgEZkZo1PdnAA4J_0exh4gOEzedS9IDzxpoXEFEKhryFOefcyz4IZsn5aZjWA"/>
+<div class="absolute inset-0 bg-gradient-to-r from-slate-900/60 to-transparent flex flex-col justify-end p-8 text-white">
+<h4 class="text-xl font-bold mb-2">Detailed Audit View</h4>
+<p class="text-sm opacity-80 max-w-md">Access granular logs for joint commission audits and hospital accreditation reviews.</p>
+<button class="mt-4 w-fit px-6 py-2 bg-white text-teal-900 text-xs font-bold rounded-lg hover:bg-teal-50 transition-colors">Download Annual Report</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="absolute right-full mr-4 bg-slate-800 text-white text-[10px] font-bold px-3 py-1.5 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Quick Upload</span>
+</button>
+</body></html>

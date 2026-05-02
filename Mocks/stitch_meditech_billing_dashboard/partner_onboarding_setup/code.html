@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech Partner Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-step-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d6dbd9",
+                        "surface": "#f5faf8",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "primary-container": "#008378",
+                        "error": "#ba1a1a",
+                        "tertiary": "#924628",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-bright": "#f5faf8",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-tint": "#006a61",
+                        "surface-container-highest": "#dee4e1",
+                        "background": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "secondary-container": "#dae2fd",
+                        "outline": "#6d7a77",
+                        "on-primary-container": "#f4fffc",
+                        "inverse-surface": "#2c3130",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#00201d",
+                        "primary-fixed": "#89f5e7",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#dae2fd",
+                        "on-surface": "#171d1c",
+                        "inverse-on-surface": "#edf2f0",
+                        "surface-variant": "#dee4e1",
+                        "surface-container-low": "#f0f5f2",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-container": "#5c647a",
+                        "primary": "#00685f",
+                        "surface-container": "#eaefed",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-background": "#171d1c",
+                        "secondary": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdbce"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "gutter": "20px",
+                        "card-padding": "20px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-base": ["Inter"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-base text-on-background min-h-screen">
+<!-- Top Navigation Bar - Shell suppression ignored for transactional context here as per 'Contextual Shell' but for onboarding usually we keep minimal branding -->
+<header class="fixed top-0 right-0 left-0 h-16 flex items-center justify-between px-6 z-40 bg-surface-container-lowest border-b border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="clinical_notes">clinical_notes</span>
+<span class="font-display-lg text-headline-md text-primary">Meditech</span>
+<span class="h-4 w-[1px] bg-outline-variant mx-2"></span>
+<span class="font-label-sm text-on-surface-variant uppercase tracking-widest">Partner Portal</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 font-label-sm text-secondary hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                Support
+            </button>
+<button class="px-4 py-2 font-label-sm text-primary border border-primary rounded-lg hover:bg-primary/5 transition-colors">
+                Save &amp; Exit
+            </button>
+</div>
+</header>
+<main class="pt-24 pb-12 px-container-padding max-w-6xl mx-auto">
+<!-- Hero Section -->
+<section class="mb-10 text-center max-w-2xl mx-auto">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-stack-sm">Welcome to the Ecosystem</h1>
+<p class="font-body-base text-on-surface-variant">Complete your agency profile to begin coordinating care and social services through the Meditech clinical network.</p>
+</section>
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Left Sidebar: Progress Stepper -->
+<aside class="col-span-12 md:col-span-3 space-y-stack-md sticky top-24">
+<div class="bg-surface-container-lowest p-card-padding rounded-xl border border-outline-variant shadow-sm">
+<nav class="space-y-6">
+<!-- Step 1: Active -->
+<div class="flex items-start gap-4">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm active-step-icon" data-icon="business">business</span>
+</div>
+<div class="w-[2px] h-10 bg-primary-fixed"></div>
+</div>
+<div class="pt-1">
+<p class="font-headline-md text-sm text-primary">Agency Details</p>
+<p class="font-label-sm text-[10px] text-on-surface-variant">In Progress</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-start gap-4">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="category">category</span>
+</div>
+<div class="w-[2px] h-10 bg-surface-container-high"></div>
+</div>
+<div class="pt-1">
+<p class="font-headline-md text-sm text-secondary">Service Categories</p>
+<p class="font-label-sm text-[10px] text-outline">Upcoming</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex items-start gap-4">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="group_add">group_add</span>
+</div>
+<div class="w-[2px] h-10 bg-surface-container-high"></div>
+</div>
+<div class="pt-1">
+<p class="font-headline-md text-sm text-secondary">Staff Access</p>
+<p class="font-label-sm text-[10px] text-outline">Upcoming</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex items-start gap-4">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+</div>
+</div>
+<div class="pt-1">
+<p class="font-headline-md text-sm text-secondary">Compliance</p>
+<p class="font-label-sm text-[10px] text-outline">Upcoming</p>
+</div>
+</div>
+</nav>
+</div>
+<div class="p-card-padding bg-primary-container/10 rounded-xl border border-primary-container/20">
+<h4 class="font-headline-md text-sm text-primary mb-2">Need Assistance?</h4>
+<p class="font-label-sm text-on-surface-variant mb-4 leading-relaxed">Our clinical onboarding team is available 24/7 to help with documentation requirements.</p>
+<a class="text-primary font-label-sm underline" href="#">View Onboarding FAQ</a>
+</div>
+</aside>
+<!-- Main Form Canvas -->
+<div class="col-span-12 md:col-span-9 space-y-gutter">
+<!-- Section 1: Agency Information -->
+<div class="bg-surface-container-lowest p-card-padding rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md">Agency Details</h2>
+<p class="font-body-base text-on-surface-variant">Provide the foundational legal information for your organization.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="space-y-1">
+<label class="font-label-sm text-on-surface-variant block">Agency Legal Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-base" placeholder="e.g. Metro Community Food Bank" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-sm text-on-surface-variant block">Federal Tax ID (EIN)</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-base" placeholder="XX-XXXXXXX" type="text"/>
+</div>
+<div class="md:col-span-2 space-y-1">
+<label class="font-label-sm text-on-surface-variant block">Registered Headquarters Address</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-base" placeholder="Street Address, Suite, Floor" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-sm text-on-surface-variant block">City</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-base" placeholder="City" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-stack-md">
+<div class="space-y-1">
+<label class="font-label-sm text-on-surface-variant block">State</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-base">
+<option>Select State</option>
+<option>NY</option>
+<option>CA</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="font-label-sm text-on-surface-variant block">Zip Code</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-base" placeholder="12345" type="text"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Service Selection (Bento Style) -->
+<div class="bg-surface-container-lowest p-card-padding rounded-xl border border-outline-variant shadow-sm">
+<div class="mb-6">
+<h2 class="font-headline-md text-headline-md">Service Categories</h2>
+<p class="font-body-base text-on-surface-variant">Select the Social Determinants of Health (SDOH) areas your agency supports.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Food Security -->
+<label class="group relative p-4 rounded-xl border border-outline-variant hover:border-primary hover:bg-primary/5 transition-all cursor-pointer">
+<input class="absolute top-4 right-4 h-5 w-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="material-symbols-outlined text-primary-container mb-2 text-3xl" data-icon="restaurant">restaurant</span>
+<h4 class="font-headline-md text-sm">Food Security</h4>
+<p class="font-label-sm text-on-surface-variant">Pantries, meal delivery, and nutritional education.</p>
+</label>
+<!-- Housing -->
+<label class="group relative p-4 rounded-xl border border-outline-variant hover:border-primary hover:bg-primary/5 transition-all cursor-pointer">
+<input class="absolute top-4 right-4 h-5 w-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="material-symbols-outlined text-primary-container mb-2 text-3xl" data-icon="home_health">home_health</span>
+<h4 class="font-headline-md text-sm">Housing Support</h4>
+<p class="font-label-sm text-on-surface-variant">Emergency shelter, rental aid, and placement.</p>
+</label>
+<!-- Transportation -->
+<label class="group relative p-4 rounded-xl border border-outline-variant hover:border-primary hover:bg-primary/5 transition-all cursor-pointer">
+<input class="absolute top-4 right-4 h-5 w-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="material-symbols-outlined text-primary-container mb-2 text-3xl" data-icon="directions_car">directions_car</span>
+<h4 class="font-headline-md text-sm">Medical Transport</h4>
+<p class="font-label-sm text-on-surface-variant">Non-emergency transport for clinical appointments.</p>
+</label>
+<!-- Job Placement -->
+<label class="group relative p-4 rounded-xl border border-outline-variant hover:border-primary hover:bg-primary/5 transition-all cursor-pointer">
+<input class="absolute top-4 right-4 h-5 w-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="material-symbols-outlined text-primary-container mb-2 text-3xl" data-icon="work">work</span>
+<h4 class="font-headline-md text-sm">Economic Stability</h4>
+<p class="font-label-sm text-on-surface-variant">Employment training and financial literacy programs.</p>
+</label>
+<!-- Legal Aid -->
+<label class="group relative p-4 rounded-xl border border-outline-variant hover:border-primary hover:bg-primary/5 transition-all cursor-pointer">
+<input class="absolute top-4 right-4 h-5 w-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="material-symbols-outlined text-primary-container mb-2 text-3xl" data-icon="gavel">gavel</span>
+<h4 class="font-headline-md text-sm">Legal Advocacy</h4>
+<p class="font-label-sm text-on-surface-variant">Rights protection, immigration, and civil legal aid.</p>
+</label>
+<!-- Behavioral Health -->
+<label class="group relative p-4 rounded-xl border border-outline-variant hover:border-primary hover:bg-primary/5 transition-all cursor-pointer">
+<input class="absolute top-4 right-4 h-5 w-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="material-symbols-outlined text-primary-container mb-2 text-3xl" data-icon="psychology">psychology</span>
+<h4 class="font-headline-md text-sm">Social Integration</h4>
+<p class="font-label-sm text-on-surface-variant">Peer support, community outreach, and mentoring.</p>
+</label>
+</div>
+</div>
+<!-- Section 3: Document Upload Area -->
+<div class="bg-surface-container-lowest p-card-padding rounded-xl border border-outline-variant shadow-sm">
+<div class="mb-6">
+<h2 class="font-headline-md text-headline-md">Compliance Documents</h2>
+<p class="font-body-base text-on-surface-variant">Securely upload necessary legal and clinical partnership agreements.</p>
+</div>
+<div class="space-y-4">
+<!-- Upload Item -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg border border-dashed border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-outline" data-icon="article">article</span>
+</div>
+<div>
+<p class="font-headline-md text-sm">Business Associate Agreement (BAA)</p>
+<p class="font-label-sm text-on-surface-variant text-[10px]">Required for HIPAA compliance coordination</p>
+</div>
+</div>
+<button class="px-3 py-1.5 font-label-sm text-primary hover:bg-primary/10 rounded-md border border-primary transition-all">
+                                Upload PDF
+                            </button>
+</div>
+<!-- Dropzone for more docs -->
+<div class="border-2 border-dashed border-outline-variant bg-surface rounded-xl p-10 flex flex-col items-center justify-center text-center">
+<img alt="Secure server document transfer" class="w-32 h-32 object-contain mb-4 opacity-50 grayscale" data-alt="A clean, modern 3D illustration of a secure document storage facility. The scene shows a glowing data server rack inside a minimalist white room with soft teal ambient lighting. The mood is highly secure and clinical, suggesting data protection and trust. The visual style is crisp and professional with high contrast and soft shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX--r8LtoSQe4EQmpj8PVKvcvcEJz-NbL3m2CFta1PtmPJsX2U3gCIC3yTY6EnUvhQnbEiwrDd-Rqsty3qVgz34mZrfpDB0OJhMcWzQfgBhtLfn09HZE9hLgBaK0k3ERwyPMDDO4LICd5j3M55N4yUCdqvpvHVjobg_tpFMgkAyLEyhRDd5_x0WrkgW6-b1ouzUDFUrZLYev5KgHDFTPV-OTT74haOpJwP0cCcgkIfUg-7vG-eE-9LCeDUbFMQqDhJmRw6fduTfeQ"/>
+<h3 class="font-headline-md text-sm mb-1">Drag and drop additional files</h3>
+<p class="font-label-sm text-on-surface-variant mb-4">Support for Proof of Insurance, 501(c)(3) Status, and Staff Certifications.</p>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-headline-md text-sm hover:opacity-90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+                                Browse Files
+                            </button>
+</div>
+</div>
+</div>
+<!-- Sticky Footer Navigation -->
+<footer class="flex items-center justify-between pt-6 border-t border-outline-variant">
+<button class="px-6 py-2.5 font-headline-md text-sm text-secondary hover:bg-surface-container-high rounded-lg transition-colors">
+                        Back to Welcome
+                    </button>
+<div class="flex gap-4">
+<button class="px-8 py-2.5 font-headline-md text-sm bg-primary text-on-primary rounded-lg shadow-sm hover:opacity-90 transition-all">
+                            Save &amp; Continue
+                        </button>
+</div>
+</footer>
+</div>
+</div>
+</main>
+<!-- Contextual Success Indicator (FAB suppressed on Detail/Form view) -->
+<div class="fixed bottom-8 right-8">
+<div class="bg-primary-container text-on-primary-container px-4 py-3 rounded-full shadow-lg flex items-center gap-3 border border-primary/20">
+<span class="material-symbols-outlined" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-sm">Progress Auto-saved at 2:45 PM</span>
+</div>
+</div>
+</body></html>

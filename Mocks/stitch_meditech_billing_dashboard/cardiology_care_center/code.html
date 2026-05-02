@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech Cardiology Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#00201d",
+                    "surface-bright": "#f5faf8",
+                    "primary": "#00685f",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bcc9c6",
+                    "tertiary-container": "#b05e3d",
+                    "surface-dim": "#d6dbd9",
+                    "surface-container-high": "#e4e9e7",
+                    "on-secondary-container": "#5c647a",
+                    "surface-tint": "#006a61",
+                    "surface-container-highest": "#dee4e1",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-variant": "#dee4e1",
+                    "outline": "#6d7a77",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "tertiary": "#924628",
+                    "on-tertiary-container": "#fffbff",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-background": "#171d1c",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#f4fffc",
+                    "error-container": "#ffdad6",
+                    "surface": "#f5faf8",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-surface": "#171d1c",
+                    "background": "#f5faf8",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#008378",
+                    "surface-container": "#eaefed",
+                    "secondary-container": "#dae2fd",
+                    "on-primary-fixed-variant": "#005049",
+                    "tertiary-fixed": "#ffdbce",
+                    "inverse-primary": "#6bd8cb",
+                    "secondary-fixed": "#dae2fd",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-container-low": "#f0f5f2",
+                    "inverse-surface": "#2c3130",
+                    "on-surface-variant": "#3d4947",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "inverse-on-surface": "#edf2f0",
+                    "secondary": "#565e74",
+                    "primary-fixed": "#89f5e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "container-padding": "24px",
+                    "stack-md": "16px",
+                    "gutter": "20px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "body-base": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "data-point": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ekg-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 5s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-base antialiased">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 bg-slate-50 dark:bg-slate-950 h-screen w-64 border-r border-slate-200 dark:border-slate-800 font-['Manrope'] text-[13px] font-medium z-50">
+<div class="flex items-center px-2 mb-8 gap-3">
+<div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-900 dark:text-white leading-none">Meditech</h1>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Health Systems v4.2</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-3 py-2.5 transition-all duration-200 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 rounded-md border-l-4 border-teal-600 active:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center px-3 py-2.5 transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 active:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="analytics">analytics</span>
+<span>Patient Flow</span>
+</a>
+<a class="flex items-center px-3 py-2.5 transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 active:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="assignment_ind">assignment_ind</span>
+<span>Clinical Records</span>
+</a>
+<a class="flex items-center px-3 py-2.5 transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 active:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="hub">hub</span>
+<span>SDOH Directory</span>
+</a>
+<a class="flex items-center px-3 py-2.5 transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 active:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="groups">groups</span>
+<span>Staff Analytics</span>
+</a>
+<a class="flex items-center px-3 py-2.5 transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 active:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-white/50 border border-slate-100">
+<img class="w-10 h-10 rounded-full object-cover border-2 border-primary/20" data-alt="A professional medical photograph of a senior cardiologist wearing a white lab coat and stethoscope, looking directly at the camera with a confident and empathetic expression. The lighting is bright and clean, typical of a high-end medical facility, with a soft-focus clinical background in shades of white and teal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdCsVeMYeMWuKPV-2aYCcGiBG7CKhwefWZ-kOza2ag195sK6t200X_JNV1kqJ-PH_czTGUd59pMDN0Ui6miaoLTga8uF4V5dV0U4SGbQLO1X7cemsXTMWgFm1vrv7w1hODucqmZt2lMH9bKvlYfuJsEhLd5cQIJk08zpNRU5k-ipeygC1Sf18mKfYtXpRrYDOY4uBxZR52_BL49xn0XqHuZ7yq0Cd7Gj_zJ2smH7A3aEN7kSEF2l2lPjiyqq25kf3snkU6ckaCAsA"/>
+<div class="overflow-hidden">
+<p class="font-bold text-slate-900 truncate">Dr. Sarah Chen</p>
+<p class="text-[10px] text-slate-500">Chief of Cardiology</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar (Authority: JSON) -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] ml-64 w-[calc(100%-16rem)]">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-slate-50 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-teal-500 transition-all" placeholder="Search patient ID, EMR, or clinical trial..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 text-teal-600 dark:text-teal-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-container-padding bg-surface min-h-[calc(100vh-4rem)]">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex gap-2 text-label-sm font-label-sm text-outline mb-1">
+<span>Clinical Suite</span>
+<span>/</span>
+<span class="text-primary font-semibold">Cardiology Unit</span>
+</nav>
+<h2 class="text-display-lg font-display-lg text-on-surface">Precision Cardiac Dashboard</h2>
+</div>
+<div class="flex gap-stack-md">
+<button class="flex items-center gap-2 px-4 py-2 bg-white border border-outline-variant rounded-lg text-label-sm font-label-sm hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                    Feb 14, 2024
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg text-label-sm font-label-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Clinical Entry
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Real-time EKG Monitoring (Focus Item) -->
+<div class="col-span-8 bg-white border border-outline-variant/30 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 bg-error rounded-full animate-pulse"></div>
+<h3 class="text-headline-md font-headline-md">Live EKG: Patient 492-BX</h3>
+</div>
+<div class="flex gap-2">
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-label-sm font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> High V-Tach Risk
+                        </span>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-label-sm">Lead II</span>
+</div>
+</div>
+<div class="flex-1 bg-slate-900 rounded-lg relative overflow-hidden h-[300px]">
+<svg class="w-full h-full" viewbox="0 0 800 200">
+<path class="ekg-line" d="M 0 100 L 50 100 L 60 80 L 70 120 L 80 100 L 150 100 L 160 20 L 170 180 L 180 100 L 250 100 L 260 80 L 270 120 L 280 100 L 350 100 L 360 20 L 370 180 L 380 100 L 450 100 L 460 80 L 470 120 L 480 100 L 550 100 L 560 20 L 570 180 L 580 100 L 650 100 L 660 80 L 670 120 L 680 100 L 750 100 L 760 20 L 770 180 L 780 100" fill="none" stroke="#6bd8cb" stroke-width="2"></path>
+<line stroke="#1e293b" stroke-dasharray="4" stroke-width="0.5" x1="0" x2="800" y1="0" y2="0"></line>
+<line stroke="#1e293b" stroke-dasharray="4" stroke-width="0.5" x1="0" x2="800" y1="50" y2="50"></line>
+<line stroke="#1e293b" stroke-width="1" x1="0" x2="800" y1="100" y2="100"></line>
+<line stroke="#1e293b" stroke-dasharray="4" stroke-width="0.5" x1="0" x2="800" y1="150" y2="150"></line>
+</svg>
+<div class="absolute bottom-4 left-4 flex gap-8">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-400 font-bold uppercase">BPM</span>
+<span class="text-display-lg font-display-lg text-primary-fixed-dim">94</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-400 font-bold uppercase">SpO2</span>
+<span class="text-display-lg font-display-lg text-secondary-fixed-dim">98%</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-400 font-bold uppercase">PVC/min</span>
+<span class="text-display-lg font-display-lg text-error">4</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Heart Failure Risk Score -->
+<div class="col-span-4 bg-white border border-outline-variant/30 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h3 class="text-headline-md font-headline-md mb-6">Heart Failure Risk</h3>
+<div class="flex flex-col items-center justify-center py-4">
+<div class="relative w-40 h-40 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle cx="80" cy="80" fill="none" r="70" stroke="#f0f5f2" stroke-width="12"></circle>
+<circle cx="80" cy="80" fill="none" r="70" stroke="#924628" stroke-dasharray="440" stroke-dashoffset="110" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-display-lg font-display-lg text-tertiary">75</span>
+<span class="text-label-sm font-label-sm text-outline">High Risk</span>
+</div>
+</div>
+</div>
+<div class="space-y-stack-md mt-6">
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+<span class="text-body-base font-body-base text-on-surface-variant">BNP Level</span>
+<span class="text-body-base font-bold text-error">420 pg/mL</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+<span class="text-body-base font-body-base text-on-surface-variant">Fluid Retention</span>
+<span class="text-body-base font-bold text-tertiary">Grade II</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+<span class="text-body-base font-body-base text-on-surface-variant">Age Factor</span>
+<span class="text-body-base font-bold text-on-surface">68 yrs</span>
+</div>
+</div>
+</div>
+<!-- Echocardiogram Comparison -->
+<div class="col-span-12 bg-white border border-outline-variant/30 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="text-headline-md font-headline-md">Echocardiogram Comparison</h3>
+<p class="text-body-base font-body-base text-on-surface-variant">LVEF progression analysis (Baseline vs Current)</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container rounded-lg text-label-sm font-label-sm hover:bg-surface-container-high transition-all">Export Reports</button>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-gutter">
+<div class="flex flex-col gap-3">
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Baseline (06/2023)</span>
+<div class="aspect-video bg-slate-100 rounded-lg overflow-hidden border border-outline-variant/20 relative group">
+<img class="w-full h-full object-cover grayscale opacity-80" data-alt="A clinical ultrasound image showing a cross-section of a human heart (echocardiogram). The image is rendered in high-contrast monochrome with medical-grade precision. Annotated measurements and anatomical markers are visible in a subtle teal clinical font, highlighting the left ventricle structure within a modern healthcare interface environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPaoDwcBtlkgMrqOrriN5nJ4D41gRsNyI1zrwcJr_4XwbLi9haJ1gXULySlTHayCHX02y8btSsJJglIA9ThbBnKWA7R95w4zshqU--ea3LppVQS2HaBKeyeKDca1opXZ64hEHUz0SiBGJe5a2SZFSfZ0NS_NwJjKPql4775xT6--LMq5k1XMD4WjqaGzT4z3xh6O-Ddlv5uyR2okceNPJ5SXmrqhGaDOABNdocI7Dnk1x5bC2MpmYA4q0lxgvoMLs5UG0wM45kWRs"/>
+<div class="absolute bottom-2 right-2 bg-black/60 px-2 py-1 rounded text-[10px] text-white">48% EF</div>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Current (02/2024)</span>
+<div class="aspect-video bg-slate-100 rounded-lg overflow-hidden border border-primary/30 relative">
+<img class="w-full h-full object-cover" data-alt="A modern, high-resolution color-flow Doppler echocardiogram display. The image captures the heart's chambers with vibrant blue and red overlays indicating blood flow velocity and direction. The visual style is crisp and digital, reflecting the latest in medical diagnostic technology, set against a dark background that makes the clinical data points pop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEGsgwY_WAEHUxM6Y8NO1uCQ8c7mp5ymURFf4qvKm3NY3qB0q1PbMlYckOK0ufNRxxYNs7Te3mCEAWHr3Z8kHfhZpcOYzC4iI3fVb1PPJvsR2SdkyIOF5dRTfgEVgvAbxD7wsUIzUG6oGQqCi-wy_ltgCIzqCmAkoThWsnykyG_2wP8GGysGENGYrY8neg73MTCm02g_d9LmqALM14-LZp5GSlPCU_sGs7Mlz2Ami974xyDeMsHl7Vv_J_cCwWytj1A-mlMg8zjXA"/>
+<div class="absolute bottom-2 right-2 bg-primary/80 px-2 py-1 rounded text-[10px] text-white">38% EF</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-card-padding">
+<h4 class="text-label-sm font-bold text-on-surface mb-3 uppercase">Clinical Findings</h4>
+<ul class="space-y-2 text-body-base">
+<li class="flex gap-2">
+<span class="material-symbols-outlined text-error text-[18px]">trending_down</span>
+<span>10% decline in Ejection Fraction</span>
+</li>
+<li class="flex gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">info</span>
+<span>Moderate mitral regurgitation</span>
+</li>
+<li class="flex gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span>No change in aortic valve area</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Recent Cardiac Admissions (Data Table pattern) -->
+<div class="col-span-12 bg-white border border-outline-variant/30 rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="px-card-padding py-4 border-b border-outline-variant/20 flex justify-between items-center">
+<h3 class="text-headline-md font-headline-md">Unit Census - High Priority</h3>
+<div class="flex gap-2">
+<span class="flex items-center gap-1 text-label-sm font-label-sm text-outline"><span class="w-2 h-2 bg-error rounded-full"></span> Critical</span>
+<span class="flex items-center gap-1 text-label-sm font-label-sm text-outline ml-2"><span class="w-2 h-2 bg-tertiary rounded-full"></span> Monitoring</span>
+</div>
+</div>
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-label-sm font-label-sm text-outline-variant uppercase tracking-wider">
+<th class="px-6 py-3 font-semibold text-outline">Patient</th>
+<th class="px-6 py-3 font-semibold text-outline">Diagnosis</th>
+<th class="px-6 py-3 font-semibold text-outline">LVEF %</th>
+<th class="px-6 py-3 font-semibold text-outline">Bio-Markers</th>
+<th class="px-6 py-3 font-semibold text-outline">Last Check-in</th>
+<th class="px-6 py-3 font-semibold text-outline">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-primary">JD</div>
+<div>
+<div class="text-body-base font-bold text-on-surface">John Doe</div>
+<div class="text-[11px] text-outline">ID: #492-BX</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-base">HFrEF with AFib</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-body-base font-bold text-error">32%</span>
+<span class="material-symbols-outlined text-error text-[16px]">arrow_downward</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-1">
+<span class="px-2 py-0.5 bg-error-container text-[10px] font-bold text-on-error-container rounded">Troponin (+)</span>
+<span class="px-2 py-0.5 bg-secondary-container text-[10px] font-bold text-on-secondary-container rounded">K+ 4.1</span>
+</div>
+</td>
+<td class="px-6 py-4 text-body-base text-on-surface-variant">4m ago</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:underline font-semibold text-label-sm">View Chart</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-primary">MW</div>
+<div>
+<div class="text-body-base font-bold text-on-surface">Martha West</div>
+<div class="text-[11px] text-outline">ID: #811-CC</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-base">Hypertrophic CM</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-body-base font-bold text-on-surface">55%</span>
+<span class="material-symbols-outlined text-primary text-[16px]">video_stable</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-1">
+<span class="px-2 py-0.5 bg-surface-container-highest text-[10px] font-bold text-on-surface-variant rounded">Normal</span>
+</div>
+</td>
+<td class="px-6 py-4 text-body-base text-on-surface-variant">12m ago</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:underline font-semibold text-label-sm">View Chart</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- FAB Suppression Rule Applied: Only on Home/Primary Dashboard. Showing here. -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

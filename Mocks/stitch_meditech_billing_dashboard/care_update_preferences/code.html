@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notification Settings - Meditech Family</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Design System Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "secondary": "#565e74",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#005049",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "surface-container": "#eaefed",
+                    "primary": "#00685f",
+                    "outline-variant": "#bcc9c6",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#008378",
+                    "surface-bright": "#f5faf8",
+                    "surface-container-low": "#f0f5f2",
+                    "inverse-primary": "#6bd8cb",
+                    "background": "#f5faf8",
+                    "surface-container-high": "#e4e9e7",
+                    "on-surface": "#171d1c",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-variant": "#dee4e1",
+                    "outline": "#6d7a77",
+                    "secondary-fixed": "#dae2fd",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "secondary-container": "#dae2fd",
+                    "on-background": "#171d1c",
+                    "tertiary": "#924628",
+                    "inverse-surface": "#2c3130",
+                    "on-tertiary-container": "#fffbff",
+                    "primary-fixed": "#89f5e7",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#00201d",
+                    "tertiary-container": "#b05e3d",
+                    "surface": "#f5faf8",
+                    "on-surface-variant": "#3d4947",
+                    "on-primary-container": "#f4fffc",
+                    "surface-tint": "#006a61",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#370e00",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "inverse-on-surface": "#edf2f0",
+                    "surface-dim": "#d6dbd9",
+                    "tertiary-fixed": "#ffdbce",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#5c647a",
+                    "surface-container-highest": "#dee4e1",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "24px",
+                    "gutter": "20px",
+                    "card-padding": "20px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "label-sm": ["Inter"],
+                    "body-base": ["Inter"],
+                    "data-point": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen">
+<!-- Shared Component: TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 shadow-sm dark:shadow-none font-manrope antialiased">
+<div class="flex items-center justify-between px-4 h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<img alt="Clinician profile photo" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A professional medical portrait of a female clinician wearing a white coat and a subtle teal stethoscope, set against a pristine, brightly lit clinical background. The lighting is soft and even, creating a modern, trustworthy, and approachable mood. The aesthetic is clean and minimal, aligning perfectly with a high-end corporate healthcare design system characterized by crisp whites and subtle cool tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXmWylSjd-LHvlXkcn03-bHzOjPSCnF4Gs0BtteoJjjZBNv6qBk9UE6-cQXHp3EPSscWGVxGwry4gAltNmO-bsK4OsRn6MGgXZdOvPhk7Bj-8dapYMpNl9ukFzjFHs9Em2QbQeDuY-b0rgdiGW-dR5h5rH0TQ8b7rVzeay7Alxb13ETj7Kg9buB1gg0zKFqj1x5kEWbvQ6AWsKo2oKa9wX14DOTl30jei7qo8YYoOMB86DHuc2CCElZDGx83m-wyIYTm2a0qY_0Jg"/>
+<span class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">ClinicianPortal</span>
+</div>
+<button class="text-teal-600 dark:text-teal-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-150 active:opacity-70 transition-opacity p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas (Navigation Shell Suppressed for Settings Screen) -->
+<main class="pt-[88px] pb-container-padding px-container-padding max-w-md mx-auto">
+<!-- Context Header -->
+<div class="mb-8">
+<button class="flex items-center gap-2 text-primary hover:text-primary-container transition-colors mb-4 group">
+<span class="material-symbols-outlined group-active:scale-95 transition-transform">arrow_back</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wide">Back to Profile</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">Notification Settings</h1>
+<p class="font-body-base text-body-base text-on-surface-variant">Customize the alerts you receive regarding your family member's status and schedule.</p>
+</div>
+<!-- Settings Bento Grid -->
+<div class="flex flex-col gap-stack-md">
+<!-- Card 1: Major Status Changes -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col relative overflow-hidden transition-all hover:border-primary-fixed-dim">
+<div class="flex justify-between items-start gap-4">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 shrink-0 rounded-full bg-error-container/40 flex items-center justify-center text-on-error-container mt-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monitor_heart</span>
+</div>
+<div>
+<h3 class="font-body-base text-body-base font-semibold text-on-surface">Major Status Changes</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal mt-1 leading-relaxed">Immediate alerts regarding critical updates to vitals, location transfers, or urgent clinical interventions.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-2">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Card 2: Meal Completions -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col relative overflow-hidden transition-all hover:border-primary-fixed-dim">
+<div class="flex justify-between items-start gap-4">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 shrink-0 rounded-full bg-secondary-container/60 flex items-center justify-center text-on-secondary-container mt-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div>
+<h3 class="font-body-base text-body-base font-semibold text-on-surface">Meal Completions</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal mt-1 leading-relaxed">Routine updates confirming dietary intake and daily nutritional scheduling milestones.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-2">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Card 3: New Lab Result Summaries -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col relative overflow-hidden transition-all hover:border-primary-fixed-dim">
+<div class="flex justify-between items-start gap-4">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 shrink-0 rounded-full bg-primary-fixed/30 flex items-center justify-center text-on-primary-fixed-variant mt-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">science</span>
+</div>
+<div>
+<h3 class="font-body-base text-body-base font-semibold text-on-surface">New Lab Result Summaries</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal mt-1 leading-relaxed">Notifications when accessible, non-technical summaries of recent diagnostic tests are available.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-2">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Card 4: Visiting Hour Reminders -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col relative overflow-hidden transition-all hover:border-primary-fixed-dim">
+<div class="flex justify-between items-start gap-4">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 shrink-0 rounded-full bg-tertiary-fixed/40 flex items-center justify-center text-on-tertiary-fixed-variant mt-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">schedule</span>
+</div>
+<div>
+<h3 class="font-body-base text-body-base font-semibold text-on-surface">Visiting Hour Reminders</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal mt-1 leading-relaxed">Helpful alerts leading up to approved visiting times and facility access hours.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-2">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</main>
+</body></html>

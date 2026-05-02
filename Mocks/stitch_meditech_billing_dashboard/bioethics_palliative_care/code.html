@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#00201d",
+                    "surface-bright": "#f5faf8",
+                    "primary": "#00685f",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bcc9c6",
+                    "tertiary-container": "#b05e3d",
+                    "surface-dim": "#d6dbd9",
+                    "surface-container-high": "#e4e9e7",
+                    "on-secondary-container": "#5c647a",
+                    "surface-tint": "#006a61",
+                    "surface-container-highest": "#dee4e1",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-variant": "#dee4e1",
+                    "outline": "#6d7a77",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "tertiary": "#924628",
+                    "on-tertiary-container": "#fffbff",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-background": "#171d1c",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#f4fffc",
+                    "error-container": "#ffdad6",
+                    "surface": "#f5faf8",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-surface": "#171d1c",
+                    "background": "#f5faf8",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#008378",
+                    "surface-container": "#eaefed",
+                    "secondary-container": "#dae2fd",
+                    "on-primary-fixed-variant": "#005049",
+                    "tertiary-fixed": "#ffdbce",
+                    "inverse-primary": "#6bd8cb",
+                    "secondary-fixed": "#dae2fd",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-container-low": "#f0f5f2",
+                    "inverse-surface": "#2c3130",
+                    "on-surface-variant": "#3d4947",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "inverse-on-surface": "#edf2f0",
+                    "secondary": "#565e74",
+                    "primary-fixed": "#89f5e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "container-padding": "24px",
+                    "stack-md": "16px",
+                    "gutter": "20px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "body-base": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "data-point": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .thin-scrollbar::-webkit-scrollbar { width: 4px; }
+        .thin-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .thin-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-base">
+<!-- Top Navigation -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm fixed top-0 z-50 w-full h-16 flex justify-between items-center px-6">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-600 dark:text-teal-500 font-headline-md">Meditech</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-teal-600 dark:text-teal-400 font-semibold border-b-2 border-teal-600 px-1 py-5 h-16 flex items-center font-label-sm" href="#">Clinical</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 px-1 py-5 h-16 flex items-center font-label-sm" href="#">Operations</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 px-1 py-5 h-16 flex items-center font-label-sm" href="#">Diagnostics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm w-64 focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all" placeholder="Search patient ID or ethics case..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-slate-600 active:scale-95 transition-transform">notifications</button>
+<button class="material-symbols-outlined text-slate-600 active:scale-95 transition-transform">settings</button>
+<img class="w-8 h-8 rounded-full object-cover border border-slate-200" data-alt="A professional close-up portrait of a female medical practitioner in her late 40s wearing a crisp white doctor's coat and a subtle stethoscope. She has a warm, empathetic expression suitable for a palliative care specialist. The background is a soft-focus medical office with clean teal accents and bright, natural light, maintaining a modern clinical-minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD46kvj5zo3hYtenfxKANlTMr7FhMiFG9zjZMQIJjHebzIIQZKT8VE5fyGkiUNjmFggFnKbBNnwDqPCEVsa-rwDv_fT9wv28J0AufqjwI_vP3bHGCm3SS7XoV--z71gSDkzEn9VjrR1FE6ykR7edHMLyTovEynJ6zzfXyPTwyktJaHZYU0RD-vqzj7QH05rcUwRev1c-QSi71HIe_tw-Ob18DFipSgYZvj5AXli7EL5E8XLPpyAUhuIYsQLsk0PHHE1wm1WW2fgWDM"/>
+</div>
+</header>
+<!-- Side Navigation -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col p-4 z-40 mt-16">
+<div class="mb-8">
+<h2 class="font-manrope text-xs font-semibold uppercase tracking-wider text-slate-400 px-4 mb-4">Patient Management</h2>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-400 rounded-lg font-label-sm">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">medical_services</span> Clinical
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all font-label-sm">
+<span class="material-symbols-outlined">psychology</span> AI Insights
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all font-label-sm">
+<span class="material-symbols-outlined">groups</span> Population Health
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all font-label-sm">
+<span class="material-symbols-outlined">biotech</span> Diagnostics
+                </a>
+</nav>
+</div>
+<div class="mt-auto border-t border-slate-200 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 rounded-lg font-label-sm">
+<span class="material-symbols-outlined">contact_support</span> Support
+            </a>
+<button class="w-full mt-4 bg-error text-white font-label-sm py-3 rounded-lg flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">emergency_home</span> Emergency Override
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 mt-16 p-container-padding bg-background min-h-screen">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex text-xs text-slate-400 mb-2 gap-2">
+<span>Active Consultations</span>
+<span>/</span>
+<span class="text-teal-600">Bioethics Workspace</span>
+</nav>
+<h1 class="font-display-lg text-display-lg text-on-surface">Palliative Care Consultation</h1>
+<p class="text-body-base text-on-surface-variant mt-1">Patient: Elena Rodriguez (MRN: 8829-X) | Room 402-B</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline text-on-surface-variant rounded-lg font-label-sm hover:bg-surface-container transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">print</span> Export Directive
+                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label-sm hover:bg-primary-container transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">add</span> New Goal of Care
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Case Summary Card (Large) -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-slate-200 rounded-xl p-card-padding shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Clinical Ethics Summary</h3>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wide">Stage IV Metastatic Adenocarcinoma</p>
+</div>
+<span class="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-xs font-semibold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span> Pending Ethics Review
+                    </span>
+</div>
+<p class="text-body-base text-slate-600 leading-relaxed mb-6">
+                    Patient presents with progressive respiratory failure. Ethical dilemma regarding continued aggressive intervention vs. transition to comfort-based care. Family expresses conflicting views on "full code" status despite poor clinical prognosis. Current surrogate: Julian Rodriguez (Son).
+                </p>
+<div class="grid grid-cols-3 gap-4 p-4 bg-slate-50 rounded-lg border border-slate-100">
+<div>
+<p class="text-xs text-slate-400 font-medium mb-1">Pain Management</p>
+<p class="text-body-base font-semibold text-slate-700">Morphine IV Drip</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 font-medium mb-1">Cognitive Status</p>
+<p class="text-body-base font-semibold text-slate-700">Intermittently Lucid</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 font-medium mb-1">Last MD Visit</p>
+<p class="text-body-base font-semibold text-slate-700">08:45 AM Today</p>
+</div>
+</div>
+</div>
+<!-- DNR / Code Status (Callout) -->
+<div class="col-span-12 lg:col-span-4 bg-white border border-slate-200 rounded-xl p-card-padding shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md">DNR Order Status</h3>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div class="flex flex-col items-center py-6 border-2 border-dashed border-slate-100 rounded-xl bg-slate-50/50">
+<span class="text-3xl font-extrabold text-slate-400 mb-1">FULL CODE</span>
+<p class="text-xs text-slate-500 font-medium">Valid until updated by Ethics Board</p>
+</div>
+</div>
+<button class="w-full mt-6 py-3 border-2 border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-white transition-all uppercase tracking-widest text-xs">
+                    Update Code Status
+                </button>
+</div>
+<!-- Advanced Directives Checklist (Asymmetric Column) -->
+<div class="col-span-12 lg:col-span-5 bg-white border border-slate-200 rounded-xl p-card-padding shadow-sm">
+<h3 class="font-headline-md text-headline-md mb-6">Legal Documentation</h3>
+<ul class="space-y-4">
+<li class="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-lg transition-all border border-transparent hover:border-slate-100 group">
+<div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center text-teal-600">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-1">
+<p class="text-body-base font-semibold">Living Will (2019)</p>
+<p class="text-xs text-slate-400">Verified by Medical Records</p>
+</div>
+<span class="material-symbols-outlined text-teal-500">check_circle</span>
+</li>
+<li class="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-lg transition-all border border-transparent hover:border-slate-100 group">
+<div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center text-teal-600">
+<span class="material-symbols-outlined">assignment_ind</span>
+</div>
+<div class="flex-1">
+<p class="text-body-base font-semibold">Medical POA (Julian R.)</p>
+<p class="text-xs text-slate-400">Identity Confirmed</p>
+</div>
+<span class="material-symbols-outlined text-teal-500">check_circle</span>
+</li>
+<li class="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-lg transition-all border border-transparent hover:border-slate-100 group">
+<div class="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<div class="flex-1">
+<p class="text-body-base font-semibold">POLST Form</p>
+<p class="text-xs text-orange-600 font-medium">Signature Missing</p>
+</div>
+<button class="text-xs font-bold text-primary underline">UPLOAD</button>
+</li>
+</ul>
+</div>
+<!-- Family Goals Meeting Timeline (Detailed) -->
+<div class="col-span-12 lg:col-span-7 bg-white border border-slate-200 rounded-xl p-card-padding shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md">Care Goals Timeline</h3>
+<button class="text-sm font-semibold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">event</span> Schedule Meeting
+                    </button>
+</div>
+<div class="relative space-y-6 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-100">
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-white border-4 border-primary z-10"></div>
+<div class="bg-surface-container-low p-4 rounded-lg">
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold text-primary uppercase">Scheduled: Tomorrow, 2:00 PM</span>
+<span class="text-xs text-slate-400">Virtual Room 4</span>
+</div>
+<h4 class="text-body-base font-bold mt-1 text-on-surface">Family Goals of Care (GOC) Meeting</h4>
+<p class="text-xs text-slate-500 mt-2">Participants: Dr. Aris (Ethics), Julian R., Maria R., Chaplain Smith.</p>
+</div>
+</div>
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-white border-4 border-slate-200 z-10"></div>
+<div class="bg-white p-3 border border-slate-100 rounded-lg">
+<span class="text-xs text-slate-400">Oct 24, 2023</span>
+<h4 class="text-body-base font-semibold text-slate-700">Initial Palliative Consultation</h4>
+<p class="text-xs text-slate-500">Symptom management goals established. Patient expressed wish for 'dignified transition'.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Insight Panel (Bento Small) -->
+<div class="col-span-12 lg:col-span-6 bg-slate-900 text-white rounded-xl p-card-padding shadow-lg overflow-hidden relative group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 blur-3xl -mr-16 -mt-16"></div>
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-teal-400" data-weight="fill" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<h3 class="font-headline-md text-headline-md">Ethics Risk Analysis</h3>
+</div>
+<p class="text-slate-300 text-sm leading-relaxed mb-4">
+                    AI detects a high probability (84%) of "Moral Distress" among nursing staff regarding prolonged ventilation in this case. Comparative legal review suggests alignment with state-mandated non-futile care statutes.
+                </p>
+<div class="flex gap-4">
+<div class="flex-1 bg-white/5 p-3 rounded-lg border border-white/10">
+<p class="text-[10px] text-teal-400 uppercase font-bold">Consensus Score</p>
+<p class="text-xl font-bold">Low (32%)</p>
+</div>
+<div class="flex-1 bg-white/5 p-3 rounded-lg border border-white/10">
+<p class="text-[10px] text-teal-400 uppercase font-bold">Legal Stability</p>
+<p class="text-xl font-bold">Robust</p>
+</div>
+</div>
+</div>
+<!-- Staff Coordination List (Bento Small) -->
+<div class="col-span-12 lg:col-span-6 bg-white border border-slate-200 rounded-xl p-card-padding shadow-sm">
+<h3 class="font-headline-md text-headline-md mb-4">Interdisciplinary Team</h3>
+<div class="flex -space-x-3 overflow-hidden mb-6">
+<img class="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" data-alt="A portrait of a male chaplain in professional attire, looking contemplative and compassionate. Soft lighting, high-end medical office background, modern clinical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHrSGZ4-IW9Jd5spbtF_QOjiMWYSxo_81lTHNCtJycX3RtPCWfnqrWC86oIrDRwiucoQOH3Cb0ECR4OfF5W7xfBGF-Ba00OaVumT9OFTp4dHyAu3nsN7iS_tjfLVzDZUERBjetOmLf_0oCPvFfoI6fyulHuHosOg9MKtP2YSR0ctKceQXJJpJcOEMYWtacpH_D5HbMTJg0MN0yvnJ982UmnTsoakTCOqwibIbIXkWvhZuSv0-dq9KrD7nGHHUeiJwTLrrrFvpuLI8"/>
+<img class="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" data-alt="A female social worker with a friendly, supportive look, wearing a professional blazer. Clinical setting with clean lines, soft lighting, teal accents, corporate modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPIRDb_12-yTc1kRkE2UjGDXpu5W8S_eyrr-qtETLxdp42MS4WYF0Fe27MuI9maySm5iUhPsWrmjZNqSHYTPOgUN1_U2lrhpoWMVamlh3OmxjNLHGA0XLKdIh-zx1oe9HXWKNLyedygMIT6i09jcx86ht3BFnKcGcktnlHm84RcPTFPyY-6w8SfVHy6fS2lNs7weyUd5eLTjK8odaJVddEctQ_dwTLF2uY5cuZwjZEwLHydovc19_wz_pz5nl21T-mYig56cDL7sU"/>
+<img class="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" data-alt="A portrait of a diverse male nurse in light blue scrubs, looking professional and attentive. Bright hospital hallway background, clinical minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaze79-_5v8KrPbCDPOozRI8lvuMDyklWrukjjXuNciU-G9LTFf6y-OnxvpWMU_23fGOGK4US7Dts0iPacM-dC6_obuFJClbIdiPlqDP5KTC-ubo-QJWiZS3wcQz1YJ_WeVyTbAc4hOFuDJAjNclGdArMGWjKV6Iud1s5OHM66Qfqz8uq-0pGEaDKTH6w7k5BQ24oHMkooBIZCHMTsuYdpnfxDTLHrx0F6cB0SZ4CzV2q7ucR6uP2ABtfXoTGUj9jnHuAtN0McYRs"/>
+<div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-500 ring-2 ring-white">+2</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-600">Ethics Consult Lead</span>
+<span class="font-semibold">Dr. Sarah Aris</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-600">Spiritual Care</span>
+<span class="font-semibold">Chaplain David Smith</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-600">Social Services</span>
+<span class="font-semibold">Elena Vance</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Quick Action for Palliative Team -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform hover:bg-primary-container z-50">
+<span class="material-symbols-outlined text-3xl">chat</span>
+</button>
+</main>
+</body></html>

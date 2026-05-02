@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "surface-container": "#eaefed",
+                    "secondary": "#565e74",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "surface-container-highest": "#dee4e1",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-secondary": "#ffffff",
+                    "outline": "#6d7a77",
+                    "surface": "#f5faf8",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "outline-variant": "#bcc9c6",
+                    "inverse-on-surface": "#edf2f0",
+                    "background": "#f5faf8",
+                    "secondary-fixed": "#dae2fd",
+                    "on-secondary-fixed": "#131b2e",
+                    "secondary-container": "#dae2fd",
+                    "surface-tint": "#006a61",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#3d4947",
+                    "on-primary-container": "#f4fffc",
+                    "inverse-primary": "#6bd8cb",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#5c647a",
+                    "tertiary-fixed": "#ffdbce",
+                    "inverse-surface": "#2c3130",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#89f5e7",
+                    "on-primary-fixed-variant": "#005049",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-container": "#fffbff",
+                    "tertiary-container": "#b05e3d",
+                    "surface-bright": "#f5faf8",
+                    "surface-variant": "#dee4e1",
+                    "primary": "#00685f",
+                    "surface-container-low": "#f0f5f2",
+                    "primary-container": "#008378",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-primary-fixed": "#00201d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-background": "#171d1c",
+                    "on-surface": "#171d1c",
+                    "surface-dim": "#d6dbd9",
+                    "surface-container-high": "#e4e9e7",
+                    "on-tertiary-fixed": "#370e00",
+                    "tertiary": "#924628"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "gutter": "20px",
+                    "container-padding": "24px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "body-base": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "data-point": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200 shadow-sm flex justify-between items-center w-full px-6 h-16 font-manrope antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700">Meditech</span>
+<div class="hidden md:flex gap-6">
+<a class="text-teal-600 font-semibold" href="#">Clinical</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors" href="#">Diagnostics</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors" href="#">Operations</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors" href="#">Finance</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors active:opacity-80">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<button class="flex items-center gap-2 p-1 pl-3 bg-slate-50 border border-slate-200 rounded-full hover:bg-slate-100 transition-colors">
+<span class="text-xs font-medium text-slate-600">Dr. Aris Thorne</span>
+<span class="material-symbols-outlined text-teal-600" data-weight="fill" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</button>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-full w-64 border-r border-slate-200 bg-slate-50 flex flex-col fixed left-0 top-16 h-[calc(100vh-64px)] py-4 z-40 hidden md:flex">
+<div class="px-6 mb-8">
+<h2 class="text-lg font-bold text-slate-900 font-manrope">Meditech Suite</h2>
+<p class="text-xs text-slate-500 font-manrope">Health System Admin</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-teal-700 bg-teal-50 border-r-4 border-teal-600 font-manrope text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+                    Clinical
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 font-manrope text-sm font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">biotech</span>
+                    Diagnostics
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 font-manrope text-sm font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings_suggest</span>
+                    Operations
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 font-manrope text-sm font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+                    Finance
+                </a>
+</nav>
+<div class="px-3 py-4 space-y-1 border-t border-slate-200">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 font-manrope text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    System Status
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 font-manrope text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</div>
+<div class="px-4 mt-4">
+<button class="w-full py-3 px-4 bg-teal-600 text-white rounded-lg font-bold text-sm hover:bg-teal-700 transition-colors shadow-sm">
+                    Emergency Portal
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-container-padding bg-surface">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div>
+<h1 class="text-display-lg font-display-lg text-on-background">Blood Bank Management</h1>
+<p class="text-body-base font-body-base text-secondary">Real-time inventory tracking and clinical transfusion logs.</p>
+</div>
+<button class="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition-all font-headline-md text-sm">
+<span class="material-symbols-outlined">emergency_share</span>
+                    Issue Blood
+                </button>
+</div>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Critical Alerts Section -->
+<section class="lg:col-span-12 xl:col-span-4 space-y-4">
+<div class="bg-error-container border border-error/10 p-card-padding rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md text-on-error-container flex items-center gap-2">
+<span class="material-symbols-outlined text-error">warning</span>
+                                Critical Low Alert
+                            </h3>
+<span class="px-2 py-1 bg-error text-on-error rounded-full text-[10px] font-bold uppercase tracking-widest">Immediate</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-white/50 rounded-lg border border-error/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error flex items-center justify-center text-white font-bold">O-</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-error-container">Universal Donor</p>
+<p class="text-data-point font-data-point text-error">2 Units</p>
+</div>
+</div>
+<button class="text-error font-bold text-sm underline">Request</button>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/50 rounded-lg border border-error/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error flex items-center justify-center text-white font-bold">B-</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-error-container">Rare Type</p>
+<p class="text-data-point font-data-point text-error">1 Unit</p>
+</div>
+</div>
+<button class="text-error font-bold text-sm underline">Request</button>
+</div>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Inbound Shipments</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-2 h-10 bg-primary-fixed rounded-full"></div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-on-surface">Red Cross Central</p>
+<p class="text-xs text-secondary">24 Units (A+, O+) • ETA 14:30</p>
+</div>
+<span class="text-xs font-bold text-primary">IN ROUTE</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-2 h-10 bg-secondary-fixed rounded-full"></div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-on-surface">St. Jude Medical</p>
+<p class="text-xs text-secondary">12 Units (AB-) • ETA 18:00</p>
+</div>
+<span class="text-xs font-bold text-secondary">PENDING</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Inventory Progress Section -->
+<section class="lg:col-span-12 xl:col-span-8 bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md text-on-surface">Real-Time Inventory</h3>
+<div class="flex gap-2">
+<span class="flex items-center gap-1 text-xs font-medium text-secondary">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Safe
+                            </span>
+<span class="flex items-center gap-1 text-xs font-medium text-secondary">
+<span class="w-2 h-2 rounded-full bg-error"></span> Critical
+                            </span>
+</div>
+</div>
+<div class="p-card-padding grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+<!-- Blood Item -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="text-headline-md font-bold text-on-surface">A+ <span class="text-xs font-normal text-secondary">(Positive)</span></span>
+<span class="text-sm font-bold text-primary">85% <span class="text-xs font-normal text-secondary ml-1">42 Units</span></span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 85%"></div>
+</div>
+<p class="text-[10px] text-secondary uppercase font-bold tracking-tighter">Threshold: 10 Units</p>
+</div>
+<!-- Blood Item -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="text-headline-md font-bold text-on-surface">O+ <span class="text-xs font-normal text-secondary">(Positive)</span></span>
+<span class="text-sm font-bold text-primary">62% <span class="text-xs font-normal text-secondary ml-1">31 Units</span></span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 62%"></div>
+</div>
+<p class="text-[10px] text-secondary uppercase font-bold tracking-tighter">Threshold: 15 Units</p>
+</div>
+<!-- Blood Item -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="text-headline-md font-bold text-on-surface">O- <span class="text-xs font-normal text-error">Critical</span></span>
+<span class="text-sm font-bold text-error">10% <span class="text-xs font-normal text-secondary ml-1">2 Units</span></span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 10%"></div>
+</div>
+<p class="text-[10px] text-secondary uppercase font-bold tracking-tighter">Threshold: 20 Units</p>
+</div>
+<!-- Blood Item -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="text-headline-md font-bold text-on-surface">AB+ <span class="text-xs font-normal text-secondary">(Positive)</span></span>
+<span class="text-sm font-bold text-primary">94% <span class="text-xs font-normal text-secondary ml-1">18 Units</span></span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 94%"></div>
+</div>
+<p class="text-[10px] text-secondary uppercase font-bold tracking-tighter">Threshold: 5 Units</p>
+</div>
+<!-- Blood Item -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="text-headline-md font-bold text-on-surface">A- <span class="text-xs font-normal text-secondary">(Negative)</span></span>
+<span class="text-sm font-bold text-primary">45% <span class="text-xs font-normal text-secondary ml-1">9 Units</span></span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 45%"></div>
+</div>
+<p class="text-[10px] text-secondary uppercase font-bold tracking-tighter">Threshold: 8 Units</p>
+</div>
+<!-- Blood Item -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="text-headline-md font-bold text-on-surface">B+ <span class="text-xs font-normal text-secondary">(Positive)</span></span>
+<span class="text-sm font-bold text-primary">78% <span class="text-xs font-normal text-secondary ml-1">26 Units</span></span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 78%"></div>
+</div>
+<p class="text-[10px] text-secondary uppercase font-bold tracking-tighter">Threshold: 12 Units</p>
+</div>
+</div>
+</section>
+<!-- Transfusion Log Table -->
+<section class="lg:col-span-12 bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Transfusions</h3>
+<button class="text-primary text-sm font-bold hover:underline">Download CSV</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-secondary uppercase tracking-wider">Recipient ID</th>
+<th class="px-6 py-4 text-xs font-bold text-secondary uppercase tracking-wider">Blood Type</th>
+<th class="px-6 py-4 text-xs font-bold text-secondary uppercase tracking-wider">Units</th>
+<th class="px-6 py-4 text-xs font-bold text-secondary uppercase tracking-wider">Department</th>
+<th class="px-6 py-4 text-xs font-bold text-secondary uppercase tracking-wider">timestamp</th>
+<th class="px-6 py-4 text-xs font-bold text-secondary uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-medium text-on-surface">#PAT-88219</td>
+<td class="px-6 py-4"><span class="px-2 py-1 bg-primary/10 text-primary font-bold rounded">O+</span></td>
+<td class="px-6 py-4 text-on-surface">3 Units</td>
+<td class="px-6 py-4 text-on-surface">ER - Trauma 2</td>
+<td class="px-6 py-4 text-secondary text-sm">Oct 24, 10:12 AM</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span> Completed
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-medium text-on-surface">#PAT-88402</td>
+<td class="px-6 py-4"><span class="px-2 py-1 bg-primary/10 text-primary font-bold rounded">A+</span></td>
+<td class="px-6 py-4 text-on-surface">1 Unit</td>
+<td class="px-6 py-4 text-on-surface">Surgery - OR 4</td>
+<td class="px-6 py-4 text-secondary text-sm">Oct 24, 09:45 AM</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span> Completed
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-medium text-on-surface">#PAT-87991</td>
+<td class="px-6 py-4"><span class="px-2 py-1 bg-error/10 text-error font-bold rounded">O-</span></td>
+<td class="px-6 py-4 text-on-surface">2 Units</td>
+<td class="px-6 py-4 text-on-surface">ICU - Bed 12</td>
+<td class="px-6 py-4 text-secondary text-sm">Oct 24, 09:15 AM</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-fixed text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span> Processing
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 px-4 pb-safe z-50">
+<a class="flex flex-col items-center justify-center text-teal-600 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">emergency_home</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">person_search</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Patients</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="md:ml-64 bg-white border-t border-slate-100 flex flex-col md:flex-row justify-between items-center py-6 px-8 mt-auto font-manrope text-xs text-slate-500">
+<p>© 2024 Meditech Healthcare Systems. All rights reserved.</p>
+<div class="flex gap-6 mt-4 md:mt-0">
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">System Status</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Direct Support</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Privacy Protocol</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Compliance</a>
+</div>
+</footer>
+</body></html>

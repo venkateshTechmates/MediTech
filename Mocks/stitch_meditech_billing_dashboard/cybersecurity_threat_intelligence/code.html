@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cybersecurity Dashboard | Meditech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eaefed",
+                        "secondary": "#565e74",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-background": "#171d1c",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed": "#131b2e",
+                        "primary-fixed": "#89f5e7",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-bright": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-primary-container": "#f4fffc",
+                        "surface-container-highest": "#dee4e1",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "surface-variant": "#dee4e1",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-primary": "#ffffff",
+                        "background": "#f5faf8",
+                        "on-primary-fixed-variant": "#005049",
+                        "inverse-primary": "#6bd8cb",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d6dbd9",
+                        "secondary-container": "#dae2fd",
+                        "surface-container-low": "#f0f5f2",
+                        "on-primary-fixed": "#00201d",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "secondary-fixed": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "tertiary": "#924628",
+                        "primary": "#00685f",
+                        "primary-container": "#008378",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#3d4947",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f5faf8",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-high": "#e4e9e7",
+                        "inverse-surface": "#2c3130",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-tertiary-fixed": "#370e00",
+                        "outline": "#6d7a77",
+                        "outline-variant": "#bcc9c6",
+                        "on-surface": "#171d1c",
+                        "surface-tint": "#006a61"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "gutter": "20px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "data-point": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .heat-map-cell {
+            aspect-ratio: 1/1;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-teal-600 dark:text-teal-400 font-manrope antialiased fixed top-0 w-full border-b z-50 border-slate-200 dark:border-slate-800 shadow-sm flex justify-between items-center px-6 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700 dark:text-teal-500">Meditech</span>
+<div class="hidden md:flex gap-6">
+<span class="text-slate-500 dark:text-slate-400 font-medium hover:text-teal-600 cursor-pointer transition-colors">Clinical</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium hover:text-teal-600 cursor-pointer transition-colors">Diagnostics</span>
+<span class="text-teal-600 dark:text-teal-400 font-semibold cursor-pointer">Operations</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium hover:text-teal-600 cursor-pointer transition-colors">Finance</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-1.5 rounded-full border-slate-200 bg-slate-50 text-sm focus:ring-teal-500 focus:border-teal-500 w-64" placeholder="Search systems..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-500">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-500">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-500">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="bg-slate-50 dark:bg-slate-950 font-manrope text-sm font-medium h-full w-64 border-r border-slate-200 dark:border-slate-800 no-shadow flex flex-col fixed left-0 top-0 h-screen py-4 hidden lg:flex pt-20">
+<div class="px-6 mb-8">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white">Threat Intel</h2>
+<p class="text-xs text-slate-500">Security Command Center</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-3 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 border-r-4 border-teal-600 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="security" data-weight="fill" style="font-variation-settings: 'FILL' 1;">security</span>
+<span>System Security</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-900 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span>Clinical Data</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-900 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span>Diagnostics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-900 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+<span>Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-900 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Finance</span>
+</a>
+</nav>
+<div class="px-4 mb-4">
+<button class="w-full py-2.5 bg-primary text-on-primary rounded-lg font-bold flex items-center justify-center gap-2 shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">emergency_share</span>
+                Emergency Portal
+            </button>
+</div>
+<div class="px-3 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-teal-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+<span>System Status</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-teal-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span>Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:pl-64 pt-16 min-h-screen">
+<div class="p-container-padding max-w-7xl mx-auto space-y-gutter">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-md text-display-lg text-on-surface">Cybersecurity &amp; Threat Intelligence</h1>
+<p class="text-on-surface-variant font-body-base">Monitoring 14,208 endpoints across the hospital network</p>
+</div>
+<div class="flex gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-error/10 text-error rounded-full text-label-sm border border-error/20">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                        High Risk: 3 Critical Alerts
+                    </div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-label-sm border border-primary/20">
+<span class="material-symbols-outlined text-sm" data-icon="verified_user">verified_user</span>
+                        HIPAA Compliant
+                    </div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Anomalous Activity - Large Column -->
+<div class="md:col-span-8 space-y-gutter">
+<!-- Access Attempt Heatmap Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">public</span>
+                                Access Attempt Heatmap
+                            </h3>
+<select class="text-label-sm border-none bg-surface-container-low rounded-lg px-3 py-1 ring-0 focus:ring-0">
+<option>Last 24 Hours</option>
+<option>Last 7 Days</option>
+</select>
+</div>
+<div class="relative h-64 w-full bg-slate-100 rounded-lg overflow-hidden group">
+<img class="w-full h-full object-cover opacity-80" data-alt="A detailed global heat map displayed on a sleek, professional digital dashboard. Vibrant pulses of neon teal and urgent red highlight login attempts across various continents. The aesthetic is clean and high-tech, fitting a modern hospital cybersecurity command center with soft ambient shadows and low-contrast UI elements. The lighting is bright and clinical, emphasizing clarity and data precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCbOOvnJ7NgqBx8uRCcnVzEHaiicsUN1x48YWPKV2H1d7xtVKmrik9IgrcqNkXD2wMp9YsEnraRRP8g5AU4tXouWcJeeDWt4lPelTNYUkkpQEJg4pdwG10HpJNR4pihEYxLHYmMozF6Q3jxMe6cjFxCvOqmvagSlZWGHESSl-zKKupgh_eZt5yIT23A45L2Bw2x9B02WTeAiAc3Yto3Cti_K2VkZzEN7nhwRQUmDgtr2eKkVI-N_p6Ms_XdkWObEphpoYgVnNySuA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+<div class="absolute top-4 left-4 p-3 bg-white/90 backdrop-blur-md rounded-lg shadow-lg border border-slate-200">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest">Active Threats</p>
+<p class="text-2xl font-display-lg text-error">429</p>
+<p class="text-[10px] text-slate-400">Blocked in last 60m</p>
+</div>
+</div>
+<div class="mt-4 grid grid-cols-7 gap-2">
+<!-- Simulated Heatmap Grid Footer -->
+<div class="flex flex-col gap-1">
+<div class="h-2 bg-primary/20 rounded"></div>
+<span class="text-[10px] text-center text-slate-400">MON</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="h-2 bg-primary/40 rounded"></div>
+<span class="text-[10px] text-center text-slate-400">TUE</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="h-2 bg-error/60 rounded"></div>
+<span class="text-[10px] text-center text-slate-400">WED</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="h-2 bg-primary/80 rounded"></div>
+<span class="text-[10px] text-center text-slate-400">THU</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="h-2 bg-primary/30 rounded"></div>
+<span class="text-[10px] text-center text-slate-400">FRI</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="h-2 bg-primary/10 rounded"></div>
+<span class="text-[10px] text-center text-slate-400">SAT</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="h-2 bg-primary/10 rounded"></div>
+<span class="text-[10px] text-center text-slate-400">SUN</span>
+</div>
+</div>
+</div>
+<!-- Anomalous Activity List -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-headline-md">Anomalous Activity Alerts</h3>
+<button class="text-primary text-label-sm font-bold hover:underline">View All Logs</button>
+</div>
+<div class="space-y-3">
+<!-- Alert Item -->
+<div class="flex items-center justify-between p-4 bg-error-container/20 rounded-xl border border-error/10 hover:bg-error-container/30 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="gpp_maybe">gpp_maybe</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Multiple Unauthorized Login Attempts</p>
+<p class="text-xs text-on-surface-variant">Source: 192.168.1.105 | Location: Moscow, RU</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-error uppercase">Critical</p>
+<p class="text-[10px] text-on-surface-variant">2 mins ago</p>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="flex items-center justify-between p-4 bg-tertiary-fixed/20 rounded-xl border border-tertiary/10 hover:bg-tertiary-fixed/30 transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="lock_open">lock_open</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Off-Hours Database Export</p>
+<p class="text-xs text-on-surface-variant">User: Dr. Sarah Jenkins (Radiology)</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-tertiary uppercase">Suspicious</p>
+<p class="text-[10px] text-on-surface-variant">14 mins ago</p>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl border border-outline-variant/30 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="wifi_password">wifi_password</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">New Device Registered</p>
+<p class="text-xs text-on-surface-variant">Asset: iPad-ER-Unit-4 (Unassigned)</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-secondary uppercase">Notice</p>
+<p class="text-[10px] text-on-surface-variant">1 hour ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column - Sidebar style cards -->
+<div class="md:col-span-4 space-y-gutter">
+<!-- Encryption Status Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm overflow-hidden relative">
+<div class="flex flex-col gap-4">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">encrypted</span>
+                                Encryption Status
+                            </h3>
+<div class="flex flex-col items-center justify-center py-6">
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-slate-100" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="10.9" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-display-lg text-on-surface">97%</span>
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">Secured</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center p-2 rounded bg-surface-container-low">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-label-sm">Patient Health Records</span>
+</div>
+<span class="text-xs font-bold text-primary">100%</span>
+</div>
+<div class="flex justify-between items-center p-2 rounded bg-surface-container-low">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-label-sm">Imaging DB (PACS)</span>
+</div>
+<span class="text-xs font-bold text-primary">100%</span>
+</div>
+<div class="flex justify-between items-center p-2 rounded bg-surface-container-low">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-label-sm">Legacy Research Archive</span>
+</div>
+<span class="text-xs font-bold text-error">82%</span>
+</div>
+</div>
+<button class="w-full py-2 bg-primary/10 text-primary border border-primary/20 rounded-lg text-label-sm font-bold hover:bg-primary/20 transition-colors">
+                                Initiate Batch Encryption
+                            </button>
+</div>
+</div>
+<!-- Security Patch Compliance -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm">
+<h3 class="font-headline-md text-headline-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">system_update</span>
+                            Patch Compliance
+                        </h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between mb-1.5">
+<span class="text-label-sm text-on-surface-variant">Hospital Workstations</span>
+<span class="text-label-sm font-bold">12,402 / 12,800</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[96.8%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1.5">
+<span class="text-label-sm text-on-surface-variant">Medical IoT Devices</span>
+<span class="text-label-sm font-bold">1,120 / 1,400</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[80%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1.5">
+<span class="text-label-sm text-on-surface-variant">Core Network Servers</span>
+<span class="text-label-sm font-bold">7 / 8</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-error w-[87%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 border-t border-slate-100 pt-4">
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-widest mb-3">Critical Missing Patches</p>
+<div class="flex items-center gap-3 p-3 bg-error-container/10 border border-error/5 rounded-lg mb-2">
+<span class="material-symbols-outlined text-error text-lg" data-icon="emergency_home">emergency_home</span>
+<div>
+<p class="text-xs font-bold">KB5034441 Security Update</p>
+<p class="text-[10px] text-slate-500">Target: Cardiology Wing Servers</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Threat Intelligence Feed - Horizontal Layout -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md">External Threat Intelligence Feed</h3>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded">LIVE</span>
+<span class="px-2 py-1 bg-slate-100 text-slate-500 text-[10px] font-bold rounded">CVE-2024-DB</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-4 border border-slate-100 rounded-lg hover:border-primary/30 transition-colors">
+<p class="text-[10px] text-primary font-bold uppercase mb-1">Microsoft Security</p>
+<h4 class="text-sm font-bold mb-2">Zero-Day Vulnerability in Windows Print Spooler</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2">A new RCE vulnerability has been identified affecting all versions of Windows Server 2022...</p>
+<div class="mt-4 flex items-center justify-between">
+<span class="text-[10px] text-slate-400">1 hour ago</span>
+<span class="text-xs font-bold text-error">9.8 CVSS</span>
+</div>
+</div>
+<div class="p-4 border border-slate-100 rounded-lg hover:border-primary/30 transition-colors">
+<p class="text-[10px] text-primary font-bold uppercase mb-1">Health-ISAC Alert</p>
+<h4 class="text-sm font-bold mb-2">Targeted Ransomware Campaign: MedusaLocker</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2">Campaign targeting clinical imaging systems (DICOM) via exposed RDP ports in pediatric units...</p>
+<div class="mt-4 flex items-center justify-between">
+<span class="text-[10px] text-slate-400">3 hours ago</span>
+<span class="text-xs font-bold text-tertiary">8.1 CVSS</span>
+</div>
+</div>
+<div class="p-4 border border-slate-100 rounded-lg hover:border-primary/30 transition-colors">
+<p class="text-[10px] text-primary font-bold uppercase mb-1">CISA Advisory</p>
+<h4 class="text-sm font-bold mb-2">Critical Flaw in Network Switch Firmware</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2">Hospital-grade networking hardware from major vendors requires immediate patch application...</p>
+<div class="mt-4 flex items-center justify-between">
+<span class="text-[10px] text-slate-400">5 hours ago</span>
+<span class="text-xs font-bold text-tertiary">7.5 CVSS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-950 text-teal-600 dark:text-teal-400 font-manrope text-xs text-slate-500 w-full border-t border-slate-100 dark:border-slate-900 no-shadow flex flex-col md:flex-row justify-between items-center py-6 px-8 mt-auto lg:pl-72">
+<div class="mb-4 md:mb-0">
+<span class="font-bold text-teal-600">Meditech</span>
+<span class="ml-2 text-slate-400">© 2024 Meditech Healthcare Systems. All rights reserved.</span>
+</div>
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">System Status</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Direct Support</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Privacy Protocol</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Compliance</a>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 w-full rounded-t-lg border-t z-50 bg-white dark:bg-slate-900 text-teal-600 dark:text-teal-400 border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] flex justify-around items-center h-16 px-4 pb-safe">
+<a class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-400 font-manrope text-[10px] font-bold uppercase tracking-wider scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_home">emergency_home</span>
+<span>Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-manrope text-[10px] font-bold uppercase tracking-wider scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-manrope text-[10px] font-bold uppercase tracking-wider scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+<span>Patients</span>
+</a>
+</nav>
+</body></html>

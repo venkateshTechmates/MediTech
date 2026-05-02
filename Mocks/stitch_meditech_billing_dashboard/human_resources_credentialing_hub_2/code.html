@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech | HR &amp; Credentialing Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f0f5f2",
+                    "surface-tint": "#006a61",
+                    "on-primary-fixed-variant": "#005049",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "surface-variant": "#dee4e1",
+                    "on-surface": "#171d1c",
+                    "on-primary-fixed": "#00201d",
+                    "surface-bright": "#f5faf8",
+                    "on-primary-container": "#f4fffc",
+                    "inverse-primary": "#6bd8cb",
+                    "tertiary-fixed": "#ffdbce",
+                    "surface-container": "#eaefed",
+                    "on-background": "#171d1c",
+                    "on-secondary-fixed": "#131b2e",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#edf2f0",
+                    "surface-dim": "#d6dbd9",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#f5faf8",
+                    "on-tertiary-fixed": "#370e00",
+                    "on-tertiary-container": "#fffbff",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#b05e3d",
+                    "secondary-fixed": "#dae2fd",
+                    "primary-container": "#008378",
+                    "on-surface-variant": "#3d4947",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#565e74",
+                    "primary-fixed": "#89f5e7",
+                    "surface-container-highest": "#dee4e1",
+                    "secondary-container": "#dae2fd",
+                    "primary": "#00685f",
+                    "on-secondary-container": "#5c647a",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "background": "#f5faf8",
+                    "inverse-surface": "#2c3130",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "outline-variant": "#bcc9c6",
+                    "outline": "#6d7a77",
+                    "tertiary": "#924628",
+                    "surface-container-high": "#e4e9e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "container-padding": "24px",
+                    "card-padding": "20px",
+                    "gutter": "20px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "data-point": ["Inter"],
+                    "body-base": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "headline-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f5faf8;
+            color: #171d1c;
+        }
+    </style>
+</head>
+<body class="font-body-base text-body-base">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700 dark:text-teal-400">Meditech</span>
+<div class="hidden md:flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-full w-64 focus:ring-2 focus:ring-teal-600/20 text-sm" placeholder="Search staff or credentials..." type="text"/>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors"><span class="material-symbols-outlined">help</span></button>
+<div class="h-8 w-8 rounded-full bg-teal-100 flex items-center justify-center text-teal-700 font-bold overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A professional headshot of a female hospital administrator in her 40s wearing a clean white blazer. She has a warm, confident smile and is positioned against a soft-focus clinical background with cool blue and teal lighting. The photo is high-resolution with a shallow depth of field, embodying the corporate-modern aesthetic of the medical brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfbgfy2NC-jJaJLBom3UIbejr_Zf9trxbkqfMqI456RBI72cxcPTreH5yZNEOzzV03u32RgPYsx3ydgCDk5UckMkABwZFZQWiTNI1nDuiGD9h-uzjU_Qf6pHUgfdFW8Q6SBPOtBnlyIJuZiTlK21tbMyZtLPJ_P7jzeCQ6sVbLskCjpDB3S_8lM1jrEFWDZNJG5RZ9prqAA3DMe2Qq8KzpyYPWfg5b3lVB2MUV89GziitjgyjNhD2L5NOdxZo4YrEN1XBpSfrrZmc"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 h-screen w-64 border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 z-30 pt-20 font-['Manrope'] text-[13px] font-medium">
+<div class="mb-6 px-2">
+<h2 class="text-lg font-black text-slate-900 dark:text-white">Health Systems</h2>
+<p class="text-slate-500 text-xs">v4.2 • Admin Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 rounded-md border-l-4 border-teal-600 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Patient Flow</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Clinical Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>SDOH Directory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Staff Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+<div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+<p class="text-xs text-slate-400 mb-2 uppercase tracking-wider font-bold">Storage Status</p>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-teal-600 w-3/4"></div>
+</div>
+<p class="text-[11px] text-slate-500 mt-2">75% of credential vault used.</p>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen p-container-padding">
+<!-- Header Section -->
+<header class="mb-stack-md flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Staffing &amp; Credentialing Hub</h1>
+<p class="text-on-surface-variant font-body-base">Workforce management and onboarding pipeline tracking.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline rounded-lg font-label-sm text-label-sm text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Report
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:opacity-90 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">person_add</span> Add New Hire
+                </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Recruitment Funnel: Surgeons -->
+<div class="col-span-12 lg:col-span-8 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">surgical</span>
+                        Recruitment Funnel: Surgeons &amp; Pharmacists
+                    </h3>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-container-low text-on-surface-variant text-[10px] font-bold rounded uppercase">Current Q3</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4 mb-8">
+<div class="p-4 bg-surface-container-lowest border border-outline-variant rounded-lg">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Applied</p>
+<p class="text-data-point font-data-point text-on-surface">124</p>
+<p class="text-[11px] text-teal-600 font-bold mt-1 flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px]">trending_up</span> +12%</p>
+</div>
+<div class="p-4 bg-surface-container-lowest border border-outline-variant rounded-lg">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Interviewing</p>
+<p class="text-data-point font-data-point text-on-surface">32</p>
+<p class="text-[11px] text-slate-400 font-bold mt-1">Stable</p>
+</div>
+<div class="p-4 bg-surface-container-lowest border border-outline-variant rounded-lg">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Offer Sent</p>
+<p class="text-data-point font-data-point text-on-surface">14</p>
+<p class="text-[11px] text-error font-bold mt-1 flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px]">trending_down</span> -2%</p>
+</div>
+<div class="p-4 bg-primary text-on-primary rounded-lg">
+<p class="text-label-sm font-label-sm opacity-80 mb-1">Hired</p>
+<p class="text-data-point font-data-point">8</p>
+<p class="text-[11px] opacity-80 mt-1 font-bold">Goal: 10</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-slate-100 overflow-hidden">
+<img alt="Candidate" data-alt="A clean, professional portrait of a young male pharmacist in his early 30s. He is wearing a modern navy lab coat and a subtle smile. The background is a brightly lit, sterile pharmaceutical laboratory with shelves of medication in soft focus. The overall atmosphere is trustworthy, clinical, and precise, consistent with the Meditech brand colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm_o7FqKHSKDXyHKdE6aJJt5UOYp_S_PFafndGqBnpOOVENkhBv03WtCJNaE9Z2lzgMStv9RK1vov5hRd2axzEOO-n9xYHkDSg9UoZEr9FrCBnYaJx09nQpWbI9Be6BddJr5zLrTiZLis5o3w_TreFlDKw-v6ec-jLh6a8rZmBJfphAkY0SEzU5LfvXoKtYhpkJTmpxszS2IZV-xVaJYRDuAAbsZQBD-gOQbDd3GrzzwTNOBDJkpl8njNANNNNzEKBL7TIJ6W-_2E"/>
+</div>
+<div>
+<p class="font-semibold text-sm">Dr. Marcus Thorne</p>
+<p class="text-xs text-on-surface-variant">Lead Pharmacist Candidate • Round 3</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-xs font-bold text-teal-600">High Match</p>
+<p class="text-[10px] text-on-surface-variant">Score: 94%</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary cursor-pointer">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-slate-100 overflow-hidden">
+<img alt="Candidate" data-alt="A professional headshot of a middle-aged female surgeon with salt-and-pepper hair, wearing a teal scrub top and a stethoscope. She has a focused yet approachable expression. The background is a modern hospital hallway with clean glass surfaces and soft, ambient daylight. The lighting is crisp and highlights her features clearly, maintaining a high-end medical professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtVfN814qNrkfSvPfUva7ysuUaMCVM5Os6UaTCWrk-ORwXYbwmlgnobJ4rIPcq4rJCyI9ScNw1ZfHHGV-gYMjLrNhSg7aAB0YLi9gh-PaSKIMtwrJOOFRTSXelhItxixDevPOaKFBTe9NVu9ZjuW_O5pHcPDwdffOYbXpcdjy3vKXNJbJ1gtySKG2jiWsaKqQ7-FIbeqeUBIGZiApofaEqKazSrAfOw6Z1Z9UOx3SzTdunXiMwh6vuyEKfVCCsyA3kdFu2feTC4uA"/>
+</div>
+<div>
+<p class="font-semibold text-sm">Dr. Elena Rodriguez</p>
+<p class="text-xs text-on-surface-variant">Orthopedic Surgeon • Final Offer</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-xs font-bold text-secondary-container text-on-secondary-container">Negotiation</p>
+<p class="text-[10px] text-on-surface-variant">Expires in 2 days</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary cursor-pointer">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Credentialing Status -->
+<div class="col-span-12 lg:col-span-4 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">verified_user</span>
+                    Credentialing
+                </h3>
+<div class="space-y-6">
+<div class="p-4 bg-error-container/20 rounded-xl border-l-4 border-error">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-error font-bold text-sm">Expired Credentials</p>
+<p class="text-on-surface-variant text-xs">Action required immediately</p>
+</div>
+<span class="text-2xl font-bold text-error">04</span>
+</div>
+<div class="space-y-2 mt-4">
+<div class="flex justify-between items-center text-xs">
+<span class="text-on-surface">Dr. Sarah Jenkins</span>
+<span class="px-2 py-0.5 bg-error text-white rounded-full text-[10px]">DEA License</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-on-surface">Dr. James Wilson</span>
+<span class="px-2 py-0.5 bg-error text-white rounded-full text-[10px]">Board Cert</span>
+</div>
+</div>
+</div>
+<div class="p-4 bg-tertiary-fixed/30 rounded-xl border-l-4 border-tertiary">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-tertiary font-bold text-sm">Pending Approval</p>
+<p class="text-on-surface-variant text-xs">In verification queue</p>
+</div>
+<span class="text-2xl font-bold text-tertiary">12</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 mt-4">
+<div class="bg-tertiary h-full w-[65%]"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant mt-2 text-right">65% Processed</p>
+</div>
+<button class="w-full py-2.5 border-2 border-dashed border-outline-variant rounded-xl text-on-surface-variant font-label-sm text-label-sm hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">upload_file</span> Upload New Certification
+                    </button>
+</div>
+</div>
+<!-- Onboarding Pipeline: IT & Orientation -->
+<div class="col-span-12 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Onboarding &amp; Provisioning Pipeline</h3>
+<p class="text-on-surface-variant font-body-base">Tracking technical setup and hospital orientation stages.</p>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low p-1.5 rounded-lg">
+<button class="px-3 py-1.5 bg-white shadow-sm rounded-md text-xs font-bold text-primary">Timeline View</button>
+<button class="px-3 py-1.5 text-xs font-medium text-on-surface-variant">List View</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+<!-- Step 1 -->
+<div class="relative">
+<div class="flex items-center gap-3 mb-4">
+<div class="h-8 w-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1</div>
+<p class="font-bold text-sm">HR Finalization</p>
+</div>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex justify-between mb-1">
+<span class="text-[11px] font-bold text-on-surface">Kelly Adams</span>
+<span class="text-[10px] text-teal-600 font-bold uppercase">Done</span>
+</div>
+<div class="h-1 w-full bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative">
+<div class="flex items-center gap-3 mb-4">
+<div class="h-8 w-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">2</div>
+<p class="font-bold text-sm">IT Provisioning</p>
+</div>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low rounded-lg border border-primary/30">
+<div class="flex justify-between mb-1">
+<span class="text-[11px] font-bold text-on-surface">David Chen</span>
+<span class="text-[10px] text-primary font-bold">75%</span>
+</div>
+<div class="h-1 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+<div class="flex gap-2 mt-2">
+<span class="material-symbols-outlined text-[14px] text-primary">mail</span>
+<span class="material-symbols-outlined text-[14px] text-primary">badge</span>
+<span class="material-symbols-outlined text-[14px] text-slate-300">vpn_key</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative">
+<div class="flex items-center gap-3 mb-4">
+<div class="h-8 w-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold">3</div>
+<p class="font-bold text-sm">Orientation</p>
+</div>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant border-dashed">
+<div class="flex justify-between mb-1">
+<span class="text-[11px] font-bold text-on-surface-variant italic">Waiting...</span>
+</div>
+<p class="text-[10px] text-on-surface-variant">Scheduled for Oct 12</p>
+</div>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative">
+<div class="flex items-center gap-3 mb-4">
+<div class="h-8 w-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold">4</div>
+<p class="font-bold text-sm">Unit Placement</p>
+</div>
+<div class="h-20 flex items-center justify-center border-2 border-dashed border-outline-variant rounded-xl text-slate-300">
+<span class="material-symbols-outlined">hourglass_empty</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Workforce Analytics (Small Cards) -->
+<div class="col-span-12 lg:col-span-6 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h4 class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest mb-4">Specialty Distribution</h4>
+<div class="flex items-end gap-2 h-40">
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/20 rounded-t-lg h-[80%] flex items-end justify-center pb-2">
+<span class="text-xs font-bold text-primary">42</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Surg</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/40 rounded-t-lg h-[45%] flex items-end justify-center pb-2">
+<span class="text-xs font-bold text-primary">18</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Pharm</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/60 rounded-t-lg h-[95%] flex items-end justify-center pb-2">
+<span class="text-xs font-bold text-primary">64</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Nurs</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/80 rounded-t-lg h-[30%] flex items-end justify-center pb-2">
+<span class="text-xs font-bold text-primary">12</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Radiol</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary rounded-t-lg h-[55%] flex items-end justify-center pb-2">
+<span class="text-xs font-bold text-on-primary">24</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Admin</span>
+</div>
+</div>
+</div>
+<!-- Retention & Satisfaction Card -->
+<div class="col-span-12 lg:col-span-6 bg-surface-container text-on-surface p-card-padding rounded-xl border border-outline-variant shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-headline-md text-headline-md mb-2">Staff Retention Program</h4>
+<p class="text-body-base text-on-surface-variant mb-6 max-w-xs">Our current retention rate is 92%, exceeding the healthcare average by 14%.</p>
+<div class="flex gap-4">
+<div class="bg-white/60 backdrop-blur-sm p-4 rounded-xl border border-white flex-1">
+<p class="text-xs text-on-surface-variant mb-1">Satisfaction Score</p>
+<p class="text-xl font-bold text-primary">4.8/5</p>
+</div>
+<div class="bg-white/60 backdrop-blur-sm p-4 rounded-xl border border-white flex-1">
+<p class="text-xs text-on-surface-variant mb-1">Avg. Tenure</p>
+<p class="text-xl font-bold text-primary">6.2 Years</p>
+</div>
+</div>
+</div>
+<!-- Abstract Design Element -->
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute right-8 top-8 opacity-20">
+<span class="material-symbols-outlined text-[120px] text-primary">loyalty</span>
+</div>
+</div>
+</div>
+<!-- System FAB -->
+<button class="fixed bottom-8 right-8 h-14 w-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 transition-transform group">
+<span class="material-symbols-outlined text-[28px]" data-weight="fill">add</span>
+<span class="absolute right-16 bg-inverse-surface text-inverse-on-surface px-3 py-1.5 rounded-lg text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">New Workforce Task</span>
+</button>
+</main>
+</body></html>

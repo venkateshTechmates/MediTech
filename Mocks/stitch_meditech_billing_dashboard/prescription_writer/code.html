@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f5faf8",
+                        "on-error": "#ffffff",
+                        "surface": "#f5faf8",
+                        "outline-variant": "#bcc9c6",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d6dbd9",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary-container": "#b05e3d",
+                        "background": "#f5faf8",
+                        "primary": "#00685f",
+                        "on-surface": "#171d1c",
+                        "error": "#ba1a1a",
+                        "primary-container": "#008378",
+                        "secondary-container": "#dae2fd",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-primary-container": "#f4fffc",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#6bd8cb",
+                        "on-secondary-container": "#5c647a",
+                        "on-primary-fixed": "#00201d",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#eaefed",
+                        "secondary": "#565e74",
+                        "on-surface-variant": "#3d4947",
+                        "surface-container-low": "#f0f5f2",
+                        "surface-container-high": "#e4e9e7",
+                        "on-tertiary-container": "#fffbff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "tertiary": "#924628",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#dee4e1",
+                        "on-tertiary-fixed": "#370e00",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "surface-variant": "#dee4e1",
+                        "primary-fixed": "#89f5e7",
+                        "on-background": "#171d1c",
+                        "inverse-on-surface": "#edf2f0",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2c3130",
+                        "surface-tint": "#006a61",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "outline": "#6d7a77",
+                        "on-primary-fixed-variant": "#005049"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "card-padding": "20px",
+                        "gutter": "20px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #f5faf8;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-base text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-4 h-16 w-full z-50 fixed top-0 bg-white border-b border-slate-200 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Doctor profile photo" class="h-full w-full object-cover" data-alt="A professional close-up portrait of a male doctor in his late 40s wearing a clean white clinical coat and a stethoscope around his neck. The lighting is soft and natural, reflecting a bright and sterile medical office environment. The overall aesthetic is clinical and high-trust, using a palette of soft whites and teals to match the medical professional theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPLZCBH2IPHGPMJeok6AikTI3ss3LLH_64g6X70I_lZdjbJ9XW4RnRVLFJqX4_lX-ETYmE9vI-8nrN27UZ21tsV8Dzy7IHqBWwqfvSX8_c5KzGDc9Wpha2Sa-QQDz6sBSlMNJtYsYLLw24rCKSARZVffrWltKOAVe-jNqr3gYUpSuuoC1Bg27V32OTYTY9h9ByHSlNqKmAF6eb3-Ak_ZmkGHMNThAxzPsqOlVSxV8PMpbvxtDp27J4J4OwNJnbb0VNai7uiMGhuDk"/>
+</div>
+<h1 class="font-manrope text-sm font-semibold tracking-tight text-teal-600">Meditech Mobile</h1>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="mt-16 px-4 py-6 max-w-md mx-auto space-y-stack-md">
+<!-- Patient Context Card -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="h-14 w-14 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container font-headline-md">
+                        ER
+                    </div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Eleanor Rodriguez</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-2">
+<span>Female, 64y</span>
+<span class="w-1 h-1 rounded-full bg-outline"></span>
+<span>ID: #44920-B</span>
+</p>
+</div>
+</div>
+<div class="bg-error-container text-on-error-container px-2 py-1 rounded font-label-sm text-[10px] flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">warning</span>
+                    SULFA ALLERGY
+                </div>
+</div>
+</section>
+<!-- Prescription Builder -->
+<div class="space-y-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Medication</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-base" placeholder="Search medication database..." type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-stack-sm">
+<div class="space-y-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Dosage</label>
+<div class="relative">
+<select class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none appearance-none font-body-base">
+<option>20mg</option>
+<option>40mg</option>
+<option>80mg</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Route</label>
+<div class="relative">
+<select class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none appearance-none font-body-base">
+<option>Oral</option>
+<option>IV</option>
+<option>Subcutaneous</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="space-y-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Frequency</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full border border-primary bg-primary-container text-on-primary-container font-label-sm">Twice daily</button>
+<button class="px-4 py-2 rounded-full border border-slate-200 bg-white text-on-surface-variant font-label-sm hover:bg-slate-50">Once daily</button>
+<button class="px-4 py-2 rounded-full border border-slate-200 bg-white text-on-surface-variant font-label-sm hover:bg-slate-50">Every 8h</button>
+<button class="px-4 py-2 rounded-full border border-slate-200 bg-white text-on-surface-variant font-label-sm hover:bg-slate-50">PRN</button>
+</div>
+</div>
+<div class="space-y-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Duration</label>
+<div class="flex items-center gap-3">
+<input class="w-20 px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none font-body-base text-center" type="number" value="14"/>
+<div class="flex-1 relative">
+<select class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none appearance-none font-body-base">
+<option>Days</option>
+<option>Weeks</option>
+<option>Months</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="space-y-stack-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Instructions for Patient</label>
+<textarea class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none font-body-base resize-none" placeholder="Take with food, avoid alcohol..." rows="3"></textarea>
+</div>
+<!-- Pharmacy & Interaction Check -->
+<div class="bg-surface-container rounded-xl p-4 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface">No drug-drug interactions</h4>
+<p class="font-body-base text-[12px] text-on-surface-variant">Checked against patient's current medication list (Lisinopril, Metformin).</p>
+</div>
+</div>
+<!-- Action Area -->
+<div class="pt-4">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-headline-md text-headline-md shadow-lg shadow-primary/20 flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">draw</span>
+                Sign &amp; Send
+            </button>
+<p class="text-center font-label-sm text-[11px] text-on-surface-variant mt-3">
+                Sending to: <span class="font-semibold">CVS Pharmacy #4821 (Oak St)</span>
+</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-slate-500 px-3 py-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-manrope text-[10px] font-medium">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-teal-50 text-teal-700 rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-manrope text-[10px] font-medium">Patients</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-3 py-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">emergency_home</span>
+<span class="font-manrope text-[10px] font-medium">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-3 py-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-manrope text-[10px] font-medium">Chat</span>
+</a>
+</nav>
+</body></html>

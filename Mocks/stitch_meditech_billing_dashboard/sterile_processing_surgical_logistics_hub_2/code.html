@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech | Sterile Processing Logistics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f0f5f2",
+                        "surface-tint": "#006a61",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-variant": "#dee4e1",
+                        "on-surface": "#171d1c",
+                        "on-primary-fixed": "#00201d",
+                        "surface-bright": "#f5faf8",
+                        "on-primary-container": "#f4fffc",
+                        "inverse-primary": "#6bd8cb",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-container": "#eaefed",
+                        "on-background": "#171d1c",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#edf2f0",
+                        "surface-dim": "#d6dbd9",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f5faf8",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-tertiary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#b05e3d",
+                        "secondary-fixed": "#dae2fd",
+                        "primary-container": "#008378",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#89f5e7",
+                        "surface-container-highest": "#dee4e1",
+                        "secondary-container": "#dae2fd",
+                        "primary": "#00685f",
+                        "on-secondary-container": "#5c647a",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "background": "#f5faf8",
+                        "inverse-surface": "#2c3130",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#bcc9c6",
+                        "outline": "#6d7a77",
+                        "tertiary": "#924628",
+                        "surface-container-high": "#e4e9e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "container-padding": "24px",
+                        "card-padding": "20px",
+                        "gutter": "20px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "data-point": ["Inter"],
+                        "body-base": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-base overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<div class="text-xl font-extrabold tracking-tight text-teal-700">Meditech</div>
+<nav class="hidden md:flex gap-6">
+<a class="text-teal-700 font-bold border-b-2 border-teal-600 h-16 flex items-center" href="#">Logistics Dashboard</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 h-16 flex items-center px-2" href="#">Tray Management</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 h-16 flex items-center px-2" href="#">Compliance Logs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<input class="bg-surface-container-low border-none rounded-full px-4 py-1.5 text-xs w-64 focus:ring-2 focus:ring-primary" placeholder="Search instruments..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="search">search</span>
+</div>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-colors" data-icon="help">help</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="User profile" data-alt="A professional headshot of a healthcare administrator in a clean, modern clinical environment. The lighting is bright and even, highlighting a calm and focused expression. The background is slightly blurred, showing a sterile corridor with soft teal and white architectural accents, maintaining a professional and sterile aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlkSHreJrv-moz5nmBfuKnNzjSz9Hb58PQzTskh5OzZu_HO4FGTJuMyezfwy4OAVoCelhSHeFPR7lasbRGORCp5eXjB0DkrGzht4PFieIK5z6mCA2SweWvtbDFiUX6a0xWlpDWTSzeyWR1tB_LTmayswlm9TlB7lLyjPbkDOfgW0EIg0AdNanYXGvBykxJ2Wq0VyXaCKRDTyCStm35lKLBvSh63QCmA37x1H0h-Ne_xyYA8orcidsyoiHCDhV0tjSLSeIwNUX0LBc"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 border-r border-slate-200 bg-slate-50 py-6 px-4 space-y-2 hidden lg:flex flex-col font-['Manrope'] text-[13px] font-medium">
+<div class="mb-6 px-2">
+<h2 class="text-lg font-black text-slate-900">Meditech</h2>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">Health Systems v4.2</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600 transition-transform active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Patient Flow</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Clinical Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>SDOH Directory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Staff Analytics</span>
+</a>
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>System Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-24 px-6 pb-12 min-h-screen">
+<!-- Header Section -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">SPD Logistics Overview</h1>
+<p class="text-on-surface-variant font-body-base">Real-time sterile processing and tray distribution monitoring.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white border border-outline-variant text-on-surface font-label-sm text-label-sm rounded shadow-sm hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                    All Zones
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary font-label-sm text-label-sm rounded shadow-sm hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add" data-weight="fill">add</span>
+                    New Batch
+                </button>
+</div>
+</div>
+<!-- Dashboard Bento Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Key Metrics -->
+<div class="col-span-12 md:col-span-3 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Active Autoclaves</span>
+<span class="material-symbols-outlined text-teal-600" data-icon="oven_gen">oven_gen</span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">06 / 08</div>
+<div class="mt-2 flex items-center gap-2">
+<span class="flex h-2 w-2 rounded-full bg-teal-500 animate-pulse"></span>
+<span class="text-[11px] text-teal-700 font-medium">Optimal Throughput</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Trays in Assembly</span>
+<span class="material-symbols-outlined text-teal-600" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">142</div>
+<div class="mt-2 text-[11px] text-on-surface-variant">
+<span class="text-teal-600 font-bold">+12%</span> vs yesterday
+                </div>
+</div>
+<div class="col-span-12 md:col-span-3 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Critical Shortages</span>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="text-data-point font-data-point text-error">04</div>
+<div class="mt-2 text-[11px] text-error">Immediate action required</div>
+</div>
+<div class="col-span-12 md:col-span-3 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Avg. Cycle Time</span>
+<span class="material-symbols-outlined text-teal-600" data-icon="timer">timer</span>
+</div>
+<div class="text-data-point font-data-point text-on-surface">54m</div>
+<div class="mt-2 text-[11px] text-on-surface-variant">Efficiency: 94.2%</div>
+</div>
+<!-- Autoclave Status Monitoring -->
+<div class="col-span-12 lg:col-span-8 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-card-padding py-4 border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">Autoclave Live Status</h3>
+<div class="flex gap-2">
+<span class="flex items-center gap-1 text-label-sm font-label-sm text-on-surface-variant">
+<span class="h-2 w-2 rounded-full bg-orange-400"></span> Heating
+                        </span>
+<span class="flex items-center gap-1 text-label-sm font-label-sm text-on-surface-variant">
+<span class="h-2 w-2 rounded-full bg-teal-500"></span> Sterilizing
+                        </span>
+<span class="flex items-center gap-1 text-label-sm font-label-sm text-on-surface-variant">
+<span class="h-2 w-2 rounded-full bg-blue-400"></span> Drying
+                        </span>
+</div>
+</div>
+<div class="p-card-padding space-y-6">
+<!-- Unit 01 -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<div>
+<span class="font-bold text-on-surface">Unit 01 (Steam)</span>
+<span class="ml-2 text-xs text-on-surface-variant">Batch #A9942</span>
+</div>
+<span class="text-xs font-mono text-teal-600">88% • 12:40 Remaining</span>
+</div>
+<div class="h-3 w-full bg-surface-container-low rounded-full overflow-hidden flex">
+<div class="h-full bg-orange-400 w-1/4"></div>
+<div class="h-full bg-teal-500 w-2/4"></div>
+<div class="h-full bg-blue-400 w-[13%]"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant uppercase font-medium">
+<span>Pre-Vac</span>
+<span>Sterilization</span>
+<span class="text-blue-400 font-bold">Drying</span>
+</div>
+</div>
+<!-- Unit 02 -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<div>
+<span class="font-bold text-on-surface">Unit 02 (Steam)</span>
+<span class="ml-2 text-xs text-on-surface-variant">Batch #A9943</span>
+</div>
+<span class="text-xs font-mono text-teal-600">42% • 34:15 Remaining</span>
+</div>
+<div class="h-3 w-full bg-surface-container-low rounded-full overflow-hidden flex">
+<div class="h-full bg-orange-400 w-1/4"></div>
+<div class="h-full bg-teal-500 w-[17%]"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant uppercase font-medium">
+<span>Pre-Vac</span>
+<span class="text-teal-600 font-bold">Sterilization</span>
+<span>Drying</span>
+</div>
+</div>
+<!-- Unit 03 -->
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<div>
+<span class="font-bold text-on-surface">Unit 03 (V-PRO)</span>
+<span class="ml-2 text-xs text-on-surface-variant">Ready for Load</span>
+</div>
+<span class="text-xs font-mono text-on-surface-variant">Standby</span>
+</div>
+<div class="h-3 w-full bg-surface-container-low rounded-full"></div>
+</div>
+<div class="pt-4 border-t border-slate-100 grid grid-cols-3 gap-4">
+<div class="text-center">
+<div class="text-xs text-on-surface-variant mb-1">Temperature</div>
+<div class="text-sm font-bold">134.2 °C</div>
+</div>
+<div class="text-center border-x border-slate-100">
+<div class="text-xs text-on-surface-variant mb-1">Pressure</div>
+<div class="text-sm font-bold">32.1 psi</div>
+</div>
+<div class="text-center">
+<div class="text-xs text-on-surface-variant mb-1">Moisture</div>
+<div class="text-sm font-bold">0.02%</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Shortage Alerts -->
+<div class="col-span-12 lg:col-span-4 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col">
+<div class="px-card-padding py-4 border-b border-outline-variant flex items-center justify-between bg-error-container/10">
+<h3 class="font-headline-md text-headline-md text-error flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="priority_high">priority_high</span>
+                        Shortages
+                    </h3>
+<span class="bg-error text-on-error text-[10px] font-bold px-2 py-0.5 rounded-full">ACTION REQ</span>
+</div>
+<div class="p-card-padding flex-1 space-y-4 overflow-y-auto max-h-[400px]">
+<div class="p-3 border border-error-container bg-error-container/5 rounded-lg">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold text-on-surface">Ortho Tray - Total Hip</span>
+<span class="text-[10px] bg-red-100 text-red-700 px-1.5 py-0.5 rounded font-bold">ETA -45m</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-2">Required for OR Room 4 @ 10:30 AM</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="h-6 w-6 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center text-[8px] font-bold">SP</div>
+<div class="h-6 w-6 rounded-full border-2 border-white bg-teal-100 flex items-center justify-center text-[8px] font-bold text-teal-700">LV</div>
+</div>
+<button class="text-[11px] font-bold text-teal-600 hover:underline">Expedite Wash</button>
+</div>
+</div>
+<div class="p-3 border border-outline-variant rounded-lg">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold text-on-surface">Laparoscopic Kit B</span>
+<span class="text-[10px] bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded font-bold">ETA +15m</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-2">Required for GI Suite @ 11:15 AM</p>
+<div class="flex items-center justify-between">
+<div class="text-[10px] text-teal-600 font-medium italic">In Drying Cycle</div>
+<button class="text-[11px] font-bold text-slate-400">Details</button>
+</div>
+</div>
+<div class="p-3 border border-outline-variant rounded-lg">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold text-on-surface">Microvascular Clamp Set</span>
+<span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">BUFFER LOW</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-2">Inventory below PAR level (2/5 available)</p>
+<button class="w-full mt-2 py-1.5 border border-primary text-primary text-[11px] font-bold rounded hover:bg-teal-50 transition-colors">Request Restock</button>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low border-t border-outline-variant">
+<button class="w-full text-center text-xs font-bold text-teal-700 hover:underline">View All Upcoming Cases</button>
+</div>
+</div>
+<!-- Assembly Progress & Flow -->
+<div class="col-span-12 lg:col-span-12 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-card-padding py-4 border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">Tray Assembly &amp; Distribution Flow</h3>
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="px-3 py-1 text-[11px] font-bold bg-white shadow-sm rounded-md">Live View</button>
+<button class="px-3 py-1 text-[11px] font-bold text-on-surface-variant hover:text-on-surface transition-colors">Efficiency Hist.</button>
+</div>
+</div>
+<div class="p-0 overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant">
+<th class="px-6 py-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Tray Identity</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Decontamination</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Assembly Status</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Sterilization</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Logistics Link</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Priority</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">OR-S-442</div>
+<div class="text-[11px] text-on-surface-variant">General Surgery Kit #4</div>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-xs text-teal-600 font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle" data-weight="fill">check_circle</span> Complete
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="w-32 h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-teal-500 w-[100%]"></div>
+</div>
+<div class="text-[10px] text-on-surface-variant mt-1">Inspected by R. Miller</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full uppercase">In Cooling</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="h-8 w-8 rounded bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="local_shipping">local_shipping</span>
+</div>
+<span class="text-xs font-medium">Cart #12 → OR North</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="h-2 w-2 rounded-full bg-slate-300 block"></span>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">CR-M-109</div>
+<div class="text-[11px] text-on-surface-variant">Neuro-Microvascular Set</div>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-xs text-teal-600 font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle" data-weight="fill">check_circle</span> Complete
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="w-32 h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-teal-500 w-[65%]"></div>
+</div>
+<div class="text-[10px] text-on-surface-variant mt-1">Missing: 1 Clamp (Pending)</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full uppercase">Pending</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant italic">N/A</span>
+</td>
+<td class="px-6 py-4">
+<span class="h-2 w-2 rounded-full bg-error block animate-pulse"></span>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">DS-H-901</div>
+<div class="text-[11px] text-on-surface-variant">Dental Specialty Tray</div>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-xs text-orange-600 font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="sync">sync</span> In Washer #4
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="w-32 h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-slate-300 w-0"></div>
+</div>
+<div class="text-[10px] text-on-surface-variant mt-1">Queue Position: 3</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-bold bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full uppercase">Queued</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant italic">N/A</span>
+</td>
+<td class="px-6 py-4">
+<span class="h-2 w-2 rounded-full bg-slate-300 block"></span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-slate-50 border-t border-outline-variant flex justify-between items-center">
+<div class="text-xs text-on-surface-variant">Showing 12 of 142 active trays</div>
+<div class="flex gap-1">
+<button class="p-1 border border-outline-variant bg-white rounded disabled:opacity-50"><span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span></button>
+<button class="p-1 border border-outline-variant bg-white rounded"><span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Inventory Flow Chart Section -->
+<div class="col-span-12 lg:col-span-7 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-card-padding py-4 border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md">Operational Flow Analysis (24h)</h3>
+</div>
+<div class="p-card-padding h-64 relative">
+<!-- Simplified Visual Chart using CSS -->
+<div class="absolute inset-x-card-padding bottom-card-padding top-12 flex items-end justify-between gap-1">
+<div class="flex-1 bg-teal-100 h-[20%] rounded-t-sm hover:bg-teal-500 transition-colors relative group">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] px-2 py-1 rounded">24</div>
+</div>
+<div class="flex-1 bg-teal-100 h-[35%] rounded-t-sm hover:bg-teal-500 transition-colors relative group"></div>
+<div class="flex-1 bg-teal-100 h-[50%] rounded-t-sm hover:bg-teal-500 transition-colors relative group"></div>
+<div class="flex-1 bg-teal-100 h-[45%] rounded-t-sm hover:bg-teal-500 transition-colors relative group"></div>
+<div class="flex-1 bg-teal-100 h-[60%] rounded-t-sm hover:bg-teal-500 transition-colors relative group"></div>
+<div class="flex-1 bg-teal-500 h-[85%] rounded-t-sm relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] px-2 py-1 rounded">Peak</div>
+</div>
+<div class="flex-1 bg-teal-100 h-[75%] rounded-t-sm hover:bg-teal-500 transition-colors relative group"></div>
+<div class="flex-1 bg-teal-100 h-[40%] rounded-t-sm hover:bg-teal-500 transition-colors relative group"></div>
+<div class="flex-1 bg-teal-100 h-[30%] rounded-t-sm hover:bg-teal-500 transition-colors relative group"></div>
+<div class="flex-1 bg-teal-100 h-[55%] rounded-t-sm hover:bg-teal-500 transition-colors relative group"></div>
+<div class="flex-1 bg-teal-100 h-[25%] rounded-t-sm hover:bg-teal-500 transition-colors relative group"></div>
+<div class="flex-1 bg-teal-100 h-[15%] rounded-t-sm hover:bg-teal-500 transition-colors relative group"></div>
+</div>
+<div class="absolute bottom-4 left-card-padding right-card-padding flex justify-between text-[10px] text-on-surface-variant font-bold">
+<span>06:00</span>
+<span>12:00</span>
+<span>18:00</span>
+<span>00:00</span>
+</div>
+</div>
+</div>
+<!-- Zone Staffing & Productivity -->
+<div class="col-span-12 lg:col-span-5 bg-white rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-card-padding py-4 border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md">Zone Capacity</h3>
+</div>
+<div class="p-card-padding space-y-5">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="clean_hands">clean_hands</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-bold">Decontamination Zone</span>
+<span class="text-xs font-mono">4/6 Stations</span>
+</div>
+<div class="h-2 w-full bg-surface-container-low rounded-full">
+<div class="h-full bg-teal-500 w-[66%] rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="architecture">architecture</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-bold">Assembly &amp; Prep</span>
+<span class="text-xs font-mono">12/12 Stations</span>
+</div>
+<div class="h-2 w-full bg-surface-container-low rounded-full">
+<div class="h-full bg-error w-full rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="conveyor_belt">conveyor_belt</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-bold">Sterile Storage</span>
+<span class="text-xs font-mono">82% Cap.</span>
+</div>
+<div class="h-2 w-full bg-surface-container-low rounded-full">
+<div class="h-full bg-teal-500 w-[82%] rounded-full"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-2 py-2 bg-surface-container text-on-surface font-label-sm text-label-sm rounded hover:bg-surface-container-high transition-colors">Adjust Staff Allocation</button>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Critical Notification (only on Dashboard as per rules) -->
+<button class="fixed bottom-8 right-8 h-14 w-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform group">
+<span class="material-symbols-outlined" data-icon="add_comment" data-weight="fill">add_comment</span>
+<span class="absolute right-full mr-3 bg-slate-900 text-white text-[11px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Report Anomaly</span>
+</button>
+</body></html>

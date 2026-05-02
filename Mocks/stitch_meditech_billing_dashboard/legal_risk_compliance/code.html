@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Legal, Risk &amp; Compliance Workspace | Meditech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "tertiary": "#924628",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error": "#ba1a1a",
+                        "outline": "#6d7a77",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-variant": "#dee4e1",
+                        "surface-container-highest": "#dee4e1",
+                        "surface-tint": "#006a61",
+                        "surface-container-high": "#e4e9e7",
+                        "on-secondary-container": "#5c647a",
+                        "tertiary-container": "#b05e3d",
+                        "surface-dim": "#d6dbd9",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "surface-bright": "#f5faf8",
+                        "primary": "#00685f",
+                        "on-primary-fixed": "#00201d",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#89f5e7",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-surface-variant": "#3d4947",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-low": "#f0f5f2",
+                        "inverse-surface": "#2c3130",
+                        "inverse-primary": "#6bd8cb",
+                        "tertiary-fixed": "#ffdbce",
+                        "secondary-container": "#dae2fd",
+                        "on-primary-fixed-variant": "#005049",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#008378",
+                        "surface-container": "#eaefed",
+                        "surface": "#f5faf8",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-surface": "#171d1c",
+                        "background": "#f5faf8",
+                        "on-primary-container": "#f4fffc",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-background": "#171d1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "gutter": "20px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E2E8F0;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- Sidebar Navigation -->
+<aside class="fixed inset-y-0 left-0 w-64 flex flex-col p-4 gap-2 z-50 bg-slate-50 border-r border-slate-200">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+</div>
+<div>
+<h1 class="font-manrope text-xl font-extrabold text-teal-700">Meditech</h1>
+<p class="font-manrope text-[10px] uppercase tracking-widest text-slate-500 font-bold">Clinical Command</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<!-- Active Tab: Executive Dashboard (Closest mapping for compliance leadership) -->
+<a class="flex items-center gap-3 px-3 py-2.5 text-teal-700 bg-white rounded-lg shadow-sm border border-slate-200 font-manrope text-sm font-semibold transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Executive Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-lg font-manrope text-sm font-medium transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="fluid_med">fluid_med</span>
+                Patient Flow
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-lg font-manrope text-sm font-medium transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+                Clinical Records
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-lg font-manrope text-sm font-medium transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="location_city">location_city</span>
+                SDOH Directory
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-lg font-manrope text-sm font-medium transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                System Settings
+            </a>
+</nav>
+<div class="mt-auto p-4 bg-slate-100 rounded-xl border border-slate-200">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-teal-600 text-sm" data-icon="verified_user">verified_user</span>
+<span class="text-xs font-bold text-slate-700">HIPAA Protected</span>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-teal-500 h-full w-[94%]"></div>
+</div>
+<p class="text-[10px] text-slate-500 mt-2">Log integrity: 99.9% verified</p>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 left-64 h-16 flex items-center justify-between px-6 z-40 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-lg focus:ring-2 focus:ring-teal-500/20 text-sm" placeholder="Search cases, audits, or policies..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-px bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-semibold text-slate-900 leading-tight">Dr. Elena Vance</p>
+<p class="text-[10px] text-teal-600 font-bold uppercase tracking-tighter">Chief Legal Officer</p>
+</div>
+<img alt="User physician profile" class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover" data-alt="A professional headshot of a female physician with a focused and confident expression, wearing a white clinical coat over a navy blue professional blouse. The background is a blurred high-end medical office with soft architectural lighting, reflecting a modern healthcare administrative setting. The image uses a clean, light-mode aesthetic with a professional and clinical mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdD8cRbgUDMi0Jasp1lw6Uv7NQCU0AXIKCnC2EugL18PGEqcLKu1QEgzHFBelWDEJCPM6dbc0qBa4C92TLD62uk-Mo-VvVbyys62sN3MR5L-DJiLER2P2qJ1CZRKUqWqPDj3_JgXSssJwqGeZ-auLVDMBWJHpwVLON1nSj5Bjr8S2UA3lqqL-HPtPy5qtnzRNgvUuhN1LdPiYzi_IccSmeznnXo4Obxbp9NvlXEUvHqbjSUBrRGX2Iwg7xFBwBYIMWolvYnYwsGCA"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 p-container-padding min-h-screen">
+<header class="mb-8 flex items-end justify-between">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Legal &amp; Risk Workspace</h2>
+<p class="text-body-base text-on-surface-variant mt-1">Real-time oversight of hospital liability, compliance audits, and regulatory adherence.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-white border border-outline-variant rounded-lg text-sm font-semibold text-on-surface-variant flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="file_download">file_download</span>
+                    Export Compliance Report
+                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg text-sm font-semibold flex items-center gap-2 shadow-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                    New Incident Report
+                </button>
+</div>
+</header>
+<!-- Dashboard Bento Grid -->
+<div class="bento-grid">
+<!-- High Priority Malpractice Cases -->
+<section class="col-span-8 bg-white rounded-xl p-card-padding border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600" data-icon="emergency_share">emergency_share</span>
+                        Active Malpractice &amp; Liability Cases
+                    </h3>
+<span class="text-label-sm font-semibold text-error bg-error-container/20 px-2 py-1 rounded">3 High Priority</span>
+</div>
+<div class="space-y-3">
+<!-- Case Row -->
+<div class="flex items-center p-4 rounded-lg border border-slate-100 hover:bg-slate-50 transition-colors group cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed-dim flex flex-col items-center justify-center text-on-tertiary-fixed">
+<span class="text-[10px] font-bold uppercase leading-none">Nov</span>
+<span class="text-lg font-extrabold leading-none">12</span>
+</div>
+<div class="ml-4 flex-1">
+<h4 class="text-sm font-bold text-slate-900">Case #ML-2023-4482: Surgical Discrepancy</h4>
+<p class="text-xs text-slate-500">Legal Counsel: Thompson &amp; Associates • Discovery Phase</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<span class="block text-xs font-bold text-on-surface">Mediation Scheduled</span>
+<span class="text-[10px] text-slate-400">Dec 04, 2023</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-teal-600 transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Case Row -->
+<div class="flex items-center p-4 rounded-lg border border-slate-100 hover:bg-slate-50 transition-colors group cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-slate-100 flex flex-col items-center justify-center text-slate-500">
+<span class="text-[10px] font-bold uppercase leading-none">Oct</span>
+<span class="text-lg font-extrabold leading-none">28</span>
+</div>
+<div class="ml-4 flex-1">
+<h4 class="text-sm font-bold text-slate-900">Case #ML-2023-4109: Patient Fall Liability</h4>
+<p class="text-xs text-slate-500">Legal Counsel: In-house • Settlement Pending</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<span class="block text-xs font-bold text-on-surface">Awaiting Signature</span>
+<span class="text-[10px] text-slate-400">In 2 days</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-teal-600 transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2.5 text-sm font-semibold text-teal-700 bg-teal-50 rounded-lg hover:bg-teal-100 transition-colors">
+                    View All Legal Matters
+                </button>
+</section>
+<!-- JCAHO Audit Preparation -->
+<section class="col-span-4 bg-white rounded-xl p-card-padding border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col">
+<h3 class="font-headline-md text-headline-md mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600" data-icon="fact_check">fact_check</span>
+                    JCAHO Audit Prep
+                </h3>
+<div class="flex-1 flex flex-col items-center justify-center py-4">
+<div class="relative w-32 h-32 mb-6">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-slate-100" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-teal-600" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="80" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-bold text-slate-900">78%</span>
+<span class="text-[10px] text-slate-500 font-bold uppercase">Ready</span>
+</div>
+</div>
+<div class="w-full space-y-4">
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-600">Patient Safety Standards</span>
+<span class="font-bold text-teal-600">92%</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-600">Medication Management</span>
+<span class="font-bold text-error">54%</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-600">Infection Control</span>
+<span class="font-bold text-teal-600">88%</span>
+</div>
+</div>
+</div>
+<button class="mt-6 w-full py-2 border border-slate-200 text-sm font-semibold text-slate-700 rounded-lg hover:bg-slate-50 transition-colors">
+                    Start Mock Survey
+                </button>
+</section>
+<!-- HIPAA Monitoring Access Logs -->
+<section class="col-span-12 glass-card rounded-xl p-card-padding border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600" data-icon="security">security</span>
+                            HIPAA Access Monitoring
+                        </h3>
+<p class="text-label-sm text-on-surface-variant">Real-time flagged access events and credential verification</p>
+</div>
+<div class="flex gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1.5 bg-green-100 text-green-800 rounded-full text-[10px] font-bold">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                            Live Feed Active
+                        </div>
+<select class="text-xs border-slate-200 rounded-lg bg-white/50 focus:ring-teal-500">
+<option>Last 24 Hours</option>
+<option>Last 7 Days</option>
+</select>
+</div>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-slate-200 text-label-sm text-slate-500 uppercase tracking-wider">
+<th class="pb-3 font-semibold">User</th>
+<th class="pb-3 font-semibold">Department</th>
+<th class="pb-3 font-semibold">Record Accessed</th>
+<th class="pb-3 font-semibold">Timestamp</th>
+<th class="pb-3 font-semibold">Risk Level</th>
+<th class="pb-3 text-right font-semibold">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="group hover:bg-teal-50/30 transition-colors">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">JD</div>
+<span class="text-sm font-semibold text-slate-900">Dr. Jonathan Doe</span>
+</div>
+</td>
+<td class="py-4 text-sm text-slate-600">ICU North</td>
+<td class="py-4 text-sm text-slate-600">Patient #99283 (Confidential)</td>
+<td class="py-4 text-sm text-slate-600">Today, 14:22:01</td>
+<td class="py-4">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-bold">Authorized</span>
+</td>
+<td class="py-4 text-right">
+<button class="text-teal-600 hover:underline text-xs font-bold">View Log</button>
+</td>
+</tr>
+<tr class="group hover:bg-teal-50/30 transition-colors">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">SM</div>
+<span class="text-sm font-semibold text-slate-900">Sarah Miller</span>
+</div>
+</td>
+<td class="py-4 text-sm text-slate-600">Billing Admin</td>
+<td class="py-4 text-sm text-slate-600">VIP Record #00122</td>
+<td class="py-4 text-sm text-slate-600">Today, 13:45:12</td>
+<td class="py-4">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-error text-[10px] font-bold">Flagged / Audit Needed</span>
+</td>
+<td class="py-4 text-right">
+<button class="text-error hover:underline text-xs font-bold">Investigate</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Policy Updates & Incident Feed -->
+<section class="col-span-6 bg-white rounded-xl p-card-padding border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h3 class="font-headline-md text-headline-md mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600" data-icon="update">update</span>
+                    Pending Policy Updates
+                </h3>
+<div class="space-y-4">
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-bold text-teal-700">VERSION 4.2</span>
+<span class="text-[10px] text-slate-500">DUE IN 3 DAYS</span>
+</div>
+<h4 class="text-sm font-bold text-slate-900 mb-1">Telehealth Privacy Policy Refresh</h4>
+<p class="text-xs text-slate-600 mb-4">Alignment with updated state-level HIPAA-equivalent laws for remote psychiatric consultations.</p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 bg-primary text-on-primary rounded text-[10px] font-bold uppercase tracking-wider">Review Draft</button>
+<button class="px-3 py-1.5 border border-slate-200 rounded text-[10px] font-bold uppercase tracking-wider">Assign To Legal</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 border-b border-slate-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400" data-icon="description">description</span>
+<span class="text-sm font-medium text-slate-700">Controlled Substance Protocols</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400">PENDING FINAL APPROVAL</span>
+</div>
+</div>
+</section>
+<!-- Incident Report Stats -->
+<section class="col-span-6 bg-white rounded-xl p-card-padding border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600" data-icon="analytics">analytics</span>
+                        Incident Trends
+                    </h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-teal-50 rounded-xl border border-teal-100">
+<span class="text-[10px] font-bold text-teal-600 uppercase tracking-wider">Total Reports</span>
+<div class="text-3xl font-extrabold text-teal-900 mt-1">124</div>
+<span class="text-[10px] text-teal-600 flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs" data-icon="trending_down">trending_down</span>
+                                -12% vs last month
+                            </span>
+</div>
+<div class="p-4 bg-orange-50 rounded-xl border border-orange-100">
+<span class="text-[10px] font-bold text-orange-700 uppercase tracking-wider">Avg. Time to Close</span>
+<div class="text-3xl font-extrabold text-orange-900 mt-1">14.2d</div>
+<span class="text-[10px] text-orange-600 flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+                                +2.1d vs last month
+                            </span>
+</div>
+</div>
+<!-- Simplified Sparkline Graphic -->
+<div class="mt-6 h-16 w-full flex items-end gap-1">
+<div class="flex-1 bg-teal-200 rounded-t h-[60%]"></div>
+<div class="flex-1 bg-teal-200 rounded-t h-[45%]"></div>
+<div class="flex-1 bg-teal-300 rounded-t h-[75%]"></div>
+<div class="flex-1 bg-teal-400 rounded-t h-[55%]"></div>
+<div class="flex-1 bg-teal-500 rounded-t h-[90%]"></div>
+<div class="flex-1 bg-teal-600 rounded-t h-[65%]"></div>
+<div class="flex-1 bg-teal-700 rounded-t h-[40%]"></div>
+<div class="flex-1 bg-teal-400 rounded-t h-[85%]"></div>
+</div>
+</div>
+<!-- Background visual element -->
+<div class="absolute -bottom-8 -right-8 w-48 h-48 bg-teal-50 rounded-full blur-3xl opacity-50"></div>
+</section>
+</div>
+</main>
+<!-- FAB Action (Contextual: New Incident) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-teal-600 text-on-primary rounded-full shadow-lg flex items-center justify-center hover:bg-teal-700 active:scale-95 transition-all group z-50">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
+<span class="absolute right-16 px-3 py-1.5 bg-slate-900 text-white text-[10px] font-bold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">REPORT NEW INCIDENT</span>
+</button>
+</body></html>

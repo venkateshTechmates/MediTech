@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eaefed",
+                        "outline-variant": "#bcc9c6",
+                        "outline": "#6d7a77",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#006a61",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-tertiary-container": "#fffbff",
+                        "on-background": "#171d1c",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f5faf8",
+                        "tertiary": "#924628",
+                        "inverse-surface": "#2c3130",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-container": "#5c647a",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "surface-dim": "#d6dbd9",
+                        "surface-container-low": "#f0f5f2",
+                        "primary": "#00685f",
+                        "background": "#f5faf8",
+                        "secondary-container": "#dae2fd",
+                        "tertiary-container": "#b05e3d",
+                        "primary-fixed": "#89f5e7",
+                        "surface-variant": "#dee4e1",
+                        "secondary-fixed": "#dae2fd",
+                        "surface": "#f5faf8",
+                        "on-primary-fixed": "#00201d",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-container-highest": "#dee4e1",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-primary-container": "#f4fffc",
+                        "surface-container-high": "#e4e9e7",
+                        "on-tertiary-fixed": "#370e00",
+                        "inverse-on-surface": "#edf2f0",
+                        "primary-container": "#008378",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary": "#565e74",
+                        "on-surface": "#171d1c",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdbce",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "gutter": "20px",
+                        "container-padding": "24px",
+                        "card-padding": "20px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bili-glow {
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-surface">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 bottom-0 w-64 bg-slate-50 border-r border-slate-200 flex flex-col p-4 gap-2 z-50">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h1 class="text-teal-600 font-bold font-headline-md leading-tight">City General</h1>
+<p class="text-slate-500 text-[10px] uppercase tracking-wider font-bold">Central Portal</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="px-2 py-2 mb-2 text-slate-400 font-label-sm uppercase tracking-widest text-[10px]">Main Menu</div>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard_customize">dashboard_customize</span>
+<span class="font-label-sm">Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 text-teal-700 font-semibold rounded-lg transition-transform duration-200 hover:translate-x-1 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-label-sm">Clinical Systems</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-sm">Finance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span class="font-label-sm">Diagnostics</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-200 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm">System Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-label-sm">Support</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="fixed top-0 right-0 left-64 flex justify-between items-center px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-full font-body-base text-sm focus:ring-2 focus:ring-teal-500/20" placeholder="Search infants, bays, or staff..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-500 hover:text-teal-600 transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="font-label-sm text-on-surface leading-none">MedCore Admin</p>
+<p class="text-[10px] text-slate-500 font-medium">NICU Lead Coordinator</p>
+</div>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover" data-alt="A professional portrait of a senior hospital administrator in a clean white medical coat. The background is a blurred high-end medical facility with soft teal accents. The lighting is bright and clear, reflecting a clinical and trustworthy atmosphere suitable for a medical management interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeXGSrK4pvul_jZ7Y9muUEmuHGHF0nRPFxoHF3pK8HkalpIbmGRmWyDBMjJfNAOT0Tm08j9Z1R7T8REiB92whKpmzmsV7PYWenDZ6BupYSEjWN2iKOxzTj9s0lY3YdwoJv2Tahkhudg6nFEd1anvj7UOeioT04L0V97e_IJLDryf6N6LCvwvtkhmGJ-e91JPAasSEVYBnrkzvqLeuq59OUuqsmrlyXp04zeZbWGBrwSfVymq_pUytmbqku0Sj6J7z1SlCEXyKuaUk"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen p-container-padding">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-display-lg text-primary">NICU Central Telemetry</h2>
+<p class="text-secondary font-body-base">Unit Status: High Occupancy (18/20 Beds)</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-highest text-on-surface-variant rounded-lg font-label-sm hover:bg-slate-200 transition-all active:scale-95">
+<span class="material-symbols-outlined">print</span> Export Report
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-label-sm hover:opacity-90 shadow-sm active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span> Admit Infant
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Active Monitoring Panel (Large) -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">nest_cam_wired_stand</span> Priority Telemetry
+                        </h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-[10px] font-bold uppercase tracking-wider">Bay 1-4 Active</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Infant Card 1 -->
+<div class="p-4 rounded-lg bg-surface-bright border border-outline-variant/50 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2">
+<span class="flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+</div>
+<div class="flex gap-4 mb-4">
+<img class="w-16 h-16 rounded-lg object-cover bg-slate-100" data-alt="A close-up, high-detail macro shot of a newborn infant's tiny hand grasping a hospital monitor wire. The lighting is soft and warm, typical of a professional neonatal care unit. The image uses a shallow depth of field to emphasize the fragility and medical care provided, with soft teal and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtrBbSOGN8ZyRS6v9HxamJUykdbLBIeEic1_D_Q_FiqN3BwVyNMU8c7KMQ7rltCpB5wbDfufo7VAJfKkxJWluzsGhWSNigX-Tzwe5XTuv7radIVw2jra4XFCNIbKYejglXo2aYL8kypfbQB3Zk0svehWkU7QBFJ9ZFFM5C0-ReCFcR73kJ9V9vsJgDtPh9rMPlB1rm-Gu-MuhnvQtebFZbLOt_SyQhuOP2YWY808DyvSlXsMx-E3V4wmJ1Z2aOf8Vsil6DM_7Nhkg"/>
+<div>
+<h4 class="font-headline-md text-sm">Baby Boy Smith</h4>
+<p class="text-xs text-secondary mb-2">DOB: 10/24 • GA: 28w 4d</p>
+<div class="flex gap-2">
+<span class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[10px] font-bold border border-blue-100 bili-glow flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">light_mode</span> BILI-ACTIVE
+                                        </span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 py-3 border-y border-slate-100 mb-3">
+<div class="text-center">
+<p class="text-[10px] uppercase text-slate-400 font-bold">Weight</p>
+<p class="font-data-point text-lg text-on-surface">1,120g</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] uppercase text-slate-400 font-bold">SpO2</p>
+<p class="font-data-point text-lg text-primary">96%</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] uppercase text-slate-400 font-bold">Temp</p>
+<p class="font-data-point text-lg text-on-surface">36.8°</p>
+</div>
+</div>
+<div class="flex justify-between items-center text-[11px]">
+<span class="text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">restaurant</span> Next Feed: 14:00
+                                </span>
+<span class="text-primary font-semibold">Bay 04-A</span>
+</div>
+</div>
+<!-- Infant Card 2 -->
+<div class="p-4 rounded-lg bg-surface-bright border border-outline-variant/50 relative overflow-hidden group">
+<div class="flex gap-4 mb-4">
+<img class="w-16 h-16 rounded-lg object-cover bg-slate-100" data-alt="A macro photograph of a medical incubator's digital display showing vital signs for a neonate. The numbers are glowing in a clean, soft cyan color. The background is slightly out of focus, showing the pristine, sterile environment of a modern NICU with professional medical equipment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCwaXHU8-8rTSZf3cX6yVD14w2x-2DVjzGNH8UXCfk7jBwNdrqol0lERkTjIK2Doeq_8ezcSAMuClFp2LL81cuxn1tW-XG_h6qqC0KblXAHrhUZa9cCScSzgyvXNIAirL3MBa0nYMZhr1CnGll8MQturO_8_I4n0JJXzCHNZdhwWZldZZbq-172R0ipQS0AtQCEO9nYo0HXKPgGkDYgPeqj0AnrtVZLfgsKjh_j3ZPu97pOUlw66kfQ8W0T6E-lY6IKHJua6xWAUo"/>
+<div>
+<h4 class="font-headline-md text-sm">Baby Girl Chen</h4>
+<p class="text-xs text-secondary mb-2">DOB: 10/26 • GA: 31w 2d</p>
+<div class="flex gap-2">
+<span class="px-2 py-0.5 bg-slate-100 text-slate-500 rounded text-[10px] font-bold border border-slate-200 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">light_off</span> BILI-OFF
+                                        </span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 py-3 border-y border-slate-100 mb-3">
+<div class="text-center">
+<p class="text-[10px] uppercase text-slate-400 font-bold">Weight</p>
+<p class="font-data-point text-lg text-on-surface">1,450g</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] uppercase text-slate-400 font-bold">SpO2</p>
+<p class="font-data-point text-lg text-error">89%</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] uppercase text-slate-400 font-bold">Temp</p>
+<p class="font-data-point text-lg text-on-surface">36.5°</p>
+</div>
+</div>
+<div class="flex justify-between items-center text-[11px]">
+<span class="text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">restaurant</span> Next Feed: 14:30
+                                </span>
+<span class="text-primary font-semibold">Bay 02-C</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Family Connection Portal -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h3 class="font-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">family_restroom</span> Family Connection Portal
+                    </h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 bg-tertiary/5 rounded-lg border border-tertiary/10">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional close-up shot of a diverse young family looking warmly into a camera lens with soft, cinematic lighting. They appear to be in a home setting, providing a comforting and empathetic visual for a family communications platform. The color palette is natural and warm with high-key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwZAFvR2s6O3xMloSds3JDGhjIFDF9Bcx4gI9oQLRJV1JQEFwv-lvrtmRaA5F_eideR2Z1D37YDlGlQINrOrgpsOGxAhsz8j-Lp6QTd5vyasHNO0v4GbhVFebbmZ-89I6TRKNultRuhcMHMCqtZD0jvHqHXg24ObZDUpS_ON_zRA-bM2e5kslVnWviEW557q_L4V6lEhAIBvHwf_spzydSvzN2Y2Efi7ExCGj4vQUfavg-CvNUNJvZ4yOj9BJfxvah01rG0gaU6VM"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+</div>
+<div>
+<p class="font-label-sm">The Miller Family</p>
+<p class="text-[10px] text-secondary">Viewing: Baby Leo (Bay 05)</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-bold text-tertiary uppercase bg-white px-2 py-1 rounded shadow-sm">Live Stream Active</span>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-200">
+<div class="flex items-center gap-3">
+<div class="relative opacity-60">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a young father with a gentle expression, shot in a high-key studio setting. The lighting is diffused and professional. The mood is calm and hopeful, reflecting the emotional tone of a neonatal care center's family support portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApYznCpLKxzeTsne2wbs9peotVEiyAWAEZEjPzabsC04RcKOMEbxOqsPz2iotb3gss2ub5WZ4e1AhHH-h4h8tjpn9yAeoC-iCW70NB-IiM59cjSaEis73xEAZHx1qj9uPEFskfEvRnS38vyIkgxuaa6BVTpzO9dUWLvzJ-ocrfgSFpo6Auq4GTWixR3BOiR42P5658warUwRKWaafEyDVwgQl9QiEg-THbOECO83ETdQcQ2kcWB2s6OF0zG1F9YQzQBp87_YKpS0k"/>
+</div>
+<div>
+<p class="font-label-sm">The Garcia Family</p>
+<p class="text-[10px] text-secondary">Last Viewed: 22m ago</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-bold text-slate-400 uppercase">Offline</span>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Information Panels -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<!-- Neonatal Transport Team Census -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h3 class="font-headline-md text-sm text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">airport_shuttle</span> Transport Teams
+                    </h3>
+<div class="space-y-4">
+<div class="p-3 border border-primary/20 bg-primary/5 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold bg-primary text-white px-2 py-0.5 rounded">NEO-TEAM 1</span>
+<span class="text-[10px] text-primary font-bold">EN ROUTE</span>
+</div>
+<p class="font-label-sm mb-1">St. Jude Referral</p>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<span class="material-symbols-outlined text-[12px]">schedule</span> ETA: 12 mins
+                            </div>
+</div>
+<div class="p-3 border border-slate-200 bg-white rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold bg-slate-400 text-white px-2 py-0.5 rounded">NEO-TEAM 2</span>
+<span class="text-[10px] text-slate-400 font-bold">ON STANDBY</span>
+</div>
+<p class="font-label-sm mb-1">Hangar 4 - City Air</p>
+<div class="flex items-center gap-1 text-[10px] text-secondary">
+<span class="material-symbols-outlined text-[12px]">check_circle</span> Ready for Dispatch
+                            </div>
+</div>
+</div>
+</div>
+<!-- Unit Vitals Analytics -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-card-padding shadow-lg">
+<h3 class="font-headline-md text-sm mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">analytics</span> Unit Throughput
+                    </h3>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] uppercase font-bold opacity-80">Census Balance</p>
+<p class="font-display-lg leading-none">92%</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] opacity-80">Trending</p>
+<p class="flex items-center gap-1 text-primary-fixed font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span> +2.4%
+                                </p>
+</div>
+</div>
+<div class="w-full bg-black/10 h-2 rounded-full overflow-hidden">
+<div class="bg-primary-fixed h-full" style="width: 92%"></div>
+</div>
+<p class="text-[10px] leading-relaxed opacity-90">
+                            Unit is approaching max capacity. Review discharge planning for Bays 08 and 12 by 15:00.
+                        </p>
+</div>
+</div>
+<!-- Quick Actions Grid -->
+<div class="grid grid-cols-2 gap-3">
+<div class="p-4 bg-white border border-slate-200 rounded-lg text-center hover:border-primary cursor-pointer transition-all">
+<span class="material-symbols-outlined text-primary mb-2">medication</span>
+<p class="text-[10px] font-bold uppercase text-slate-500">Pharmacy</p>
+</div>
+<div class="p-4 bg-white border border-slate-200 rounded-lg text-center hover:border-primary cursor-pointer transition-all">
+<span class="material-symbols-outlined text-primary mb-2">lab_panel</span>
+<p class="text-[10px] font-bold uppercase text-slate-500">Lab Results</p>
+</div>
+<div class="p-4 bg-white border border-slate-200 rounded-lg text-center hover:border-primary cursor-pointer transition-all">
+<span class="material-symbols-outlined text-primary mb-2">nutrition</span>
+<p class="text-[10px] font-bold uppercase text-slate-500">Milk Bank</p>
+</div>
+<div class="p-4 bg-white border border-slate-200 rounded-lg text-center hover:border-primary cursor-pointer transition-all">
+<span class="material-symbols-outlined text-primary mb-2">diversity_1</span>
+<p class="text-[10px] font-bold uppercase text-slate-500">Staffing</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 30px;">emergency</span>
+</button>
+</div>
+</body></html>

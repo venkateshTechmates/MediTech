@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical Trial Enrollment Analytics - MedCore Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#924628",
+                        "secondary-fixed": "#dae2fd",
+                        "primary-container": "#008378",
+                        "surface-container-low": "#f0f5f2",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "outline-variant": "#bcc9c6",
+                        "outline": "#6d7a77",
+                        "inverse-primary": "#6bd8cb",
+                        "background": "#f5faf8",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-background": "#171d1c",
+                        "surface": "#f5faf8",
+                        "surface-bright": "#f5faf8",
+                        "on-surface-variant": "#3d4947",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#565e74",
+                        "surface-tint": "#006a61",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "tertiary-fixed": "#ffdbce",
+                        "tertiary-container": "#b05e3d",
+                        "surface-variant": "#dee4e1",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "inverse-surface": "#2c3130",
+                        "surface-dim": "#d6dbd9",
+                        "on-surface": "#171d1c",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-high": "#e4e9e7",
+                        "secondary-container": "#dae2fd",
+                        "primary-fixed": "#89f5e7",
+                        "surface-container-highest": "#dee4e1",
+                        "on-tertiary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eaefed",
+                        "primary": "#00685f",
+                        "on-primary-container": "#f4fffc",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#00201d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "card-padding": "20px",
+                        "gutter": "20px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "data-point": ["Inter"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-surface antialiased">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-64 bg-slate-50 border-r border-slate-200 z-50 flex flex-col h-full p-4 gap-2">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">biotech</span>
+</div>
+<div>
+<h1 class="text-teal-600 font-bold font-display-lg text-lg leading-tight">City General</h1>
+<p class="text-slate-500 text-[10px] uppercase tracking-widest font-semibold">Central Portal</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="px-2 mb-2 text-label-sm font-label-sm text-slate-400 uppercase tracking-wider">Main Menu</div>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:translate-x-1 transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">dashboard_customize</span>
+<span class="font-manrope text-sm">Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-teal-50 text-teal-700 font-semibold rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="font-manrope text-sm">Clinical Systems</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:translate-x-1 transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-manrope text-sm">Finance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:translate-x-1 transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">biotech</span>
+<span class="font-manrope text-sm">Diagnostics</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-slate-200 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:translate-x-1 transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-manrope text-sm">System Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:translate-x-1 transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+<span class="font-manrope text-sm">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="ml-64 min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] z-40 h-16 px-6 flex justify-between items-center">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all" placeholder="Search trials, participants, or site codes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-teal-600 font-semibold border-b-2 border-teal-600 h-16 flex items-center">Enrollment Dashboard</a>
+<a class="text-slate-500 hover:text-teal-600 transition-colors h-16 flex items-center">Participant Database</a>
+<a class="text-slate-500 hover:text-teal-600 transition-colors h-16 flex items-center">Site Performance</a>
+</nav>
+<div class="flex items-center gap-4 border-l border-slate-200 pl-6">
+<button class="relative p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 cursor-pointer">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-on-surface">Admin User</p>
+<p class="text-[10px] text-slate-500">Lead Investigator</p>
+</div>
+<img alt="Administrator Profile" class="w-9 h-9 rounded-full border-2 border-teal-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO6tXUZW5UFXnzMAjQ7QP5GvOJXrvgZkELoJdMZ2beQStm8CCji14WemnM2MOkrfPxrWcB-fZvQqWcHOxHKv6nN1QaFT_jbw0hACyyqBHy2DBv0ZZp5w1-j4YTrZtGQ3-0UWO0SqXBpe3QyoQ8E4UUyiy_3e1Hm1paHsvoaiKrmmC7DqHdaTvNo39OUHvqaVqLCplRh2m3YDFrOXtvfy8EhOn8YDQm3fUEY97_-gjf6NzoaLGq-7uaICrABUX25OZEu-fMx94g_GM"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="mt-16 p-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Enrollment Analytics</h2>
+<p class="text-body-base text-slate-500">Trial Protocol: MED-C293-HYPER | Site: North American Hub</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex bg-white border border-slate-200 rounded-lg p-1 shadow-sm">
+<button class="px-4 py-1.5 text-xs font-semibold bg-teal-50 text-teal-700 rounded-md">Real-time</button>
+<button class="px-4 py-1.5 text-xs font-medium text-slate-500 hover:text-teal-600 transition-colors">Historical</button>
+</div>
+<button class="flex items-center gap-2 bg-primary text-white px-5 py-2 rounded-lg font-semibold hover:bg-primary-container transition-all active:scale-95 shadow-lg shadow-teal-900/10">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span class="text-sm">Filter View</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Dashboard -->
+<div class="bento-grid">
+<!-- Recruitment Velocity Chart -->
+<div class="col-span-12 lg:col-span-8 bg-white rounded-xl border border-slate-200 p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600">show_chart</span>
+                            Recruitment Velocity
+                        </h3>
+<select class="text-xs font-semibold border-slate-200 rounded-md focus:ring-teal-500 focus:border-teal-500 py-1">
+<option>Last 30 Days</option>
+<option>Last Quarter</option>
+</select>
+</div>
+<div class="h-64 flex items-end justify-between gap-2 px-2 relative">
+<!-- Simulated Chart Grid -->
+<div class="absolute inset-0 flex flex-col justify-between py-2 pointer-events-none">
+<div class="border-t border-slate-50 w-full"></div>
+<div class="border-t border-slate-50 w-full"></div>
+<div class="border-t border-slate-50 w-full"></div>
+<div class="border-t border-slate-50 w-full"></div>
+</div>
+<!-- Bar chart elements -->
+<div class="flex-1 bg-slate-100 rounded-t-sm h-1/4 hover:bg-teal-200 transition-all group relative">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] px-2 py-1 rounded">12</div>
+</div>
+<div class="flex-1 bg-slate-100 rounded-t-sm h-2/5 hover:bg-teal-200 transition-all group relative"></div>
+<div class="flex-1 bg-teal-500 rounded-t-sm h-3/4 hover:bg-teal-600 transition-all group relative"></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm h-1/2 hover:bg-teal-200 transition-all group relative"></div>
+<div class="flex-1 bg-teal-500 rounded-t-sm h-5/6 hover:bg-teal-600 transition-all group relative"></div>
+<div class="flex-1 bg-teal-600 rounded-t-sm h-full hover:bg-teal-700 transition-all group relative"></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm h-3/5 hover:bg-teal-200 transition-all group relative"></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm h-2/3 hover:bg-teal-200 transition-all group relative"></div>
+<div class="flex-1 bg-teal-500 rounded-t-sm h-4/5 hover:bg-teal-600 transition-all group relative"></div>
+<div class="flex-1 bg-teal-600 rounded-t-sm h-5/6 hover:bg-teal-700 transition-all group relative"></div>
+<div class="flex-1 bg-slate-100 rounded-t-sm h-1/3 hover:bg-teal-200 transition-all group relative"></div>
+<div class="flex-1 bg-teal-500 rounded-t-sm h-3/4 hover:bg-teal-600 transition-all group relative"></div>
+</div>
+<div class="flex justify-between mt-4 px-2 text-[10px] font-bold text-slate-400 uppercase">
+<span>WK 01</span>
+<span>WK 02</span>
+<span>WK 03</span>
+<span>WK 04</span>
+<span>WK 05</span>
+<span>WK 06</span>
+<span>WK 07</span>
+<span>WK 08</span>
+</div>
+</div>
+<!-- Enrollment Funnel -->
+<div class="col-span-12 lg:col-span-4 bg-white rounded-xl border border-slate-200 p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col">
+<h3 class="font-headline-md text-headline-md mb-6">Demographic Funnel</h3>
+<div class="space-y-4 flex-1 flex flex-col justify-center">
+<div class="relative">
+<div class="flex justify-between items-end mb-1">
+<span class="text-xs font-bold text-slate-600">TOTAL REACH</span>
+<span class="text-sm font-bold">14,200</span>
+</div>
+<div class="w-full bg-slate-100 h-8 rounded-lg overflow-hidden">
+<div class="w-full h-full bg-teal-100"></div>
+</div>
+</div>
+<div class="relative">
+<div class="flex justify-between items-end mb-1">
+<span class="text-xs font-bold text-slate-600">SCREENED</span>
+<span class="text-sm font-bold text-teal-600">2,840 (20%)</span>
+</div>
+<div class="w-full bg-slate-100 h-8 rounded-lg overflow-hidden">
+<div class="w-[20%] h-full bg-teal-400"></div>
+</div>
+</div>
+<div class="relative">
+<div class="flex justify-between items-end mb-1">
+<span class="text-xs font-bold text-slate-600">ENROLLED</span>
+<span class="text-sm font-bold text-primary">852 (30%)</span>
+</div>
+<div class="w-full bg-slate-100 h-8 rounded-lg overflow-hidden">
+<div class="w-[6%] h-full bg-primary"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Dropout Rate</p>
+<p class="text-xl font-bold text-tertiary">4.2%</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Avg. Time-to-E</p>
+<p class="text-xl font-bold text-slate-800">12 Days</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Geographic Distribution -->
+<div class="col-span-12 lg:col-span-5 bg-white rounded-xl border border-slate-200 overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)] min-h-[400px] flex flex-col">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md">Geographic Density</h3>
+<span class="flex items-center gap-1 text-[10px] font-bold px-2 py-1 bg-teal-50 text-teal-700 rounded uppercase">
+<span class="w-1.5 h-1.5 bg-teal-500 rounded-full animate-pulse"></span>
+                            Live Feed
+                        </span>
+</div>
+<div class="flex-1 bg-slate-50 relative overflow-hidden">
+<!-- Map Representation -->
+<img class="w-full h-full object-cover opacity-80" data-alt="A clean, minimalist monochrome world map displayed on a digital screen, featuring glowing teal data points and heat map overlays indicating clinical trial participant density across North America and Europe. The lighting is soft and professional, with a high-tech medical administrative aesthetic. The map uses a sophisticated dark gray and white palette with sharp teal highlights." data-location="North America" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq9zVrwXwcEalfiW3DT4C_vebLxXDyD4KoFpVIf7JDTDKoAXn3o1tMcXhBv3iWZ60fDr2gdb4ALbF3MtBgbZRRWCUNNPDQrVbUTCnr8M420RH61KdQOInvNhPxv3WuRicH4s3JUoboeWhF9Z06Wt8AGurhi1rjBdOhVxW-ZN9BoqbAhZ5TvdYfU3WmPSODKI_9N9YV7TT42AoDeK5u3gVkQWMigJVSc2z2QZitvsweLimrNItMbR6p4uuWB1XFDiPTBUdeoEpX21A"/>
+<!-- Overlay Pins -->
+<div class="absolute top-1/4 left-1/3 group cursor-pointer">
+<div class="w-4 h-4 bg-primary border-4 border-white rounded-full shadow-lg group-hover:scale-125 transition-transform"></div>
+<div class="hidden group-hover:block absolute top-6 -left-4 bg-slate-900 text-white text-[10px] p-2 rounded shadow-xl z-10 w-24">
+<p class="font-bold">NY Site 04</p>
+<p>142 Enrolled</p>
+</div>
+</div>
+<div class="absolute bottom-1/3 right-1/4 group cursor-pointer">
+<div class="w-4 h-4 bg-teal-500 border-4 border-white rounded-full shadow-lg group-hover:scale-125 transition-transform"></div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Table -->
+<div class="col-span-12 lg:col-span-7 bg-white rounded-xl border border-slate-200 p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md">Recent Screening &amp; Status</h3>
+<button class="text-teal-600 text-xs font-bold hover:underline">View All Leads</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[11px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100">
+<th class="pb-3 font-semibold">Subject ID</th>
+<th class="pb-3 font-semibold">Location</th>
+<th class="pb-3 font-semibold">Screen Score</th>
+<th class="pb-3 font-semibold">Status</th>
+<th class="pb-3 font-semibold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="py-4">
+<div class="flex flex-col">
+<span class="font-bold text-slate-800 text-sm">#SBR-9281</span>
+<span class="text-[10px] text-slate-500">Submitted 2h ago</span>
+</div>
+</td>
+<td class="py-4 text-sm text-slate-600">Chicago Hub</td>
+<td class="py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-teal-600">92%</span>
+<div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="w-[92%] h-full bg-teal-500"></div>
+</div>
+</div>
+</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full uppercase">
+<span class="w-1 h-1 bg-emerald-500 rounded-full"></span>
+                                            Enrolled
+                                        </span>
+</td>
+<td class="py-4 text-right">
+<button class="p-1 text-slate-400 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="py-4">
+<div class="flex flex-col">
+<span class="font-bold text-slate-800 text-sm">#SBR-9240</span>
+<span class="text-[10px] text-slate-500">Submitted 5h ago</span>
+</div>
+</td>
+<td class="py-4 text-sm text-slate-600">Austin Site B</td>
+<td class="py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-tertiary">64%</span>
+<div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="w-[64%] h-full bg-tertiary"></div>
+</div>
+</div>
+</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full uppercase">
+<span class="w-1 h-1 bg-slate-400 rounded-full"></span>
+                                            In Review
+                                        </span>
+</td>
+<td class="py-4 text-right">
+<button class="p-1 text-slate-400 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="py-4">
+<div class="flex flex-col">
+<span class="font-bold text-slate-800 text-sm">#SBR-8912</span>
+<span class="text-[10px] text-slate-500">Submitted 1d ago</span>
+</div>
+</td>
+<td class="py-4 text-sm text-slate-600">Miami Center</td>
+<td class="py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-teal-600">88%</span>
+<div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="w-[88%] h-full bg-teal-500"></div>
+</div>
+</div>
+</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full uppercase">
+<span class="w-1 h-1 bg-emerald-500 rounded-full"></span>
+                                            Enrolled
+                                        </span>
+</td>
+<td class="py-4 text-right">
+<button class="p-1 text-slate-400 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="py-4">
+<div class="flex flex-col">
+<span class="font-bold text-slate-800 text-sm">#SBR-8700</span>
+<span class="text-[10px] text-slate-500">Submitted 1d ago</span>
+</div>
+</td>
+<td class="py-4 text-sm text-slate-600">Seattle Research</td>
+<td class="py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-error">21%</span>
+<div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="w-[21%] h-full bg-error"></div>
+</div>
+</div>
+</td>
+<td class="py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-red-50 text-red-700 text-[10px] font-bold rounded-full uppercase">
+<span class="w-1 h-1 bg-red-500 rounded-full"></span>
+                                            Screen Failure
+                                        </span>
+</td>
+<td class="py-4 text-right">
+<button class="p-1 text-slate-400 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

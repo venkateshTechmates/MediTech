@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech Enterprise - Home Health Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#00201d",
+                        "surface-bright": "#f5faf8",
+                        "primary": "#00685f",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "tertiary-container": "#b05e3d",
+                        "surface-dim": "#d6dbd9",
+                        "surface-container-high": "#e4e9e7",
+                        "on-secondary-container": "#5c647a",
+                        "surface-tint": "#006a61",
+                        "surface-container-highest": "#dee4e1",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-variant": "#dee4e1",
+                        "outline": "#6d7a77",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "tertiary": "#924628",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-background": "#171d1c",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#f4fffc",
+                        "error-container": "#ffdad6",
+                        "surface": "#f5faf8",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-surface": "#171d1c",
+                        "background": "#f5faf8",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#008378",
+                        "surface-container": "#eaefed",
+                        "secondary-container": "#dae2fd",
+                        "on-primary-fixed-variant": "#005049",
+                        "tertiary-fixed": "#ffdbce",
+                        "inverse-primary": "#6bd8cb",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-low": "#f0f5f2",
+                        "inverse-surface": "#2c3130",
+                        "on-surface-variant": "#3d4947",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "inverse-on-surface": "#edf2f0",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#89f5e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "gutter": "20px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .thin-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .thin-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 z-40 bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 w-64">
+<div class="mb-8 px-4 py-2">
+<h2 class="font-headline-md text-primary text-lg">Meditech Enterprise</h2>
+<p class="text-xs text-slate-500 font-label-sm">Health Management</p>
+</div>
+<nav class="flex-1 space-y-2">
+<div class="flex items-center gap-3 px-4 py-3 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-400 rounded-lg cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Clinical</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="settings_accessibility">settings_accessibility</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Operations</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Diagnostics</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Finance</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">AI Insights</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Population Health</span>
+</div>
+</nav>
+<div class="mt-auto space-y-4">
+<button class="w-full py-3 px-4 bg-error text-white rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-red-700 transition-colors">
+                Emergency Override
+            </button>
+<div class="space-y-1">
+<div class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg cursor-pointer text-xs font-semibold uppercase tracking-wider">
+<span class="material-symbols-outlined text-lg" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg cursor-pointer text-xs font-semibold uppercase tracking-wider">
+<span class="material-symbols-outlined text-lg" data-icon="manage_accounts">manage_accounts</span>
+<span>Account</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 h-16 w-full px-6 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm flex justify-between items-center">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-600 dark:text-teal-500 font-manrope">Meditech</span>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-full text-sm focus:ring-2 focus:ring-teal-500/20 transition-all" placeholder="Search patients or clinical records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="ml-4 flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-sm font-semibold text-slate-700 dark:text-slate-200 leading-tight">Sarah Jenkins, RN</p>
+<p class="text-[10px] text-teal-600 font-bold uppercase tracking-tighter">Clinical Lead</p>
+</div>
+<img alt="Medical Practitioner Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-teal-50" data-alt="A professional close-up portrait of a female nurse in her 30s wearing a clean teal medical scrub. She is in a bright, modern clinic with blurred medical equipment in the background. The lighting is soft and natural, emphasizing a look of competence and empathy, aligned with a premium healthcare brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTzmlSqiHY4LhYa-n5qdXjDEQA_mlwgu2YE4H5InJBnO4QcmxtYlrhhmiNbIIG6r3TcN3f637Ump5kQEhAIFTE8PLrgxnxPtdODSMEeiQmE4Vi4YbEhTom5kYiB6ZAYEFVN4KwjonhEHg6cuzP6TILMadUsc8tHINJxeWLm-TAvgyyTE-WXrwkVAhHGdLQNntKA0lVR3q3bcRTfnrW4vMOKPjALnnsEjTlc1Zk5jzTSXEVxH6G5GHmjy21ngnF2mXiYKsqNsClIlo"/>
+</div>
+</div>
+</header>
+<!-- Canvas Area -->
+<div class="p-container-padding flex-1 space-y-gutter overflow-y-auto">
+<!-- Page Header / Stats -->
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-background">Morning Clinical Route</h1>
+<p class="text-on-surface-variant font-body-base">8 total visits scheduled for today. GPS route optimized for maximum efficiency.</p>
+</div>
+<div class="flex gap-stack-md">
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-label-sm text-label-sm hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="map">map</span>
+                        Start Optimized Route
+                    </button>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Route Tracking & Map (Bento 1) -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col h-[500px]">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="navigation">navigation</span>
+<h3 class="font-headline-md text-headline-md">Live GPS Route Tracking</h3>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-teal-50 text-teal-700 text-[10px] font-bold rounded flex items-center gap-1 border border-teal-100">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-600 animate-pulse"></span>
+                                OPTIMIZED
+                            </span>
+</div>
+</div>
+<div class="flex-1 relative bg-slate-100">
+<img alt="GPS Route Map" class="w-full h-full object-cover" data-alt="A detailed digital map interface displaying an urban area with a highlighted blue path representing a clinical nursing route. Circular markers with patient names indicate visit stops. The aesthetic is clean and high-tech, using a soft gray and teal color palette consistent with professional medical software design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQoBqa9cV9Qs5Q-5j_BmrUmzvZulQQV8VoRSqlMGmyl8vGiohhfu2nC8G-PxRHXBoJIZws9pAhq7sLraNqBQSBIDPtX0l_p2vyWAFtve2Cy3N62B5Gasw9uKKZ21r92F6uMTKawLw03WMPYkN3H0eBDOQZOHyiZrguG4E0zNkbLxQwawKy58by1Nr_uJdnpO7DTliseA65SloHhuJr2C80gVQjBINg-iIGUfqN5NOXRTRaDUz7VOXJW-i8wOFXmHehhagOomkTD7A"/>
+<!-- Floating Navigation Info -->
+<div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm border border-slate-200 rounded-lg p-4 shadow-lg flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-teal-600 text-white p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Next Destination</p>
+<p class="font-semibold text-slate-900">421 Oakhaven Dr. — Elena Rodriguez</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-data-point font-data-point text-primary">12 min</p>
+<p class="text-[10px] font-semibold text-slate-500 uppercase">Estimated Arrival</p>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Wound Analysis (Bento 2) -->
+<div class="col-span-12 lg:col-span-4 bg-white border border-slate-200 rounded-xl shadow-sm p-card-padding flex flex-col">
+<div class="mb-4">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-teal-600" data-icon="psychology">psychology</span>
+<h3 class="font-headline-md text-headline-md">Wound Care AI</h3>
+</div>
+<p class="text-xs text-slate-500">Remote analysis of healing progression</p>
+</div>
+<div class="bg-slate-50 rounded-lg p-4 mb-4 border border-slate-100">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-semibold text-slate-700">Patient: John Miller</span>
+<span class="text-[10px] font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded border border-teal-100">Stage II Pressure Ulcer</span>
+</div>
+<div class="aspect-square bg-slate-200 rounded-lg overflow-hidden mb-3 group cursor-pointer relative">
+<img alt="Medical Wound Analysis Scan" class="w-full h-full object-cover" data-alt="A clean, clinical close-up showing a medical imaging interface. The screen displays a 3D topographic scan of a skin surface with heat-map color overlays indicating healing progress. The UI around the image features thin teal lines, data coordinates, and medical text. The overall feeling is precise, scientific, and highly professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSJBBOBYjMHN6xThZfQWJZ5vlNhiF5gKHpncSkyJZyripH5qtgAh-I35ZvST_ZpGNn--xpVEZ4eLMUhFG33XnKXb8l1GEPFnJf1vABbwPI9-DrX3ZIn7BLVsIVZBlmPXGTpKQD7rUuhDn_hBuBd0FrfzSbqYn3q7Eb2lBjee8B7JEIj269WTmkbWMjkj2JqyjVyY_fStVsnTaRyIREe7QRfJAGuoQDaxJ5MIetgN--o3XIgOR3EYI0HcQKJS6FzRseXOP37rFpe4Y"/>
+<div class="absolute inset-0 bg-teal-900/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="center_focus_weak">center_focus_weak</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-xs">
+<span class="text-slate-500">Healing Progression</span>
+<span class="font-bold text-teal-600">+14% Improvement</span>
+</div>
+<div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+<div class="h-full bg-teal-500 w-[65%]"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-auto py-2.5 border border-primary text-primary font-label-sm text-label-sm rounded-lg hover:bg-teal-50 transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_a_photo">add_a_photo</span>
+                        New Wound Log
+                    </button>
+</div>
+<!-- Patient Queue (Bento 3) -->
+<div class="col-span-12 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="list_alt">list_alt</span>
+<h3 class="font-headline-md text-headline-md">Today's Patient Schedule</h3>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+<span class="text-xs text-slate-600 font-medium">Completed</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span class="text-xs text-slate-600 font-medium">Pending</span>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold tracking-widest border-b border-slate-100">
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">Patient Name</th>
+<th class="px-6 py-4">Scheduled Time</th>
+<th class="px-6 py-4">Visit Type</th>
+<th class="px-6 py-4">Vital Indicators</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<span class="w-2 h-2 rounded-full bg-teal-500 mr-2"></span>
+<span class="text-xs font-semibold text-slate-700">COMPLETED</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Patient Elena Rodriguez" class="w-8 h-8 rounded-full object-cover" data-alt="Close up portrait of a senior Hispanic woman smiling gently. She has warm, kind eyes and grey hair. The photo is taken with soft indoor lighting in a cozy domestic setting, emphasizing a compassionate home-care environment for medical software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPLER4oO4N5jlOjf-9iklcXi41TLU_xG-yzk8iM1khNENSR0cBForARrv_mWzLbraWbEJLpcPQ7mzt-hGtpgbJsqXGNNWaH3CylG1mjgQFJqdlwxxQYab_Ykj690CLjv1SjP1mwelRDytJJfe2K1yxQyXS6nSI2fsqHZfPFz58-1VrEmvMa_pylvkZj5VLmkhXTiB5B6DRSzsJY0DLbvU__ueWlF8-8MX2cLBJGWcoSQ6QR7ftcxjvDTpR9b8mrvMyAjQq4jJ486g"/>
+<div>
+<p class="text-sm font-semibold text-slate-900">Elena Rodriguez</p>
+<p class="text-[10px] text-slate-400">ID: #HH-0941</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">08:15 AM</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">Routine Post-Op</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<div class="flex items-center gap-1 text-teal-600 bg-teal-50 px-2 py-0.5 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="favorite">favorite</span> 72 BPM
+                                            </div>
+<div class="flex items-center gap-1 text-teal-600 bg-teal-50 px-2 py-0.5 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="thermostat">thermostat</span> 98.6 °F
+                                            </div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<span class="w-2 h-2 rounded-full bg-amber-400 mr-2 animate-pulse"></span>
+<span class="text-xs font-semibold text-slate-700">IN TRANSIT</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Patient Samuel Thompson" class="w-8 h-8 rounded-full object-cover" data-alt="A portrait of an elderly man with glasses and a friendly, calm expression. He is wearing a knit sweater in a bright living room. The lighting is bright and cheerful, reinforcing a trustworthy and safe clinical environment for home health services." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4v-_hnyQmYcXuVKC7a9XMNiB4z6DdvMDn_dw04XxpASqulQkOkb-2LOm7LcEcUR-CBSLwKl8EDSZaOcRVKNQrofhwkaTP3HCiSoW7KGNDfX9oRpWtP0NGRep3D91-abMnK58DLLIGzgZlzlo5IFB6Ngtnrewd5nJwvcWzPPNWW2cYHhzV9SAhi4rQpAordsCex9vsqf_0E14W0F6dbbiJp2bGKJ2yecCrew8xMULCI05Lng_4CSYtno1dwg1QKtkb08jGP8snmpI"/>
+<div>
+<p class="text-sm font-semibold text-slate-900">Samuel Thompson</p>
+<p class="text-[10px] text-slate-400">ID: #HH-2351</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">09:45 AM</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-amber-50 text-amber-700 text-[10px] font-bold rounded">Chronic Care</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<span class="text-[10px] text-slate-400 font-medium italic">Pending Visit Data</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-lg shadow-sm hover:shadow transition-all">
+                                            Log Arrival
+                                        </button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<span class="w-2 h-2 rounded-full bg-slate-200 mr-2"></span>
+<span class="text-xs font-semibold text-slate-500">PENDING</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Patient Margaret Chen" class="w-8 h-8 rounded-full object-cover" data-alt="A portrait of a senior East Asian woman with a peaceful expression. She is in a minimalist home setting with clean lines and soft lighting. The image emphasizes health, longevity, and professional care standards in a modern medical portal context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWULOTN1snroP-TPqpeg3YeQh5lpqK2HbI5Awc-qpKvdqifaEtn4HXN_b4aXGUy39g3d1DwXjZItsprEiZ5ZmPNIBOry1nJPwYjEPsC3cGKRt8XN8ZCfYmMkn6xEL5gzvNJgd8LFcsAuBcRQ807uMVLVqT0UuS5yudMM3HhAiSYCh4AmMjArnJiDz93X0PbvtLWrjlpZv6kOEQ0dOHe-XZZnORd-DhbnZD-J5hWGDWY3fa_dnbR1CPEcfrdNqe10yx8D1Pe4P1Q7c"/>
+<div>
+<p class="text-sm font-semibold text-slate-900">Margaret Chen</p>
+<p class="text-[10px] text-slate-400">ID: #HH-5512</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600">11:30 AM</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">Initial Consult</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<span class="text-[10px] text-slate-400 font-medium italic">Scheduled</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Rapid Action Dashboard Items -->
+<div class="col-span-12 md:col-span-6 lg:col-span-3 bg-white border border-slate-200 rounded-xl shadow-sm p-card-padding">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-50 rounded-lg text-blue-600">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+<span class="text-[10px] font-bold text-blue-600">INVENTORY</span>
+</div>
+<h4 class="text-sm font-semibold text-slate-900 mb-1">Nursing Supplies</h4>
+<p class="text-xs text-slate-500 mb-4">Wound dressings low (2 kits left)</p>
+<button class="w-full py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-lg transition-colors border border-slate-200">
+                        Restock Request
+                    </button>
+</div>
+<div class="col-span-12 md:col-span-6 lg:col-span-3 bg-white border border-slate-200 rounded-xl shadow-sm p-card-padding">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-purple-50 rounded-lg text-purple-600">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+</div>
+<span class="text-[10px] font-bold text-purple-600">MESSAGES</span>
+</div>
+<h4 class="text-sm font-semibold text-slate-900 mb-1">Provider Comm</h4>
+<p class="text-xs text-slate-500 mb-4">3 unread from Dr. Stevens</p>
+<button class="w-full py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-lg transition-colors border border-slate-200">
+                        Open Secure Chat
+                    </button>
+</div>
+<div class="col-span-12 md:col-span-6 lg:col-span-3 bg-white border border-slate-200 rounded-xl shadow-sm p-card-padding">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-amber-50 rounded-lg text-amber-600">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</div>
+<span class="text-[10px] font-bold text-amber-600">DOCUMENTATION</span>
+</div>
+<h4 class="text-sm font-semibold text-slate-900 mb-1">Billing Compliance</h4>
+<p class="text-xs text-slate-500 mb-4">2 signatures required</p>
+<button class="w-full py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-lg transition-colors border border-slate-200">
+                        Review Records
+                    </button>
+</div>
+<div class="col-span-12 md:col-span-6 lg:col-span-3 bg-white border border-slate-200 rounded-xl shadow-sm p-card-padding">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-teal-50 rounded-lg text-teal-600">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<span class="text-[10px] font-bold text-teal-600">PERFORMANCE</span>
+</div>
+<h4 class="text-sm font-semibold text-slate-900 mb-1">Efficiency Score</h4>
+<p class="text-xs text-slate-500 mb-4">98% on-time arrival rate</p>
+<div class="w-full h-1.5 bg-slate-100 rounded-full">
+<div class="h-full bg-teal-500 w-[98%]"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button for Emergency / Quick Add -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</body></html>

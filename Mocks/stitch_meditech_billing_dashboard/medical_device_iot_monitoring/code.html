@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech IoT Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eaefed",
+                        "secondary": "#565e74",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-background": "#171d1c",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed": "#131b2e",
+                        "primary-fixed": "#89f5e7",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-bright": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-primary-container": "#f4fffc",
+                        "surface-container-highest": "#dee4e1",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "surface-variant": "#dee4e1",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-primary": "#ffffff",
+                        "background": "#f5faf8",
+                        "on-primary-fixed-variant": "#005049",
+                        "inverse-primary": "#6bd8cb",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d6dbd9",
+                        "secondary-container": "#dae2fd",
+                        "surface-container-low": "#f0f5f2",
+                        "on-primary-fixed": "#00201d",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "secondary-fixed": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "tertiary": "#924628",
+                        "primary": "#00685f",
+                        "primary-container": "#008378",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#3d4947",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f5faf8",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-high": "#e4e9e7",
+                        "inverse-surface": "#2c3130",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-tertiary-fixed": "#370e00",
+                        "outline": "#6d7a77",
+                        "outline-variant": "#bcc9c6",
+                        "on-surface": "#171d1c",
+                        "surface-tint": "#006a61"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "gutter": "20px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "data-point": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-teal-600 dark:text-teal-400 font-manrope antialiased docked full-width top-0 border-b z-50 border-slate-200 dark:border-slate-800 shadow-sm flex justify-between items-center w-full px-6 h-16 sticky">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700 dark:text-teal-500">Meditech</span>
+<div class="hidden md:flex relative items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container border-none rounded-lg text-body-base w-80 focus:ring-2 focus:ring-primary" placeholder="Search devices, serials, or locations..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:opacity-80"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:opacity-80"><span class="material-symbols-outlined">help_outline</span></button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-white font-bold ml-2">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+</div>
+</nav>
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="bg-slate-50 dark:bg-slate-950 font-manrope text-sm font-medium h-full w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed left-0 top-16 h-[calc(100vh-64px)] py-4 hidden md:flex">
+<div class="px-4 mb-6">
+<div class="flex items-center gap-3 p-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800">
+<div class="h-10 w-10 rounded-lg overflow-hidden">
+<img alt="Medical Practitioner Profile" data-alt="A professional medical practitioner in a clinical setting, wearing a white lab coat and a stethoscope. The image is bright with high-key lighting, maintaining a modern and clean healthcare aesthetic with teal and soft gray tones in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmnG0gHWJVsJli_5ORKeivCsKDbOmq_P_KxLsBL7sJ-Ff6_h8OUxTqQrfcOGdYLvx-S9cYHaQIfVCJanF7xW0XwyTRTpGqjjXr5k6PrbNuerL8WrbmGMke01rF8zNzfY7X_M2Sbz-zipRyhLTm-kb8PFEcmyDIpZI-GWCHtgQDfEQVpqsWYbGRCvQLRifmAgwy497u-YcQ1ZovbPVSDaKmufJqUDez0WM9KJfKQG9_n3Muq-b6qtXzsbhSLNwZ7oxv3IgOWTlMhp8"/>
+</div>
+<div>
+<p class="text-slate-900 dark:text-white font-bold text-sm">Meditech Suite</p>
+<p class="text-xs text-secondary">Health System Admin</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-teal-600">medical_services</span> Clinical
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 border-r-4 border-teal-600 transition-all rounded-l-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">biotech</span> Diagnostics
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">settings_suggest</span> Operations
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">payments</span> Finance
+                </a>
+</nav>
+<div class="px-4 mt-auto space-y-4">
+<button class="w-full bg-primary text-white py-2.5 rounded-lg font-bold text-xs uppercase tracking-widest shadow-sm hover:opacity-90 transition-opacity">Emergency Portal</button>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-teal-600 text-xs" href="#"><span class="material-symbols-outlined text-lg">analytics</span> System Status</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-teal-600 text-xs" href="#"><span class="material-symbols-outlined text-lg">settings</span> Settings</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-container-padding bg-background min-h-screen">
+<!-- Header Section -->
+<header class="mb-8">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">IoT Workspace</h1>
+<p class="text-body-base text-secondary">Real-time monitoring of 1,284 connected medical assets.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-highest border border-outline-variant rounded-lg text-label-sm flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Report
+                        </button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-label-sm font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add_circle</span> Provision Device
+                        </button>
+</div>
+</div>
+</header>
+<!-- Top Grid Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-gutter">
+<div class="bg-surface-container-lowest border border-slate-200 p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm text-secondary uppercase tracking-tight">Active Devices</span>
+<span class="material-symbols-outlined text-primary">devices</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">1,218</div>
+<div class="flex items-center gap-1 text-[10px] text-primary mt-1 font-bold">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> +12 from yesterday
+                    </div>
+</div>
+<div class="bg-surface-container-lowest border border-slate-200 p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm text-secondary uppercase tracking-tight">Avg. Latency</span>
+<span class="material-symbols-outlined text-tertiary">network_check</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">4.2 <span class="text-sm font-normal text-secondary">ms</span></div>
+<div class="flex items-center gap-1 text-[10px] text-tertiary mt-1 font-bold">
+<span class="material-symbols-outlined text-[12px]">info</span> Near-Zero Jitter
+                    </div>
+</div>
+<div class="bg-surface-container-lowest border border-slate-200 p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm text-secondary uppercase tracking-tight">Critical Alerts</span>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">03</div>
+<div class="flex items-center gap-1 text-[10px] text-error mt-1 font-bold italic">
+                        Action Required: Maintenance
+                    </div>
+</div>
+<div class="bg-surface-container-lowest border border-slate-200 p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-sm text-secondary uppercase tracking-tight">Bandwidth Utilization</span>
+<span class="material-symbols-outlined text-secondary">bar_chart</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">32%</div>
+<div class="w-full bg-surface-container rounded-full h-1 mt-3">
+<div class="bg-primary h-1 rounded-full w-[32%]"></div>
+</div>
+</div>
+</div>
+<!-- Bento Layout Content -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Main Device Inventory -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col">
+<div class="px-card-padding py-4 border-b border-slate-100 flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface">Hardware Fleet</h2>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container text-label-sm rounded-full cursor-pointer hover:bg-primary-container hover:text-white transition-colors">All</span>
+<span class="px-3 py-1 bg-surface-container text-label-sm rounded-full cursor-pointer hover:bg-primary-container hover:text-white transition-colors">Monitors</span>
+<span class="px-3 py-1 bg-surface-container text-label-sm rounded-full cursor-pointer hover:bg-primary-container hover:text-white transition-colors">Pumps</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-label-sm text-secondary uppercase tracking-wider">
+<tr>
+<th class="px-card-padding py-3 font-semibold">Device Name / Serial</th>
+<th class="px-4 py-3 font-semibold">Department</th>
+<th class="px-4 py-3 font-semibold">Status</th>
+<th class="px-4 py-3 font-semibold">Connectivity</th>
+<th class="px-card-padding py-3 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="text-body-base divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">vital_signs</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Patient Monitor PM-900</p>
+<p class="text-xs text-secondary font-mono">SN: 8849-XA-22</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-secondary">Cardiology ICU</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800">
+<span class="h-1.5 w-1.5 rounded-full bg-teal-600 mr-1.5"></span> IN-USE
+                                        </span>
+</td>
+<td class="px-4 py-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-[11px] font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">wifi</span> 5GHz / -42dBm
+                                            </div>
+</div>
+</td>
+<td class="px-card-padding py-4 text-right">
+<button class="text-primary hover:bg-primary/10 p-1.5 rounded transition-colors"><span class="material-symbols-outlined">monitoring</span></button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">vaccines</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Infusion Pump IP-X5</p>
+<p class="text-xs text-secondary font-mono">SN: 1120-BL-09</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-secondary">Oncology Ward B</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-800">
+<span class="h-1.5 w-1.5 rounded-full bg-slate-600 mr-1.5"></span> ONLINE
+                                        </span>
+</td>
+<td class="px-4 py-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-[11px] font-semibold text-secondary">
+<span class="material-symbols-outlined text-[14px]">lan</span> Ethernet / 1Gbps
+                                            </div>
+</div>
+</td>
+<td class="px-card-padding py-4 text-right">
+<button class="text-primary hover:bg-primary/10 p-1.5 rounded transition-colors"><span class="material-symbols-outlined">monitoring</span></button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">air</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Ventilator VT-Ultra</p>
+<p class="text-xs text-secondary font-mono">SN: 5541-MK-71</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-secondary">Pediatric ICU</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-800">
+<span class="h-1.5 w-1.5 rounded-full bg-orange-600 mr-1.5"></span> MAINTENANCE
+                                        </span>
+</td>
+<td class="px-4 py-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-[11px] font-semibold text-error">
+<span class="material-symbols-outlined text-[14px]">wifi_off</span> DISCONNECTED
+                                            </div>
+</div>
+</td>
+<td class="px-card-padding py-4 text-right">
+<button class="text-primary hover:bg-primary/10 p-1.5 rounded transition-colors"><span class="material-symbols-outlined">build</span></button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">vital_signs</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Patient Monitor PM-900</p>
+<p class="text-xs text-secondary font-mono">SN: 8850-XA-22</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-secondary">Emergency Room</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800">
+<span class="h-1.5 w-1.5 rounded-full bg-teal-600 mr-1.5"></span> IN-USE
+                                        </span>
+</td>
+<td class="px-4 py-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-[11px] font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">wifi</span> 5GHz / -58dBm
+                                            </div>
+</div>
+</td>
+<td class="px-card-padding py-4 text-right">
+<button class="text-primary hover:bg-primary/10 p-1.5 rounded transition-colors"><span class="material-symbols-outlined">monitoring</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-auto p-4 border-t border-slate-100 text-center">
+<button class="text-label-sm text-primary font-bold hover:underline">View All 1,284 Assets</button>
+</div>
+</div>
+<!-- Side Panel Widgets -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<!-- Network Latency Monitor -->
+<div class="bg-surface-container-lowest border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface">Network Topology</h2>
+<span class="material-symbols-outlined text-primary">hub</span>
+</div>
+<div class="p-card-padding">
+<div class="relative h-32 w-full bg-surface-container-low rounded-lg mb-4 flex items-center justify-center">
+<!-- Minimalist Network Graph Placeholder -->
+<div class="absolute inset-0 p-4 overflow-hidden opacity-30">
+<svg class="w-full h-full stroke-primary fill-none stroke-[0.5]" viewbox="0 0 100 50">
+<path d="M0,40 Q25,10 50,30 T100,10" stroke-dasharray="2,2"></path>
+<circle cx="25" cy="18" fill="currentColor" r="1"></circle>
+<circle cx="50" cy="30" fill="currentColor" r="1"></circle>
+<circle cx="75" cy="15" fill="currentColor" r="1"></circle>
+</svg>
+</div>
+<div class="z-10 text-center">
+<p class="text-data-point text-primary">Stable</p>
+<p class="text-label-sm text-secondary">Packet Loss: 0.002%</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface">Core Switch (Med-NOC)</span>
+<span class="text-primary font-bold">1.2ms</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1">
+<div class="bg-primary h-1 rounded-full w-[10%]"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface">Wi-Fi AP Node #22</span>
+<span class="text-tertiary font-bold">8.4ms</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1">
+<div class="bg-tertiary h-1 rounded-full w-[45%]"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface">Wi-Fi AP Node #09</span>
+<span class="text-primary font-bold">4.1ms</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1">
+<div class="bg-primary h-1 rounded-full w-[20%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Battery & Maintenance Alerts -->
+<div class="bg-surface-container-lowest border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center bg-tertiary-fixed/10">
+<h2 class="font-headline-md text-headline-md text-on-tertiary-fixed-variant">Alert Registry</h2>
+<span class="material-symbols-outlined text-tertiary">notification_important</span>
+</div>
+<div class="p-card-padding space-y-4">
+<div class="flex gap-4 items-start p-3 bg-error-container/20 border border-error-container rounded-lg">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">battery_alert</span>
+<div class="flex-1">
+<p class="text-label-sm font-bold text-on-error-container">Low Battery: Mobile Monitor #2</p>
+<p class="text-[11px] text-secondary mt-0.5">8% remaining. Move to charging dock in Hallway C.</p>
+<button class="mt-2 text-[10px] uppercase font-bold text-error hover:underline">Acknowledge</button>
+</div>
+</div>
+<div class="flex gap-4 items-start p-3 bg-surface-container border border-outline-variant rounded-lg">
+<span class="material-symbols-outlined text-secondary">calendar_today</span>
+<div class="flex-1">
+<p class="text-label-sm font-bold text-on-surface">Service Due: Ventilator V-12</p>
+<p class="text-[11px] text-secondary mt-0.5">Scheduled calibration required by EOD Tomorrow.</p>
+<button class="mt-2 text-[10px] uppercase font-bold text-primary hover:underline">Schedule Hub</button>
+</div>
+</div>
+<div class="flex gap-4 items-start p-3 bg-surface-container border border-outline-variant rounded-lg opacity-60">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<div class="flex-1">
+<p class="text-label-sm font-bold text-on-surface">Firmware Patch Applied</p>
+<p class="text-[11px] text-secondary mt-0.5">Security update v4.2.1 successful on 12 nodes.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-950 font-manrope text-xs text-slate-500 border-t border-slate-100 dark:border-slate-900 flex flex-col md:flex-row justify-between items-center py-6 px-8 mt-auto">
+<div class="mb-4 md:mb-0">
+<span class="font-bold text-teal-600">Meditech</span> © 2024 Meditech Healthcare Systems. All rights reserved.
+        </div>
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">System Status</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Direct Support</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Privacy Protocol</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Compliance</a>
+</div>
+</footer>
+<!-- BottomNavBar for Mobile -->
+<nav class="md:hidden fixed bottom-0 w-full bg-white dark:bg-slate-900 rounded-t-lg border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] z-50 h-16 flex justify-around items-center px-4 pb-safe font-manrope text-[10px] font-bold uppercase tracking-wider">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-50 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[24px]">emergency_home</span>
+<span>Alerts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-50 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[24px]">calendar_month</span>
+<span>Schedule</span>
+</div>
+<div class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-400 active:bg-slate-50 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">person_search</span>
+<span>Patients</span>
+</div>
+</nav>
+</body></html>

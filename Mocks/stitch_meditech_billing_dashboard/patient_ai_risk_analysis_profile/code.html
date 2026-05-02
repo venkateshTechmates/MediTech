@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech Suite - Patient Risk Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .risk-gradient {
+            background: radial-gradient(circle at center, rgba(0, 106, 97, 0.05) 0%, rgba(245, 250, 248, 0) 70%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "tertiary-container": "#b05e3d",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f5faf8",
+                        "secondary": "#565e74",
+                        "inverse-on-surface": "#edf2f0",
+                        "surface-dim": "#d6dbd9",
+                        "secondary-container": "#dae2fd",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "secondary-fixed": "#dae2fd",
+                        "on-primary-fixed": "#00201d",
+                        "primary-container": "#008378",
+                        "on-background": "#171d1c",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-container-high": "#e4e9e7",
+                        "on-tertiary-fixed": "#370e00",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#bcc9c6",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-tint": "#006a61",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-primary-fixed-variant": "#005049",
+                        "surface": "#f5faf8",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary-container": "#f4fffc",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container": "#eaefed",
+                        "on-surface-variant": "#3d4947",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#dee4e1",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "surface-container-low": "#f0f5f2",
+                        "surface-container-highest": "#dee4e1",
+                        "background": "#f5faf8",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary": "#924628",
+                        "on-primary": "#ffffff",
+                        "primary": "#00685f",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#171d1c",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2c3130",
+                        "outline": "#6d7a77",
+                        "primary-fixed": "#89f5e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "gutter": "20px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "data-point": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "display-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-base text-on-surface antialiased overflow-hidden">
+<!-- SideNavBar -->
+<aside class="flex flex-col fixed left-0 top-0 h-screen py-4 bg-slate-50 border-r border-slate-200 w-64 z-40 font-manrope text-sm font-medium">
+<div class="px-6 mb-8">
+<h1 class="text-lg font-bold text-slate-900">Meditech Suite</h1>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Health System Admin</p>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 text-teal-700 border-r-4 border-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span>Clinical</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span>Diagnostics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+<span>Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Finance</span>
+</a>
+</nav>
+<div class="mt-auto px-4 pb-4">
+<button class="w-full py-3 bg-error text-white font-bold rounded-lg shadow-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="emergency">emergency</span>
+                Emergency Portal
+            </button>
+<div class="mt-6 space-y-1 border-t border-slate-200 pt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-teal-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+<span class="text-xs">System Status</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-teal-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="text-xs">Settings</span>
+</a>
+</div>
+</div>
+</aside>
+<div class="ml-64 flex flex-col h-screen overflow-y-auto">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-6 h-16 sticky top-0 bg-white/90 backdrop-blur-md border-b border-slate-200 z-50 shadow-sm font-manrope antialiased">
+<div class="flex items-center gap-4">
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm focus:ring-2 focus:ring-teal-600 focus:border-transparent transition-all" placeholder="Search patient database..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-px bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-slate-900 leading-none">Dr. Sarah Jenkins</p>
+<p class="text-[10px] text-teal-600 font-semibold mt-1">Attending Physician</p>
+</div>
+<img alt="Doctor Profile" class="w-10 h-10 rounded-full border-2 border-teal-100 object-cover" data-alt="A professional headshot of a female doctor with dark hair tied back, wearing a white clinical coat and a stethoscope. The background is a clean, softly lit medical office with teal and white accents, maintaining a professional and trustworthy clinical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8TlzIxJlnjsW5w5CmG7bFyWHaAzRQiANbzw-9D-SEINo6spq4ZfsQHmT1Umx1zyqHn6aB3k-DWSfzF2CKQAU22Dr0hPy90_fnLeQl8o9d3vTAIr3FBcGZooW9gu0n63EyBdpD-t3vDfJd0EFy_UGx5X00otCtmglQBPbcvOlnyphqQYWPkf4YHeMo9DDbik_MTw83EN8MQ6G7sBVku5-7gVLzOcDiyhGKebq2_oQswju8RLqj6ET6zCVQHvUhIdEUustPToTLBec"/>
+</div>
+</div>
+</header>
+<main class="flex-1 p-6 space-y-6">
+<!-- Patient Summary Header -->
+<section class="bg-white p-6 rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-wrap items-center justify-between gap-6">
+<div class="flex items-center gap-5">
+<div class="w-16 h-16 rounded-full bg-teal-100 flex items-center justify-center text-teal-700">
+<span class="material-symbols-outlined text-3xl" data-icon="person">person</span>
+</div>
+<div>
+<div class="flex items-center gap-3">
+<h2 class="font-headline-md text-headline-md text-on-surface">Elena Rodriguez</h2>
+<span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-bold uppercase tracking-tight">VIP UNIT</span>
+</div>
+<div class="flex gap-4 mt-1 text-label-sm font-label-sm text-slate-500">
+<span>Age: <strong class="text-on-surface">64</strong></span>
+<span>MRN: <strong class="text-on-surface">#44920-X</strong></span>
+<span>Sex: <strong class="text-on-surface">Female</strong></span>
+</div>
+</div>
+</div>
+<div class="flex-1 min-w-[240px]">
+<p class="text-label-sm font-label-sm text-slate-400 uppercase tracking-widest">Primary Diagnosis</p>
+<p class="font-headline-md text-headline-md text-primary mt-1">Acute Decompensated Heart Failure</p>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-center">
+<p class="text-label-sm font-label-sm text-slate-400">Current Risk</p>
+<p class="font-display-lg text-display-lg text-error">Critical</p>
+</div>
+<div class="h-12 w-px bg-slate-100"></div>
+<button class="bg-primary text-white px-6 py-3 rounded-lg font-bold hover:bg-surface-tint transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+                        Update Chart
+                    </button>
+</div>
+</section>
+<div class="grid grid-cols-12 gap-6">
+<!-- AI Risk Profile Visualization -->
+<div class="col-span-12 lg:col-span-4 bg-white p-6 rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md">AI Risk Profile</h3>
+<span class="material-symbols-outlined text-teal-600" data-icon="info">info</span>
+</div>
+<div class="relative h-64 w-full risk-gradient rounded-full flex items-center justify-center border border-slate-50">
+<!-- Simulated Radar Chart Visualization -->
+<div class="absolute inset-4 border border-dashed border-slate-200 rounded-full"></div>
+<div class="absolute inset-12 border border-dashed border-slate-200 rounded-full"></div>
+<div class="absolute inset-20 border border-dashed border-slate-200 rounded-full"></div>
+<!-- Axis Labels -->
+<span class="absolute top-2 text-[10px] font-bold text-slate-400">VITAL STABILITY</span>
+<span class="absolute bottom-2 text-[10px] font-bold text-slate-400">COMORBIDITIES</span>
+<span class="absolute left-0 -translate-x-1/2 top-1/2 rotate-90 text-[10px] font-bold text-slate-400">LAB TRENDS</span>
+<span class="absolute right-0 translate-x-1/2 top-1/2 -rotate-90 text-[10px] font-bold text-slate-400">FLUID BALANCE</span>
+<!-- Radar Shape (SVG) -->
+<svg class="w-full h-full absolute" viewbox="0 0 100 100">
+<polygon class="fill-error/10 stroke-error stroke-[1.5]" points="50,15 80,45 60,85 20,50"></polygon>
+<circle class="fill-error" cx="50" cy="15" r="2"></circle>
+<circle class="fill-error" cx="80" cy="45" r="2"></circle>
+<circle class="fill-error" cx="60" cy="85" r="2"></circle>
+<circle class="fill-error" cx="20" cy="50" r="2"></circle>
+</svg>
+<div class="text-center z-10 bg-white/80 backdrop-blur-sm p-3 rounded-lg border border-slate-100 shadow-sm">
+<p class="text-xs font-bold text-slate-500">AGGREGATE SCORE</p>
+<p class="text-3xl font-display-lg text-error">8.4</p>
+</div>
+</div>
+<p class="mt-6 text-sm text-slate-600 leading-relaxed italic">
+                        "High variance in creatinine and BP instability suggest early stage kidney stress secondary to cardiac output."
+                    </p>
+</div>
+<!-- Predictive Timeline -->
+<div class="col-span-12 lg:col-span-8 bg-white p-6 rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md">Predictive Timeline</h3>
+<p class="text-label-sm font-label-sm text-slate-400">72-Hour Risk Score Evolution</p>
+</div>
+<div class="flex bg-slate-50 p-1 rounded-lg">
+<button class="px-3 py-1 text-xs font-bold bg-white shadow-sm rounded text-primary">24H</button>
+<button class="px-3 py-1 text-xs font-bold text-slate-500">48H</button>
+<button class="px-3 py-1 text-xs font-bold text-slate-500">72H</button>
+</div>
+</div>
+<div class="relative h-60 w-full">
+<img alt="Risk Score Graph" class="w-full h-full object-cover opacity-10 rounded-lg grayscale" data-alt="A clean, minimalist financial-style line graph showing a fluctuating data trend on a subtle grid. The graph uses a clinical palette of soft teals and warning reds to indicate risk levels. The aesthetic is corporate and data-dense, with clear axes and a focus on precision and medical data visualization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPTVDu9mpEL-ILhT70qp5iuQKXSToZeWOEGdIUZRdn8MxLj7tpbfdAM9IXEGwYkl51EZj8mMImES6sEwvbBgR7sN7aFZgo5grTeodPRkLAx5gpoDQcy4Mk_3kcDCp-v0ynOMWAKS6nJYv9resM4sQXYSYsbe1iprPWEta8lcJ29427GqNC8TBLSMs3DQ6CCH4fYdt8OFVUNNl1Hf_eunohuAHQLuc-pfXkL6UX-fjQEcDQ8Z_nCNe-I4XzTighbJJlDRSKcaR2U68"/>
+<!-- Overlaying Chart Markup (Simplified) -->
+<div class="absolute inset-0 flex flex-col justify-between pt-4">
+<div class="flex justify-between items-end h-full px-4 border-b border-slate-100 pb-2">
+<div class="w-4 bg-teal-200 h-[30%] rounded-t-sm"></div>
+<div class="w-4 bg-teal-200 h-[35%] rounded-t-sm"></div>
+<div class="w-4 bg-teal-300 h-[45%] rounded-t-sm"></div>
+<div class="w-4 bg-teal-400 h-[55%] rounded-t-sm"></div>
+<div class="w-4 bg-primary h-[70%] rounded-t-sm"></div>
+<div class="w-4 bg-primary-container h-[85%] rounded-t-sm relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-2 py-1 rounded text-[10px] hidden group-hover:block whitespace-nowrap">Event: BP Drop</div>
+</div>
+<div class="w-4 bg-error h-[95%] rounded-t-sm"></div>
+<div class="w-4 bg-error h-[90%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-bold text-slate-400 uppercase">
+<span>-72 Hours</span>
+<span>-48 Hours</span>
+<span>-24 Hours</span>
+<span class="text-error">Current</span>
+</div>
+</div>
+<!-- Actionable Interventions -->
+<div class="col-span-12 lg:col-span-7 space-y-6">
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="magic_button" style="font-variation-settings: 'FILL' 1;">magic_button</span>
+<h3 class="font-headline-md text-headline-md">AI-Suggested Interventions</h3>
+</div>
+<div class="space-y-4">
+<!-- Action Card 1 -->
+<div class="flex items-start gap-4 p-4 rounded-xl border border-primary/20 bg-primary-container/5 hover:bg-primary-container/10 transition-colors">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="medication">medication</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-sm text-slate-900">Adjust Lasix Dosage</h4>
+<span class="px-2 py-0.5 bg-primary/20 text-primary-container rounded text-[10px] font-bold">HIGH CONFIDENCE</span>
+</div>
+<p class="text-xs text-slate-600 mt-1">Current output &lt; 30mL/hr. Risk of acute kidney injury increasing. Increase dosage to 40mg IV.</p>
+<div class="flex gap-2 mt-3">
+<button class="px-4 py-1.5 bg-primary text-white rounded text-xs font-bold hover:shadow-md transition-shadow">Accept &amp; Order</button>
+<button class="px-4 py-1.5 border border-slate-200 text-slate-500 rounded text-xs font-bold hover:bg-white transition-colors">Dismiss</button>
+</div>
+</div>
+</div>
+<!-- Action Card 2 -->
+<div class="flex items-start gap-4 p-4 rounded-xl border border-slate-100 bg-slate-50/50 hover:bg-slate-50 transition-colors">
+<div class="p-2 bg-slate-200 rounded-lg text-slate-500">
+<span class="material-symbols-outlined" data-icon="lab_research">lab_research</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-sm text-slate-900">STAT BMP &amp; Troponin</h4>
+<span class="px-2 py-0.5 bg-slate-200 text-slate-500 rounded text-[10px] font-bold">MEDIUM CONFIDENCE</span>
+</div>
+<p class="text-xs text-slate-600 mt-1">Rule out myocardial stress following sustained tachycardia of 115bpm for 4 hours.</p>
+<div class="flex gap-2 mt-3">
+<button class="px-4 py-1.5 bg-primary text-white rounded text-xs font-bold hover:shadow-md transition-shadow">Accept &amp; Order</button>
+<button class="px-4 py-1.5 border border-slate-200 text-slate-500 rounded text-xs font-bold hover:bg-white transition-colors">Dismiss</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Transparency / Explanation -->
+<div class="col-span-12 lg:col-span-5 bg-white p-6 rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h3 class="font-headline-md text-headline-md mb-6">Risk Attribution</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold text-slate-900 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                                    Kidney Function (Creatinine)
+                                </span>
+<span class="text-xs font-bold text-error">+42% Impact</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-error w-[42%]"></div>
+</div>
+<p class="text-[11px] text-slate-500 mt-2">Rose from 1.1 mg/dL to 1.8 mg/dL in past 18 hours.</p>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold text-slate-900 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                                    Oxygen Saturation (SpO2)
+                                </span>
+<span class="text-xs font-bold text-tertiary">+28% Impact</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[28%]"></div>
+</div>
+<p class="text-[11px] text-slate-500 mt-2">Consistent dips to 89% during light mobilization.</p>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold text-slate-900 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                                    Cardiac Output Index
+                                </span>
+<span class="text-xs font-bold text-teal-600">+15% Impact</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-teal-500 w-[15%]"></div>
+</div>
+<p class="text-[11px] text-slate-500 mt-2">Decreased stroke volume observed via tele-monitor.</p>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-100">
+<button class="w-full flex items-center justify-center gap-2 text-primary font-bold text-sm hover:underline">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                            View full clinical logic log
+                        </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="flex flex-col md:flex-row justify-between items-center py-6 px-8 mt-auto bg-white border-t border-slate-100 font-manrope text-xs text-slate-500">
+<div class="flex items-center gap-4 mb-4 md:mb-0">
+<span class="font-bold text-teal-600">Meditech</span>
+<span>© 2024 Meditech Healthcare Systems. All rights reserved.</span>
+</div>
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">System Status</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Direct Support</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Privacy Protocol</a>
+<a class="text-slate-400 hover:text-teal-500 transition-colors" href="#">Compliance</a>
+</div>
+</footer>
+</div>
+</body></html>

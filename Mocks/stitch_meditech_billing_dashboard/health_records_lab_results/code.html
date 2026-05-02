@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#924628",
+                        "surface-container": "#eaefed",
+                        "surface-variant": "#dee4e1",
+                        "primary-container": "#008378",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#fffbff",
+                        "on-surface": "#171d1c",
+                        "on-primary": "#ffffff",
+                        "background": "#f5faf8",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#89f5e7",
+                        "on-primary-fixed-variant": "#005049",
+                        "surface-tint": "#006a61",
+                        "inverse-primary": "#6bd8cb",
+                        "on-primary-container": "#f4fffc",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2c3130",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-container-highest": "#dee4e1",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f5faf8",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-surface-variant": "#3d4947",
+                        "outline": "#6d7a77",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "surface-dim": "#d6dbd9",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-background": "#171d1c",
+                        "primary": "#00685f",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-low": "#f0f5f2",
+                        "outline-variant": "#bcc9c6",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "on-primary-fixed": "#00201d",
+                        "surface-container-high": "#e4e9e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "card-padding": "20px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "data-point": ["Inter"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .thin-border { border: 1px solid #E2E8F0; }
+        .ambient-shadow { shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-background">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 bg-white dark:bg-slate-900 shadow-sm border-b border-slate-200 dark:border-slate-800 font-manrope antialiased">
+<div class="flex items-center gap-4">
+<span class="text-lg font-bold tracking-tight text-teal-700 dark:text-teal-400">Meditech Portal</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors rounded-full text-slate-500">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors rounded-full text-slate-500">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+<img alt="Patient Profile" class="w-full h-full object-cover" data-alt="A professional close-up studio portrait of a middle-aged male with a kind expression, representing a patient profile. The lighting is soft and clinical, set against a clean, off-white medical office background. The overall aesthetic is calm, modern, and trustworthy, with high-end digital photography quality and a soft-focus background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB007zJ9RxUilT3kIkhGN62xZ1PlJ-_GxvBBEmxnps2GbuN-PjW2DWXR36N8KOWf2rWRAHaFvcuWMtDc0wLXWl-PfB6Fs7w3a6HcLtz8FCVMEnmztbpzbdH4rVkYUKh4gS_0A5-ivCYnhh1-dfRDRqOyA90ceuBThI4CGxv16xqjH9IsaqGmpg8ltDJ0IYqMyaqNaazy9XRN_BxAZ-CURQer-eZXxPMegofb9krejr2ZXCOKtIFI3Vu9BwQVKrx6-IeD0nnvvvqdU4"/>
+</div>
+</div>
+</nav>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-16 h-[calc(100vh-64px)] w-64 py-4 bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 font-manrope text-sm font-medium z-40">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Alex Johnson</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">MRN: 882-9910</p>
+</div>
+</div>
+<div class="flex flex-col space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span>Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 bg-teal-50 text-teal-700 border-r-4 border-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>Health Records</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Billing</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span>Messages</span>
+</a>
+</div>
+<div class="mt-auto px-6">
+<button class="w-full py-3 bg-primary text-white rounded-lg font-bold text-xs uppercase tracking-widest shadow-md hover:bg-primary-container transition-all">
+                    Schedule Visit
+                </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 p-container-padding pb-32">
+<header class="mb-8">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Health Records</h1>
+<p class="font-body-base text-on-surface-variant max-w-2xl text-body-base">Access your comprehensive medical history, diagnostic reports, and current medication regimen. Review your results with easy-to-understand explanations.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Summary Metrics (3 cols each) -->
+<div class="md:col-span-4 bg-white rounded-xl p-card-padding border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Glucose Trend</span>
+<span class="text-teal-600 font-bold text-xs bg-teal-50 px-2 py-1 rounded">Normal</span>
+</div>
+<div class="my-4">
+<p class="font-data-point text-data-point text-on-surface">94 <span class="text-sm font-normal text-outline">mg/dL</span></p>
+<div class="mt-2 h-12 flex items-end gap-1">
+<div class="flex-1 bg-slate-100 h-1/2 rounded-t-sm"></div>
+<div class="flex-1 bg-slate-100 h-2/3 rounded-t-sm"></div>
+<div class="flex-1 bg-teal-200 h-3/4 rounded-t-sm"></div>
+<div class="flex-1 bg-teal-400 h-5/6 rounded-t-sm"></div>
+<div class="flex-1 bg-teal-600 h-full rounded-t-sm"></div>
+</div>
+</div>
+<p class="text-label-sm font-label-sm text-outline">Last updated: 2 hours ago</p>
+</div>
+<div class="md:col-span-4 bg-white rounded-xl p-card-padding border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Blood Pressure</span>
+<span class="text-teal-600 font-bold text-xs bg-teal-50 px-2 py-1 rounded">Optimal</span>
+</div>
+<div class="my-4">
+<p class="font-data-point text-data-point text-on-surface">118/75 <span class="text-sm font-normal text-outline">mmHg</span></p>
+<p class="text-body-base text-on-surface-variant mt-1">Stable across last 3 readings.</p>
+</div>
+<p class="text-label-sm font-label-sm text-outline">Next check: Nov 24</p>
+</div>
+<div class="md:col-span-4 bg-white rounded-xl p-card-padding border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between bg-gradient-to-br from-white to-teal-50/30">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Active Medications</span>
+<span class="material-symbols-outlined text-primary" data-icon="medication">medication</span>
+</div>
+<div class="my-4">
+<p class="font-data-point text-data-point text-on-surface">4 <span class="text-sm font-normal text-outline">Prescriptions</span></p>
+<p class="text-body-base text-on-surface-variant mt-1">Lisinopril, Metformin + 2 more.</p>
+</div>
+<button class="text-primary font-bold text-xs flex items-center gap-1 hover:underline">
+                        REFILL STATUS <span class="material-symbols-outlined text-xs" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- Recent Lab Results (8 cols) -->
+<div class="md:col-span-8 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md">Recent Lab Results</h2>
+<button class="text-primary text-xs font-bold uppercase tracking-widest">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50/50 border-b border-slate-100">
+<tr>
+<th class="px-6 py-4 font-label-sm text-label-sm text-outline uppercase tracking-widest">Test Name</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-outline uppercase tracking-widest">Date</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-outline uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-outline uppercase tracking-widest">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/30 transition-colors cursor-pointer">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-blue-50 text-blue-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="science">science</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Complete Blood Count (CBC)</p>
+<p class="text-xs text-outline">Standard Wellness Panel</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-body-base text-on-surface-variant">Oct 12, 2023</td>
+<td class="px-6 py-5">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-100/50 text-teal-700 text-xs font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>
+                                            Normal
+                                        </div>
+</td>
+<td class="px-6 py-5">
+<button class="text-primary font-bold text-xs uppercase tracking-widest">Report</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors cursor-pointer">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-amber-50 text-amber-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="monitor_heart">monitor_heart</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Lipid Panel</p>
+<p class="text-xs text-outline">Cholesterol Screen</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-body-base text-on-surface-variant">Oct 10, 2023</td>
+<td class="px-6 py-5">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/30 text-error text-xs font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                            Requires Review
+                                        </div>
+</td>
+<td class="px-6 py-5">
+<button class="text-primary font-bold text-xs uppercase tracking-widest">Discuss</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors cursor-pointer">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-purple-50 text-purple-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="opacity">opacity</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Hemoglobin A1c</p>
+<p class="text-xs text-outline">Diabetes Management</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-body-base text-on-surface-variant">Sep 28, 2023</td>
+<td class="px-6 py-5">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-100/50 text-teal-700 text-xs font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>
+                                            Normal
+                                        </div>
+</td>
+<td class="px-6 py-5">
+<button class="text-primary font-bold text-xs uppercase tracking-widest">Report</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Patient Explanation Card (4 cols) -->
+<div class="md:col-span-4 bg-primary text-on-primary-container rounded-xl p-card-padding shadow-[0_8px_16px_rgba(0,104,95,0.15)] flex flex-col h-full">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-3xl" data-icon="lightbulb">lightbulb</span>
+<h3 class="font-headline-md text-headline-md leading-tight">Understanding Your Lipid Panel</h3>
+</div>
+<p class="font-body-base mb-6 text-on-primary-container/90">Your recent test shows elevated LDL (Bad) cholesterol. This is commonly managed through lifestyle adjustments and potentially medication to reduce cardiovascular risk.</p>
+<div class="bg-white/10 rounded-lg p-4 mb-auto">
+<p class="font-bold text-xs uppercase tracking-widest mb-2 text-white">Next Steps</p>
+<ul class="text-sm space-y-3">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm mt-0.5" data-icon="check_circle">check_circle</span>
+<span>Schedule a follow-up with Dr. Miller.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm mt-0.5" data-icon="check_circle">check_circle</span>
+<span>Review heart-healthy nutrition guide.</span>
+</li>
+</ul>
+</div>
+<button class="mt-8 bg-white text-primary px-6 py-3 rounded-lg font-bold text-xs uppercase tracking-widest shadow-md hover:bg-slate-50 transition-all">
+                        Educational Guide
+                    </button>
+</div>
+<!-- Imaging Gallery (12 cols) -->
+<div class="md:col-span-12">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md">Imaging &amp; Scans</h2>
+<div class="flex gap-2">
+<button class="p-2 border border-slate-200 rounded-lg hover:bg-white transition-all">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</button>
+<button class="p-2 border border-slate-200 rounded-lg bg-white shadow-sm transition-all">
+<span class="material-symbols-outlined" data-icon="list">list</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-gutter">
+<div class="group cursor-pointer">
+<div class="aspect-video rounded-xl overflow-hidden border border-slate-200 mb-3 relative">
+<img alt="Chest X-Ray Result" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, high-contrast monochrome digital rendering of a medical chest X-ray displaying the rib cage and lungs. The image is presented within a sleek, modern clinical interface. The lighting is crisp and cool-toned, maintaining a professional medical diagnostic aesthetic typical of high-end health portals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpj5uRzU97UMpH7MSuV9llKWUDpW4umV1_7tMZsVNGIfvT_KIW749ZJQdZUT2eaUPd09marnXTxR35QTzzlN6vrO_cwvhszlT9leqYEwlNsehqYtzXAGg18iFobLGdM14HfADa2AKmYvUePbdi7_7Nv2LUSGIUbVbqhQDwbT0zDmHAokUP4cDb2Gm3k9E934MHbwhjg2HROGzRBzMpXnxA9dOF4EMfVJFSvovZtE8R_CuC1vteYw4wYnfme7TmsAYFymxp9BHr4HY"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="zoom_in">zoom_in</span>
+</div>
+</div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Chest X-Ray (AP View)</h4>
+<p class="text-xs text-outline">Aug 14, 2023 • Northside Radiology</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-video rounded-xl overflow-hidden border border-slate-200 mb-3 relative">
+<img alt="Ankle MRI Result" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A detailed digital sagittal slice of an MRI scan showing an ankle joint with high anatomical clarity. The visual style is professional and clinical with deep blacks and sharp grey-scale contrast. It is framed within a minimalist medical application canvas, emphasizing clean lines and high-stakes clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhbK2Blt4h3ABiWrzC0OwiPEIzJ7C0WMmEDaALhEyn7jFNGQoLRmnHyUzY7zg_zoTREAJXxSBp7qt31Ba8JpQQMuouh7lY1KHVkn719kJoEdT3PWRXlKFzutMysQtvWKpM9tDWk6nNefHgga2trnCxykqXzv6cWvW6v7n50nAFvoQRYy-wL2hmTRQuQtCfFK7Pswxslb0btmEcnKwEN7n_m-4ypBLYZsY-PbewzjeQIzma4QmJ8TJEiYXWw9iguRl_-aHhtfWosG0"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="zoom_in">zoom_in</span>
+</div>
+</div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Right Ankle MRI</h4>
+<p class="text-xs text-outline">Jun 05, 2023 • St. Jude Medical</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-video rounded-xl overflow-hidden border border-slate-200 mb-3 relative">
+<img alt="Dental Scan Result" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A panoramic dental radiograph showing a complete set of teeth with clinical precision. The image features high-key lighting for optimal visibility and a modern digital medical interface background. The aesthetic is clean, clinical, and reassuringly professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi86MN8G6AtPCM0a-54icPHA4fqdqVFzXWk46J5obilSV3RN21WwV-6DQoAtNxhv28Xiu5UjmObMzogSWhzwOoLdFR3Ho0opVDzTFROlD8pnliBthZTKSrx5GJl54MrzfplEau4CX-IBsbsmrWygKBAsrd44iG9_KjUkGSQmRLkyPOe2jWXAqgHmVRYGTosSlikvQ_du79og6BTTmoYpx1aw0V5ZLpNteUeABYyvsxmxrL-NxGV1bVhqi1iWhFawqXMBPx0kWXtdc"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="zoom_in">zoom_in</span>
+</div>
+</div>
+<h4 class="font-bold text-on-surface group-hover:text-primary transition-colors">Panoramic Dental X-Ray</h4>
+<p class="text-xs text-outline">May 12, 2023 • City Dental Clinic</p>
+</div>
+<div class="border border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-6 text-center hover:border-primary hover:bg-primary/5 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-slate-400 mb-2" data-icon="cloud_upload">cloud_upload</span>
+<p class="text-xs font-bold uppercase tracking-widest text-slate-600">Upload Record</p>
+<p class="text-[10px] text-outline mt-1">DICOM, PDF, JPG supported</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-white/80 backdrop-blur-md rounded-t-xl border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<button class="flex flex-col items-center text-slate-400 dark:text-slate-500 transition-transform scale-90 active:scale-100">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[10px] font-manrope uppercase tracking-wider mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center text-slate-400 dark:text-slate-500 transition-transform scale-90 active:scale-100">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="text-[10px] font-manrope uppercase tracking-wider mt-1">Calendar</span>
+</button>
+<button class="flex flex-col items-center text-teal-600 dark:text-teal-400 font-bold transition-transform scale-90 active:scale-100">
+<span class="material-symbols-outlined" data-icon="folder_open" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+<span class="text-[10px] font-manrope uppercase tracking-wider mt-1">Records</span>
+</button>
+<button class="flex flex-col items-center text-slate-400 dark:text-slate-500 transition-transform scale-90 active:scale-100">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-[10px] font-manrope uppercase tracking-wider mt-1">Wallet</span>
+</button>
+</nav>
+<!-- Footer -->
+<footer class="flex flex-col md:flex-row justify-between items-center px-8 py-8 gap-4 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-xs font-manrope text-slate-500 lg:ml-64">
+<p>© 2024 Meditech Health Ecosystem. All Rights Reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-teal-600 dark:hover:text-teal-400 underline underline-offset-4" href="#">Privacy Policy</a>
+<a class="hover:text-teal-600 dark:hover:text-teal-400 underline underline-offset-4" href="#">Terms of Service</a>
+<a class="hover:text-teal-600 dark:hover:text-teal-400 underline underline-offset-4" href="#">Patient Rights</a>
+<a class="hover:text-teal-600 dark:hover:text-teal-400 underline underline-offset-4" href="#">Support</a>
+</div>
+</footer>
+</body></html>

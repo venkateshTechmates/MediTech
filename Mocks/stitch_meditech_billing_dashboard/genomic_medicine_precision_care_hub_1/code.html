@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech | Precision Care Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f5faf8;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "secondary-fixed": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#fffbff",
+                        "background": "#f5faf8",
+                        "surface": "#f5faf8",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dee4e1",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-tint": "#006a61",
+                        "surface-container": "#eaefed",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#565e74",
+                        "on-error-container": "#93000a",
+                        "outline": "#6d7a77",
+                        "primary-container": "#008378",
+                        "tertiary": "#924628",
+                        "surface-container-highest": "#dee4e1",
+                        "secondary-container": "#dae2fd",
+                        "inverse-surface": "#2c3130",
+                        "on-primary-fixed": "#00201d",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-surface": "#171d1c",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-container-low": "#f0f5f2",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d6dbd9",
+                        "on-primary-container": "#f4fffc",
+                        "tertiary-fixed": "#ffdbce",
+                        "primary-fixed": "#89f5e7",
+                        "tertiary-container": "#b05e3d",
+                        "inverse-on-surface": "#edf2f0",
+                        "error-container": "#ffdad6",
+                        "primary": "#00685f",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-background": "#171d1c",
+                        "surface-bright": "#f5faf8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "20px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "data-point": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-body-base text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 bg-slate-50 dark:bg-slate-950 h-screen w-64 border-r border-slate-200 dark:border-slate-800 no-shadow z-50">
+<div class="flex items-center space-x-3 px-2 mb-8">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-900 dark:text-white leading-none">Meditech</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold mt-1">Health Systems v4.2</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-4 py-2.5 space-x-3 transition-all duration-200 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 rounded-md border-l-4 border-teal-600 font-medium text-[13px]" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center px-4 py-2.5 space-x-3 transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 font-medium text-[13px]" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Patient Flow</span>
+</a>
+<a class="flex items-center px-4 py-2.5 space-x-3 transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 font-medium text-[13px]" href="#">
+<span class="material-symbols-outlined">assignment_ind</span>
+<span>Clinical Records</span>
+</a>
+<a class="flex items-center px-4 py-2.5 space-x-3 transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 font-medium text-[13px]" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span>SDOH Directory</span>
+</a>
+<a class="flex items-center px-4 py-2.5 space-x-3 transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 font-medium text-[13px]" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Staff Analytics</span>
+</a>
+<a class="flex items-center px-4 py-2.5 space-x-3 transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-900 font-medium text-[13px]" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200">
+<div class="flex items-center p-2 space-x-3">
+<img alt="Dr. Aris Thorne" class="w-10 h-10 rounded-full border border-slate-200" data-alt="A professional portrait of a male medical doctor in his 40s wearing a clean white lab coat and a stethoscope. He has a confident, approachable expression, set against a blurred clinical background with soft teal and white lighting. The image style is sharp, corporate, and high-fidelity, matching a modern healthcare UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr7ZBGY_vGK9Vc8hlPyy9WxfEVAnDdep14IUrl-Q_6CnyaMAJpCr_yMmZTFviKkdArTlAyORdPnv_XDFfbPxithnyZNTNmkMszCqMOayCW4tCH3MESv8M77DCBWWgXNk3YvTo_UFjFT64f9YaW_VVIF2eP-1NPcAlCuKBXA87lthOB3SxdxMOpJ7AkCYEhS-AyIs5MkTzEttWeq4uEgxq5x7juyaR34EVNx9M7eStVwxWTkVxwZqSr85domCaNmDcsBUFWz1wGIVw"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-slate-900 truncate">Dr. Aris Thorne</p>
+<p class="text-[10px] text-slate-500 truncate">Senior Geneticist</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen relative">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-64 z-40 flex items-center justify-between px-6 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-slate-50 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-teal-600/20" placeholder="Search variants, trials, or patient IDs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Content Body -->
+<div class="pt-24 px-container-padding pb-12">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex items-center space-x-2 text-label-sm font-label-sm text-slate-500 mb-2">
+<span>Patient Analysis</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Variant Interpretation</span>
+</nav>
+<h2 class="font-display-lg text-display-lg text-slate-900">Precision Analysis: PT-99421</h2>
+</div>
+<div class="flex space-x-3">
+<button class="flex items-center space-x-2 px-4 py-2 bg-white border border-outline-variant text-slate-700 rounded-lg text-label-sm font-label-sm hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Export Report</span>
+</button>
+<button class="flex items-center space-x-2 px-4 py-2 bg-primary text-white rounded-lg text-label-sm font-label-sm hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-lg">science</span>
+<span>Update Interpretation</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Summary Card -->
+<div class="col-span-12 lg:col-span-4 bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md text-slate-900">Patient Genomic Profile</h3>
+<span class="bg-primary/10 text-primary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Priority Alpha</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-2 border-b border-slate-100">
+<span class="text-label-sm font-label-sm text-slate-500">Ancestry Mix</span>
+<span class="text-body-base font-body-base text-slate-900">Northern European (62%), East Asian (38%)</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-100">
+<span class="text-label-sm font-label-sm text-slate-500">Sequencing Depth</span>
+<span class="text-body-base font-body-base text-slate-900">142x WGS</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-100">
+<span class="text-label-sm font-label-sm text-slate-500">Mutation Burden</span>
+<span class="text-body-base font-body-base text-slate-900">High (12.4 mut/Mb)</span>
+</div>
+<div class="pt-2">
+<p class="text-label-sm font-label-sm text-slate-500 mb-3">Key Pathway Alterations</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-label-sm font-label-sm flex items-center">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-2"></span>TP53 Loss
+                                </span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full text-label-sm font-label-sm flex items-center">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary mr-2"></span>EGFR Amp
+                                </span>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-label-sm flex items-center">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-2"></span>BRCA1 VUS
+                                </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Trial Matching Stats -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-3 gap-gutter">
+<div class="bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary mb-2">find_replace</span>
+<p class="text-label-sm font-label-sm text-slate-500">Targeted Therapies</p>
+</div>
+<p class="font-data-point text-data-point text-slate-900 mt-2">04 <span class="text-sm font-normal text-slate-400">matches</span></p>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary mb-2">clinical_notes</span>
+<p class="text-label-sm font-label-sm text-slate-500">Active Research Trials</p>
+</div>
+<p class="font-data-point text-data-point text-slate-900 mt-2">12 <span class="text-sm font-normal text-slate-400">eligible</span></p>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary mb-2">genetics</span>
+<p class="text-label-sm font-label-sm text-slate-500">Actionable Variants</p>
+</div>
+<p class="font-data-point text-data-point text-slate-900 mt-2">07 <span class="text-sm font-normal text-slate-400">confirmed</span></p>
+</div>
+<!-- Visual Heatmap Container -->
+<div class="col-span-3 bg-white p-card-padding rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] h-48 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-slate-900">Structural Variant Heatmap</h3>
+<div class="flex space-x-1">
+<div class="w-2 h-2 rounded bg-error"></div>
+<div class="w-2 h-2 rounded bg-tertiary"></div>
+<div class="w-2 h-2 rounded bg-primary"></div>
+<div class="w-2 h-2 rounded bg-slate-200"></div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-1 h-24">
+<!-- Simulated Heatmap Grid -->
+<div class="bg-error/80 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-tertiary/60 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-error/40 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-primary/50 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div>
+<div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-error/90 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-tertiary/80 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-error/30 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-primary/70 rounded-sm"></div>
+<div class="bg-primary/20 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-error/70 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div><div class="bg-tertiary/50 rounded-sm"></div><div class="bg-slate-100 rounded-sm"></div>
+</div>
+<p class="text-[10px] text-slate-400 mt-4 text-center italic">Chromosomal loci distribution (Chr 1-22, X, Y)</p>
+</div>
+</div>
+<!-- High-Density Table Card -->
+<div class="col-span-12 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-card-padding py-4 border-b border-slate-100 flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<h3 class="font-headline-md text-headline-md text-slate-900">Variant Pathogenicity Ranking</h3>
+<div class="flex bg-slate-100 p-0.5 rounded-lg">
+<button class="px-3 py-1 bg-white text-primary text-label-sm font-label-sm rounded-md shadow-sm">Tier 1 &amp; 2</button>
+<button class="px-3 py-1 text-slate-500 text-label-sm font-label-sm">All Variants</button>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<span class="text-label-sm font-label-sm text-slate-500">Filter by Gene:</span>
+<select class="border-none bg-slate-50 rounded text-label-sm font-label-sm py-1 focus:ring-0">
+<option>All Genes</option>
+<option>TP53</option>
+<option>BRCA1</option>
+<option>EGFR</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50">
+<th class="px-6 py-4 text-label-sm font-label-sm text-slate-500 border-b border-slate-100">Gene / Locus</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-slate-500 border-b border-slate-100">HGVS Change</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-slate-500 border-b border-slate-100">Classification</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-slate-500 border-b border-slate-100">Pathogenicity Score</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-slate-500 border-b border-slate-100">ClinVar / COSMIC</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-slate-500 border-b border-slate-100">Trial Matching</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-slate-500 border-b border-slate-100 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-body-base font-bold text-slate-900">TP53</span>
+<span class="text-[10px] text-slate-400 font-mono">Chr17:7673802</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600">c.743G&gt;A (p.Arg248Gln)</td>
+<td class="px-6 py-4">
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded text-[10px] font-bold">PATHOGENIC</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-2">
+<div class="w-24 bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 98%"></div>
+</div>
+<span class="text-xs font-bold text-slate-700">0.982</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex space-x-2">
+<span class="text-[10px] text-slate-400 border border-slate-200 px-1 rounded">CV:5432</span>
+<span class="text-[10px] text-slate-400 border border-slate-200 px-1 rounded">CO:119</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center text-primary text-xs font-semibold">
+<span class="material-symbols-outlined text-sm mr-1">check_circle</span> 03 Trials
+                                        </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-body-base font-bold text-slate-900">EGFR</span>
+<span class="text-[10px] text-slate-400 font-mono">Chr7:55174781</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600">c.2573T&gt;G (p.Leu858Arg)</td>
+<td class="px-6 py-4">
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded text-[10px] font-bold">PATHOGENIC</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-2">
+<div class="w-24 bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 92%"></div>
+</div>
+<span class="text-xs font-bold text-slate-700">0.924</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex space-x-2">
+<span class="text-[10px] text-slate-400 border border-slate-200 px-1 rounded">CV:1662</span>
+<span class="text-[10px] text-slate-400 border border-slate-200 px-1 rounded">CO:901</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center text-primary text-xs font-semibold">
+<span class="material-symbols-outlined text-sm mr-1">check_circle</span> 05 Trials
+                                        </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-body-base font-bold text-slate-900">BRCA1</span>
+<span class="text-[10px] text-slate-400 font-mono">Chr17:43044295</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600">c.5123C&gt;A (p.Ala1708Glu)</td>
+<td class="px-6 py-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded text-[10px] font-bold">VUS</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-2">
+<div class="w-24 bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 45%"></div>
+</div>
+<span class="text-xs font-bold text-slate-700">0.450</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex space-x-2">
+<span class="text-[10px] text-slate-400 border border-slate-200 px-1 rounded">CV:N/A</span>
+<span class="text-[10px] text-slate-400 border border-slate-200 px-1 rounded">CO:43</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center text-slate-400 text-xs font-semibold">
+<span class="material-symbols-outlined text-sm mr-1">help</span> 00 Trials
+                                        </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-body-base font-bold text-slate-900">PIK3CA</span>
+<span class="text-[10px] text-slate-400 font-mono">Chr3:178952085</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600">c.3140A&gt;G (p.His1047Arg)</td>
+<td class="px-6 py-4">
+<span class="bg-primary/10 text-primary px-2 py-0.5 rounded text-[10px] font-bold">LIKELY PATHOGENIC</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-2">
+<div class="w-24 bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 78%"></div>
+</div>
+<span class="text-xs font-bold text-slate-700">0.789</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex space-x-2">
+<span class="text-[10px] text-slate-400 border border-slate-200 px-1 rounded">CV:9201</span>
+<span class="text-[10px] text-slate-400 border border-slate-200 px-1 rounded">CO:771</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center text-primary text-xs font-semibold">
+<span class="material-symbols-outlined text-sm mr-1">check_circle</span> 02 Trials
+                                        </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Trial Matching Asymmetric Layout -->
+<div class="col-span-12 lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-card-padding py-4 border-b border-slate-100">
+<h3 class="font-headline-md text-headline-md text-slate-900">Recommended Clinical Trials</h3>
+</div>
+<div class="p-card-padding space-y-4">
+<div class="group border border-slate-100 rounded-xl p-4 hover:border-primary transition-colors cursor-pointer">
+<div class="flex justify-between mb-2">
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">NCT04561234 • Phase II</span>
+<span class="bg-primary/5 text-primary text-[10px] px-2 py-0.5 rounded">94% Genomic Match</span>
+</div>
+<h4 class="font-bold text-slate-900 group-hover:text-primary transition-colors mb-2">Targeted Therapy for EGFR L858R Mutated Non-Small Cell Lung Cancer</h4>
+<p class="text-label-sm text-slate-500 mb-4">Investigating the efficacy of a 3rd-generation TKI in patients with specific leucine-to-arginine substitutions.</p>
+<div class="flex items-center justify-between text-[11px] text-slate-400">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">location_on</span>
+<span>Memorial Sloan Kettering (24 mi)</span>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">event</span>
+<span>Closes: Oct 2024</span>
+</div>
+</div>
+</div>
+<div class="group border border-slate-100 rounded-xl p-4 hover:border-primary transition-colors cursor-pointer">
+<div class="flex justify-between mb-2">
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">NCT08892110 • Phase III</span>
+<span class="bg-primary/5 text-primary text-[10px] px-2 py-0.5 rounded">88% Genomic Match</span>
+</div>
+<h4 class="font-bold text-slate-900 group-hover:text-primary transition-colors mb-2">Combined Immunotherapy for TP53-Deficient Solid Tumors</h4>
+<p class="text-label-sm text-slate-500 mb-4">A randomized multicenter study evaluating PD-1 inhibitors in combination with novel DNA repair inhibitors.</p>
+<div class="flex items-center justify-between text-[11px] text-slate-400">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">location_on</span>
+<span>MD Anderson Cancer Center (182 mi)</span>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">event</span>
+<span>Closes: Dec 2025</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Precision Therapy Card -->
+<div class="col-span-12 lg:col-span-5 bg-primary p-card-padding rounded-xl shadow-lg text-white relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-white/10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<div class="flex items-center space-x-2 mb-6">
+<span class="material-symbols-outlined bg-white/20 p-2 rounded-lg">medication</span>
+<h3 class="font-headline-md text-headline-md">Targeted Therapy Matching</h3>
+</div>
+<div class="space-y-6">
+<div class="bg-white/10 rounded-lg p-4 border border-white/10">
+<p class="text-xs font-bold opacity-70 mb-1 uppercase tracking-widest">Primary Recommendation</p>
+<p class="text-lg font-bold mb-2">Osimertinib (Tagrisso)</p>
+<div class="flex items-center space-x-4">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">star</span>
+<span class="text-xs">Level 1A Evidence</span>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">verified</span>
+<span class="text-xs">FDA Approved</span>
+</div>
+</div>
+</div>
+<div class="bg-white/10 rounded-lg p-4 border border-white/10">
+<p class="text-xs font-bold opacity-70 mb-1 uppercase tracking-widest">Secondary Option</p>
+<p class="text-lg font-bold mb-2">Afatinib (Gilotrif)</p>
+<div class="flex items-center space-x-4">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">star</span>
+<span class="text-xs">Level 2B Evidence</span>
+</div>
+</div>
+</div>
+<button class="w-full py-3 bg-white text-primary font-bold rounded-lg hover:bg-slate-50 transition-colors shadow-xl">
+                                Generate Therapeutic Rationale
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button (FAB) - Only shown on Dashboard as per rules -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</main>
+</body></html>

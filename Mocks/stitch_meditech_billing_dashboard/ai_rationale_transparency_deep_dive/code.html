@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClinicalNexus Suite | AI Rationale Transparency</title>
+<!-- Tailwind CSS with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Manrope & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#dee4e1",
+                      "outline": "#6d7a77",
+                      "surface-container": "#eaefed",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#dee4e1",
+                      "on-primary-fixed-variant": "#005049",
+                      "tertiary": "#924628",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#89f5e7",
+                      "surface-dim": "#d6dbd9",
+                      "surface-bright": "#f5faf8",
+                      "on-secondary-fixed": "#131b2e",
+                      "outline-variant": "#bcc9c6",
+                      "tertiary-fixed": "#ffdbce",
+                      "surface-tint": "#006a61",
+                      "primary": "#00685f",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface-container-low": "#f0f5f2",
+                      "on-tertiary-container": "#fffbff",
+                      "primary-fixed-dim": "#6bd8cb",
+                      "on-surface": "#171d1c",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#dae2fd",
+                      "inverse-primary": "#6bd8cb",
+                      "on-primary-container": "#f4fffc",
+                      "on-tertiary-fixed-variant": "#773215",
+                      "surface": "#f5faf8",
+                      "tertiary-container": "#b05e3d",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "surface-container-high": "#e4e9e7",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#370e00",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "inverse-surface": "#2c3130",
+                      "background": "#f5faf8",
+                      "primary-container": "#008378",
+                      "secondary-fixed": "#dae2fd",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#00201d",
+                      "inverse-on-surface": "#edf2f0",
+                      "secondary": "#565e74",
+                      "on-surface-variant": "#3d4947",
+                      "on-secondary-container": "#5c647a",
+                      "on-background": "#171d1c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "gutter": "20px",
+                      "container-padding": "24px",
+                      "stack-sm": "8px",
+                      "card-padding": "20px"
+              },
+              "fontFamily": {
+                      "data-point": ["Inter"],
+                      "display-lg": ["Manrope"],
+                      "headline-md": ["Manrope"],
+                      "body-base": ["Inter"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5faf8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .clinical-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            border-radius: 0.75rem;
+            transition: all 150ms ease-in-out;
+        }
+        .clinical-card:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="font-body-base text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] h-16 flex justify-between items-center px-6">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold text-teal-700 font-display-lg tracking-tight">ClinicalNexus Suite</span>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-lg text-body-base focus:ring-2 focus:ring-primary focus:bg-white transition-all" placeholder="Search patient ID or case..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 bg-error-container text-on-error-container px-4 py-2 rounded-lg font-semibold cursor-pointer active:opacity-80 transition-colors">
+<span class="material-symbols-outlined text-error">warning</span>
+<span class="font-label-sm">Emergency Alert</span>
+</button>
+<div class="flex items-center gap-2 border-l border-slate-200 pl-4">
+<span class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full cursor-pointer transition-colors" data-icon="settings">settings</span>
+<span class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full cursor-pointer transition-colors" data-icon="help">help</span>
+<div class="ml-2 w-10 h-10 rounded-full overflow-hidden border-2 border-teal-100">
+<img alt="Chief Medical Officer profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a mature Chief Medical Officer with a confident, empathetic expression. The lighting is soft and high-key, suitable for a professional clinical environment. The doctor is wearing a clean white lab coat over a professional blue shirt, symbolizing expertise and clinical authority. The overall style is modern and clean, consistent with a high-end medical software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkWzqYI8_ANh6OL0NxikmtsBbsWOSNVVz5DSt88HB-DyxQElB-l4xKlCj79T6Aq1JWPbWXjWQ204qURBeY1bmF1G1vrwdydsT3h6SDDfXOAQrUmEO1kfeiqgqW6ZJ6jQvmKhg2iLdipemTjlbFJCAR0hfwDC89JqdZqNtrnShM2Uz1yIYph2ReT3_M34WFEhrhLZnHa8A7sZGyRV0WOXWLb_HvwpPGpCPh1IwBhLpxTROflldRNoixy1lpfNXZMeu4wBHaLF9CgQY"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-slate-50 border-r border-slate-200 py-6 px-4 flex flex-col gap-2 z-40">
+<div class="px-2 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
+</div>
+<div>
+<h3 class="text-teal-700 font-bold font-headline-md leading-tight">Central Hospital</h3>
+<p class="text-slate-500 text-[10px] font-medium tracking-wide uppercase">Oncology Dept.</p>
+</div>
+</div>
+</div>
+<nav class="flex-grow flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span class="font-label-sm">Clinical Trials</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-teal-50 text-teal-700 border-r-4 border-teal-600 font-semibold transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span class="font-label-sm">Patient Records</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-sm">Staff Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-sm">Analytics</span>
+</a>
+</nav>
+<button class="mt-4 bg-primary text-white py-3 rounded-xl font-semibold shadow-lg shadow-teal-900/10 hover:bg-primary-container transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Enroll Participant</span>
+</button>
+<div class="mt-auto flex flex-col gap-1 border-t border-slate-200 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-label-sm">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-sm">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 p-container-padding min-h-screen bg-background">
+<!-- Breadcrumbs & Header -->
+<header class="mb-gutter">
+<div class="flex items-center gap-2 text-slate-400 mb-2">
+<span class="font-label-sm">Patient Records</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-label-sm">Patient #4920-X</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-label-sm text-primary font-semibold">AI Rationale Transparency</span>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Rationale Deep-Dive</h1>
+<p class="text-slate-500 font-body-base mt-1">Analyzing Model Decision: <span class="font-bold text-teal-600">Septic Shock Risk Probability (84.2%)</span></p>
+</div>
+<div class="flex gap-stack-sm">
+<span class="bg-surface-container-highest px-3 py-1 rounded-full text-outline font-label-sm flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                        Model: NexusAI v2.4
+                    </span>
+<span class="bg-surface-container-highest px-3 py-1 rounded-full text-outline font-label-sm">
+                        Confidence: 94%
+                    </span>
+</div>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Pane: Clinical Contributors -->
+<section class="col-span-12 lg:col-span-7 flex flex-col gap-gutter">
+<div class="clinical-card p-card-padding">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                            Clinical Feature Weights
+                        </h2>
+<div class="flex gap-2">
+<span class="text-label-sm bg-slate-100 text-slate-600 px-2 py-1 rounded">Last 24 Hours</span>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer">info</span>
+</div>
+</div>
+<!-- Weights List -->
+<div class="space-y-stack-md">
+<!-- Weight Item 1 -->
+<div class="group">
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-sm text-on-surface flex items-center gap-2">
+                                    Lactate (Blood Lab)
+                                    <span class="text-[10px] bg-red-50 text-red-600 border border-red-100 px-1.5 py-0.5 rounded-sm font-bold">CRITICAL</span>
+</span>
+<span class="font-data-point text-[14px] text-teal-600">+42.1% Impact</span>
+</div>
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-700 ease-out" style="width: 84%"></div>
+</div>
+<p class="text-[11px] text-slate-400 mt-1">Patient value: 4.2 mmol/L. Normal range: &lt; 2.0. Rising trend (↑ 0.8 in 4h).</p>
+</div>
+<!-- Weight Item 2 -->
+<div class="group">
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-sm text-on-surface">Mean Arterial Pressure (Vitals)</span>
+<span class="font-data-point text-[14px] text-teal-600">+18.4% Impact</span>
+</div>
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 48%"></div>
+</div>
+<p class="text-[11px] text-slate-400 mt-1">Patient value: 62 mmHg. Threshold for hypotension: 65 mmHg.</p>
+</div>
+<!-- Weight Item 3 -->
+<div class="group">
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-sm text-on-surface">White Blood Cell Count</span>
+<span class="font-data-point text-[14px] text-teal-600">+12.9% Impact</span>
+</div>
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 35%"></div>
+</div>
+</div>
+<!-- Weight Item 4 -->
+<div class="group">
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-sm text-on-surface">C-Reactive Protein (CRP)</span>
+<span class="font-data-point text-[14px] text-teal-600">+8.2% Impact</span>
+</div>
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 22%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Feedback Section -->
+<div class="clinical-card p-card-padding border-l-4 border-l-primary bg-primary/5">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">rate_review</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface">Clinician Feedback Loop</h3>
+<p class="text-body-base text-slate-600 mt-1">Your feedback helps refine the model's accuracy for this specific patient profile.</p>
+<div class="flex gap-4 mt-6">
+<button class="flex-1 flex flex-col items-center gap-2 p-4 rounded-xl border border-teal-200 bg-white hover:bg-teal-50 transition-colors group">
+<span class="material-symbols-outlined text-teal-600 text-3xl">thumb_up</span>
+<span class="font-label-sm font-bold text-teal-700">Rationale Accurate</span>
+<span class="text-[10px] text-slate-400">Weights reflect clinical reality</span>
+</button>
+<button class="flex-1 flex flex-col items-center gap-2 p-4 rounded-xl border border-slate-200 bg-white hover:bg-red-50 hover:border-red-200 transition-colors group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-red-500 text-3xl">thumb_down</span>
+<span class="font-label-sm font-bold text-slate-700 group-hover:text-red-700">Rationale Disputed</span>
+<span class="text-[10px] text-slate-400">Model is over-weighting labs</span>
+</button>
+</div>
+<div class="mt-4">
+<label class="font-label-sm text-slate-500 block mb-2">Additional Clinical Context (Optional)</label>
+<textarea class="w-full rounded-lg border-slate-200 bg-white text-body-base p-3 focus:ring-primary focus:border-primary" placeholder="e.g. Patient has pre-existing chronic inflammation which may bias CRP levels..." rows="2"></textarea>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Pane: Comparisons & Data -->
+<section class="col-span-12 lg:col-span-5 flex flex-col gap-gutter">
+<!-- Cohort Comparison -->
+<div class="clinical-card p-card-padding">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">groups</span>
+                        Similar Patient Cohorts
+                    </h3>
+<div class="space-y-4">
+<div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-sm text-slate-600">Similar Profile Matching</span>
+<span class="font-data-point text-[16px] text-primary">89% Correlation</span>
+</div>
+<p class="text-[12px] text-slate-500 mb-4">Based on 1,240 training cases with similar age (65-75), comorbidities (DM2, CKD), and presenting symptoms.</p>
+<div class="relative h-24 w-full bg-white rounded-lg border border-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover opacity-60" data-alt="A clean, abstract data visualization chart showing a distribution curve with highlighted clusters. The palette is dominated by soft teals and slate grays, representing medical data density. The visualization is minimalist and professional, set against a white background, suggesting a high-fidelity analytics dashboard for a medical environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXFT9xC4r8XzUit2NwuKWUyVx5i_EqLrERG7LW6hvOZiX1c7OagsRdyVH2_RuVecLP6E9iq2XtLOIe9gynOXnpzJpYZ8uApePOuhZiVb0ukWd5BKesxmshUPJaLWWaE8eNbQsj1YQ5TnHkPSO7tBiUnaZT0ikywdWirs4tiEQxCkI0QwdDYUgxANHVv5Y5Ae8IfaU0bZBHhWL_Ce2WapgIGegtmZLoFSB1qgDa-E1Ul8jvyI0ePIpQTcI6qD-jzop4gGZWuibFzRE"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-3 h-3 bg-red-500 rounded-full ring-4 ring-red-100 shadow-sm"></div>
+<span class="ml-2 text-[10px] font-bold text-red-600 bg-white px-1 rounded shadow-sm">Current Patient</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-teal-50/50 border border-teal-100 rounded-lg">
+<span class="text-[10px] text-teal-700 font-bold uppercase">Training Outcomes</span>
+<p class="text-data-point text-[18px] text-teal-800">92.1%</p>
+<p class="text-[10px] text-slate-500">True Positive Accuracy</p>
+</div>
+<div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+<span class="text-[10px] text-slate-600 font-bold uppercase">Avg Intervention</span>
+<p class="text-data-point text-[18px] text-slate-800">45m</p>
+<p class="text-[10px] text-slate-500">Post-alert response</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Model Confidence Trends -->
+<div class="clinical-card p-card-padding flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+                        Historical Logic Path
+                    </h3>
+<div class="flex flex-col gap-4">
+<div class="flex gap-4 items-start relative pb-4">
+<div class="absolute left-4 top-8 bottom-0 w-0.5 bg-slate-100"></div>
+<div class="w-8 h-8 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-sm">schedule</span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-slate-400">T - 6 Hours</span>
+<p class="font-label-sm text-on-surface">Baseline Stability</p>
+<p class="text-[11px] text-slate-500">Probability: 12.4% (Within normal bounds)</p>
+</div>
+</div>
+<div class="flex gap-4 items-start relative pb-4">
+<div class="absolute left-4 top-8 bottom-0 w-0.5 bg-slate-100"></div>
+<div class="w-8 h-8 rounded-full bg-teal-500 text-white flex items-center justify-center flex-shrink-0 z-10 shadow-md">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-teal-600">T - 2 Hours</span>
+<p class="font-label-sm text-on-surface">SIRS Criteria Met</p>
+<p class="text-[11px] text-slate-500">Probability: 45.8% (Risk threshold exceeded)</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-8 h-8 rounded-full bg-error text-white flex items-center justify-center flex-shrink-0 z-10 shadow-lg animate-pulse">
+<span class="material-symbols-outlined text-sm">priority_high</span>
+</div>
+<div>
+<span class="text-[10px] font-bold text-error">Current State</span>
+<p class="font-label-sm text-error font-bold">Septic Shock Predicted</p>
+<p class="text-[11px] text-slate-500">Probability: 84.2% (Immediate Action Required)</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-slate-200 rounded-lg text-label-sm text-slate-600 hover:bg-slate-50 transition-colors font-medium">
+                        View Raw Model JSON
+                    </button>
+</div>
+</section>
+</div>
+<!-- Footer Actions -->
+<footer class="mt-gutter flex justify-end gap-stack-md pb-container-padding">
+<button class="px-6 py-2.5 rounded-lg border border-slate-300 text-slate-600 font-semibold hover:bg-slate-50 transition-colors">
+                Cancel
+            </button>
+<button class="px-8 py-2.5 rounded-lg bg-primary text-white font-semibold shadow-lg shadow-teal-900/10 hover:bg-primary-container transition-colors">
+                Submit Feedback &amp; Confirm Rationale
+            </button>
+</footer>
+</main>
+</body></html>

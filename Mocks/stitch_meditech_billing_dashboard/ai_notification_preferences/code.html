@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Notification Settings - ClinicianPortal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#eaefed",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "outline-variant": "#bcc9c6",
+                    "on-tertiary-container": "#fffbff",
+                    "on-secondary-fixed": "#131b2e",
+                    "on-primary-fixed-variant": "#005049",
+                    "on-background": "#171d1c",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "tertiary-fixed": "#ffdbce",
+                    "secondary": "#565e74",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#89f5e7",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#00201d",
+                    "inverse-on-surface": "#edf2f0",
+                    "secondary-fixed": "#dae2fd",
+                    "on-surface": "#171d1c",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f0f5f2",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#dee4e1",
+                    "primary": "#00685f",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-surface-variant": "#3d4947",
+                    "on-secondary-container": "#5c647a",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#006a61",
+                    "surface-container-highest": "#dee4e1",
+                    "inverse-primary": "#6bd8cb",
+                    "surface-container-high": "#e4e9e7",
+                    "surface-bright": "#f5faf8",
+                    "tertiary-container": "#b05e3d",
+                    "background": "#f5faf8",
+                    "inverse-surface": "#2c3130",
+                    "on-primary-container": "#f4fffc",
+                    "secondary-container": "#dae2fd",
+                    "outline": "#6d7a77",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "surface": "#f5faf8",
+                    "surface-dim": "#d6dbd9",
+                    "primary-container": "#008378",
+                    "error": "#ba1a1a",
+                    "tertiary": "#924628"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "gutter": "20px",
+                    "card-padding": "20px",
+                    "stack-md": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Manrope"],
+                    "body-base": ["Inter"],
+                    "data-point": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-base antialiased">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 shadow-sm dark:shadow-none font-manrope antialiased">
+<div class="flex items-center justify-between px-4 h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant bg-surface-container-high">
+<img alt="Clinician profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a female clinician in a modern medical setting. She wears a clean white coat with a stethoscope around her neck, smiling warmly at the camera. The background is a soft-focus clinical environment with teal and white accents, reflecting a high-trust, corporate medical aesthetic with bright natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJE6bB6cjGl8I6MMlAeSIWiF7_B7RkzE6pTSj5MMUacKpggqTKA-4C3s_kvHh-FIBvKt8lg6DtFRorlD93s-wMbdWmK0CZ4iH5ajnLNqMvFgiLAye3mpkkPfeCqBz-JPIU_z_aG6uG9vx5CX0GSWZLfLQRfMmPa_Jx2wh9KCnUdQiCVcpMtZSuPMFqWEaKlgc386uTgTpGcMsyTLmI0uwJ35IGNzW575Brcj8cJKyf--PHANNQRCVBFGHyN441yQduIBh4PcquFTc"/>
+</div>
+<span class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">ClinicianPortal</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-150 text-slate-500 dark:text-slate-400 active:opacity-70">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-32 px-container-padding max-w-lg mx-auto">
+<!-- Header Section -->
+<div class="mb-stack-md">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">AI Alert Preferences</h1>
+<p class="font-body-base text-body-base text-on-surface-variant">Configure how AI risk models notify you during clinical shifts.</p>
+</div>
+<!-- Notification Channels - Glassmorphism Style -->
+<section class="mb-gutter">
+<h2 class="font-label-sm text-label-sm text-outline mb-stack-sm uppercase tracking-wider">Notification Channels</h2>
+<div class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-card-padding flex items-center justify-between border-b border-surface-container">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="notifications_active">notifications_active</span>
+<div>
+<p class="font-headline-md text-[16px] leading-tight text-on-surface">Push Notifications</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Immediate mobile alerts</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="p-card-padding flex items-center justify-between border-b border-surface-container">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="sms">sms</span>
+<div>
+<p class="font-headline-md text-[16px] leading-tight text-on-surface">SMS Message</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Backup for critical alerts</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="p-card-padding flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="inbox">inbox</span>
+<div>
+<p class="font-headline-md text-[16px] leading-tight text-on-surface">In-app Alerts</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Dashboard notification bell</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Alert Severity Toggles -->
+<section class="mb-gutter">
+<h2 class="font-label-sm text-label-sm text-outline mb-stack-sm uppercase tracking-wider">Severity Filters</h2>
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center gap-2 p-3 rounded-xl border border-error bg-error/5 text-error">
+<span class="material-symbols-outlined" data-icon="priority_high" data-weight="fill">priority_high</span>
+<span class="font-label-sm">Critical</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 rounded-xl border border-tertiary-container bg-tertiary-container/5 text-tertiary-container">
+<span class="material-symbols-outlined" data-icon="warning" data-weight="fill">warning</span>
+<span class="font-label-sm">High</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 rounded-xl border border-outline-variant bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+<span class="font-label-sm">Medium</span>
+</button>
+</div>
+</section>
+<!-- Threshold Sensitivity Bento -->
+<section class="mb-gutter">
+<h2 class="font-label-sm text-label-sm text-outline mb-stack-sm uppercase tracking-wider">Model Sensitivities</h2>
+<div class="grid grid-cols-1 gap-4">
+<!-- Sepsis Card -->
+<div class="bg-white border border-outline-variant rounded-xl p-card-padding shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="fluid_med">fluid_med</span>
+</div>
+<h3 class="font-headline-md text-[16px] text-on-surface">Sepsis Risk Model</h3>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase">Active</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">Threshold Sensitivity</span>
+<span class="text-primary font-bold">85%</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary" max="100" min="0" type="range" value="85"/>
+<div class="flex justify-between text-[10px] text-outline font-medium uppercase tracking-tighter">
+<span>Fewer False Positives</span>
+<span>More Sensitive</span>
+</div>
+</div>
+</div>
+<!-- Falls Card -->
+<div class="bg-white border border-outline-variant rounded-xl p-card-padding shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-container text-[20px]" data-icon="blind">blind</span>
+</div>
+<h3 class="font-headline-md text-[16px] text-on-surface">Fall Prevention AI</h3>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/10 text-tertiary-container text-[10px] font-bold uppercase">Medium High</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">Threshold Sensitivity</span>
+<span class="text-tertiary-container font-bold">62%</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container rounded-lg appearance-none cursor-pointer accent-tertiary-container" max="100" min="0" type="range" value="62"/>
+<div class="flex justify-between text-[10px] text-outline font-medium uppercase tracking-tighter">
+<span>Conservative</span>
+<span>Aggressive</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Model Feedback -->
+<section class="mb-gutter">
+<h2 class="font-label-sm text-label-sm text-outline mb-stack-sm uppercase tracking-wider">Feedback &amp; Reporting</h2>
+<div class="bg-surface-container-high border border-outline-variant rounded-xl p-card-padding">
+<div class="flex items-start gap-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-white border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="assignment_late">assignment_late</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-[16px] text-on-surface mb-1">Report False Positives</h3>
+<p class="font-body-base text-body-base text-on-surface-variant mb-4">Help us tune the models by reporting alerts that did not match clinical findings.</p>
+<button class="w-full py-2.5 px-4 bg-white border border-primary text-primary font-headline-md text-[14px] rounded-lg hover:bg-primary/5 transition-colors duration-150 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="rate_review">rate_review</span>
+                            Send Feedback
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<section class="mb-gutter">
+<div class="p-card-padding bg-on-primary-container text-white rounded-xl shadow-md">
+<p class="font-headline-md text-[14px] text-primary-fixed mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+                    Policy Compliance
+                </p>
+<p class="text-label-sm opacity-80 leading-relaxed">
+                    AI Alert settings are specific to your clinical role and ward. Changes are logged for audit purposes under HIPAA guidelines.
+                </p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] z-50">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-[11px] font-semibold font-manrope">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-[11px] font-semibold font-manrope">Patients</span>
+</a>
+<a class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-400 bg-teal-50/50 dark:bg-teal-900/20 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_home" data-weight="fill">emergency_home</span>
+<span class="text-[11px] font-semibold font-manrope">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-[11px] font-semibold font-manrope">Chat</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Transport Logistics Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#565e74",
+                      "on-tertiary-fixed-variant": "#773215",
+                      "on-secondary-container": "#5c647a",
+                      "surface-container-highest": "#dee4e1",
+                      "on-primary-fixed": "#00201d",
+                      "surface-variant": "#dee4e1",
+                      "tertiary-container": "#b05e3d",
+                      "surface-bright": "#f5faf8",
+                      "outline": "#6d7a77",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "surface-container-low": "#f0f5f2",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#89f5e7",
+                      "error": "#ba1a1a",
+                      "primary-container": "#008378",
+                      "on-tertiary-fixed": "#370e00",
+                      "on-surface": "#171d1c",
+                      "on-background": "#171d1c",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#005049",
+                      "on-primary-container": "#f4fffc",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#2c3130",
+                      "on-tertiary-container": "#fffbff",
+                      "background": "#f5faf8",
+                      "secondary-container": "#dae2fd",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#3d4947",
+                      "tertiary": "#924628",
+                      "secondary-fixed": "#dae2fd",
+                      "primary": "#00685f",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#ffdbce",
+                      "surface-dim": "#d6dbd9",
+                      "inverse-primary": "#6bd8cb",
+                      "inverse-on-surface": "#edf2f0",
+                      "primary-fixed-dim": "#6bd8cb",
+                      "outline-variant": "#bcc9c6",
+                      "surface-container-high": "#e4e9e7",
+                      "surface-tint": "#006a61",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "surface-container": "#eaefed",
+                      "surface": "#f5faf8",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#131b2e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "card-padding": "20px",
+                      "stack-sm": "8px",
+                      "gutter": "20px",
+                      "container-padding": "24px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Manrope"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "data-point": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Manrope"
+                      ],
+                      "body-base": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "30px",
+                              {
+                                      "lineHeight": "38px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "data-point": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-base": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-base text-body-base min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="bg-slate-50 dark:bg-slate-950 font-manrope text-sm font-medium h-screen w-64 border-r border-r border-slate-200 dark:border-slate-800 no-shadow fixed left-0 top-0 h-full flex flex-col pt-4 pb-8 z-20 hidden md:flex">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-lg">M</div>
+<div>
+<h1 class="text-lg font-extrabold text-teal-700 dark:text-teal-500 tracking-tight">Meditech</h1>
+<p class="text-xs text-slate-500">Health Systems</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary text-on-primary py-2.5 px-4 rounded-lg font-semibold shadow-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Referral
+            </button>
+</div>
+<div class="flex-1 flex flex-col gap-1 px-3">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+<span>Clinical</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-900/30 border-l-4 border-teal-600 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+<span>Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">biotech</span>
+<span>Diagnostics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span>Finance</span>
+</a>
+</div>
+<div class="mt-auto px-3 flex flex-col gap-1 border-t border-slate-200 pt-4 mx-3">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 cursor-pointer transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-white dark:bg-slate-900 font-manrope antialiased docked full-width top-0 border-b border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] flex justify-between items-center px-6 py-2 w-full h-16 z-10 sticky">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-slate-500 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="text-xl font-bold tracking-tight text-teal-600 dark:text-teal-400 md:hidden">Meditech</h2>
+<div class="hidden md:flex items-center bg-surface-container-low rounded-lg px-3 py-1.5 border border-outline-variant focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all w-64">
+<span class="material-symbols-outlined text-outline mr-2 text-[20px]">search</span>
+<input class="bg-transparent border-none outline-none text-body-base font-body-base text-on-surface w-full p-0 placeholder-outline" placeholder="Search patients, wards..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 active:opacity-80 transition-all duration-150 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 active:opacity-80 transition-all duration-150 relative">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 active:opacity-80 transition-all duration-150 relative">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-dim overflow-hidden ml-2 border border-outline-variant">
+<img alt="Doctor profile avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a female doctor in a clinical setting. She is wearing a white coat and a subtle smile. The lighting is bright and clean, typical of a modern healthcare facility. The color palette features clinical whites and subtle blues. The mood is trustworthy and competent." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1zouWBzRBhdZP9YMaAufxshXWRsYeTUYQrzesS2hfWMC7hZZkVB3AL4Pbc51KeiUOIiz2NihibXXu2HyHSAngLiHtouFSkzGoO9fmbPrzp5J0STcFcRlaWOVZvR4iskHl2ZR0d8HjDYpzqaIswGstS2lZfGEZpJ90jn-2ToqTn8rh8Z6wpgH8brWfrujNpNq9daq8e0ESrmJN6FWkYWKs0O5KWRWBqCOeXvTqmcRmxECSFz8GGeVrXbOUcFOR1QuY62A2gqs9_-M"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 p-container-padding flex flex-col gap-gutter overflow-y-auto">
+<div class="flex justify-between items-end mb-2">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Transport Logistics Command</h2>
+<p class="font-body-base text-body-base text-on-surface-variant mt-1">Real-time internal movement tracking</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm py-1.5 px-3 rounded-md flex items-center gap-1 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                        Filter
+                    </button>
+<button class="bg-primary text-on-primary font-label-sm text-label-sm py-1.5 px-3 rounded-md flex items-center gap-1 hover:bg-surface-tint transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                        New Request
+                    </button>
+</div>
+</div>
+<!-- Metrics Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-card-padding shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] flex flex-col gap-stack-sm">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Active Movements</span>
+<span class="material-symbols-outlined text-[20px] text-primary">directions_run</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">24</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="text-primary font-medium flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> 12%</span> vs last hour
+                    </div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-card-padding shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] flex flex-col gap-stack-sm">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Avg Pickup Time</span>
+<span class="material-symbols-outlined text-[20px] text-tertiary">timer</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">4m 12s</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="text-primary font-medium flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_downward</span> 30s</span> vs target
+                    </div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-card-padding shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] flex flex-col gap-stack-sm">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Avg Turnaround</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">sync</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface">18m 45s</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="text-error font-medium flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> 2m</span> vs target
+                    </div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-card-padding shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] flex flex-col gap-stack-sm">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Porter Status</span>
+<span class="material-symbols-outlined text-[20px] text-primary">groups</span>
+</div>
+<div class="flex items-end gap-2">
+<div class="font-data-point text-data-point text-on-surface">18</div>
+<span class="font-body-base text-body-base text-on-surface-variant mb-1">/ 22 Active</span>
+</div>
+<div class="flex gap-2 mt-1">
+<div class="flex-1 h-2 bg-primary rounded-full" title="12 Available"></div>
+<div class="w-1/4 h-2 bg-error rounded-full" title="6 Busy"></div>
+<div class="w-1/6 h-2 bg-surface-dim rounded-full" title="4 On Break"></div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Main Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter flex-1">
+<!-- Active Queue -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] flex flex-col overflow-hidden">
+<div class="px-card-padding py-4 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-md text-headline-md text-on-surface text-[18px]">Active Request Queue</h3>
+<div class="flex gap-2">
+<span class="bg-error-container text-on-error-container font-label-sm text-[10px] px-2 py-0.5 rounded-full font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-error rounded-full"></span>
+                                3 Critical
+                            </span>
+</div>
+</div>
+<div class="flex-1 overflow-auto p-0">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<th class="py-3 px-4 font-medium">Patient</th>
+<th class="py-3 px-4 font-medium">From -&gt; To</th>
+<th class="py-3 px-4 font-medium">Urgency</th>
+<th class="py-3 px-4 font-medium">Porter</th>
+<th class="py-3 px-4 font-medium text-right">Time Wait</th>
+</tr>
+</thead>
+<tbody class="font-body-base text-body-base divide-y divide-outline-variant/50">
+<tr class="hover:bg-primary-container/5 transition-colors group cursor-pointer">
+<td class="py-3 px-4">
+<div class="font-medium text-on-surface group-hover:text-primary transition-colors">Smith, J.</div>
+<div class="text-[12px] text-on-surface-variant">MRN: 849201</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-medium text-on-surface">Ward 4B</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_forward</span>
+<span class="font-medium text-on-surface">Radiology</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="bg-error-container text-on-error-container font-label-sm text-[11px] px-2 py-1 rounded-md font-bold inline-flex items-center gap-1">
+                                            Stat
+                                        </span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-dim flex items-center justify-center text-[10px] font-bold text-on-surface-variant">MR</div>
+<span class="text-on-surface">M. Roberts</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right text-error font-medium">08:42</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors group cursor-pointer">
+<td class="py-3 px-4">
+<div class="font-medium text-on-surface group-hover:text-primary transition-colors">Chen, A.</div>
+<div class="text-[12px] text-on-surface-variant">MRN: 110293</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-medium text-on-surface">ER Bay 3</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_forward</span>
+<span class="font-medium text-on-surface">ICU Bed 12</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="bg-tertiary-container/20 text-tertiary font-label-sm text-[11px] px-2 py-1 rounded-md font-bold inline-flex items-center gap-1">
+                                            High
+                                        </span>
+</td>
+<td class="py-3 px-4">
+<span class="text-on-surface-variant text-[12px] italic">Unassigned</span>
+</td>
+<td class="py-3 px-4 text-right text-tertiary font-medium">03:15</td>
+</tr>
+<tr class="hover:bg-primary-container/5 transition-colors group cursor-pointer">
+<td class="py-3 px-4">
+<div class="font-medium text-on-surface group-hover:text-primary transition-colors">Williams, R.</div>
+<div class="text-[12px] text-on-surface-variant">MRN: 558291</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-medium text-on-surface">Ortho 2</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_forward</span>
+<span class="font-medium text-on-surface">Physio</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-[11px] px-2 py-1 rounded-md font-medium inline-flex items-center gap-1">
+                                            Routine
+                                        </span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-dim flex items-center justify-center text-[10px] font-bold text-on-surface-variant">SJ</div>
+<span class="text-on-surface">S. Jones</span>
+</div>
+</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">01:20</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Spatial Visualization & Staff -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- Map Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] flex flex-col h-64 overflow-hidden relative">
+<div class="absolute top-0 left-0 w-full p-3 bg-gradient-to-b from-black/50 to-transparent z-10 flex justify-between items-center">
+<span class="text-white font-headline-md text-[14px] font-medium tracking-wide">Floor 4 - Main Wing</span>
+<button class="w-6 h-6 rounded bg-white/20 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/30 transition-colors">
+<span class="material-symbols-outlined text-[16px]">fullscreen</span>
+</button>
+</div>
+<div class="flex-1 bg-surface-container-high relative overflow-hidden" data-location="Hospital Floorplan Map" style="">
+<!-- Placeholder for map visualization -->
+<div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary via-surface-container-high to-surface-container-high"></div>
+<!-- Map Nodes/Dots -->
+<div class="absolute top-[30%] left-[20%] w-3 h-3 bg-primary rounded-full shadow-[0_0_0_4px_rgba(0,104,95,0.2)] animate-pulse"></div>
+<div class="absolute top-[60%] left-[50%] w-3 h-3 bg-error rounded-full shadow-[0_0_0_4px_rgba(186,26,26,0.2)] animate-pulse"></div>
+<div class="absolute top-[40%] left-[70%] w-3 h-3 bg-tertiary rounded-full shadow-[0_0_0_4px_rgba(146,70,40,0.2)]"></div>
+<!-- Connection Line (CSS purely visual) -->
+<div class="absolute top-[32%] left-[22%] w-[30%] h-[2px] bg-primary/30 origin-left rotate-[35deg]"></div>
+<img class="w-full h-full object-cover mix-blend-overlay opacity-30" data-alt="An abstract, stylized digital representation of a hospital floor plan map. The map uses a minimalist, grid-based aesthetic with clean lines and geometric shapes denoting rooms and corridors. The color palette is composed of clinical whites, soft grays, and subtle teal accents. The lighting is bright and flat, creating a clean, technical interface look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBta7qN5z1zf6cKsD_zHBS9PSfbPl0SorBg_NYxMdlYB6qg4e4BvkHMvGgdLHgoHRzgSsmVDDu1nhIumVT1XFNtiJicBK3qAVcWIDm_bls2Bd0ydRi0o6C20X3TNBCTrUMhpqOKqiqbiJwxx5dQWTtNNdIwOK7tfhh8AJ4tjKUn1Gkhlzacubs70LyP7AjobZlqzY8gjCSv31bXTBhin48mbq3wxBSWRvnbJAxgSlOpBBRUXaYq-0NL1lfwPnt_A7FuhaompKzna3U"/>
+</div>
+</div>
+<!-- Porter Status List -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] flex flex-col flex-1 overflow-hidden">
+<div class="px-card-padding py-3 border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface text-[16px]">Porter Availability</h3>
+<span class="text-primary font-label-sm text-[12px] font-semibold cursor-pointer hover:underline">View All</span>
+</div>
+<div class="flex-1 p-2 overflow-y-auto flex flex-col gap-1">
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-[12px]">DJ</div>
+<div>
+<div class="font-medium text-on-surface text-[14px]">David J.</div>
+<div class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span> Available (Zone A)
+                                        </div>
+</div>
+</div>
+<button class="text-primary hover:bg-primary-container/10 p-1.5 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">assignment_add</span>
+</button>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low transition-colors cursor-default opacity-70">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-dim text-on-surface-variant flex items-center justify-center font-bold text-[12px]">KL</div>
+<div>
+<div class="font-medium text-on-surface text-[14px]">Karen L.</div>
+<div class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-error rounded-full"></span> Busy (Est. 5m)
+                                        </div>
+</div>
+</div>
+<span class="text-[12px] font-medium text-on-surface-variant">Ward 4B</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low transition-colors cursor-default opacity-60">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-bold text-[12px]">TB</div>
+<div>
+<div class="font-medium text-on-surface text-[14px]">Tom B.</div>
+<div class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-outline rounded-full"></span> On Break
+                                        </div>
+</div>
+</div>
+<span class="text-[12px] font-medium text-outline">10m left</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

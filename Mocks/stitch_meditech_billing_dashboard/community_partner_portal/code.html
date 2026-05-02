@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Community Partner Portal | Meditech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bcc9c6",
+                        "secondary-container": "#dae2fd",
+                        "on-primary-container": "#f4fffc",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-surface": "#171d1c",
+                        "background": "#f5faf8",
+                        "secondary": "#565e74",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#008378",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#f0f5f2",
+                        "on-tertiary-container": "#fffbff",
+                        "inverse-surface": "#2c3130",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d6dbd9",
+                        "tertiary-container": "#b05e3d",
+                        "on-secondary-container": "#5c647a",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-error-container": "#93000a",
+                        "on-background": "#171d1c",
+                        "error-container": "#ffdad6",
+                        "surface": "#f5faf8",
+                        "on-primary-fixed": "#00201d",
+                        "tertiary": "#924628",
+                        "primary-fixed": "#89f5e7",
+                        "outline": "#6d7a77",
+                        "on-tertiary-fixed": "#370e00",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "surface-tint": "#006a61",
+                        "surface-container-high": "#e4e9e7",
+                        "on-secondary-fixed": "#131b2e",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-variant": "#dee4e1",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-container": "#eaefed",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f5faf8",
+                        "on-primary-fixed-variant": "#005049",
+                        "primary": "#00685f",
+                        "surface-container-highest": "#dee4e1",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-surface-variant": "#3d4947"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "container-padding": "24px",
+                        "card-padding": "20px",
+                        "gutter": "20px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "data-point": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "display-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active {
+            border-left-width: 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-4 pb-8 bg-slate-50 border-r border-slate-200 w-64 z-50">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+</div>
+<div>
+<h1 class="text-lg font-extrabold text-teal-700 leading-tight">Meditech</h1>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Health Systems</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-teal-700 bg-teal-50 border-l-4 border-teal-600 font-medium transition-all duration-200" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span>Clinical</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-150 font-medium" href="#">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+<span>Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-150 font-medium" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span>Diagnostics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-teal-600 transition-all duration-150 font-medium" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Finance</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-1">
+<button class="w-full mb-6 py-2.5 px-4 bg-primary text-white rounded-lg font-semibold shadow-sm hover:opacity-90 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Referral
+            </button>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 hover:bg-slate-100 transition-all font-medium" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 hover:bg-slate-100 transition-all font-medium" href="#">
+<span class="material-symbols-outlined text-error">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar Component -->
+<header class="bg-white sticky top-0 z-40 h-16 flex justify-between items-center px-8 border-b border-slate-200 shadow-[0_4px_12px_0_rgba(0,0,0,0.04)]">
+<div class="flex items-center flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border-transparent focus:bg-white focus:border-primary focus:ring-0 rounded-full text-body-base transition-all" placeholder="Search referrals, patients, or documents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold text-slate-900 leading-none">Riverside Food Bank</p>
+<p class="text-xs text-slate-500 font-medium mt-1">Agency Partner</p>
+</div>
+<img alt="Doctor profile avatar" class="w-10 h-10 rounded-full object-cover ring-2 ring-teal-50" data-alt="A professional headshot of a female community coordinator with a warm smile, wearing business casual attire in a modern, sun-drenched office setting. The lighting is soft and natural, emphasizing a trustworthy and helpful professional persona. The overall aesthetic is clean, medical-professional, and aligns with the teal and slate-gray palette of the healthcare brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjO6lWW5kmDF0sX8HukiTG-WvQHmXI6G2OYAAc1Hgp1nRMV7THe3WIA-tGM7zoMrLiyyS8859z61GGlgT5FtKKtnxRZl1ufjSuuNDcdLYaTr5apQAMje22NQxX9_DqOM3PZ_LaXrjCNeNPiqbsJUSYyLPkmbD2K3kKjr5u3dWL_6IElqXH8Jz-MHQ9uzp678BpuEfHrHuAa8mPNxGf6N_fD7mA9ECGbJhiZ115S99-fx2vbqycJRAAcLK7tUXJIaP1Wd3e4mDM9JY"/>
+</div>
+</div>
+</header>
+<div class="p-8">
+<!-- Page Header -->
+<div class="mb-8">
+<h2 class="font-display-lg text-display-lg text-teal-900">Partner Dashboard</h2>
+<p class="text-on-surface-variant font-body-base mt-1">Manage active patient referrals and update care progress.</p>
+</div>
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-white p-card-padding rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-slate-500 font-label-sm uppercase tracking-wider">Total Volume</span>
+<div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+</div>
+<div class="mt-4">
+<h3 class="font-data-point text-data-point text-slate-900">1,284</h3>
+<p class="text-xs text-emerald-600 font-medium flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12% this month
+                        </p>
+</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-slate-500 font-label-sm uppercase tracking-wider">Accepted</span>
+<div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</div>
+<div class="mt-4">
+<h3 class="font-data-point text-data-point text-slate-900">42</h3>
+<p class="text-xs text-slate-500 font-medium mt-1">Pending action: 3</p>
+</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-slate-500 font-label-sm uppercase tracking-wider">In Progress</span>
+<div class="p-2 bg-amber-50 text-amber-600 rounded-lg">
+<span class="material-symbols-outlined">sync</span>
+</div>
+</div>
+<div class="mt-4">
+<h3 class="font-data-point text-data-point text-slate-900">156</h3>
+<p class="text-xs text-slate-500 font-medium mt-1">Avg turnaround: 4.2 days</p>
+</div>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-slate-500 font-label-sm uppercase tracking-wider">Completed</span>
+<div class="p-2 bg-primary-fixed-dim text-primary rounded-lg">
+<span class="material-symbols-outlined">verified</span>
+</div>
+</div>
+<div class="mt-4">
+<h3 class="font-data-point text-data-point text-slate-900">982</h3>
+<p class="text-xs text-slate-500 font-medium mt-1">Total success rate: 94%</p>
+</div>
+</div>
+</div>
+<!-- Dashboard Interaction Area -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Main Referral Tracking Table -->
+<div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+<div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+<h3 class="font-headline-md text-slate-900">Recent Referrals</h3>
+<div class="flex gap-2">
+<button class="text-xs font-semibold px-3 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">Filters</button>
+<button class="text-xs font-semibold px-3 py-1.5 bg-slate-900 text-white rounded-lg hover:opacity-90 transition-opacity">Export CSV</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50/50 border-b border-slate-100">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Patient Name</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Referred On</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Service Type</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">JD</div>
+<span class="font-medium text-slate-900">Jane Doe</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600">Oct 24, 2023</td>
+<td class="px-6 py-4 text-slate-600">Nutritional Support</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                            In Progress
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline text-sm font-semibold">Update</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">MS</div>
+<span class="font-medium text-slate-900">Mark Smith</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600">Oct 22, 2023</td>
+<td class="px-6 py-4 text-slate-600">Housing Assistance</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                            Accepted
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline text-sm font-semibold">Update</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">RT</div>
+<span class="font-medium text-slate-900">Robert Taylor</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-600">Oct 21, 2023</td>
+<td class="px-6 py-4 text-slate-600">Food Pantry Access</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-primary-fixed-dim text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                            Completed
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 cursor-not-allowed text-sm font-semibold">View Detail</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-auto px-6 py-4 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs text-slate-500 font-medium">Showing 3 of 42 active referrals</span>
+<div class="flex gap-2">
+<button class="p-1 hover:bg-slate-200 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+<button class="p-1 hover:bg-slate-200 rounded transition-colors"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Action Panel / Sidebar Content -->
+<div class="space-y-6">
+<!-- Secure Documentation Upload -->
+<div class="bg-white p-card-padding rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">lock</span>
+<h3 class="font-headline-md text-slate-900">Secure Upload</h3>
+</div>
+<p class="text-xs text-on-surface-variant mb-6">Upload progress reports or legal documentation directly to the patient's Meditech chart.</p>
+<div class="border-2 border-dashed border-slate-200 rounded-lg p-8 flex flex-col items-center justify-center text-center group hover:border-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-slate-400 text-4xl group-hover:text-primary transition-colors mb-2">upload_file</span>
+<p class="text-sm font-semibold text-slate-700">Drop files to upload</p>
+<p class="text-[10px] text-slate-400 mt-1 uppercase">PDF, PNG, JPG (MAX. 5MB)</p>
+</div>
+<button class="w-full mt-4 py-2 bg-teal-50 text-teal-700 rounded-lg text-sm font-bold border border-teal-100 hover:bg-teal-100 transition-colors">
+                            Select Documents
+                        </button>
+</div>
+<!-- Clinical Support Link -->
+<div class="relative rounded-xl overflow-hidden group aspect-[4/3]">
+<img alt="Hospital background" class="absolute inset-0 w-full h-full object-cover brightness-75 group-hover:scale-105 transition-transform duration-700" data-alt="A clean, minimalist hospital corridor with soft, warm artificial lighting. The perspective leads the eye down a sterile but welcoming hallway featuring light wood accents and glass partitions. The color palette is composed of clinical whites and soft teals, creating a professional, calming environment focused on healthcare excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC33hDVg2r4KeFqAKOOckyhYdr-96VNMfYnD4xNcAz_2THiHt1sS1E-ENoxGf2JPqvbLR6LlG2wVM8KbiBGso_1aY-ZSC35N_y-lx4eDq69hkiUlEIUEQ45CEDAzgl2daUnyzugHUst4jpAk4UXZYfEY9cBNBQIKx4YTlrgHtHV7EJdESaIHGoCmFEetqUTxE528XUAgjnsKsr97pqbp15hDVWKb9yR-LkoN73YL4IyJbMt0QceljihQ_jLM87HWnaWPSEHWtEMue4"/>
+<div class="absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-teal-900/80 to-transparent">
+<h4 class="text-white font-headline-md leading-tight mb-2">Need Clinical Support?</h4>
+<p class="text-teal-50 text-xs mb-4">Connect directly with the referring case manager for urgent updates.</p>
+<button class="bg-white text-teal-900 px-4 py-2 rounded-lg text-xs font-bold w-fit hover:bg-teal-50 transition-colors">
+                                Start Secure Chat
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Regional Volume Heatmap Placeholder -->
+<div class="mt-8 bg-white p-card-padding rounded-xl border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="font-headline-md text-slate-900">Regional Impact</h3>
+<p class="text-xs text-on-surface-variant">Real-time referral volume by service district.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary/20"></span>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Low</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary/60"></span>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Medium</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">High</span>
+</div>
+</div>
+</div>
+<div class="h-64 rounded-lg bg-slate-50 relative overflow-hidden flex items-center justify-center">
+<img alt="Regional Map" class="w-full h-full object-cover opacity-60" data-alt="A stylized digital map of a metropolitan city area displayed on a glowing glass screen. The map features illuminated data points and pulsing heat circles in shades of teal and emerald, representing referral density. The background is a soft-focus office interior at twilight, suggesting high-tech infrastructure and data-driven decision making." data-location="Seattle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLFRdHlQMAtiS-Sjt0N7wQqiSXVva1eEj7c_cvlrZcJCDU91XPFJ83RmAmUyXkMwYuXZI0dmp1beOQqbAK3fpZAJ-6aWblGhswQ1fHLnctpCsC3RsQR0sCk_ukqV31vwi1DtrErk_5qJTv_luA2W8LvNS0XUyTGs6ixRovq84vuRUbAIgg_ovhSMQ_fYpYNDCK8EO-jQ2FXrHeUjfT_KPqq0dM20oFRBRsf59RiI3qwfQH6vAzyLAePmM8gCZDDsNNSt3rZuZrOm8"/>
+<div class="absolute inset-0 bg-teal-900/5 backdrop-blur-[1px]"></div>
+<div class="absolute flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-2 animate-pulse">location_on</span>
+<p class="text-xs font-bold text-teal-800 bg-white/90 px-3 py-1 rounded-full shadow-sm">Central District: 422 Active</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only for Home/Dashboard) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="absolute right-16 bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">New Case Record</span>
+</button>
+</body></html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech | EVS &amp; Hospitality Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#006a61",
+                        "primary-container": "#008378",
+                        "on-primary-fixed": "#00201d",
+                        "tertiary": "#924628",
+                        "surface-container-high": "#e4e9e7",
+                        "on-error": "#ffffff",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#89f5e7",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-background": "#171d1c",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdbce",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "inverse-primary": "#6bd8cb",
+                        "outline": "#6d7a77",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-primary-fixed-variant": "#005049",
+                        "background": "#f5faf8",
+                        "surface-bright": "#f5faf8",
+                        "inverse-surface": "#2c3130",
+                        "on-tertiary-fixed": "#370e00",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "tertiary-container": "#b05e3d",
+                        "surface-variant": "#dee4e1",
+                        "surface-container": "#eaefed",
+                        "outline-variant": "#bcc9c6",
+                        "surface-container-low": "#f0f5f2",
+                        "on-primary-container": "#f4fffc",
+                        "surface-container-highest": "#dee4e1",
+                        "primary": "#00685f",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "surface": "#f5faf8",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary-container": "#fffbff",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-fixed": "#131b2e",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-secondary-container": "#5c647a",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d6dbd9",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#171d1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "gutter": "20px",
+                        "card-padding": "20px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Inter"],
+                        "data-point": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .thin-scrollbar::-webkit-scrollbar { width: 4px; }
+        .thin-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .thin-scrollbar::-webkit-scrollbar-thumb { background: #bcc9c6; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] fixed top-0 left-0 w-full h-16 flex justify-between items-center px-6 py-2 z-50 font-manrope antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-teal-600 dark:text-teal-400">Meditech</span>
+<div class="hidden md:flex items-center gap-1 bg-surface-container rounded-lg px-3 py-1.5 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-base py-0 w-64 text-on-surface" placeholder="Search rooms or staff..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img alt="Doctor profile avatar" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZmHkuikoMYx3vp_wDfxvQMuSCwgDOX6cV1hpaSt6McLH9IgnFYkhn6eppJI6aK9F2gmYSaZ6vLavbuwR-zhy2CJWRglykTaQmrDHHzoiQTrBcZdwqDVY_4cUgF7Um-hp7oFFiYB4E4h7tKxruBnVgFWa3KaBXAs8e0pX0jq_fsC79xwwSew5wXC4z5nIvof7__NyVU0z-_I6r2m0_heaDuyCb0LW22FAMSjD-FM_qqwKp_H0A6WP3rYL16Tiy1GTyu1bwvOa7-d4"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col pt-20 pb-8 z-40 font-manrope text-sm font-medium">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="cleaning_services">cleaning_services</span>
+</div>
+<div>
+<h2 class="text-lg font-extrabold text-teal-700 dark:text-teal-500">Hospitality</h2>
+<p class="text-xs text-slate-500">Environmental Services</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<div class="text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-900/30 border-l-4 border-teal-600 flex items-center gap-3 px-4 py-3 cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="clinical">medical_services</span>
+<span>Clinical</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-900 flex items-center gap-3 px-4 py-3 cursor-pointer transition-all duration-150 rounded-r-lg">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+<span>Operations</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-900 flex items-center gap-3 px-4 py-3 cursor-pointer transition-all duration-150 rounded-r-lg">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span>Diagnostics</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-900 flex items-center gap-3 px-4 py-3 cursor-pointer transition-all duration-150 rounded-r-lg">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Finance</span>
+</div>
+</nav>
+<div class="mt-auto px-4 space-y-1">
+<button class="w-full bg-primary-container text-white py-2.5 rounded-lg font-bold mb-4 shadow-sm active:scale-95 transition-transform">
+                New Referral
+            </button>
+<div class="text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 flex items-center gap-3 px-4 py-2 cursor-pointer transition-all duration-150">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 flex items-center gap-3 px-4 py-2 cursor-pointer transition-all duration-150">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 p-6 min-h-screen">
+<!-- Dashboard Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">EVS COMMAND CENTER</span>
+<h1 class="font-display-lg text-display-lg text-on-surface mt-1">Bed Turn Dashboard</h1>
+</div>
+<div class="flex gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-white border border-outline-variant rounded-lg text-sm shadow-sm">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="font-medium">42 Ready</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-white border border-outline-variant rounded-lg text-sm shadow-sm">
+<span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+<span class="font-medium">12 In Progress</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-white border border-outline-variant rounded-lg text-sm shadow-sm">
+<span class="w-2 h-2 rounded-full bg-red-500"></span>
+<span class="font-medium">8 High Priority</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Real-time Bed Status Map (8 columns) -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<section class="bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_0_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="map">map</span>
+<h3 class="font-headline-md text-headline-md">Floor 4 - West Wing Status</h3>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded border border-outline-variant text-label-sm font-label-sm hover:bg-slate-50">Filter Wing</button>
+<button class="px-3 py-1 rounded bg-primary-container text-white text-label-sm font-label-sm">Export Report</button>
+</div>
+</div>
+<div class="grid grid-cols-4 md:grid-cols-6 gap-4">
+<!-- Bed Cards -->
+<!-- Bed 401: Cleaning -->
+<div class="p-3 border-2 border-primary-container/20 bg-primary-container/5 rounded-lg relative overflow-hidden group cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-headline-md font-headline-md">401</span>
+<span class="material-symbols-outlined text-primary" data-icon="mop" style="font-variation-settings: 'FILL' 1;">mop</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Cleaning</p>
+<div class="mt-3 w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[65%]"></div>
+</div>
+<p class="text-[10px] mt-1 text-primary-container font-bold">12m remaining</p>
+</div>
+<!-- Bed 402: Inspection -->
+<div class="p-3 border-2 border-tertiary-container/20 bg-tertiary-container/5 rounded-lg cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-headline-md font-headline-md">402</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="fact_check">fact_check</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Inspection</p>
+<div class="mt-3 flex -space-x-2">
+<img alt="Staff" class="w-6 h-6 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCSubXcCBxVCNo2RrVfLZZtazQFXlvgSlEQe8OS2sYnbsN3FRGzt3RlcSlTFsJsayTgC5fzeShCqaB5adKLtCjbQ8esPY6P9-sLv52wFpA3-gpHYmFUxoehr6tR0ictzG1kZsSfp_pQnKNaRl_Xwn8sBcYGxIH012hNqMMRjk__ZaqT7WHAgXHQPhOwE6QNQjTBomtyb_pwln3ctcrpBKHv_g9tF99SRFofIgGz5R5_6fG6XVUXB_GzSed81kfjeyygmf6W26olbQ"/>
+</div>
+</div>
+<!-- Bed 403: Ready -->
+<div class="p-3 border border-outline-variant bg-green-50 rounded-lg cursor-pointer hover:border-green-500 transition-colors">
+<div class="flex justify-between items-start mb-2">
+<span class="text-headline-md font-headline-md">403</span>
+<span class="material-symbols-outlined text-green-600" data-icon="check_circle">check_circle</span>
+</div>
+<p class="text-label-sm font-label-sm text-green-700 font-bold uppercase">READY</p>
+<p class="text-[10px] mt-2 text-slate-500">Since 14:22</p>
+</div>
+<!-- Bed 404: Dirty (Priority) -->
+<div class="p-3 border-2 border-error/30 bg-error-container/20 rounded-lg cursor-pointer animate-pulse">
+<div class="flex justify-between items-start mb-2">
+<span class="text-headline-md font-headline-md">404</span>
+<span class="material-symbols-outlined text-error" data-icon="priority_high">priority_high</span>
+</div>
+<p class="text-label-sm font-label-sm text-error font-bold uppercase">DIRTY - STAT</p>
+<p class="text-[10px] mt-2 text-error-container font-bold">Waiting: 28m</p>
+</div>
+<!-- Repeat for more rooms -->
+<div class="p-3 border border-outline-variant bg-slate-50 rounded-lg opacity-50">
+<span class="text-headline-md font-headline-md">405</span>
+<p class="text-label-sm font-label-sm text-slate-500 mt-2">Occupied</p>
+</div>
+<div class="p-3 border border-outline-variant bg-slate-50 rounded-lg opacity-50">
+<span class="text-headline-md font-headline-md">406</span>
+<p class="text-label-sm font-label-sm text-slate-500 mt-2">Occupied</p>
+</div>
+<div class="p-3 border border-outline-variant bg-green-50 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="text-headline-md font-headline-md">407</span>
+<span class="material-symbols-outlined text-green-600" data-icon="check_circle">check_circle</span>
+</div>
+<p class="text-label-sm font-label-sm text-green-700 font-bold">READY</p>
+</div>
+<div class="p-3 border border-outline-variant bg-green-50 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="text-headline-md font-headline-md">408</span>
+<span class="material-symbols-outlined text-green-600" data-icon="check_circle">check_circle</span>
+</div>
+<p class="text-label-sm font-label-sm text-green-700 font-bold">READY</p>
+</div>
+<div class="p-3 border-2 border-primary-container/20 bg-primary-container/5 rounded-lg">
+<div class="flex justify-between items-start mb-2">
+<span class="text-headline-md font-headline-md">409</span>
+<span class="material-symbols-outlined text-primary" data-icon="mop">mop</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Cleaning</p>
+<div class="mt-3 w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[20%]"></div>
+</div>
+</div>
+<div class="p-3 border border-outline-variant bg-slate-50 rounded-lg opacity-50">
+<span class="text-headline-md font-headline-md">410</span>
+<p class="text-label-sm font-label-sm text-slate-500 mt-2">Occupied</p>
+</div>
+<div class="p-3 border border-outline-variant bg-slate-50 rounded-lg opacity-50">
+<span class="text-headline-md font-headline-md">411</span>
+<p class="text-label-sm font-label-sm text-slate-500 mt-2">Occupied</p>
+</div>
+<div class="p-3 border border-outline-variant bg-slate-50 rounded-lg opacity-50">
+<span class="text-headline-md font-headline-md">412</span>
+<p class="text-label-sm font-label-sm text-slate-500 mt-2">Occupied</p>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-2 gap-6">
+<!-- Analytics: Turn Time -->
+<section class="bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_0_rgba(0,0,0,0.04)]">
+<h3 class="font-headline-md text-headline-md mb-4">Turnaround Efficiency</h3>
+<div class="flex items-end gap-2 mb-6">
+<span class="font-data-point text-data-point text-primary">34.2m</span>
+<span class="text-label-sm text-green-600 mb-1 flex items-center"><span class="material-symbols-outlined text-sm">arrow_downward</span> 4.5%</span>
+</div>
+<div class="flex gap-1 h-32 items-end">
+<div class="bg-primary-container/20 w-full h-[60%] rounded-t-sm hover:bg-primary-container transition-colors"></div>
+<div class="bg-primary-container/20 w-full h-[85%] rounded-t-sm hover:bg-primary-container transition-colors"></div>
+<div class="bg-primary-container/20 w-full h-[45%] rounded-t-sm hover:bg-primary-container transition-colors"></div>
+<div class="bg-primary-container/20 w-full h-[70%] rounded-t-sm hover:bg-primary-container transition-colors"></div>
+<div class="bg-primary-container/20 w-full h-[95%] rounded-t-sm hover:bg-primary-container transition-colors"></div>
+<div class="bg-primary-container/20 w-full h-[55%] rounded-t-sm hover:bg-primary-container transition-colors"></div>
+<div class="bg-primary-container w-full h-[40%] rounded-t-sm"></div>
+</div>
+<div class="flex justify-between mt-2 text-[10px] text-slate-400 font-bold">
+<span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+</div>
+</section>
+<!-- Staff Assignments Map -->
+<section class="bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] flex flex-col">
+<h3 class="font-headline-md text-headline-md mb-4">On-Call Staff</h3>
+<div class="flex-1 overflow-y-auto thin-scrollbar space-y-3">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-3">
+<img alt="Staff" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSTo_0ZdwYd9-APeulp5ptP5uvoodFRJ_xf2as9BOYqdpndLgG1VVzeKsH3fWcb4ypn0MCjVjIMHBIRbHBKEgB1WmVj6PtCUjkchC-c7iItdqiS77t8okIQ8GD9g7Hk8AsNDULPIXXpfmGPPSUyv00i7NgfI0S8kZtKpfQbOxlx-ZR7lWWvOkJiQTW5mq0XmFSU2lgolTqQEf4XwgHTNxFvbuY52kX-9GloMRryZScHfkRKUC3WryLJanevNBb3ewCm9ebCWnN2QQ"/>
+<div>
+<p class="text-body-base font-semibold">Sarah Jenkins</p>
+<p class="text-[10px] text-slate-500">Floor 4 - Active (Rm 401)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="location_on">location_on</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low">
+<div class="flex items-center gap-3">
+<img alt="Staff" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc_fAS1wsQtC8LcjRvxkUxJZEwaIG8LoGy29Y7WR62sGdcCqIc8a_EMIYRPs1AHQxU67e_0Ld7STF-An3Z5ItppfGeKUnjJE7U-7KA2d1PPCeuGCkfb-gj-MCxxHs78BOBZEHLWT3OtnkCFzS6xPz9v0G_GK1sL-y68DAuOhheCaHfjGB28F9SYoRW7He-5eMaVk1XriwatoFBLWSjWLiOfxhCN50ukee6f54mPeNTBGswlLbgtEkC-1TsskvwKWXQRg0-H2-OVec"/>
+<div>
+<p class="text-body-base font-semibold">Michael Chen</p>
+<p class="text-[10px] text-slate-500">Floor 4 - Idle (Breakroom)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 text-sm" data-icon="location_on">location_on</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low">
+<div class="flex items-center gap-3">
+<img alt="Staff" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlQ-KTIa9RI2Nkhz0Kq7ZjNwCvgeUZY4BkKgV6BN7UIUVbNZEro9G9q7tKJanSxnMFyew_htGJFdC8Yak8e71ig0PRjq-WQEzSLiark3DzdK2JSi3hic3E4Rn6nEo4aVELe45grVnG4n4U3wiqJ9Po834wgZdjI-h4DuDchGb9bRZAEGEgysM6VnFWnPVcWQq464Bn2q_y_N2YjXFtrS108vdd7S3zgV-xAktc6-MnutAVHCtVUzCcp75RjbnQ8V0h_vImEgelI3w"/>
+<div>
+<p class="text-body-base font-semibold">Elena Rodriguez</p>
+<p class="text-[10px] text-slate-500">Floor 5 - Active (Rm 512)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="location_on">location_on</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Supply Management & Notifications (4 columns) -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Pending Turn Requests -->
+<section class="bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_0_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+<h3 class="font-headline-md text-headline-md">Pending Discharges</h3>
+<span class="bg-error text-white text-[10px] px-2 py-0.5 rounded-full font-bold">8 NEW</span>
+</div>
+<div class="divide-y divide-slate-100">
+<div class="p-4 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<span class="font-bold text-body-base">Room 414B</span>
+<span class="text-xs text-error font-bold">STAT</span>
+</div>
+<p class="text-xs text-slate-500 mb-2 italic">Terminal clean required - Infection protocol</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-slate-400">Req: 5m ago</span>
+<button class="text-xs font-bold text-primary hover:underline">Assign Staff</button>
+</div>
+</div>
+<div class="p-4 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<span class="font-bold text-body-base">Room 209</span>
+<span class="text-xs text-slate-400">Normal</span>
+</div>
+<p class="text-xs text-slate-500 mb-2">Standard discharge turnover</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-slate-400">Req: 12m ago</span>
+<button class="text-xs font-bold text-primary hover:underline">Assign Staff</button>
+</div>
+</div>
+<div class="p-4 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<span class="font-bold text-body-base">Room 303A</span>
+<span class="text-xs text-slate-400">Normal</span>
+</div>
+<p class="text-xs text-slate-500 mb-2">Patient transfer turnover</p>
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-slate-400">Req: 24m ago</span>
+<button class="text-xs font-bold text-primary hover:underline">Assign Staff</button>
+</div>
+</div>
+</div>
+<button class="w-full py-3 text-sm text-slate-500 font-medium hover:bg-slate-50 transition-colors">View All Requests</button>
+</section>
+<!-- Supply & Inventory Tracking -->
+<section class="bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_0_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md">Inventory Alerts</h3>
+<span class="material-symbols-outlined text-slate-400" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="space-y-4">
+<!-- Linen Status -->
+<div class="space-y-1.5">
+<div class="flex justify-between text-label-sm font-label-sm">
+<span>Hospital Linens (Clean)</span>
+<span class="text-error font-bold">12% Low</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full">
+<div class="bg-error h-full w-[12%] rounded-full"></div>
+</div>
+</div>
+<!-- Cleaning Agents -->
+<div class="space-y-1.5">
+<div class="flex justify-between text-label-sm font-label-sm">
+<span>Quat Disinfectant Gallons</span>
+<span class="text-orange-500 font-bold">45%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full">
+<div class="bg-orange-500 h-full w-[45%] rounded-full"></div>
+</div>
+</div>
+<!-- PPE Status -->
+<div class="space-y-1.5">
+<div class="flex justify-between text-label-sm font-label-sm">
+<span>PPE Kits (Nitrile/Gowns)</span>
+<span class="text-green-600 font-bold">88%</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full">
+<div class="bg-green-600 h-full w-[88%] rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-2 gap-4">
+<div class="p-3 bg-slate-50 rounded-lg text-center">
+<p class="text-[10px] text-slate-500 uppercase font-bold mb-1">Pending Orders</p>
+<p class="text-headline-md font-bold text-on-surface">04</p>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg text-center">
+<p class="text-[10px] text-slate-500 uppercase font-bold mb-1">Avg Lead Time</p>
+<p class="text-headline-md font-bold text-on-surface">2.5d</p>
+</div>
+</div>
+</section>
+<!-- Facility Weather/Activity Correlation -->
+<div class="relative h-48 rounded-xl overflow-hidden group">
+<img alt="Clinical corridor background" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A clean, sterile hospital corridor with bright overhead lighting, white floors, and teal wall accents. The image is taken from a low angle, showing the long perspective of the hallway with glass doors and medical equipment neatly tucked into alcoves. The atmosphere is calm, professional, and reflects a modern healthcare facility's environmental maintenance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnjoslorvSkk5nIv-_KVOTyROAv_iSeffTCAtn9ooCD8b3mHrK2zu2cQWMCPuBX_Rp1d4fxWe9C1YyQylRq1VlauSu1YX6IHlY8_mRozp031PD_fVRo8QUzyyk3sJbJiLL_6TT0elyfPGienIpwZPYDPl8svhBztPVjjvT-h3d-FiXXDkwygdagREMin7b_AWFahMBER_7HzZdcQdkRQCCQ8GhbECOngoHA2dPPU0qaq8jRtslqK4Bz5-l9UQXoXP86Lvr1F8HYfc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-teal-900/80 to-transparent p-6 flex flex-col justify-end">
+<p class="text-white/80 text-xs font-bold uppercase tracking-wider">Operational Forecast</p>
+<h4 class="text-white text-xl font-bold">High Admission Peak expected at 18:00</h4>
+<div class="flex items-center gap-2 mt-2 text-white/90 text-sm">
+<span class="material-symbols-outlined text-sm">info</span>
+<span>Prepare 15 additional terminal cleans</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

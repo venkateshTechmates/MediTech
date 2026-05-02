@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Outreach Campaign Manager - Meditech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#773215",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-primary-fixed-variant": "#005049",
+                        "error-container": "#ffdad6",
+                        "secondary": "#565e74",
+                        "error": "#ba1a1a",
+                        "primary-container": "#008378",
+                        "surface-bright": "#f5faf8",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bcc9c6",
+                        "surface-container": "#eaefed",
+                        "primary": "#00685f",
+                        "on-surface": "#171d1c",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-variant": "#dee4e1",
+                        "inverse-primary": "#6bd8cb",
+                        "background": "#f5faf8",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-container-low": "#f0f5f2",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "secondary-container": "#dae2fd",
+                        "on-background": "#171d1c",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "outline": "#6d7a77",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#fffbff",
+                        "tertiary": "#924628",
+                        "inverse-surface": "#2c3130",
+                        "on-surface-variant": "#3d4947",
+                        "on-primary-container": "#f4fffc",
+                        "tertiary-container": "#b05e3d",
+                        "surface": "#f5faf8",
+                        "on-primary-fixed": "#00201d",
+                        "primary-fixed": "#89f5e7",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-tint": "#006a61",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#dee4e1",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "surface-dim": "#d6dbd9",
+                        "tertiary-fixed": "#ffdbce"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "container-padding": "24px",
+                        "gutter": "20px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "body-base": ["Inter"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f5faf8; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #bcc9c6; border-radius: 10px; }
+    </style>
+</head>
+<body class="font-body-base text-on-background">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 space-y-2 bg-slate-50 border-r border-slate-200 h-screen w-64 z-50">
+<div class="flex items-center space-x-3 px-2 mb-8">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="health_metrics">health_metrics</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-900 leading-none">Meditech</h1>
+<p class="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Health Systems v4.2</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center space-x-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 font-['Manrope'] text-[13px] font-medium rounded-md active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 font-['Manrope'] text-[13px] font-medium rounded-md active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Patient Flow</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600 font-['Manrope'] text-[13px] font-medium active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>SDOH Directory</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 font-['Manrope'] text-[13px] font-medium rounded-md active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Clinical Records</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 font-['Manrope'] text-[13px] font-medium rounded-md active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Staff Analytics</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 font-['Manrope'] text-[13px] font-medium rounded-md active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-3 bg-surface-container rounded-xl border border-outline-variant/30">
+<div class="flex items-center space-x-3">
+<img alt="Coordinator" class="w-10 h-10 rounded-full object-cover border-2 border-white" data-alt="A professional headshot of a female public health coordinator in a clinical environment. She is wearing a modern blazer and a small stethoscope pin. The lighting is bright and clean with a soft-focus medical office background in soft blues and whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtQvbkmHyPlqn06QFfVwl_HTpj--jfZiFzVjjeytnWqV0WBTks5gpZ9SGhOlYtmBGjKFUH5Ce5IDIzS681McM2N1Rkq7HftelWUTRk7W0LyI5gZoNsa8-0pTAUWWzoW_LnS5ZokfWMnFZyO9l8nKS6qz2_ZzRewncn8qTeGiQjw3xyQkA7lMAv7ftmVgwba69jEKJePcwmlf2oMvfdaNvwT-6TXKsPuV1MaWItdf632eM6pCPSezv1Lwmy7sSOAk368xP-WXM91yY"/>
+<div>
+<p class="font-bold text-xs text-on-surface">Dr. Sarah Chen</p>
+<p class="text-[10px] text-on-surface-variant">Public Health Lead</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar (Shared Component) -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between z-40 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 w-96">
+<span class="material-symbols-outlined text-slate-400 mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full font-body-base" placeholder="Search campaigns, templates, or metrics..." type="text"/>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="flex items-center space-x-2 pl-2 border-l border-slate-200">
+<span class="material-symbols-outlined text-teal-600" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<div class="pt-24 px-container-padding pb-container-padding">
+<!-- Hero Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex items-center space-x-2 text-xs font-label-sm text-outline mb-2">
+<span>Outreach</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-semibold">Campaign Manager</span>
+</nav>
+<h2 class="font-display-lg text-display-lg text-on-background">Public Health Outreach</h2>
+<p class="text-on-surface-variant max-w-2xl mt-1">Design and deploy community health initiatives. Manage cross-channel communications and track real-time engagement for preventative care.</p>
+</div>
+<div class="flex space-x-3">
+<button class="px-4 py-2 border border-outline text-on-surface rounded-lg font-label-sm flex items-center space-x-2 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+<span>Drafts</span>
+</button>
+<button class="px-5 py-2 bg-primary text-on-primary rounded-lg font-label-sm flex items-center space-x-2 shadow-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>Create New Campaign</span>
+</button>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Metrics Bar (Asymmetric Cards) -->
+<div class="col-span-12 grid grid-cols-4 gap-gutter mb-4">
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Total Reach</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-data-point font-data-point text-on-surface">142,805</span>
+<span class="text-xs text-primary font-semibold flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="trending_up">trending_up</span>
+                                12%
+                            </span>
+</div>
+<div class="mt-4 w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full w-[75%]"></div>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Registration Rate</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-data-point font-data-point text-on-surface">8.4%</span>
+<span class="text-xs text-primary font-semibold flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="trending_up">trending_up</span>
+                                3%
+                            </span>
+</div>
+<div class="mt-4 w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-teal-400 h-1.5 rounded-full w-[45%]"></div>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Active SMS Sequences</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-data-point font-data-point text-on-surface">24</span>
+<span class="text-xs text-outline font-medium flex items-center ml-2">Currently Live</span>
+</div>
+<div class="mt-4 flex -space-x-2">
+<img alt="User" class="w-6 h-6 rounded-full border-2 border-white" data-alt="Close up portrait of a young medical professional in scrubs. High key clinical lighting with subtle teal accents. Soft blur background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBekfUh1OtXLX3ogKGnIXmckJR4uth7sIQAjZenAYKjs00cVYIv4zhTDBnIr_hQ1Ooam8rvxFq2ZFOP1ZTMjHBUEtSSbMBzYRQL5b7UB5wDuGseO78plKGs86c9vFJvnHqcr1BAMpwiXWClxzHWP2fQr331As4a5nlHxenSd3Q-wErHo70eZWCH1IvGzZZCJd_gE_nrCzec-0C7L04IKGZdx3R43hrcbXwi-Dy0xaz1u6feXGLpO84j4UU8mkU8MbW-yHeZa0s3S7k"/>
+<img alt="User" class="w-6 h-6 rounded-full border-2 border-white" data-alt="Close up portrait of a healthcare administrator. Professional attire with a modern clinic setting. Soft natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcDltyxxXj2eM2amkiVbp2-l3Stbb961He-V94crtnRggcHnb9jEWrJbsHWCOge3FEpXY6hCcVUOSwpWhez0KJbrHvLOsAQbpJ95EeSERVFBcnKV8Ei6pxHDIMUHEth94VyvDABXo-mVUDAy0Q2y0-tBVX3-R47Tp-NvWDePTu_9eNRkCwAUjJaRW1kMzwew_7DV5m_3ColZFZW-kMehaTNe1XCXLUgOY48VjxcUY0Hb1JNHE0BzM-LnOeYey1XdaPvNR5Xru01lQ"/>
+<div class="w-6 h-6 rounded-full bg-surface-container-high border-2 border-white flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+5</div>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-1">Preventative Actions</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-data-point font-data-point text-on-surface">3,240</span>
+<span class="text-xs text-tertiary font-semibold flex items-center">
+                                Vaccines/Tests
+                            </span>
+</div>
+<div class="mt-4 w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-tertiary-container h-1.5 rounded-full w-[60%]"></div>
+</div>
+</div>
+</div>
+<!-- Template Library (Bento Grid Style) -->
+<div class="col-span-8">
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="p-card-padding border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Campaign Template Library</h3>
+<div class="flex space-x-2">
+<button class="text-xs font-semibold text-primary px-3 py-1 bg-primary/10 rounded-full">All Templates</button>
+<button class="text-xs font-medium text-on-surface-variant px-3 py-1 hover:bg-surface-container rounded-full">Vaccination</button>
+<button class="text-xs font-medium text-on-surface-variant px-3 py-1 hover:bg-surface-container rounded-full">Screenings</button>
+</div>
+</div>
+<div class="p-card-padding grid grid-cols-2 gap-stack-md">
+<!-- Template 1 -->
+<div class="group relative rounded-xl border border-outline-variant p-4 hover:border-primary/50 transition-all cursor-pointer bg-surface-container-low">
+<div class="flex items-start justify-between mb-3">
+<div class="p-2 bg-white rounded-lg border border-outline-variant group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-teal-600" data-icon="vaccines">vaccines</span>
+</div>
+<span class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant/60">High Priority</span>
+</div>
+<h4 class="font-bold text-on-surface mb-1">Flu Season Readiness</h4>
+<p class="text-xs text-on-surface-variant mb-4">Multi-channel sequence including email reminders and SMS booking links for local pharmacies.</p>
+<div class="flex items-center space-x-4">
+<div class="flex items-center text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="mail">mail</span> EMAIL
+                                    </div>
+<div class="flex items-center text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="sms">sms</span> SMS
+                                    </div>
+<div class="flex items-center text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="ads_click">ads_click</span> MEDIA
+                                    </div>
+</div>
+</div>
+<!-- Template 2 -->
+<div class="group relative rounded-xl border border-outline-variant p-4 hover:border-primary/50 transition-all cursor-pointer bg-surface-container-low">
+<div class="flex items-start justify-between mb-3">
+<div class="p-2 bg-white rounded-lg border border-outline-variant group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary" data-icon="favorite">favorite</span>
+</div>
+<span class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant/60">Awareness</span>
+</div>
+<h4 class="font-bold text-on-surface mb-1">Heart Health Month</h4>
+<p class="text-xs text-on-surface-variant mb-4">Educational series focused on hypertension monitoring and local community walk registrations.</p>
+<div class="flex items-center space-x-4">
+<div class="flex items-center text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="mail">mail</span> EMAIL
+                                    </div>
+<div class="flex items-center text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="location_on">location_on</span> EVENTS
+                                    </div>
+</div>
+</div>
+<!-- Template 3 -->
+<div class="group relative rounded-xl border border-outline-variant p-4 hover:border-primary/50 transition-all cursor-pointer bg-surface-container-low">
+<div class="flex items-start justify-between mb-3">
+<div class="p-2 bg-white rounded-lg border border-outline-variant group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="child_care">child_care</span>
+</div>
+<span class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant/60">Seasonal</span>
+</div>
+<h4 class="font-bold text-on-surface mb-1">Back-to-School Physicals</h4>
+<p class="text-xs text-on-surface-variant mb-4">Targeted SMS reminders for pediatric checkups and required immunization documentation.</p>
+<div class="flex items-center space-x-4">
+<div class="flex items-center text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="sms">sms</span> SMS
+                                    </div>
+<div class="flex items-center text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="event_available">event_available</span> BOOKING
+                                    </div>
+</div>
+</div>
+<!-- Template 4 -->
+<div class="group relative rounded-xl border border-outline-variant p-4 hover:border-primary/50 transition-all cursor-pointer bg-surface-container-low">
+<div class="flex items-start justify-between mb-3">
+<div class="p-2 bg-white rounded-lg border border-outline-variant group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="nutrition">nutrition</span>
+</div>
+<span class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant/60">Prevention</span>
+</div>
+<h4 class="font-bold text-on-surface mb-1">Diabetes Awareness</h4>
+<p class="text-xs text-on-surface-variant mb-4">Nutritional guidance and free blood sugar screening event invitations for high-risk zip codes.</p>
+<div class="flex items-center space-x-4">
+<div class="flex items-center text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="mail">mail</span> EMAIL
+                                    </div>
+<div class="flex items-center text-[10px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="map">map</span> LOCAL
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Outreach Feed & Deployment -->
+<div class="col-span-4 space-y-gutter">
+<!-- Real-time Status -->
+<div class="bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding bg-slate-900 text-white flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+<h3 class="font-bold text-sm">Live Deployment Feed</h3>
+</div>
+<span class="text-[10px] font-bold opacity-60">UPDATED NOW</span>
+</div>
+<div class="p-card-padding space-y-4 max-h-[300px] overflow-y-auto custom-scrollbar">
+<div class="flex items-start space-x-3">
+<div class="w-8 h-8 rounded bg-teal-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-teal-600 text-[18px]" data-icon="sms">sms</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">SMS Blast Sent</p>
+<p class="text-[11px] text-on-surface-variant">Zip 90210: "Flu Clinic Tomorrow"</p>
+<p class="text-[10px] text-outline mt-1 italic">2 mins ago</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="w-8 h-8 rounded bg-primary-container/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="person_add">person_add</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">New Registration</p>
+<p class="text-[11px] text-on-surface-variant">John D. registered for Heart Walk</p>
+<p class="text-[10px] text-outline mt-1 italic">5 mins ago</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="w-8 h-8 rounded bg-tertiary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="mail">mail</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Email Batch Delivered</p>
+<p class="text-[11px] text-on-surface-variant">Healthy Habits Series (8.5k recipients)</p>
+<p class="text-[10px] text-outline mt-1 italic">14 mins ago</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Media Budget Distribution -->
+<div class="bg-white border border-outline-variant rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h3 class="font-bold text-sm text-on-surface mb-4">Media Distribution</h3>
+<div class="space-y-3">
+<div>
+<div class="flex justify-between text-[11px] font-bold text-on-surface-variant mb-1">
+<span>SOCIAL MEDIA ADS</span>
+<span>45%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-primary h-2 rounded-full w-[45%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] font-bold text-on-surface-variant mb-1">
+<span>LOCAL RADIO / PSAs</span>
+<span>30%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-teal-400 h-2 rounded-full w-[30%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] font-bold text-on-surface-variant mb-1">
+<span>DIRECT MAIL / FLYERS</span>
+<span>25%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-tertiary-container h-2 rounded-full w-[25%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Engagement Analytics Table -->
+<div class="col-span-12">
+<div class="bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="p-card-padding border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Active Campaign Metrics</h3>
+<button class="text-xs font-bold text-primary flex items-center hover:underline">
+<span class="material-symbols-outlined text-[16px] mr-1" data-icon="download">download</span> Export Report
+                            </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
+<tr>
+<th class="px-6 py-4">Campaign Name</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">Audience Size</th>
+<th class="px-6 py-4">Open Rate</th>
+<th class="px-6 py-4">Conversion</th>
+<th class="px-6 py-4">ROI / Impact</th>
+<th class="px-6 py-4">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 text-sm">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-primary shadow-sm shadow-primary/40"></div>
+<span class="font-bold text-on-surface">Fall Flu Drive 2024</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold flex items-center w-fit">
+<span class="w-1 h-1 bg-green-700 rounded-full mr-1.5"></span> RUNNING
+                                            </span>
+</td>
+<td class="px-6 py-4 font-medium">85,200</td>
+<td class="px-6 py-4 font-medium">32.4%</td>
+<td class="px-6 py-4 font-medium">12.1%</td>
+<td class="px-6 py-4">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px] mr-1" data-icon="bolt">bolt</span> High Impact
+                                            </div>
+</td>
+<td class="px-6 py-4">
+<button class="p-1 hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-primary shadow-sm shadow-primary/40"></div>
+<span class="font-bold text-on-surface">Community Health Fair</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold flex items-center w-fit">
+<span class="w-1 h-1 bg-green-700 rounded-full mr-1.5"></span> RUNNING
+                                            </span>
+</td>
+<td class="px-6 py-4 font-medium">12,500</td>
+<td class="px-6 py-4 font-medium">28.9%</td>
+<td class="px-6 py-4 font-medium">4.5%</td>
+<td class="px-6 py-4">
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] mr-1" data-icon="show_chart">show_chart</span> Moderate
+                                            </div>
+</td>
+<td class="px-6 py-4">
+<button class="p-1 hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></div>
+<span class="font-bold text-on-surface">Diabetes Screening Init.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold flex items-center w-fit">
+<span class="w-1 h-1 bg-slate-600 rounded-full mr-1.5"></span> PAUSED
+                                            </span>
+</td>
+<td class="px-6 py-4 font-medium">45,000</td>
+<td class="px-6 py-4 font-medium">--</td>
+<td class="px-6 py-4 font-medium">--</td>
+<td class="px-6 py-4 text-outline italic">Pending Start</td>
+<td class="px-6 py-4">
+<button class="p-1 hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Quick Campaign Creation (Conditional context: Campaign Manager) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined text-[28px]" data-icon="campaign">campaign</span>
+</button>
+</body></html>

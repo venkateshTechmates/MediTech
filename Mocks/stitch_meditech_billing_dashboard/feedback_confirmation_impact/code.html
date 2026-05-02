@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Feedback Confirmed | Meditech Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "outline": "#6d7a77",
+                        "on-error": "#ffffff",
+                        "secondary": "#565e74",
+                        "error-container": "#ffdad6",
+                        "background": "#f5faf8",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-container": "#eaefed",
+                        "secondary-container": "#dae2fd",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#924628",
+                        "primary": "#00685f",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#89f5e7",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface-container-low": "#f0f5f2",
+                        "surface-container-highest": "#dee4e1",
+                        "surface-variant": "#dee4e1",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#bcc9c6",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary-fixed": "#dae2fd",
+                        "on-surface-variant": "#3d4947",
+                        "inverse-primary": "#6bd8cb",
+                        "inverse-surface": "#2c3130",
+                        "surface": "#f5faf8",
+                        "on-background": "#171d1c",
+                        "surface-dim": "#d6dbd9",
+                        "on-secondary-container": "#5c647a",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-primary-fixed-variant": "#005049",
+                        "inverse-on-surface": "#edf2f0",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-primary-fixed": "#00201d",
+                        "surface-bright": "#f5faf8",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-tint": "#006a61",
+                        "primary-container": "#008378",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#171d1c",
+                        "on-primary-container": "#f4fffc",
+                        "tertiary-container": "#b05e3d",
+                        "on-tertiary-fixed-variant": "#773215"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "gutter": "20px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .impact-card-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-base text-on-background selection:bg-primary-fixed antialiased">
+<!-- Transactional Screen: Navigation Shells Suppressed for Focused Journey -->
+<main class="min-h-screen flex flex-col max-w-md mx-auto relative overflow-hidden bg-surface-container-lowest">
+<!-- Header / Status Bar Area -->
+<div class="px-container-padding pt-12 pb-6 flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center mb-stack-md animate-in zoom-in duration-300">
+<span class="material-symbols-outlined text-on-primary-container text-4xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-background mb-stack-sm">Thank You!</h1>
+<p class="font-body-base text-on-surface-variant px-4">Your feedback has been successfully submitted and shared with our healthcare administrators.</p>
+</div>
+<!-- Impact Bento Section -->
+<div class="px-container-padding flex flex-col gap-4">
+<div class="bg-primary/5 border border-outline-variant p-card-padding rounded-xl impact-card-shadow">
+<div class="flex items-center gap-2 mb-stack-sm text-primary">
+<span class="material-symbols-outlined text-lg">public</span>
+<span class="font-label-sm uppercase tracking-wider">Community Impact</span>
+</div>
+<div class="mb-stack-md">
+<span class="font-data-point text-data-point text-primary block">Your feedback helped 45 others</span>
+<p class="font-body-base text-on-surface-variant">find essential housing services in your area this month.</p>
+</div>
+<!-- Visual Impact Graph/Art -->
+<div class="relative h-24 w-full bg-white rounded-lg overflow-hidden border border-outline-variant/30">
+<img alt="Healthcare professionals" class="w-full h-full object-cover opacity-20 grayscale" data-alt="A high-key, modern medical office setting with a clean clinical aesthetic. Gentle, diffused daylight spills across a minimalist workspace featuring teal and white accents. The scene conveys professional trust and empathy through soft-focus backgrounds of healthcare professionals collaborating. The overall lighting is bright and supportive, aligning with a premium meditech brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxF1pnY_X3tdv4sZxjzhqqr2JyJ5Y4SKoO6HNId0eQx_TH1ytnQOF8T3v_I4UhLdx4ny9sEokG2IQt0AajR-3bObECvtxT8fKgvMEvNjiQWatU9c2gvnDCiHERs9Z9zyhHSuk28bWG-WHGLv8wL1TJc3s43Z2c2btkIvyP1W0Y1G4KgxZCoPrayjYiNbShoZBEuDL--sk8chVyX3umUj5xxHajJiVWsCTPHMPc5QNXu6ySOBTdAqrxQZRS8FZNMuf9gXNRxVibueo"/>
+<div class="absolute inset-0 flex items-center justify-around px-4">
+<div class="flex flex-col items-center">
+<div class="w-2 h-12 bg-primary rounded-t-full"></div>
+<span class="text-[10px] mt-1 font-label-sm">Mon</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-2 h-8 bg-primary/40 rounded-t-full"></div>
+<span class="text-[10px] mt-1 font-label-sm">Tue</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-2 h-16 bg-primary rounded-t-full"></div>
+<span class="text-[10px] mt-1 font-label-sm">Wed</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-2 h-10 bg-primary/40 rounded-t-full"></div>
+<span class="text-[10px] mt-1 font-label-sm">Thu</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-2 h-20 bg-primary rounded-t-full"></div>
+<span class="text-[10px] mt-1 font-label-sm">Fri</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Next Steps Grid -->
+<div class="mt-4">
+<h3 class="font-headline-md text-headline-md mb-stack-md px-1">Available Resources</h3>
+<div class="grid grid-cols-1 gap-3">
+<!-- Resource Item 1 -->
+<button class="flex items-center gap-4 p-4 bg-white border border-outline-variant rounded-xl text-left active:scale-[0.98] transition-transform impact-card-shadow">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">home_health</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-sm text-on-background font-bold">Local Housing Guide</h4>
+<p class="text-[12px] text-on-surface-variant">Step-by-step assistance for patient housing.</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<!-- Resource Item 2 -->
+<button class="flex items-center gap-4 p-4 bg-white border border-outline-variant rounded-xl text-left active:scale-[0.98] transition-transform impact-card-shadow">
+<div class="w-10 h-10 bg-tertiary-fixed rounded-lg flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined">forum</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-sm text-on-background font-bold">Community Support</h4>
+<p class="text-[12px] text-on-surface-variant">Join discussions with local health advocates.</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<!-- Resource Item 3 -->
+<button class="flex items-center gap-4 p-4 bg-white border border-outline-variant rounded-xl text-left active:scale-[0.98] transition-transform impact-card-shadow">
+<div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined">health_metrics</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-sm text-on-background font-bold">Impact Dashboard</h4>
+<p class="text-[12px] text-on-surface-variant">See real-time changes from user feedback.</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Action -->
+<div class="mt-auto p-container-padding pt-8 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest to-transparent">
+<button class="w-full h-14 bg-primary text-on-primary font-headline-md rounded-full flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform">
+<span>Go to Dashboard</span>
+<span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+<p class="text-center mt-4 text-[12px] text-on-surface-variant font-label-sm">
+                Feedback Reference: #MED-48291
+            </p>
+</div>
+<!-- Supportive Background Elements (Glassmorphism blobs) -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary/5 rounded-full blur-3xl pointer-events-none"></div>
+</main>
+</body></html>

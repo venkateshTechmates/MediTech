@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pharmacy &amp; Stock Management | Meditech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#b05e3d",
+                      "on-secondary-fixed": "#131b2e",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed": "#dae2fd",
+                      "on-background": "#171d1c",
+                      "secondary-container": "#dae2fd",
+                      "on-primary-fixed": "#00201d",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#d6dbd9",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#f0f5f2",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-primary-container": "#f4fffc",
+                      "secondary": "#565e74",
+                      "surface-container": "#eaefed",
+                      "on-secondary-container": "#5c647a",
+                      "primary-fixed-dim": "#6bd8cb",
+                      "on-tertiary-fixed-variant": "#773215",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "surface-bright": "#f5faf8",
+                      "surface-variant": "#dee4e1",
+                      "surface-container-high": "#e4e9e7",
+                      "primary": "#00685f",
+                      "background": "#f5faf8",
+                      "tertiary-fixed": "#ffdbce",
+                      "tertiary": "#924628",
+                      "surface": "#f5faf8",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed": "#370e00",
+                      "primary-container": "#008378",
+                      "inverse-on-surface": "#edf2f0",
+                      "primary-fixed": "#89f5e7",
+                      "error": "#ba1a1a",
+                      "outline": "#6d7a77",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#bcc9c6",
+                      "on-surface-variant": "#3d4947",
+                      "on-surface": "#171d1c",
+                      "inverse-surface": "#2c3130",
+                      "surface-container-highest": "#dee4e1",
+                      "on-primary-fixed-variant": "#005049",
+                      "inverse-primary": "#6bd8cb",
+                      "surface-tint": "#006a61",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "on-tertiary-container": "#fffbff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "20px",
+                      "container-padding": "24px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px",
+                      "card-padding": "20px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Manrope"],
+                      "data-point": ["Inter"],
+                      "display-lg": ["Manrope"],
+                      "body-base": ["Inter"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { background-color: #f5faf8; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 1);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #bcc9c6; border-radius: 10px; }
+    </style>
+</head>
+<body class="font-body-base text-on-background min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md font-manrope antialiased text-slate-900 dark:text-slate-100 docked full-width top-0 sticky border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] z-50">
+<div class="flex justify-between items-center w-full px-6 py-2 h-16">
+<div class="flex items-center gap-8 flex-1">
+<span class="text-xl font-extrabold tracking-tight text-teal-600 dark:text-teal-400">Meditech</span>
+<div class="hidden md:flex relative max-w-md w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-teal-500/20" placeholder="Search inventory, prescriptions, or patients..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="Administrator Profile" class="h-full w-full object-cover" data-alt="A professional headshot of a healthcare administrator in a clean clinical environment. The lighting is soft and natural, emphasizing a trustworthy and expert presence. The background is slightly blurred with medical technology and white office interior." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbzg4tJHJZ8KZf2N3_FLoh9L-_oCJhaKARHIKZGOlZWTRPP00B6i5zrb9a6CUGDuAn8Zv9wEfMW1-_HQRawOmqrKvumh_snAfUoDUBvkT1_CXMq-gGUEwuVA0_n8Fah1YiV8zOhsxMmCeKZ0bPzHiUEm70mY8ViLXpLNggHfnOUPtE7iyiww44L9oAn_Cvzl08cwYBgu4FO3AnOG6YgPtI5z9CsuZ8oQeiHJgeqoxxOikiYorQ66AeoUB0-S2c63I6tLcEtEdOo1Y"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-manrope text-sm font-medium flex flex-col py-6 px-4 gap-2 z-40 hidden md:flex">
+<div class="mb-6 px-2">
+<h2 class="text-lg font-bold text-teal-600 dark:text-teal-400">Meditech</h2>
+<p class="text-xs text-slate-500 uppercase tracking-widest font-semibold">Clinical Systems</p>
+</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-teal-600 dark:hover:text-teal-400 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span>Clinical</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-teal-600 dark:hover:text-teal-400 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span>Diagnostics</span>
+</a>
+<!-- Active Tab: Operations (Pharmacy sits here) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-300 border-r-4 border-teal-600 transition-all duration-200 ease-in-out font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Operations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-teal-600 dark:hover:text-teal-400 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span>Finance &amp; Insights</span>
+</a>
+<div class="mt-auto px-4 py-4 rounded-xl bg-teal-600 text-white shadow-lg shadow-teal-600/20">
+<p class="text-xs font-semibold opacity-80 mb-1">PHARMACY STATUS</p>
+<p class="text-sm font-bold">Shift: Morning</p>
+<div class="mt-3 flex items-center gap-2 text-xs">
+<span class="h-2 w-2 rounded-full bg-green-400 animate-pulse"></span>
+<span>System Online</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-64 p-6 overflow-hidden">
+<div class="max-w-7xl mx-auto">
+<!-- Dashboard Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-background mb-1">Pharmacy &amp; Stock Management</h1>
+<p class="font-body-base text-outline">Manage inventory, track alerts, and fulfill prescriptions.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline rounded-lg font-label-sm text-label-sm hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Export Data
+                        </button>
+<button class="flex items-center gap-2 px-5 py-2 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:opacity-90 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                            New Entry
+                        </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Stats Section (Bento Style) -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-teal-50 rounded-lg text-teal-600">
+<span class="material-symbols-outlined" data-icon="pill">pill</span>
+</div>
+<span class="text-green-600 font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                    12%
+                                </span>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider">Total Items</p>
+<h3 class="font-data-point text-data-point mt-1">2,482</h3>
+</div>
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-error-container rounded-lg text-error">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<span class="text-error font-label-sm">High Priority</span>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider">Low Stock Alerts</p>
+<h3 class="font-data-point text-data-point mt-1 text-error">14</h3>
+</div>
+<div class="bg-white border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-fixed rounded-lg text-tertiary">
+<span class="material-symbols-outlined" data-icon="event_busy">event_busy</span>
+</div>
+<span class="text-tertiary font-label-sm">Next 30 Days</span>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider">Expiring Soon</p>
+<h3 class="font-data-point text-data-point mt-1">38</h3>
+</div>
+<!-- Inventory Table Section -->
+<div class="md:col-span-3 bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-card-padding py-4 border-b border-outline-variant flex items-center justify-between bg-surface-bright">
+<h2 class="font-headline-md text-headline-md">Inventory Overview</h2>
+<div class="flex items-center gap-4">
+<div class="flex border border-outline-variant rounded-md overflow-hidden font-label-sm">
+<button class="px-3 py-1 bg-white text-primary border-r border-outline-variant">All</button>
+<button class="px-3 py-1 text-outline hover:bg-slate-50">Supplies</button>
+<button class="px-3 py-1 text-outline hover:bg-slate-50">Medicines</button>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">filter_list</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low font-label-sm text-outline uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4 font-semibold">Item Name</th>
+<th class="px-6 py-4 font-semibold">Category</th>
+<th class="px-6 py-4 font-semibold">Current Stock</th>
+<th class="px-6 py-4 font-semibold">Unit Price</th>
+<th class="px-6 py-4 font-semibold">Expiry Date</th>
+<th class="px-6 py-4 font-semibold">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-base divide-y divide-outline-variant">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold text-on-background">Amoxicillin 500mg</div>
+<div class="text-[11px] text-outline">SKU: AMX-0012</div>
+</td>
+<td class="px-6 py-4 text-outline">Antibiotics</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="font-semibold text-error">42 Units</span>
+<span class="text-[11px] text-outline">(Min 100)</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">$12.50</td>
+<td class="px-6 py-4 text-outline">Oct 14, 2025</td>
+<td class="px-6 py-4">
+<button class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded-lg text-xs font-semibold hover:opacity-90 active:scale-95 transition-all">Quick Order</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold text-on-background">Surgical Masks (N95)</div>
+<div class="text-[11px] text-outline">SKU: PPE-9921</div>
+</td>
+<td class="px-6 py-4 text-outline">PPE</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+<span class="font-semibold text-tertiary">1,200 Units</span>
+<span class="text-[11px] text-outline">(Min 1,000)</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">$2.10</td>
+<td class="px-6 py-4 text-outline">N/A</td>
+<td class="px-6 py-4">
+<button class="bg-surface-container text-primary px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-primary/10 transition-all">View Details</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold text-on-background">Lisinopril 10mg</div>
+<div class="text-[11px] text-outline">SKU: LIS-8822</div>
+</td>
+<td class="px-6 py-4 text-outline">Cardiovascular</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+<span class="font-semibold text-on-surface">850 Units</span>
+<span class="text-[11px] text-outline">(Min 200)</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">$0.45</td>
+<td class="px-6 py-4 text-error">Sep 12, 2024</td>
+<td class="px-6 py-4">
+<button class="bg-surface-container text-primary px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-primary/10 transition-all">View Details</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold text-on-background">Sterile Gauze Pads</div>
+<div class="text-[11px] text-outline">SKU: WND-0012</div>
+</td>
+<td class="px-6 py-4 text-outline">Wound Care</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="font-semibold text-error">15 Packs</span>
+<span class="text-[11px] text-outline">(Min 50)</span>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">$5.25</td>
+<td class="px-6 py-4 text-outline">Jan 05, 2026</td>
+<td class="px-6 py-4">
+<button class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded-lg text-xs font-semibold hover:opacity-90 active:scale-95 transition-all">Quick Order</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-card-padding py-4 border-t border-outline-variant flex items-center justify-between bg-white font-label-sm">
+<span class="text-outline">Showing 1-10 of 124 items</span>
+<div class="flex items-center gap-2">
+<button class="p-1 border border-outline-variant rounded hover:bg-slate-50 transition-colors"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<span class="px-3">Page 1</span>
+<button class="p-1 border border-outline-variant rounded hover:bg-slate-50 transition-colors"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar: Recent Prescriptions -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col h-full max-h-[850px]">
+<div class="px-card-padding py-5 border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md">Prescription Queue</h2>
+<span class="bg-teal-100 text-teal-700 px-2 py-0.5 rounded-full text-[10px] font-bold">12 WAITING</span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-card-padding space-y-4">
+<!-- Prescription Card 1 -->
+<div class="p-4 border border-outline-variant rounded-lg bg-surface-container-lowest hover:border-primary transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-primary font-bold">JD</div>
+<div>
+<p class="font-semibold text-on-background">John Doe</p>
+<p class="text-[11px] text-outline">ID: #PT-99212</p>
+</div>
+</div>
+<span class="text-[10px] text-outline font-medium">10 mins ago</span>
+</div>
+<div class="bg-surface-container-low rounded p-3 mb-3">
+<p class="text-xs font-semibold text-primary mb-1">Metformin 500mg</p>
+<p class="text-[11px] text-outline italic">"Take twice daily after meals"</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 bg-primary text-on-primary rounded text-xs font-semibold hover:opacity-90">Fill Now</button>
+<button class="p-1.5 border border-outline-variant rounded text-outline hover:text-error hover:border-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Prescription Card 2 -->
+<div class="p-4 border border-outline-variant rounded-lg bg-surface-container-lowest hover:border-primary transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-primary font-bold">SR</div>
+<div>
+<p class="font-semibold text-on-background">Sarah Richardson</p>
+<p class="text-[11px] text-outline">ID: #PT-10332</p>
+</div>
+</div>
+<span class="text-[10px] text-outline font-medium">25 mins ago</span>
+</div>
+<div class="bg-surface-container-low rounded p-3 mb-3">
+<p class="text-xs font-semibold text-primary mb-1">Amoxicillin 500mg</p>
+<p class="text-[11px] text-outline italic">"7-day course, finish all pills"</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 bg-primary text-on-primary rounded text-xs font-semibold hover:opacity-90">Fill Now</button>
+<button class="p-1.5 border border-outline-variant rounded text-outline hover:text-error hover:border-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Prescription Card 3 -->
+<div class="p-4 border border-outline-variant rounded-lg bg-surface-container-lowest hover:border-primary transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-primary font-bold">MK</div>
+<div>
+<p class="font-semibold text-on-background">Michael Klein</p>
+<p class="text-[11px] text-outline">ID: #PT-88123</p>
+</div>
+</div>
+<span class="text-[10px] text-outline font-medium">42 mins ago</span>
+</div>
+<div class="bg-error-container/20 border border-error/20 rounded p-3 mb-3">
+<p class="text-xs font-semibold text-error mb-1">Warfarin 5mg</p>
+<p class="text-[11px] text-error italic">STOCK ALERT: Low quantity available</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 bg-primary text-on-primary rounded text-xs font-semibold hover:opacity-90">Fill Now</button>
+<button class="p-1.5 border border-outline-variant rounded text-outline hover:text-error hover:border-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<div class="p-card-padding border-t border-outline-variant">
+<button class="w-full py-2.5 text-primary text-sm font-bold border border-primary rounded-lg hover:bg-primary/5 transition-colors">View All Queue</button>
+</div>
+</div>
+<!-- Supply Insight Card -->
+<div class="bg-gradient-to-br from-teal-600 to-teal-800 rounded-xl p-card-padding text-white shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline-md text-white mb-2">Stock Optimization</h3>
+<p class="text-xs opacity-90 mb-4 leading-relaxed">Based on current usage trends, you should increase orders for Antibiotics by 15% before next Monday.</p>
+<button class="bg-white text-teal-700 px-4 py-2 rounded-lg font-label-sm hover:bg-teal-50 active:scale-95 transition-all">Review Suggestions</button>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[120px] opacity-10 rotate-12" data-icon="auto_graph">auto_graph</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

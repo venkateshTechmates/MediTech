@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech - NICU Family Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "tertiary": "#924628",
+                "surface-container": "#eaefed",
+                "on-surface": "#171d1c",
+                "on-secondary-fixed": "#131b2e",
+                "secondary-fixed": "#dae2fd",
+                "inverse-on-surface": "#edf2f0",
+                "on-tertiary-container": "#fffbff",
+                "primary-fixed": "#89f5e7",
+                "surface-dim": "#d6dbd9",
+                "primary-fixed-dim": "#6bd8cb",
+                "on-tertiary-fixed": "#370e00",
+                "surface-container-high": "#e4e9e7",
+                "on-tertiary": "#ffffff",
+                "on-secondary-fixed-variant": "#3f465c",
+                "surface-variant": "#dee4e1",
+                "error": "#ba1a1a",
+                "on-error-container": "#93000a",
+                "on-error": "#ffffff",
+                "on-primary": "#ffffff",
+                "tertiary-fixed": "#ffdbce",
+                "surface-bright": "#f5faf8",
+                "secondary-container": "#dae2fd",
+                "error-container": "#ffdad6",
+                "secondary-fixed-dim": "#bec6e0",
+                "on-primary-container": "#f4fffc",
+                "inverse-primary": "#6bd8cb",
+                "on-tertiary-fixed-variant": "#773215",
+                "on-surface-variant": "#3d4947",
+                "surface": "#f5faf8",
+                "outline": "#6d7a77",
+                "surface-container-low": "#f0f5f2",
+                "tertiary-container": "#b05e3d",
+                "tertiary-fixed-dim": "#ffb59a",
+                "on-primary-fixed-variant": "#005049",
+                "on-primary-fixed": "#00201d",
+                "background": "#f5faf8",
+                "secondary": "#565e74",
+                "surface-container-lowest": "#ffffff",
+                "primary-container": "#008378",
+                "primary": "#00685f",
+                "surface-container-highest": "#dee4e1",
+                "on-secondary": "#ffffff",
+                "on-secondary-container": "#5c647a",
+                "on-background": "#171d1c",
+                "surface-tint": "#006a61",
+                "inverse-surface": "#2c3130",
+                "outline-variant": "#bcc9c6"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "stack-md": "16px",
+                "stack-sm": "8px",
+                "card-padding": "20px",
+                "gutter": "20px",
+                "container-padding": "24px"
+            },
+            "fontFamily": {
+                "display-lg": ["Manrope"],
+                "data-point": ["Inter"],
+                "body-base": ["Inter"],
+                "label-sm": ["Inter"],
+                "headline-md": ["Manrope"]
+            },
+            "fontSize": {
+                "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f5faf8; /* surface */
+        }
+    </style>
+</head>
+<body class="font-body-base text-on-surface antialiased">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-3">
+<span class="text-xl font-extrabold tracking-tight text-teal-700">Meditech</span>
+<div class="h-4 w-px bg-slate-200 mx-1"></div>
+<span class="font-semibold text-slate-700">NICU Portal</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 transition-colors duration-150 p-2 rounded-full" data-icon="notifications">notifications</button>
+<div class="flex items-center gap-2">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-teal-100 object-cover" data-alt="A professional headshot of a supportive female neonatologist in a clinical setting with soft natural light. She is wearing a white medical coat and has a warm, empathetic expression. The background is a blurred high-end medical facility with teal and white accents, reflecting the Meditech clinical suite branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKGf6WJyGhau5KeFUbsfA7L7rHZs8TmQdXwqUF2DtAoAfuJwzmnk6M00SH9vQHnR1abdXUigrNE4HsG3fnGNzDq3_NGsxkaUaRq1L8j7Ij1cH5PmEC2Ws5N81Ua488I91NKUCxwiKvBRS4T4gkKoWtB34ij057sYGlJrtqR3mifdsR2d6Qj9Rk6mhXJ27OdYZ69wI8yBsZ_nosB1Yq0bWp0RnIWxfh3J8nBN5BhbHypNB4NajEvhDFAoQkJ7qVqhrcbmd1d5judTE"/>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-24 px-4 md:px-8 max-w-5xl mx-auto min-h-screen">
+<!-- Welcome Hero Section (Asymmetric Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-8">
+<div class="md:col-span-8 bg-white p-6 rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm mb-4">
+                        Status: Stable &amp; Resting
+                    </span>
+<h1 class="font-display-lg text-display-lg text-teal-700 mb-2">Hello, Sarah.</h1>
+<p class="text-on-surface-variant max-w-md">Baby Lucas had a restful night. He is currently being monitored in Pod B, Bed 12.</p>
+</div>
+<div class="mt-8 flex gap-4">
+<button class="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">videocam</span>
+                        View Live Stream
+                    </button>
+<button class="flex items-center gap-2 border border-outline-variant text-on-surface-variant px-5 py-2.5 rounded-lg font-semibold hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined">description</span>
+                        Care Summary
+                    </button>
+</div>
+</div>
+<div class="md:col-span-4 bg-teal-700 text-white p-6 rounded-xl shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md mb-1">Today's Milestone</h3>
+<p class="text-primary-fixed text-sm mb-4">Day 14 in NICU</p>
+<div class="space-y-4">
+<div class="flex justify-between items-center bg-white/10 p-3 rounded-lg">
+<span class="text-sm">Weight Gain</span>
+<span class="font-bold">+15g</span>
+</div>
+<div class="flex justify-between items-center bg-white/10 p-3 rounded-lg">
+<span class="text-sm">Feeding Intolerance</span>
+<span class="font-bold">None</span>
+</div>
+</div>
+</div>
+<div class="absolute -right-10 -bottom-10 opacity-20 transform rotate-12">
+<span class="material-symbols-outlined text-[120px]">child_care</span>
+</div>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Daily Growth Chart Card -->
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-slate-800">Growth Progress</h3>
+<span class="material-symbols-outlined text-slate-400">trending_up</span>
+</div>
+<div class="h-40 flex items-end justify-between gap-2 mb-4">
+<div class="w-full bg-slate-50 rounded-t-lg relative group">
+<div class="absolute bottom-0 w-full bg-teal-200/50 h-[60%] rounded-t-lg transition-all hover:bg-teal-300"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-slate-400">Mon</span>
+</div>
+<div class="w-full bg-slate-50 rounded-t-lg relative group">
+<div class="absolute bottom-0 w-full bg-teal-200/50 h-[65%] rounded-t-lg transition-all hover:bg-teal-300"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-slate-400">Tue</span>
+</div>
+<div class="w-full bg-slate-50 rounded-t-lg relative group">
+<div class="absolute bottom-0 w-full bg-teal-200/50 h-[62%] rounded-t-lg transition-all hover:bg-teal-300"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-slate-400">Wed</span>
+</div>
+<div class="w-full bg-slate-50 rounded-t-lg relative group">
+<div class="absolute bottom-0 w-full bg-teal-300 h-[70%] rounded-t-lg transition-all"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] text-teal-600 font-bold">Thu</span>
+</div>
+</div>
+<div class="mt-10 grid grid-cols-2 gap-4 border-t border-slate-100 pt-4">
+<div>
+<p class="text-label-sm font-label-sm text-slate-500">Weight</p>
+<p class="text-headline-md font-display-lg text-teal-700">1,840g</p>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-slate-500">Length</p>
+<p class="text-headline-md font-display-lg text-teal-700">42.5cm</p>
+</div>
+</div>
+</div>
+<!-- Feeding Log Card -->
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-slate-800">Feeding Log</h3>
+<span class="material-symbols-outlined text-slate-400">water_drop</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-3 pb-3 border-b border-slate-50">
+<div class="w-2 h-2 rounded-full bg-teal-500 mt-2"></div>
+<div class="flex-1">
+<p class="text-sm font-semibold">10:00 AM — Gavage</p>
+<p class="text-xs text-slate-500">35ml Breast Milk (Fortified)</p>
+</div>
+</div>
+<div class="flex items-start gap-3 pb-3 border-b border-slate-50">
+<div class="w-2 h-2 rounded-full bg-teal-500 mt-2"></div>
+<div class="flex-1">
+<p class="text-sm font-semibold">07:00 AM — Gavage</p>
+<p class="text-xs text-slate-500">32ml Breast Milk</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-2 h-2 rounded-full bg-slate-300 mt-2"></div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-slate-400">01:00 PM — Upcoming</p>
+<p class="text-xs text-slate-400">35ml Scheduled</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-primary font-semibold text-sm hover:bg-teal-50 rounded-lg transition-colors">
+                    View Full Intake Log
+                </button>
+</div>
+<!-- Message Care Team Card -->
+<div class="bg-surface-container-low p-5 rounded-xl border border-teal-100 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-teal-800">Care Team</h3>
+<div class="flex -space-x-2">
+<img alt="Team Member" class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="A professional headshot of a friendly male pediatrician with a stethoscope, set against a bright, modern clinic background. The lighting is soft and warm, emphasizing trustworthiness and care, following the Meditech visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaAaBqqEuf6gC1kzcCAchIhjuj1Fr-J54BPduA2bcO7w-PrztYDD6WzyAIj0ADwnx9XreNmLPCxrYeg7rNdOLVEqg6dU3CwEYyOqXunK_rRDIMWyT8ic4Xl9rRp8_7HUKx47btoHvr7SXjCjqic33eVB-1I08y6r-kfUkl2VEiYrK6nYFTcHrbQOD5H4Zw5Uezj03r0xeqxmof6uXR75dU0tEpS5sPSR9DLs5bVuZcGnT_dSv43KKT79UkJwTQu7vgXl1X-LTXwNY"/>
+<img alt="Team Member" class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="A high-quality portrait of a compassionate female nurse in a clinical setting, wearing soft blue scrubs. The background features clean medical technology and soft bokeh lighting, reinforcing the Meditech brand's clean and empathetic tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQmIGwHuqyosu7R5RoPfvn3eL33OC-8gH99Jz2Zt7hf0pKe3fnElQCMK3vqQbcIcx8gNgxEhbp5ZLtxFC3gzLaekE0NmtOMdYF3vwVeY7qNo3MrxCg5yGdktewwyK1Dzdr0RhvxaeEjgnHqfVAC6IyqjpKSsJOoLpRhCm03WX9plYfGOa7_z1X9HEgBKEKEZ4zmO6zfWO8yLHp_r_HnpCJI69HGs6ZMPc5lPspdEU1oLKMOh_uyzO2v1fH2z1k_fEiQGBIsPZn_Ws"/>
+<div class="w-8 h-8 rounded-full bg-teal-100 border-2 border-white flex items-center justify-center text-[10px] text-teal-700 font-bold">+3</div>
+</div>
+</div>
+<div class="bg-white rounded-lg p-4 mb-4 flex-1 border border-slate-100">
+<p class="text-xs text-slate-500 mb-1">Last message from Nurse Elena:</p>
+<p class="text-sm italic text-slate-700">"Lucas had some skin-to-skin time today and did wonderfully. His oxygen levels remained very stable."</p>
+</div>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-center gap-2 bg-white text-primary border border-primary/20 py-2.5 rounded-lg font-semibold hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+                        Send a Message
+                    </button>
+<p class="text-center text-[11px] text-slate-500">Average response time: 15 mins</p>
+</div>
+</div>
+</div>
+<!-- Health Vitals Section (Modern Table) -->
+<div class="mt-8 bg-white rounded-xl border border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-slate-800">Latest Vitals</h3>
+<span class="text-xs text-slate-500">Updated 4 mins ago</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50">
+<th class="px-6 py-3 text-label-sm font-label-sm text-slate-500 uppercase tracking-wider">Parameter</th>
+<th class="px-6 py-3 text-label-sm font-label-sm text-slate-500 uppercase tracking-wider">Current Reading</th>
+<th class="px-6 py-3 text-label-sm font-label-sm text-slate-500 uppercase tracking-wider">Target Range</th>
+<th class="px-6 py-3 text-label-sm font-label-sm text-slate-500 uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">Heart Rate</p>
+<p class="text-xs text-slate-400">Beats per minute</p>
+</td>
+<td class="px-6 py-4 font-data-point text-sm">142 bpm</td>
+<td class="px-6 py-4 text-xs text-slate-500">120 - 160 bpm</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-100 text-teal-700 text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span> Normal
+                                </span>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">SpO2</p>
+<p class="text-xs text-slate-400">Oxygen Saturation</p>
+</td>
+<td class="px-6 py-4 font-data-point text-sm">96%</td>
+<td class="px-6 py-4 text-xs text-slate-500">92 - 100%</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-100 text-teal-700 text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span> Normal
+                                </span>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">Temperature</p>
+<p class="text-xs text-slate-400">Axillary</p>
+</td>
+<td class="px-6 py-4 font-data-point text-sm">36.8°C</td>
+<td class="px-6 py-4 text-xs text-slate-500">36.5 - 37.5°C</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-100 text-teal-700 text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span> Normal
+                                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile Focused) -->
+<nav class="fixed bottom-0 w-full h-16 bg-white border-t border-slate-200 flex justify-around items-center px-4 md:hidden z-40">
+<button class="flex flex-col items-center gap-1 text-teal-700">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-[10px]">Vitals</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-[10px]">Messages</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-[10px]">Journal</span>
+</button>
+</nav>
+<!-- Floating Action Button (FAB) - Contextually for adding notes/messages -->
+<button class="fixed right-6 bottom-20 md:bottom-10 bg-teal-700 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined">add</span>
+</button>
+</body></html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Meditech Emergency - Trauma Alert</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#b05e3d",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-variant": "#dee4e1",
+                    "surface-bright": "#f5faf8",
+                    "primary": "#00685f",
+                    "primary-container": "#008378",
+                    "surface-container-low": "#f0f5f2",
+                    "inverse-surface": "#2c3130",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#89f5e7",
+                    "on-primary-fixed-variant": "#005049",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#e4e9e7",
+                    "on-tertiary-fixed": "#370e00",
+                    "tertiary": "#924628",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-primary-fixed": "#00201d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-background": "#171d1c",
+                    "surface-dim": "#d6dbd9",
+                    "on-surface": "#171d1c",
+                    "outline": "#6d7a77",
+                    "surface": "#f5faf8",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "background": "#f5faf8",
+                    "outline-variant": "#bcc9c6",
+                    "inverse-on-surface": "#edf2f0",
+                    "secondary-fixed": "#dae2fd",
+                    "on-error": "#ffffff",
+                    "surface-container": "#eaefed",
+                    "secondary": "#565e74",
+                    "surface-container-highest": "#dee4e1",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#3d4947",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#f4fffc",
+                    "inverse-primary": "#6bd8cb",
+                    "on-secondary-container": "#5c647a",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-secondary-fixed": "#131b2e",
+                    "secondary-container": "#dae2fd",
+                    "surface-tint": "#006a61",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "20px",
+                    "container-padding": "24px",
+                    "gutter": "20px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "data-point": ["Inter"],
+                    "body-base": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .vitals-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-base text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none docked full-width top-0 z-50 fixed w-full">
+<div class="flex justify-between items-center w-full px-4 h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-700 dark:text-teal-500" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<h1 class="text-lg font-bold text-teal-700 dark:text-teal-500 font-headline-md tracking-tight">Meditech Emergency</h1>
+</div>
+<div class="flex gap-4 items-center">
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 p-2 rounded-full">
+<span class="material-symbols-outlined">emergency_share</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-24 px-container-padding max-w-md mx-auto">
+<!-- Active Alert Banner (Bento-inspired Primary Card) -->
+<section class="bg-error text-on-error rounded-xl p-card-padding shadow-lg mb-gutter relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-20">
+<span class="material-symbols-outlined text-6xl" style="font-variation-settings: 'wght' 700;">warning</span>
+</div>
+<div class="flex items-center gap-2 mb-stack-sm">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">campaign</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Priority 1 • Trauma Alpha</span>
+</div>
+<h2 class="font-headline-md text-headline-md mb-1">Grade 4 Liver Laceration</h2>
+<p class="text-on-error/80 font-body-base mb-stack-md">MVA • High Velocity Impact • Intubated</p>
+<!-- Countdown Logic -->
+<div class="bg-white/10 backdrop-blur-md rounded-lg p-4 flex justify-between items-center border border-white/20">
+<div>
+<span class="font-label-sm text-label-sm text-white/70 block uppercase">ETA Arrival</span>
+<span class="font-display-lg text-display-lg tabular-nums">04:12</span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-white/70 block uppercase">Distance</span>
+<span class="font-headline-md text-headline-md">1.8 mi</span>
+</div>
+</div>
+</section>
+<!-- Response Actions (High-Stakes Buttons) -->
+<section class="grid grid-cols-2 gap-stack-md mb-gutter">
+<button class="flex flex-col items-center justify-center bg-primary text-on-primary p-card-padding rounded-xl shadow-sm border border-primary-container active:scale-95 transition-transform">
+<span class="material-symbols-outlined mb-2 text-3xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-tight">Confirm Attendance</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container-highest text-on-surface p-card-padding rounded-xl border border-outline-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined mb-2 text-3xl">group_add</span>
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-tight">Request Backup</span>
+</button>
+</section>
+<!-- Clinical Vitals & Interventions -->
+<section class="space-y-gutter">
+<!-- Vitals Bento Box -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-card-padding shadow-sm">
+<div class="flex items-center justify-between mb-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Inbound Vitals</h3>
+<span class="text-label-sm font-label-sm text-slate-500">Updated 45s ago</span>
+</div>
+<div class="vitals-grid">
+<!-- BP -->
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/30">
+<span class="text-label-sm font-label-sm text-slate-500 block">BP</span>
+<div class="flex items-baseline gap-1">
+<span class="font-data-point text-data-point text-error">88/54</span>
+<span class="text-[10px] text-slate-400">mmHg</span>
+</div>
+</div>
+<!-- HR -->
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/30">
+<span class="text-label-sm font-label-sm text-slate-500 block">HR</span>
+<div class="flex items-baseline gap-1">
+<span class="font-data-point text-data-point text-error">132</span>
+<span class="text-[10px] text-slate-400">BPM</span>
+</div>
+</div>
+<!-- SpO2 -->
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/30">
+<span class="text-label-sm font-label-sm text-slate-500 block">SpO2</span>
+<div class="flex items-baseline gap-1">
+<span class="font-data-point text-data-point text-primary">94</span>
+<span class="text-[10px] text-slate-400">%</span>
+</div>
+</div>
+<!-- GCS -->
+<div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/30">
+<span class="text-label-sm font-label-sm text-slate-500 block">GCS</span>
+<div class="flex items-baseline gap-1">
+<span class="font-data-point text-data-point text-tertiary">7T</span>
+<span class="text-[10px] text-slate-400">E1V1M5</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interventions List -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-card-padding shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Pre-hospital Interventions</h3>
+<div class="space-y-3">
+<div class="flex items-start gap-3">
+<div class="mt-1 flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">air</span>
+</div>
+<div>
+<p class="font-body-base text-on-surface font-semibold">Endotracheal Intubation</p>
+<p class="text-label-sm text-slate-500">Size 7.5, 22cm at teeth, confirmed by ETCO2</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="mt-1 flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">fluid_med</span>
+</div>
+<div>
+<p class="font-body-base text-on-surface font-semibold">IV Access &amp; Fluid Bolus</p>
+<p class="text-label-sm text-slate-500">Two 14G AC lines, 1L Normal Saline infusing</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="mt-1 flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">medical_services</span>
+</div>
+<div>
+<p class="font-body-base text-on-surface font-semibold">TXA Administered</p>
+<p class="text-label-sm text-slate-500">1g IV given at 14:22</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Pre-arrival Map/Location Context -->
+<div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="h-32 w-full bg-slate-200 relative">
+<img alt="Emergency Route Map" class="w-full h-full object-cover grayscale opacity-80" data-alt="A clean, minimalist digital map interface showing an emergency ambulance route through a city. The map uses a high-contrast clinical style with muted grays and whites, featuring a pulsing teal dot for the vehicle location and a bold red line for the rapid response route. The overall aesthetic is professional and data-driven, suitable for a high-stakes trauma center monitoring system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZlrbC1FaK_htyoemWpJhDBOV05EW0_C31diEhrcv2SSWelm1HjFUQoWPKumZQEI-BqFlknbNxHF1k5UTJSkHrsl5ZX-kaddoKXn5TFOeNdr_Pi4SBQLuaNt35nDfZUixaJTVlv21nTSvB4x6tg3T137sMZE73_MDEB0l7CGJAd8Mfp-hgnrTIUTp0pUnWyjS67owfeZQbrj2wTil091RkU3lGpLlZaLkWSELDc-dRpIneZErEg5QvAW41hBiTXz2e9h6W1bRz4SU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end p-3">
+<div class="flex items-center gap-2 text-white">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-label-sm font-label-sm">En route: South Highway I-95 Transit</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 fixed bottom-0 w-full z-50 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-around items-center h-16 pb-safe px-2">
+<a class="flex flex-col items-center justify-center text-teal-700 dark:text-teal-400 font-bold transition-transform duration-200 scale-110" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+<span class="font-manrope text-[10px] font-medium">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-manrope text-[10px] font-medium">Roster</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-manrope text-[10px] font-medium">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-manrope text-[10px] font-medium">Chat</span>
+</a>
+</div>
+</nav>
+<!-- Contextual FAB (Only if active alert requires triage update) -->
+<button class="fixed bottom-20 right-6 w-14 h-14 bg-teal-600 text-white rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl">edit_note</span>
+</button>
+</body></html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "secondary-fixed": "#dae2fd",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#fffbff",
+                    "background": "#f5faf8",
+                    "surface": "#f5faf8",
+                    "on-primary-fixed-variant": "#005049",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#dee4e1",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bcc9c6",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "surface-tint": "#006a61",
+                    "surface-container": "#eaefed",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#565e74",
+                    "on-error-container": "#93000a",
+                    "outline": "#6d7a77",
+                    "primary-container": "#008378",
+                    "tertiary": "#924628",
+                    "surface-container-highest": "#dee4e1",
+                    "secondary-container": "#dae2fd",
+                    "inverse-surface": "#2c3130",
+                    "on-primary-fixed": "#00201d",
+                    "on-tertiary-fixed": "#370e00",
+                    "on-surface": "#171d1c",
+                    "on-surface-variant": "#3d4947",
+                    "on-secondary-fixed": "#131b2e",
+                    "on-secondary-container": "#5c647a",
+                    "surface-container-high": "#e4e9e7",
+                    "surface-container-low": "#f0f5f2",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#6bd8cb",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d6dbd9",
+                    "on-primary-container": "#f4fffc",
+                    "tertiary-fixed": "#ffdbce",
+                    "primary-fixed": "#89f5e7",
+                    "tertiary-container": "#b05e3d",
+                    "inverse-on-surface": "#edf2f0",
+                    "error-container": "#ffdad6",
+                    "primary": "#00685f",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-background": "#171d1c",
+                    "surface-bright": "#f5faf8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "gutter": "20px",
+                    "container-padding": "24px",
+                    "stack-md": "16px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Manrope"],
+                    "body-base": ["Inter"],
+                    "data-point": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .timer-glow {
+            box-shadow: 0 0 15px rgba(0, 106, 97, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-background antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<div class="text-xl font-extrabold tracking-tight text-teal-700">Meditech</div>
+<div class="flex items-center bg-slate-50 rounded-full px-4 py-1.5 border border-slate-200">
+<span class="material-symbols-outlined text-slate-400 mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs w-64" placeholder="Search donor IDs or flight codes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors duration-150 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="User profile" data-alt="A professional headshot of a healthcare administrator in a clean, modern clinical setting. The lighting is bright and high-key, reflecting a modern light-mode medical interface aesthetic. The subject is wearing a clinical white coat, and the background is softly blurred to show a high-tech medical facility with teal and white accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwptjw0KUzSFQAZHisWfhnCgkxHy_jFGkAtpLZ3tFqJNibRtunmHVqqoYMhLeJCOJ1pso1U-rHRS-XJpAlhG8-VXS8QwH6W8KX0r0UyLXdO2W1R33QcDDuUPWw3NG4Z30vtgqGV1vvRqHuebT-elTBmiJVRi3alEMv5QZvnbymvx-4OoxWatAMOZ2AixZ8LCOfS09kff4FVZvN36dsPsiH2lFZ6tNu0Lg1C4jqnq4Y2odUumemEzf1CxYihIk01z9vn5fCl6AZ2mY"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 border-r border-slate-200 bg-slate-50 flex flex-col py-6 px-4 space-y-2 z-30 pt-20">
+<div class="mb-6 px-2">
+<div class="text-lg font-black text-slate-900">Meditech</div>
+<div class="text-[11px] uppercase tracking-wider text-slate-500 font-bold">Health Systems v4.2</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 rounded-md active:translate-x-1 font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600 transition-all duration-200 active:translate-x-1 font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Patient Flow</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 rounded-md active:translate-x-1 font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Clinical Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 rounded-md active:translate-x-1 font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>SDOH Directory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 rounded-md active:translate-x-1 font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Staff Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 rounded-md active:translate-x-1 font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-primary-container rounded-xl text-on-primary-container">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="emergency">emergency</span>
+<span class="font-bold text-xs uppercase tracking-tighter">Emergency Dispatch</span>
+</div>
+<p class="text-[11px] opacity-90 leading-tight">3 Active transplant flights in regional airspace. Coordination required.</p>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pl-64 pt-16 min-h-screen">
+<div class="p-container-padding max-w-[1600px] mx-auto space-y-gutter">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Transplant Coordination Hub</h1>
+<p class="font-body-base text-on-surface-variant">Real-time procurement monitoring and logistics orchestration.</p>
+</div>
+<div class="flex gap-stack-md">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline rounded-lg text-label-sm font-label-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                        Export Report
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg text-label-sm font-label-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                        New Procurement Case
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Active Timers Section (Left Column) -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-headline-md text-headline-md">Cold Ischemia Timers</h2>
+<span class="flex items-center gap-1 text-[10px] bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-bold animate-pulse">
+<span class="w-1.5 h-1.5 bg-error rounded-full"></span> LIVE
+                            </span>
+</div>
+<!-- Timer 1 -->
+<div class="p-4 rounded-lg bg-surface-container-low border-l-4 border-error mb-stack-sm timer-glow">
+<div class="flex justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Heart - Case #TR-9921</span>
+<span class="font-label-sm text-label-sm text-error font-bold">CRITICAL</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-data-point text-data-point text-error">01:42:15</span>
+<span class="text-xs text-on-surface-variant">/ 04:00:00 limit</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 42%"></div>
+</div>
+<div class="mt-3 flex justify-between text-[11px] text-on-surface-variant">
+<span>In Transit: MED-FLIGHT 4</span>
+<span>ETA: 14 mins</span>
+</div>
+</div>
+<!-- Timer 2 -->
+<div class="p-4 rounded-lg bg-surface-container-low border-l-4 border-primary mb-stack-sm">
+<div class="flex justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Liver - Case #TR-9928</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">STABLE</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-data-point text-data-point text-primary">06:12:00</span>
+<span class="text-xs text-on-surface-variant">/ 12:00:00 limit</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 51%"></div>
+</div>
+<div class="mt-3 flex justify-between text-[11px] text-on-surface-variant">
+<span>Ground Transport: Unit 12</span>
+<span>ETA: 45 mins</span>
+</div>
+</div>
+<!-- Timer 3 -->
+<div class="p-4 rounded-lg bg-surface-container-low border-l-4 border-primary">
+<div class="flex justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Kidney - Case #TR-9930</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">STABLE</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-data-point text-data-point text-primary">12:30:45</span>
+<span class="text-xs text-on-surface-variant">/ 24:00:00 limit</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 52%"></div>
+</div>
+<div class="mt-3 flex justify-between text-[11px] text-on-surface-variant">
+<span>Storage: Preserved Cell-H</span>
+<span>Match Confirmed</span>
+</div>
+</div>
+</div>
+<!-- Statistics Cards -->
+<div class="grid grid-cols-2 gap-stack-md">
+<div class="bg-white p-4 rounded-xl border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Success Rate</span>
+<div class="text-2xl font-bold text-teal-600 mt-1">94.2%</div>
+<div class="text-[10px] text-on-surface-variant mt-1">+1.2% vs Last Quarter</div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Active Donors</span>
+<div class="text-2xl font-bold text-teal-600 mt-1">18</div>
+<div class="text-[10px] text-on-surface-variant mt-1">Regional Pool High</div>
+</div>
+</div>
+</div>
+<!-- Regional Map & Logistics (Main Column) -->
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)] h-full flex flex-col">
+<div class="p-card-padding border-b border-outline-variant flex justify-between items-center bg-white">
+<div>
+<h2 class="font-headline-md text-headline-md">Regional Organ Logistics</h2>
+<p class="text-xs text-on-surface-variant">Live tracking: Air Ambulance &amp; Ground Courier Units</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface text-[11px] font-medium border border-outline-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span> Air Logistics (3)
+                                </span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface text-[11px] font-medium border border-outline-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span> Ground Units (7)
+                                </span>
+</div>
+</div>
+<div class="flex-grow relative bg-slate-100 min-h-[500px]">
+<!-- Mock Map UI -->
+<img alt="Logistics Map" class="w-full h-full object-cover grayscale opacity-40 mix-blend-multiply" data-alt="A sophisticated digital map of a metropolitan area with stylized geometric overlays. Glowing teal lines represent active transport flight paths, and pulsing markers indicate medical facility locations. The design is minimalist with a high-key, medical light-mode aesthetic, emphasizing precision logistics and professional clinical technology." data-location="Chicago" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUwYHBYOz3LH6_3CY2OSCBeBbU3tTPF8QrvH2il_8QEidmg7XcrOiWWJLiBzjwNbSXMVNftcUKuq5qxLLUijyCP0ITEceGvxFa33GJhevv8VuYI6dd94usj2g-yX0S6p3b3lo9IvukCyuR5xSK8B1HZopPrYDask_VyxjuLEii9L7z3bsTQk43212rJqY4GBfZCJ1rjYIpW5-qXhxaRRCR59LqVw8QleSZEwb6IIa7gRFlHf36NV0bpTLTJSCfKE0VLM4M-He7U4M"/>
+<!-- Overlay UI elements on map -->
+<div class="absolute inset-0 p-6 pointer-events-none">
+<div class="absolute top-10 left-10 p-3 bg-white/90 backdrop-blur-md rounded-lg border border-teal-600 shadow-lg pointer-events-auto">
+<div class="flex items-center gap-2 text-teal-700 font-bold text-xs mb-2">
+<span class="material-symbols-outlined text-sm" data-icon="flight">flight</span>
+                                        MED-FLIGHT 4
+                                    </div>
+<div class="text-[10px] text-on-surface-variant leading-tight">
+                                        Destination: Memorial General<br/>
+                                        Altitude: 4,500 ft<br/>
+                                        Status: Urgent Descent
+                                    </div>
+</div>
+<div class="absolute bottom-10 right-10 p-3 bg-white/90 backdrop-blur-md rounded-lg border border-outline shadow-lg pointer-events-auto">
+<div class="text-xs font-bold mb-1">Weather Forecast</div>
+<div class="flex items-center gap-4">
+<div class="text-center">
+<span class="material-symbols-outlined text-teal-600" data-icon="wb_sunny">wb_sunny</span>
+<div class="text-[9px]">Clear</div>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="text-[9px]">Wind: 4kt NW<br/>Visibility: 10mi</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recipient Matching (Full Width Bottom) -->
+<div class="col-span-12">
+<div class="bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="p-card-padding border-b border-outline-variant flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md">Active Matching Queue</h2>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-teal-600" data-icon="filter_list">filter_list</span>
+                                    Sort by Match Score
+                                </div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant">
+<tr>
+<th class="px-card-padding py-3 font-label-sm text-label-sm border-b border-outline-variant">Recipient ID</th>
+<th class="px-card-padding py-3 font-label-sm text-label-sm border-b border-outline-variant">Organ Type</th>
+<th class="px-card-padding py-3 font-label-sm text-label-sm border-b border-outline-variant">Blood Type</th>
+<th class="px-card-padding py-3 font-label-sm text-label-sm border-b border-outline-variant">Match Score</th>
+<th class="px-card-padding py-3 font-label-sm text-label-sm border-b border-outline-variant">Status</th>
+<th class="px-card-padding py-3 font-label-sm text-label-sm border-b border-outline-variant text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4 font-body-base">R-10294 (J. Doe)</td>
+<td class="px-card-padding py-4">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container text-[11px] rounded font-medium">LIVER</span>
+</td>
+<td class="px-card-padding py-4 font-data-point text-sm">O+</td>
+<td class="px-card-padding py-4">
+<div class="flex items-center gap-2">
+<span class="text-teal-700 font-bold">98.2</span>
+<div class="w-20 h-1.5 bg-slate-100 rounded-full">
+<div class="h-full bg-teal-500 rounded-full" style="width: 98%"></div>
+</div>
+</div>
+</td>
+<td class="px-card-padding py-4">
+<span class="flex items-center gap-1.5 text-label-sm font-label-sm text-teal-700">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span> Ready for Surgery
+                                            </span>
+</td>
+<td class="px-card-padding py-4 text-right">
+<button class="text-primary hover:underline font-label-sm text-label-sm">Finalize Match</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4 font-body-base">R-11482 (S. Smith)</td>
+<td class="px-card-padding py-4">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container text-[11px] rounded font-medium">KIDNEY</span>
+</td>
+<td class="px-card-padding py-4 font-data-point text-sm">A-</td>
+<td class="px-card-padding py-4">
+<div class="flex items-center gap-2">
+<span class="text-teal-700 font-bold">92.5</span>
+<div class="w-20 h-1.5 bg-slate-100 rounded-full">
+<div class="h-full bg-teal-500 rounded-full" style="width: 92%"></div>
+</div>
+</div>
+</td>
+<td class="px-card-padding py-4">
+<span class="flex items-center gap-1.5 text-label-sm font-label-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-slate-400"></span> HLA Crossmatching
+                                            </span>
+</td>
+<td class="px-card-padding py-4 text-right">
+<button class="text-primary hover:underline font-label-sm text-label-sm">View Labs</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-card-padding py-4 font-body-base">R-10993 (A. Vance)</td>
+<td class="px-card-padding py-4">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container text-[11px] rounded font-medium">HEART</span>
+</td>
+<td class="px-card-padding py-4 font-data-point text-sm">B+</td>
+<td class="px-card-padding py-4">
+<div class="flex items-center gap-2">
+<span class="text-error font-bold">MATCH ERROR</span>
+</div>
+</td>
+<td class="px-card-padding py-4">
+<span class="flex items-center gap-1.5 text-label-sm font-label-sm text-error">
+<span class="w-2 h-2 rounded-full bg-error"></span> Size Mismatch
+                                            </span>
+</td>
+<td class="px-card-padding py-4 text-right">
+<button class="text-primary hover:underline font-label-sm text-label-sm">Re-Evaluate</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Emergency Alert -->
+<button class="fixed bottom-8 right-8 h-14 w-14 bg-error text-white rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-[28px]" data-icon="emergency">emergency</span>
+<span class="absolute right-16 bg-error text-white px-3 py-1.5 rounded-lg text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md">Broadcast Emergency</span>
+</button>
+</body></html>

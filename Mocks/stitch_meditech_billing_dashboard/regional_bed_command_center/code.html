@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech Enterprise - Global Bed Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#00201d",
+                        "surface-bright": "#f5faf8",
+                        "primary": "#00685f",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "tertiary-container": "#b05e3d",
+                        "surface-dim": "#d6dbd9",
+                        "surface-container-high": "#e4e9e7",
+                        "on-secondary-container": "#5c647a",
+                        "surface-tint": "#006a61",
+                        "surface-container-highest": "#dee4e1",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-variant": "#dee4e1",
+                        "outline": "#6d7a77",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "tertiary": "#924628",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-background": "#171d1c",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#f4fffc",
+                        "error-container": "#ffdad6",
+                        "surface": "#f5faf8",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-surface": "#171d1c",
+                        "background": "#f5faf8",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#008378",
+                        "surface-container": "#eaefed",
+                        "secondary-container": "#dae2fd",
+                        "on-primary-fixed-variant": "#005049",
+                        "tertiary-fixed": "#ffdbce",
+                        "inverse-primary": "#6bd8cb",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-low": "#f0f5f2",
+                        "inverse-surface": "#2c3130",
+                        "on-surface-variant": "#3d4947",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "inverse-on-surface": "#edf2f0",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#89f5e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "gutter": "20px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #bcc9c6; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-base selection:bg-primary-fixed-dim">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 z-50 flex justify-between items-center w-full px-6 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-extrabold tracking-tight text-teal-600 dark:text-teal-500">Meditech</h1>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary focus:bg-white transition-all" placeholder="Search facilities, patients, or resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<nav class="hidden md:flex items-center gap-6 mr-6">
+<a class="text-teal-600 dark:text-teal-400 font-semibold border-b-2 border-teal-600 px-1 py-5 font-manrope text-sm" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 px-1 py-5 font-manrope text-sm" href="#">Regional Map</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 px-1 py-5 font-manrope text-sm" href="#">Reports</a>
+</nav>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-600 hover:bg-slate-100 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-600 hover:bg-slate-100 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 text-slate-600 hover:bg-slate-100 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="ml-2 w-8 h-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="Medical Practitioner Profile" data-alt="Close-up professional headshot of a female doctor with a stethoscope around her neck, smiling confidently in a modern, brightly lit clinical office setting. The lighting is crisp and surgical, emphasizing a clean and trustworthy healthcare environment with teal and white accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbGWTjZZsHY9eZ2lhIGzYZyfVdX-2r3whhQOQNn_bitHO8AM8IGOoQ07OU33FqI1OrvSyOAVafSYXEADuhRl1cMTuWOGRjl4Bh6gThaaByUqouUVzrBvGMipAEIcZ6vPkjIpskKI20zht-qzPYOkG3Xz7YgNaA2r0z7JOkJJmSofKPRfIkzBMwh0enSoQx9I3iEemM7DGbPCNy8LxDP_rqgQgBL2Qr56ZA5G6qAX5-LS82UJJ0lMKTEqdCf6oJaEcrOe3ijTuCwZ0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 z-40 bg-slate-50 dark:bg-slate-950 w-64 border-r border-slate-200 dark:border-slate-800 mt-16">
+<div class="mb-8 px-4 pt-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<div>
+<p class="font-manrope text-xs font-semibold uppercase tracking-wider text-slate-500">Meditech Enterprise</p>
+<p class="text-sm font-bold text-slate-800">Health Management</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Clinical</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-400 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">settings_accessibility</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Operations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Diagnostics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Finance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">AI Insights</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-500 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Population Health</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 border-t border-slate-200 pt-4">
+<button class="w-full mb-4 px-4 py-3 bg-error text-white font-bold rounded-lg flex items-center justify-center gap-2 hover:bg-red-700 transition-colors">
+<span class="material-symbols-outlined">priority_high</span>
+<span>Emergency Override</span>
+</button>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100 rounded-lg transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span class="font-manrope text-xs font-semibold uppercase tracking-wider">Account</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-container-padding bg-background min-h-screen">
+<header class="mb-stack-md flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Regional Command Center</h2>
+<p class="font-body-base text-slate-500 mt-1">Live visibility into hospital network bed capacity &amp; logistics.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-4 py-2 border border-outline-variant rounded-lg font-label-sm text-label-sm text-on-surface-variant bg-white hover:bg-surface-container transition-colors">Export Daily Report</button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg font-label-sm text-label-sm flex items-center gap-2 hover:bg-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined text-sm">add</span>
+                    New Transfer Request
+                </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Key Performance Metrics -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-3 gap-stack-md">
+<div class="bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-slate-500">Total Bed Occupancy</span>
+<span class="flex items-center gap-1 text-red-600 text-[10px] font-bold px-2 py-0.5 bg-red-50 rounded-full">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> 4.2%
+                        </span>
+</div>
+<p class="font-data-point text-data-point text-on-surface">88.4%</p>
+<div class="w-full h-1.5 bg-slate-100 rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 88.4%"></div>
+</div>
+</div>
+<div class="bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-slate-500">ICU Utilization</span>
+<span class="flex items-center gap-1 text-teal-600 text-[10px] font-bold px-2 py-0.5 bg-teal-50 rounded-full">
+<span class="material-symbols-outlined text-[12px]">trending_down</span> 1.8%
+                        </span>
+</div>
+<p class="font-data-point text-data-point text-on-surface">94.1%</p>
+<div class="w-full h-1.5 bg-slate-100 rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 94.1%"></div>
+</div>
+</div>
+<div class="bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-slate-500">Avg. Discharge Time</span>
+<span class="flex items-center gap-1 text-slate-500 text-[10px] font-bold px-2 py-0.5 bg-slate-50 rounded-full">
+                            STABLE
+                        </span>
+</div>
+<p class="font-data-point text-data-point text-on-surface">2.4<span class="text-sm font-normal text-slate-400 ml-1">Hrs</span></p>
+<div class="w-full h-1.5 bg-slate-100 rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-slate-400 rounded-full" style="width: 65%"></div>
+</div>
+</div>
+</div>
+<!-- Regional Heatmap Control -->
+<div class="col-span-12 lg:col-span-4 bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] row-span-2 relative overflow-hidden">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-headline-md">Surge Capacity Forecast</h3>
+<span class="material-symbols-outlined text-slate-400">query_stats</span>
+</div>
+<div class="space-y-4">
+<div class="p-3 bg-primary-container/10 rounded-lg border border-primary-container/20">
+<p class="text-xs font-bold text-primary mb-1 uppercase">Next 24h Model</p>
+<p class="text-sm text-slate-700">Projected demand surge at St. Mary's Regional (Level 2 Alert).</p>
+</div>
+<div class="relative h-48 w-full bg-slate-50 rounded-lg overflow-hidden border border-slate-100">
+<div class="absolute inset-0 flex flex-col p-4">
+<div class="flex-1 flex items-end gap-2">
+<div class="w-full bg-teal-100 rounded-t h-1/4"></div>
+<div class="w-full bg-teal-200 rounded-t h-1/2"></div>
+<div class="w-full bg-teal-400 rounded-t h-2/3"></div>
+<div class="w-full bg-primary rounded-t h-full"></div>
+<div class="w-full bg-tertiary rounded-t h-[90%]"></div>
+<div class="w-full bg-tertiary-container rounded-t h-3/4"></div>
+<div class="w-full bg-slate-300 rounded-t h-1/2"></div>
+</div>
+<div class="flex justify-between text-[9px] font-bold text-slate-400 mt-2 uppercase">
+<span>08:00</span>
+<span>12:00</span>
+<span>16:00</span>
+<span>20:00</span>
+<span>00:00</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs items-center">
+<span class="text-slate-600">ED Admissions (Est)</span>
+<span class="font-bold">+24 Patients</span>
+</div>
+<div class="flex justify-between text-xs items-center">
+<span class="text-slate-600">Post-Op Recovery</span>
+<span class="font-bold">12 Beds Needed</span>
+</div>
+<button class="w-full py-2 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold hover:bg-slate-200 transition-colors">Run Mitigation Simulator</button>
+</div>
+</div>
+</div>
+<!-- Detailed Facility Status -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md">Facility Bed Breakdown</h3>
+<div class="flex gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span> Med/Surg
+                        </div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary"></span> ICU
+                        </div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Psych
+                        </div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 border-b border-slate-100">
+<th class="px-6 py-4 font-label-sm text-label-sm text-slate-500">FACILITY NAME</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-slate-500">AVAILABLE</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-slate-500">TOTAL CAP</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-slate-500">LOAD</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-slate-500">STATUS</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="px-6 py-4">
+<p class="font-bold text-slate-800">Northside General Hospital</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-tighter">PRIMARY LEVEL 1 TRAUMA</p>
+</td>
+<td class="px-6 py-4 text-sm font-semibold">12</td>
+<td class="px-6 py-4 text-sm">450</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-24 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 97%"></div>
+</div>
+<span class="text-[11px] font-bold text-slate-600">97%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 text-red-600 px-2.5 py-1 bg-red-50 border border-red-100 rounded-full text-[10px] font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-red-600"></span> CRITICAL
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">launch</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="px-6 py-4">
+<p class="font-bold text-slate-800">West Lake Medical Center</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-tighter">COMMUNITY HEALTH HUB</p>
+</td>
+<td class="px-6 py-4 text-sm font-semibold">42</td>
+<td class="px-6 py-4 text-sm">220</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-24 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-teal-500" style="width: 81%"></div>
+</div>
+<span class="text-[11px] font-bold text-slate-600">81%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 text-teal-600 px-2.5 py-1 bg-teal-50 border border-teal-100 rounded-full text-[10px] font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span> OPTIMAL
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">launch</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors group">
+<td class="px-6 py-4">
+<p class="font-bold text-slate-800">East Ridge Specialty Clinic</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-tighter">ELECTIVE SURGERY CENTER</p>
+</td>
+<td class="px-6 py-4 text-sm font-semibold">68</td>
+<td class="px-6 py-4 text-sm">180</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-24 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-teal-400" style="width: 62%"></div>
+</div>
+<span class="text-[11px] font-bold text-slate-600">62%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 text-teal-500 px-2.5 py-1 bg-teal-50 border border-teal-100 rounded-full text-[10px] font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span> STABLE
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">launch</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Transfer Logistics Active Monitor -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-slate-200 rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.04)] h-[400px] flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md">Live Transfer Logistics</h3>
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-1 text-[10px] font-bold text-primary px-2 py-1 bg-primary/10 rounded">3 IN-ROUTE</span>
+<span class="flex items-center gap-1 text-[10px] font-bold text-slate-500 px-2 py-1 bg-slate-100 rounded">8 PENDING</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar space-y-3">
+<div class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-100 rounded-xl">
+<div class="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center text-teal-600">
+<span class="material-symbols-outlined">ambulance</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-sm font-bold text-slate-800">Unit MED-402</h4>
+<span class="text-[10px] text-slate-400 font-bold uppercase">ETA: 14 MIN</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-xs text-slate-500">Northside Gen</span>
+<span class="material-symbols-outlined text-xs text-slate-300">arrow_forward</span>
+<span class="text-xs text-slate-500">West Lake Med</span>
+</div>
+</div>
+<div class="px-3 py-1 bg-white border border-slate-200 rounded text-[10px] font-bold text-teal-600 uppercase">
+                            ALS Transfer
+                        </div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-100 rounded-xl">
+<div class="w-10 h-10 bg-tertiary/10 rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">helicopter</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-sm font-bold text-slate-800">Unit SKY-01</h4>
+<span class="text-[10px] text-red-500 font-bold uppercase">ETA: 08 MIN</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-xs text-slate-500">Eastern Hub</span>
+<span class="material-symbols-outlined text-xs text-slate-300">arrow_forward</span>
+<span class="text-xs text-slate-500">Northside Trauma</span>
+</div>
+</div>
+<div class="px-3 py-1 bg-white border border-slate-200 rounded text-[10px] font-bold text-tertiary uppercase">
+                            Emergency ICU
+                        </div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-100 rounded-xl">
+<div class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">airport_shuttle</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-sm font-bold text-slate-800">Unit VAN-12</h4>
+<span class="text-[10px] text-slate-400 font-bold uppercase">ETA: 32 MIN</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-xs text-slate-500">Specialty Clinic</span>
+<span class="material-symbols-outlined text-xs text-slate-300">arrow_forward</span>
+<span class="text-xs text-slate-500">Step-Down Facility</span>
+</div>
+</div>
+<div class="px-3 py-1 bg-white border border-slate-200 rounded text-[10px] font-bold text-slate-500 uppercase">
+                            Discharge
+                        </div>
+</div>
+</div>
+</div>
+<!-- Regional Asset Map Snapshot -->
+<div class="col-span-12 lg:col-span-4 bg-white border border-slate-200 rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)] relative">
+<div class="absolute top-4 left-4 z-10">
+<h3 class="font-headline-md text-headline-md text-slate-800 bg-white/90 backdrop-blur px-3 py-1 rounded-lg">Regional Coverage</h3>
+</div>
+<div class="h-full min-h-[400px] w-full bg-slate-100 flex items-center justify-center relative">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A clean, high-resolution satellite-style map image focused on a metropolitan area, with simplified geographic features and a clinical aesthetic. Overlaid on the map are glowing teal and amber dots representing healthcare facilities, connected by thin, luminous lines indicating transfer paths. The overall look is professional and data-driven, using a muted color palette with high-contrast medical tech indicators." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeueL3kiZvjxTw6Yr_ygzwHGQ9t2ckXvBWN-E7B8gZ9Vwpsi6L33dKvJThDtoT8b7bsrm7yjGY4mr5YIQc6au1KfxFmFhaZPbD0u1z0n7fWi73fIrYZOmaqS4_vXCmrc_JIcC_dv-gjARc_a7LNGDUKQbshHiE2wKzJXci7ePJkCNOIiM9UCvvvHZJq9FtgbpX49ghBwF8iljwjq2pIDB8-d2oBrgWM9FzNGZvTXQTM6rnoESUflUXMAYv7nEvYSF2r6qenxE8RG4"/>
+<div class="absolute bottom-4 right-4 z-10 flex flex-col gap-2">
+<button class="w-10 h-10 bg-white rounded-lg shadow-md flex items-center justify-center text-slate-600 hover:bg-slate-50">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-10 h-10 bg-white rounded-lg shadow-md flex items-center justify-center text-slate-600 hover:bg-slate-50">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<button class="w-10 h-10 bg-white rounded-lg shadow-md flex items-center justify-center text-slate-600 hover:bg-slate-50">
+<span class="material-symbols-outlined">layers</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Command Center Action -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="flex items-center gap-2 px-6 h-14 bg-primary text-white rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">clinical_notes</span>
+<span class="font-bold tracking-tight">Rapid Response Protocol</span>
+</button>
+</div>
+</body></html>

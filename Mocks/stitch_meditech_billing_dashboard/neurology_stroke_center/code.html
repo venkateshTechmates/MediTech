@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "tertiary": "#924628",
+                    "on-tertiary-container": "#fffbff",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "error": "#ba1a1a",
+                    "outline": "#6d7a77",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-variant": "#dee4e1",
+                    "surface-container-highest": "#dee4e1",
+                    "surface-tint": "#006a61",
+                    "surface-container-high": "#e4e9e7",
+                    "on-secondary-container": "#5c647a",
+                    "tertiary-container": "#b05e3d",
+                    "surface-dim": "#d6dbd9",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bcc9c6",
+                    "surface-bright": "#f5faf8",
+                    "primary": "#00685f",
+                    "on-primary-fixed": "#00201d",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#565e74",
+                    "primary-fixed": "#89f5e7",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "inverse-on-surface": "#edf2f0",
+                    "on-surface-variant": "#3d4947",
+                    "secondary-fixed": "#dae2fd",
+                    "on-tertiary-fixed": "#370e00",
+                    "surface-container-low": "#f0f5f2",
+                    "inverse-surface": "#2c3130",
+                    "inverse-primary": "#6bd8cb",
+                    "tertiary-fixed": "#ffdbce",
+                    "secondary-container": "#dae2fd",
+                    "on-primary-fixed-variant": "#005049",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#008378",
+                    "surface-container": "#eaefed",
+                    "surface": "#f5faf8",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-surface": "#171d1c",
+                    "background": "#f5faf8",
+                    "on-primary-container": "#f4fffc",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-background": "#171d1c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "20px",
+                    "gutter": "20px",
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Manrope"],
+                    "data-point": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "body-base": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .thin-stroke { font-variation-settings: 'wght' 200; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-background selection:bg-primary-fixed">
+<!-- SideNavBar Shell -->
+<aside class="fixed inset-y-0 left-0 w-64 flex flex-col p-4 gap-2 z-50 bg-slate-50 border-r border-slate-200">
+<div class="flex items-center gap-3 px-2 mb-8 mt-2">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="neurology">neurology</span>
+</div>
+<div>
+<h1 class="font-display-lg text-headline-md text-teal-700 leading-tight">Meditech</h1>
+<p class="font-label-sm text-slate-500">Clinical Command</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-teal-700 bg-white rounded-lg shadow-sm border border-slate-200 font-medium transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Executive Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="fluid_med">fluid_med</span>
+                Patient Flow
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+                Clinical Records
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="location_city">location_city</span>
+                SDOH Directory
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                System Settings
+            </a>
+</nav>
+<div class="mt-auto p-4 bg-slate-100 rounded-xl border border-slate-200">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-error" data-icon="emergency_home">emergency_home</span>
+<span class="font-label-sm font-bold uppercase tracking-wider text-error">Active Alerts</span>
+</div>
+<p class="text-[11px] text-slate-600 leading-relaxed">2 Code Strokes active. CT Suite 2 prioritized for Patient ID: #4421.</p>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex items-center justify-between px-6 z-40 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-50 border-slate-200 rounded-full text-body-base w-80 focus:ring-1 focus:ring-primary focus:border-primary transition-all" placeholder="Search Patients or Scans..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50 transition-colors text-slate-500">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50 transition-colors text-slate-500">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-label-sm font-semibold text-slate-800">Dr. Sarah Jenkins</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">Chief of Neurology</p>
+</div>
+<img alt="Physician Profile" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="A professional portrait of a female physician with a stethoscope around her neck. She has a confident yet warm expression, standing in a brightly lit, modern clinical environment. The lighting is soft and high-key, reflecting a pristine and professional healthcare setting with a palette of soft whites and medical teals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgXf19m0XJDwcyi5acvUpFYBlpZ6-XquHaSFAMxAe1oXy5ruhZzbyLFoooMxroLLDZoihsDeU4tkfy8g1Xx-C_xGKHpP8xleCuk-lIhimE5T7HB_Qs1phh92kPDdtFFO3XtAdMaFx1AJX5wxpJ2exsH3ivJGeSrks1xs5XbB0I0p7B3aoRWLV4DQTaCeE2W3Rrdky65jsvAl1FC522EzEjF_mnXEb6WsNj47zlQRAPMSMd-ZP3BcCaqsaSibFj1i9sxjF35vhZbQ4"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-container-padding">
+<!-- Header & Vital Stats -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<nav class="flex items-center gap-2 text-label-sm text-slate-500 mb-2">
+<span>Clinical Command</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-teal-600 font-medium">Neurology &amp; Stroke Center</span>
+</nav>
+<h2 class="font-display-lg text-display-lg text-slate-900">Acute Neurology Management</h2>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-medium shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                    Initiate Code Stroke
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- CODE STROKE TRACKER (Priority 1) -->
+<section class="col-span-12 lg:col-span-8 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="px-card-padding py-4 border-b border-slate-100 flex items-center justify-between bg-error/5">
+<div class="flex items-center gap-3">
+<div class="flex h-3 w-3 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-error"></span>
+</div>
+<h3 class="font-headline-md text-slate-900">Live Code Stroke: Patient #8812</h3>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<p class="text-[10px] text-slate-500 uppercase font-bold">Door-to-Needle Timer</p>
+<p class="text-data-point text-error font-mono">18:42</p>
+</div>
+</div>
+</div>
+<div class="p-card-padding grid grid-cols-4 gap-6">
+<div class="space-y-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined" data-icon="check_circle" data-weight="fill">check_circle</span>
+<span class="text-label-sm font-bold uppercase">EMS Notification</span>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined" data-icon="check_circle" data-weight="fill">check_circle</span>
+<span class="text-label-sm font-bold uppercase">ED Arrival</span>
+</div>
+<div class="flex items-center gap-2 text-slate-300">
+<span class="material-symbols-outlined" data-icon="circle">circle</span>
+<span class="text-label-sm font-bold uppercase">CT Completed</span>
+</div>
+<div class="flex items-center gap-2 text-slate-300">
+<span class="material-symbols-outlined" data-icon="circle">circle</span>
+<span class="text-label-sm font-bold uppercase">tPA Administration</span>
+</div>
+</div>
+<div class="col-span-3 bg-slate-50 rounded-lg p-4 border border-slate-200 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-label-sm text-slate-500">Patient Presentation</p>
+<p class="text-body-base font-semibold">68Y Male, Sudden Left-Sided Weakness, Facial Droop</p>
+</div>
+<span class="px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold rounded">LKW: 08:45 AM</span>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-white p-3 rounded border border-slate-100 shadow-sm">
+<p class="text-[10px] text-slate-500 uppercase">NIHSS Entry</p>
+<p class="text-headline-md font-bold text-teal-700">14</p>
+<p class="text-[10px] text-slate-400">Moderate/Severe</p>
+</div>
+<div class="bg-white p-3 rounded border border-slate-100 shadow-sm">
+<p class="text-[10px] text-slate-500 uppercase">BP Management</p>
+<p class="text-headline-md font-bold text-slate-800">178/92</p>
+<p class="text-[10px] text-error font-medium">Monitoring Labetalol</p>
+</div>
+<div class="bg-white p-3 rounded border border-slate-100 shadow-sm">
+<p class="text-[10px] text-slate-500 uppercase">Glucose</p>
+<p class="text-headline-md font-bold text-slate-800">104</p>
+<p class="text-[10px] text-teal-600 font-medium">Within Range</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- IMAGING QUEUE (Review Queue) -->
+<section class="col-span-12 lg:col-span-4 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col">
+<div class="px-card-padding py-4 border-b border-slate-100 flex items-center justify-between">
+<h3 class="font-headline-md text-slate-900">Neuroimaging Queue</h3>
+<span class="text-label-sm font-semibold px-2 py-0.5 bg-slate-100 rounded-full">4 Pending</span>
+</div>
+<div class="p-card-padding space-y-4 flex-1">
+<div class="flex gap-4 items-center p-3 rounded-lg border border-slate-100 hover:border-teal-200 hover:bg-teal-50/30 transition-colors cursor-pointer">
+<div class="w-14 h-14 rounded overflow-hidden bg-slate-200">
+<img alt="CT Brain Scan" class="w-full h-full object-cover grayscale brightness-75" data-alt="A clinical CT scan image of a human brain in transverse section. The image is rendered in high-contrast grayscale, showing detailed neuroanatomical structures with medical-grade clarity. The aesthetic is purely technical and clinical, set against a dark background, evoking the precision of modern diagnostic imaging in a neurology department." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAloYOCw37IJBB1_PEF4A2zJ8NsPK_y9PViRN85TMSegBIUQhe15WLfFfXrgSzFAaJnlGCVUEIkHDcDsClBJHeiPZAsZmtXovUy_yMQVkEcCwcdoCrUizfIRJ4zAImWmrp89TEwMvFbmdfGFHDFLuR7gBQkOizhuKpMFKF7TOVFqJEKJxH67WSH_tldVeEOpP8ObMZMzP9GQ8Y3ciyzL18RRe9TUIwzdNCqg-c4oL3ataRarZg2YnvM8yXOe4zM4hCWetOL5g-Ic5o"/>
+</div>
+<div class="flex-1">
+<p class="text-label-sm font-bold text-slate-800">PATIENT #8812 - CT Head</p>
+<p class="text-[11px] text-slate-500">Non-Contrast • STAT</p>
+<div class="mt-1 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-[10px] font-bold text-error uppercase">Ready for Review</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4 items-center p-3 rounded-lg border border-slate-100 opacity-60">
+<div class="w-14 h-14 rounded overflow-hidden bg-slate-200">
+<img alt="MRI Brain Scan" class="w-full h-full object-cover grayscale brightness-75" data-alt="A professional MRI brain scan visualization showcasing complex white matter tracts in a sagittal view. The image is presented in professional grayscale with sharp definition between different tissue densities. It communicates advanced neuroimaging capabilities within a high-tech medical environment, utilizing soft ambient lighting typical of a dark radiology reading room." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsT6umRh8X3pNevxUDY65nreqjP1r9sgs4gGCjOMerqdn5TyyCOsBwAr467jjWi1YOrbU4aywZax4sqyIEsGldh1ukzn48bV_0gOuTmM0J6dSM1lesqD0YWY4vJPZdjybixedJfPAmbrvBtoY_KyXTLytIPPY_bSPXtg3Uq7O65UC6NN6UROL0DZFVtsKNIZUvsf-sQXmhvuGV3ezCoGWjJ-o69FvlGfQDMLN6Y00_nQBKcz5ViriHoQzMrJClGxDgqgeJ6M5tb8A"/>
+</div>
+<div class="flex-1">
+<p class="text-label-sm font-bold text-slate-800">PATIENT #7701 - MRI Brain</p>
+<p class="text-[11px] text-slate-500">DWI/FLAIR • Routine</p>
+<div class="mt-1 flex items-center gap-1 text-slate-400">
+<span class="text-[10px] font-bold uppercase">Acquisition 45%</span>
+</div>
+</div>
+</div>
+<button class="w-full py-2 text-label-sm text-teal-600 font-semibold border-2 border-dashed border-slate-100 rounded-lg hover:bg-slate-50 transition-colors">
+                        View All Radiologic Studies
+                    </button>
+</div>
+</section>
+<!-- EEG MONITORING FEED (Real-time feed) -->
+<section class="col-span-12 lg:col-span-8 bg-white border border-slate-200 rounded-xl shadow-sm">
+<div class="px-card-padding py-4 border-b border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600" data-icon="waves">waves</span>
+<h3 class="font-headline-md text-slate-900">ICU Bed 04: EEG Continuous Monitor</h3>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-slate-100 rounded text-[10px] font-bold text-slate-600">8 CHANNELS ACTIVE</span>
+<span class="px-2 py-1 bg-teal-100 rounded text-[10px] font-bold text-teal-700">STABLE</span>
+</div>
+</div>
+<div class="p-card-padding h-64 bg-slate-950 rounded-b-xl relative overflow-hidden">
+<!-- EEG Waveform Mockup -->
+<svg class="w-full h-full opacity-80" viewbox="0 0 800 200">
+<path d="M0,50 Q20,20 40,50 T80,50 T120,50 T160,50 T200,50 T240,80 T280,20 T320,50 T360,50 T400,50" fill="none" stroke="#2dd4bf" stroke-width="1.5"></path>
+<path d="M0,90 Q20,70 40,90 T80,90 T120,90 T160,110 T200,70 T240,90 T280,90 T320,90 T360,90 T400,90" fill="none" stroke="#2dd4bf" stroke-width="1.5"></path>
+<path d="M0,130 Q10,140 20,130 T40,130 T60,130 T80,120 T100,140 T120,130 T140,130 T160,130" fill="none" stroke="#2dd4bf" stroke-width="1.5"></path>
+<path d="M0,170 Q20,160 40,170 T80,170 T120,170 T160,170 T200,170 T240,170 T280,170 T320,170 T360,170 T400,170" fill="none" stroke="#2dd4bf" stroke-width="1.5"></path>
+<!-- Second half for loop feel -->
+<path d="M400,50 Q420,20 440,50 T480,50 T520,50 T560,50 T600,50 T640,80 T680,20 T720,50 T760,50 T800,50" fill="none" stroke="#2dd4bf" stroke-width="1.5"></path>
+<path d="M400,90 Q420,70 440,90 T480,90 T520,90 T560,110 T600,70 T640,90 T680,90 T720,90 T760,90 T800,90" fill="none" stroke="#2dd4bf" stroke-width="1.5"></path>
+</svg>
+<div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-transparent to-slate-950 pointer-events-none"></div>
+<div class="absolute left-4 top-4 flex flex-col gap-8 text-[10px] font-mono text-teal-500/50">
+<span>Fp1-F3</span>
+<span>F3-C3</span>
+<span>C3-P3</span>
+<span>P3-O1</span>
+</div>
+</div>
+</section>
+<!-- NIHSS ASSESSMENT TOOL (Interactive Tool) -->
+<section class="col-span-12 lg:col-span-4 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col">
+<div class="px-card-padding py-4 border-b border-slate-100 flex items-center justify-between">
+<h3 class="font-headline-md text-slate-900">NIHSS Assessment</h3>
+<button class="text-teal-600 hover:bg-teal-50 p-1 rounded transition-colors">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+</div>
+<div class="p-card-padding flex-1">
+<div class="mb-6">
+<p class="text-label-sm font-bold text-slate-500 mb-3 uppercase tracking-wider">5. Motor Arm</p>
+<div class="grid grid-cols-1 gap-2">
+<button class="flex items-center justify-between p-3 rounded-lg border border-primary bg-primary/5 text-primary text-label-sm font-medium">
+<span>0 - No drift; limb holds 90°</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+</button>
+<button class="flex items-center justify-between p-3 rounded-lg border border-slate-100 hover:border-slate-300 text-slate-600 text-label-sm font-medium transition-colors text-left">
+<span>1 - Drift; holds but drifts before 10s</span>
+</button>
+<button class="flex items-center justify-between p-3 rounded-lg border border-slate-100 hover:border-slate-300 text-slate-600 text-label-sm font-medium transition-colors text-left">
+<span>2 - Some effort against gravity</span>
+</button>
+<button class="flex items-center justify-between p-3 rounded-lg border border-slate-100 hover:border-slate-300 text-slate-600 text-label-sm font-medium transition-colors text-left">
+<span>3 - No effort against gravity; limb falls</span>
+</button>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-100">
+<div class="flex justify-between items-center mb-4">
+<p class="text-label-sm font-bold text-slate-700">Cumulative Score</p>
+<span class="text-display-lg font-bold text-primary">14</span>
+</div>
+<button class="w-full py-3 bg-slate-900 text-white rounded-lg font-bold text-label-sm uppercase tracking-widest hover:bg-black transition-colors active:scale-98">
+                            Finalize Assessment
+                        </button>
+</div>
+</div>
+</section>
+<!-- STAFF DIRECTORY / ON-CALL (Administrative) -->
+<section class="col-span-12 bg-white border border-slate-200 rounded-xl shadow-sm p-card-padding">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-secondary-container rounded-lg">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="group">group</span>
+</div>
+<div>
+<h4 class="font-headline-md text-slate-900">Neuro-Interventional Team</h4>
+<p class="text-label-sm text-slate-500">Current On-Call Rotation (Shift: 07:00 - 19:00)</p>
+</div>
+</div>
+<div class="flex items-center gap-6 overflow-x-auto pb-2 md:pb-0">
+<div class="flex items-center gap-3 whitespace-nowrap">
+<img alt="Dr. Michael Chen" class="w-10 h-10 rounded-full border border-slate-200" data-alt="A portrait of a male neurosurgeon in blue scrubs, smiling confidently. He is in a clean, modern hospital hallway with soft, cool-toned lighting. The image emphasizes professional expertise and approachable care, with a color palette dominated by clinical blues and crisp whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK75GuHL2AqeVYBt2P_BnyHZc7KtF0Lnc7jEO_vFybGN0oD0qdFfmqry_oG652QkT3KnsMWPmi8FgTDDyGoxoDoUIF9CR2KFrFWzIg9vuqP_fR2c6UHEpmt4_qMsdcg1qWtuCpfchqY7oQGZm-vEx896kJWBeDPLs3HCZJlro4s0YQNJm56yUP-8ttw_-ZKKIDloaQ7kxv473yjTDpqbZEwENDW7_LMQpr_Q-C-TlDszUh2LlckcJWdLYMtZw3ir21khKNmhO6tXk"/>
+<div>
+<p class="text-label-sm font-bold text-slate-800">Dr. M. Chen</p>
+<p class="text-[10px] text-teal-600 font-bold uppercase">Neurosurgeon (On-Call)</p>
+</div>
+</div>
+<div class="flex items-center gap-3 whitespace-nowrap">
+<img alt="Nurse Practitioner Sarah" class="w-10 h-10 rounded-full border border-slate-200" data-alt="A portrait of a female nurse practitioner wearing a stethoscope and professional medical attire. She stands in a bright, modern clinic with a clean, high-key lighting aesthetic. The overall mood is focused and compassionate, highlighting a professional healthcare worker in a state-of-the-art facility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWTJ7H5DatTB-4BGLZjBFB71-v7dPCVN79a3DKNNZoo_iZesepFW4rQB1D1FQC7lTGm5UY4uY0-oHw-XyeMP31Km5BTLfYcuzh1Pror1S_vUwy4fMg8tDHtgIaXwVRmogWZ48wgXpv7oE5liYyJO8LoYK3xaIkL2Z2wDw0g-rutoTW3h2WG3zRH7FKNu9FMATHoI_PT5V2kyoWQeHKy2qdBkqkQJEnFYM9yTYmHFwLZjU4ysVhD0im3l2KwNKznBJAfZD1ErhCBzM"/>
+<div>
+<p class="text-label-sm font-bold text-slate-800">NP S. Varga</p>
+<p class="text-[10px] text-teal-600 font-bold uppercase">Stroke Coordinator</p>
+</div>
+</div>
+<div class="flex items-center gap-3 whitespace-nowrap">
+<img alt="Dr. Robert L." class="w-10 h-10 rounded-full border border-slate-200" data-alt="A middle-aged male radiologist looking at a tablet screen in a dimly lit, high-tech radiology suite. The glowing screen illuminates his face with a soft blue light, while the background shows blurred medical equipment. The aesthetic is modern and sophisticated, conveying precision and advanced diagnostic technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-wjUTSI64Vv4TgOqFI59m3N9K3RO46CYp3Z82nOpB5rAiLtomJUJHKZWPiPYhQVE0dIhiNHyLn2r9obNGNjkOs_LTZSrtvG29tALcyoQ1Tm7sltU5Xho4U7ds6LVEu61n-ENWb_YVdXbX6lS4mGh5aj5QwTTolfLTm5GiZHjZ6A0obLFEtBwYqGeDaI-1ywZy6nOc3fXra30voho6A_wCdRHET8QjEg-XQR8m0P-hs4ytYpelTLf2vF7vWmyorZOZvCsaiKHlmgE"/>
+<div>
+<p class="text-label-sm font-bold text-slate-800">Dr. R. Lewis</p>
+<p class="text-[10px] text-teal-600 font-bold uppercase">Neuroradiologist</p>
+</div>
+</div>
+<button class="p-2 border-2 border-dashed border-slate-200 rounded-full text-slate-400 hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Contextual FAB (Only for Home/Dashboard) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+</button>
+</body></html>

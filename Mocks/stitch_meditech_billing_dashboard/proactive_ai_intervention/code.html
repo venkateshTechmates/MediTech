@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical Intervention Workflow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#eaefed",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "outline-variant": "#bcc9c6",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-background": "#171d1c",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed": "#ffdbce",
+                        "secondary": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#89f5e7",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#00201d",
+                        "inverse-on-surface": "#edf2f0",
+                        "secondary-fixed": "#dae2fd",
+                        "on-surface": "#171d1c",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f0f5f2",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dee4e1",
+                        "primary": "#00685f",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-container": "#5c647a",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#006a61",
+                        "surface-container-highest": "#dee4e1",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-bright": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "background": "#f5faf8",
+                        "inverse-surface": "#2c3130",
+                        "on-primary-container": "#f4fffc",
+                        "secondary-container": "#dae2fd",
+                        "outline": "#6d7a77",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "surface": "#f5faf8",
+                        "surface-dim": "#d6dbd9",
+                        "primary-container": "#008378",
+                        "error": "#ba1a1a",
+                        "tertiary": "#924628"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "20px",
+                        "card-padding": "20px",
+                        "stack-md": "16px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "data-point": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .header-font {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-950 fixed top-0 w-full z-50 border-b border-slate-100 dark:border-slate-800 shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-4 h-16 w-full max-w-screen-xl mx-auto font-manrope antialiased">
+<div class="flex items-center gap-3 active:opacity-70 transition-opacity cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+<img alt="Clinician profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a medical clinician in a clean, modern clinic environment. The lighting is bright and airy, reflecting a high-end light mode UI aesthetic. The clinician wears professional attire with a warm, empathetic expression against a softly blurred clinical background with teal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa56NJeGTdysEhmVZZ2K2QSrltwHooTlfbuRnS9fJ5Q8oblgcEaOp_BuweOdhTyVzhwJdQbUzSJVZutyS758VAHleKvtTuH0NRUXwCSyV6HRvKF0heJxxmRDbdPRBObry08y6MDgalJor2Vo6KU0wvePfntmNEEbEhdp9-DhoEa8eGdcWii_fhqWW-EwUvaSZUc_JeOOVzeLmwDfFU-T8CaccsvoOrS_E-gdtCNhdNQiDpnCq3CeARKirD0mTsyulmokW37eVMqUA"/>
+</div>
+<span class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">ClinicianPortal</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-150 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-container-padding max-w-md mx-auto space-y-stack-md">
+<!-- Context Header -->
+<section class="mt-4">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-error uppercase tracking-wider">High Risk Intervention</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Proactive AI Action</h1>
+</section>
+<!-- Patient Context Bento Grid -->
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-sm flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Patient</span>
+<span class="font-headline-md text-headline-md text-on-surface">Elena Rodriguez</span>
+<span class="font-label-sm text-label-sm text-secondary">68 y/o • Room 402</span>
+</div>
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-sm flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Vitals Alert</span>
+<div class="flex items-end gap-1">
+<span class="font-data-point text-data-point text-error">104</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">BPM</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Sinus Tachycardia</span>
+</div>
+</div>
+<!-- AI Suggested Action Card -->
+<section class="bg-primary-container p-card-padding rounded-xl border border-primary/20 shadow-md relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="bolt">bolt</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="psychology">psychology</span>
+<span class="font-label-sm text-label-sm text-on-primary-container uppercase font-bold">Suggested AI Protocol</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-primary-container mb-4">Order STAT BMP &amp; Troponin</h2>
+<p class="font-body-base text-body-base text-on-primary-container/90 leading-relaxed">
+                    Elevated ST-segment monitoring and rising heart rate indicate possible myocardial distress. Diagnostic clarity required immediately.
+                </p>
+</div>
+</section>
+<!-- Evidence Summary -->
+<section class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-sm">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant mb-3 border-b border-outline-variant pb-2">CLINICAL EVIDENCE</h3>
+<ul class="space-y-stack-md">
+<li class="flex gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface font-semibold">Trend Deviation</span>
+<p class="text-[13px] text-secondary leading-snug">ST-segment elevation increased by 0.2mV over the last 15 minutes.</p>
+</div>
+</li>
+<li class="flex gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="history">history</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface font-semibold">Patient History</span>
+<p class="text-[13px] text-secondary leading-snug">Chronic HF with previous admission for NSTEMI in 2023.</p>
+</div>
+</li>
+</ul>
+</section>
+<!-- Action Area -->
+<section class="space-y-stack-md pt-4">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-headline-md text-headline-md flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                Confirm &amp; Order STAT
+            </button>
+<!-- Dismissal Logic -->
+<div class="p-card-padding bg-surface-container-low rounded-xl border border-outline-variant/50">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Dismiss Action? Provide reason:</label>
+<div class="flex gap-2">
+<select class="flex-1 bg-white border border-outline-variant rounded-lg px-3 py-2 font-body-base text-body-base outline-none focus:border-primary">
+<option>Already addressed</option>
+<option>Incorrect diagnosis</option>
+<option>Patient preference</option>
+<option>Other (specify)</option>
+</select>
+<button class="px-4 py-2 text-error font-label-sm text-label-sm font-bold border border-error/20 rounded-lg hover:bg-error/5 transition-colors">
+                        Dismiss
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 dark:hover:text-teal-300 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-[11px] font-semibold font-manrope">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 dark:hover:text-teal-300 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-[11px] font-semibold font-manrope">Patients</span>
+</a>
+<a class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-400 bg-teal-50/50 dark:bg-teal-900/20 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_home" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+<span class="text-[11px] font-semibold font-manrope">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 dark:hover:text-teal-300 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-[11px] font-semibold font-manrope">Chat</span>
+</a>
+</nav>
+</body></html>

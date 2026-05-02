@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meditech | Maternity &amp; Obstetric Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bcc9c6",
+                        "surface-tint": "#006a61",
+                        "inverse-surface": "#2c3130",
+                        "on-secondary-container": "#5c647a",
+                        "on-background": "#171d1c",
+                        "surface-container-highest": "#dee4e1",
+                        "on-secondary": "#ffffff",
+                        "primary": "#00685f",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#008378",
+                        "secondary": "#565e74",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-primary-fixed": "#00201d",
+                        "background": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "surface-container-low": "#f0f5f2",
+                        "surface": "#f5faf8",
+                        "outline": "#6d7a77",
+                        "on-surface-variant": "#3d4947",
+                        "inverse-primary": "#6bd8cb",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-primary-container": "#f4fffc",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary-container": "#dae2fd",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-bright": "#f5faf8",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dee4e1",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d6dbd9",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-tertiary-fixed": "#370e00",
+                        "surface-container-high": "#e4e9e7",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "primary-fixed": "#89f5e7",
+                        "secondary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-tertiary-container": "#fffbff",
+                        "tertiary": "#924628",
+                        "surface-container": "#eaefed",
+                        "on-surface": "#171d1c",
+                        "on-secondary-fixed": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "container-padding": "24px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"],
+                        "body-base": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bcc9c6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base text-body-base antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 flex items-center justify-between px-6 h-16 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)] font-['Manrope'] text-sm antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tight text-teal-700">Meditech</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-teal-700 font-bold border-b-2 border-teal-600 px-1 py-5" href="#">Command Center</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1 py-5" href="#">Patient Flow</a>
+<a class="text-slate-500 hover:bg-slate-50 transition-colors duration-150 px-1 py-5" href="#">Staffing</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer p-2 hover:bg-slate-50 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer p-2 hover:bg-slate-50 rounded-full transition-colors" data-icon="help">help</span>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">Dr. Aris Thorne</p>
+<p class="text-[10px] text-slate-500">Chief of Obstetrics</p>
+</div>
+<img alt="User profile" class="w-10 h-10 rounded-full object-cover border border-slate-200" data-alt="A professional portrait of a senior obstetrician in clinical attire, captured in a brightly lit modern hospital corridor. The physician has a confident yet warm expression, reflecting the professional trust and clarity of the Meditech brand. Soft daylight illuminates the scene, emphasizing a clean, high-stakes medical environment with teal and white accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeWJhON80snY1s5Ng_XvZrPw2xEJKM7lGVbvxa16gQeltH-WlCWbE-yGz8WpluoUXligv-lI-q_-SevdGGh6hnhaMPnoqEPYkJE-xc2fAD8KuSuYGUgnlT8o6kQHHgzKnOgi7a5qhFtVFCefYEz6gndomcqhwjLRS8-9ireD2ppdxrjMd-kXA8LERjf5MX33fqmvOSDFg_FVXBs-w_J8dG08CQ09hc902ugBENytVQe31IPZs4KSx4Ii7Ymu8NF3xhfuofvPTlJB0"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-slate-50 border-r border-slate-200 flex flex-col py-6 px-4 space-y-2 z-30 pt-20 font-['Manrope'] text-[13px] font-medium">
+<div class="mb-6 px-2">
+<h2 class="text-lg font-black text-slate-900">Meditech</h2>
+<p class="text-[11px] text-slate-500 uppercase tracking-wider">Health Systems v4.2</p>
+</div>
+<a class="flex items-center gap-3 py-2.5 px-3 bg-teal-50 text-teal-700 rounded-md border-l-4 border-teal-600 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Patient Flow</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Clinical Records</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>SDOH Directory</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Staff Analytics</span>
+</a>
+<div class="mt-auto pt-6 border-t border-slate-200">
+<a class="flex items-center gap-3 py-2.5 px-3 text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>System Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 pt-16 min-h-screen p-container-padding">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-background mb-1">Maternity &amp; Obstetric Command Center</h1>
+<p class="text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    Live System Status: Optimal Operations
+                </p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-lg bg-white border border-outline-variant text-on-surface-variant font-label-sm hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="ios_share">ios_share</span> Export Report
+                </button>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-sm shadow-sm hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="add">add</span> Admit Patient
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Real-time L&D Board (Large) -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-card-padding flex justify-between items-center border-b border-slate-100">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="pregnant_woman">pregnant_woman</span>
+                        Labor &amp; Delivery Tracking
+                    </h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-low text-primary text-[11px] font-bold rounded-full border border-primary/10">12 ACTIVE ROOMS</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant font-label-sm">
+<tr>
+<th class="px-6 py-4">Room</th>
+<th class="px-6 py-4">Patient</th>
+<th class="px-6 py-4">Dilation</th>
+<th class="px-6 py-4">Effacement</th>
+<th class="px-6 py-4">FHR Cat</th>
+<th class="px-6 py-4">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-bold text-primary">L-302</td>
+<td class="px-6 py-4">
+<div class="font-bold">Rodriguez, M.</div>
+<div class="text-[10px] text-slate-400">G2P1 | 39w 2d</div>
+</td>
+<td class="px-6 py-4">
+<div class="w-16 h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[80%]"></div>
+</div>
+<span class="text-xs font-bold">8 cm</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">90%</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[11px] font-bold rounded">CAT I</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold bg-primary/10 text-primary uppercase">Active Labor</span>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-bold text-primary">L-305</td>
+<td class="px-6 py-4">
+<div class="font-bold">Chen, L.</div>
+<div class="text-[10px] text-slate-400">G1P0 | 40w 1d</div>
+</td>
+<td class="px-6 py-4">
+<div class="w-16 h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[40%]"></div>
+</div>
+<span class="text-xs font-bold">4 cm</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">60%</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-[11px] font-bold rounded">CAT II</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 uppercase">Monitoring</span>
+</td>
+</tr>
+<tr class="hover:bg-teal-50/30 transition-colors">
+<td class="px-6 py-4 font-bold text-primary">L-308</td>
+<td class="px-6 py-4">
+<div class="font-bold">Miller, S.</div>
+<div class="text-[10px] text-slate-400">G3P2 | 38w 5d</div>
+</td>
+<td class="px-6 py-4">
+<div class="w-16 h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[100%]"></div>
+</div>
+<span class="text-xs font-bold">10 cm</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">100%</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[11px] font-bold rounded">CAT I</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold bg-error/10 text-error uppercase">Pushing</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Neonatal Risk Alerts (Narrow High) -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<div class="bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+                        NICU Risk Alerts
+                    </h3>
+<div class="space-y-3">
+<div class="p-3 bg-error/5 border-l-4 border-error rounded-r-lg">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold text-error uppercase">High Priority</span>
+<span class="text-[10px] text-slate-400">2m ago</span>
+</div>
+<p class="text-sm font-bold">Hypoglycemia Risk: Baby Boy Smith</p>
+<p class="text-[11px] text-slate-600">Blood glucose 38mg/dL. MD notified.</p>
+</div>
+<div class="p-3 bg-amber-50 border-l-4 border-amber-500 rounded-r-lg">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold text-amber-700 uppercase">Medium Priority</span>
+<span class="text-[10px] text-slate-400">15m ago</span>
+</div>
+<p class="text-sm font-bold">Hyperbilirubinemia: Baby Girl Davis</p>
+<p class="text-[11px] text-slate-600">Bilirubin levels approaching phototherapy threshold.</p>
+</div>
+</div>
+</div>
+<!-- Staffing Grid (Condensed) -->
+<div class="bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="clinical_notes">clinical_notes</span>
+                        Staffing Grid
+                    </h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A close-up portrait of a medical professional, a midwife wearing surgical scrubs and a calm, focused expression. The lighting is bright and clean, typical of a modern healthcare facility. The background is softly blurred, emphasizing the individual. The overall aesthetic is professional and clinical, adhering to the Meditech brand style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiCHGN4xpSlFOPLC_duOF_cUsBbTVEq_2L-HVQHo-y9-pbMgp5mlx-ej8hEbbEPpd8hM5BKVxN80xpifymKCHIPsA5ztm08DaikMKME0bpcs8J-xetnxGlgpeR3m3RWpWAPNZEob0EZyc-tWWuqym-CDvz5o5SZatwaQa77AsIbHD1Ph9se5iBpPlX89-i00pguTOsvyRce6H85ajS0k4rnKCPC8Q6K3D5A_M0csMlIrSjgQS0NZz5NDnzaTPQkdeVSWoy5QJU8rg"/>
+<div>
+<p class="text-sm font-bold">Dr. Sarah Jenkins</p>
+<p class="text-[10px] text-slate-500">Obstetrician | On-Call</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="chat">chat</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A portrait of a male midwife in a healthcare setting, wearing a medical uniform and looking at the camera with a friendly and supportive demeanor. The lighting is professional and soft, reflecting a high-quality clinical environment. The scene maintains a minimalist, modern aesthetic with subtle teal accents consistent with the Meditech brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkhQgISiGdFHQWC6hNJxzBYsnXdyUp2E4tyeNhWCQXbtM5w81YqtJ2RVTLTXLzvsUmjvEyos8F_jQ9eL5Vez6Q5CknS7RuoYwkEelrbl9eU6TNquClNySrC1e3OzBi0uGlmT3U_8tJeZcA-ILWuT6CXEWSHLYGofcL7DIc33pQ2B3qitH6NId5l4I-qbz3OQt5lO1-ARuq5QMw2AAqOeia3FWPsHISDjDv0vOiXXgQmEpVxRKpkTxiszvKCqUfVYu_qCvOdk4ua80"/>
+<div>
+<p class="text-sm font-bold">Nurse Julian Ross</p>
+<p class="text-[10px] text-slate-500">Senior Midwife | Floor</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="chat">chat</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Postpartum Unit Occupancy (Full Width Below) -->
+<div class="col-span-12 bg-white border border-slate-200 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="p-card-padding border-b border-slate-100 flex justify-between items-center">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Postpartum Unit &amp; Pairing Status</h3>
+<p class="text-[11px] text-slate-500">84% Occupancy | 22 Total Units</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="text-xs">Paired</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+<span class="text-xs">NICU Separation</span>
+</div>
+</div>
+</div>
+<div class="p-container-padding grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<!-- Unit Card -->
+<div class="p-4 border border-slate-100 rounded-lg bg-surface-container-low hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-bold text-slate-400">RM 401</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="link">link</span>
+</div>
+<div class="text-center space-y-1">
+<div class="font-bold text-sm">G. Thompson</div>
+<div class="text-[10px] text-slate-500">Baby Boy (Healthy)</div>
+<div class="mt-2 text-[10px] font-bold px-2 py-0.5 bg-green-100 text-green-700 rounded-full inline-block">Discharge: Today</div>
+</div>
+</div>
+<!-- Unit Card -->
+<div class="p-4 border border-slate-100 rounded-lg bg-surface-container-low hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-bold text-slate-400">RM 402</span>
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="link_off">link_off</span>
+</div>
+<div class="text-center space-y-1">
+<div class="font-bold text-sm">A. Walters</div>
+<div class="text-[10px] text-slate-500">Baby Girl (NICU)</div>
+<div class="mt-2 text-[10px] font-bold px-2 py-0.5 bg-secondary-container text-secondary text-on-secondary-container rounded-full inline-block">Post-Op Recovery</div>
+</div>
+</div>
+<!-- Unit Card -->
+<div class="p-4 border border-slate-100 rounded-lg bg-surface-container-low hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-bold text-slate-400">RM 403</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="link">link</span>
+</div>
+<div class="text-center space-y-1">
+<div class="font-bold text-sm">E. Martinez</div>
+<div class="text-[10px] text-slate-500">Baby Boy (Healthy)</div>
+<div class="mt-2 text-[10px] font-bold px-2 py-0.5 bg-green-100 text-green-700 rounded-full inline-block">Discharge: Tomorrow</div>
+</div>
+</div>
+<!-- Unit Card -->
+<div class="p-4 border border-slate-100 rounded-lg bg-surface-container-low hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-bold text-slate-400">RM 404</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="link">link</span>
+</div>
+<div class="text-center space-y-1">
+<div class="font-bold text-sm">K. O'Neal</div>
+<div class="text-[10px] text-slate-500">Twin A &amp; B</div>
+<div class="mt-2 text-[10px] font-bold px-2 py-0.5 bg-primary-container text-white rounded-full inline-block">Breastfeeding Support</div>
+</div>
+</div>
+<!-- Unit Card -->
+<div class="p-4 border border-slate-100 rounded-lg border-dashed flex items-center justify-center">
+<div class="text-center">
+<span class="material-symbols-outlined text-slate-300" data-icon="door_front">door_front</span>
+<p class="text-[10px] text-slate-400 mt-1 uppercase font-bold">Vacant (405)</p>
+</div>
+</div>
+<!-- Unit Card -->
+<div class="p-4 border border-slate-100 rounded-lg border-dashed flex items-center justify-center">
+<div class="text-center">
+<span class="material-symbols-outlined text-slate-300" data-icon="cleaning_services">cleaning_services</span>
+<p class="text-[10px] text-slate-400 mt-1 uppercase font-bold">Cleaning (406)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick action -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+</button>
+</body></html>

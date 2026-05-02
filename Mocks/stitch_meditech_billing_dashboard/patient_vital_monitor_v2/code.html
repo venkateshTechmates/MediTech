@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Vital Monitor - Meditech Mobile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f5faf8",
+                    "on-error": "#ffffff",
+                    "surface": "#f5faf8",
+                    "outline-variant": "#bcc9c6",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d6dbd9",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "tertiary-container": "#b05e3d",
+                    "background": "#f5faf8",
+                    "primary": "#00685f",
+                    "on-surface": "#171d1c",
+                    "error": "#ba1a1a",
+                    "primary-container": "#008378",
+                    "secondary-container": "#dae2fd",
+                    "on-secondary-fixed": "#131b2e",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-primary-container": "#f4fffc",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#6bd8cb",
+                    "on-secondary-container": "#5c647a",
+                    "on-primary-fixed": "#00201d",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#eaefed",
+                    "secondary": "#565e74",
+                    "on-surface-variant": "#3d4947",
+                    "surface-container-low": "#f0f5f2",
+                    "surface-container-high": "#e4e9e7",
+                    "on-tertiary-container": "#fffbff",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "tertiary": "#924628",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dee4e1",
+                    "on-tertiary-fixed": "#370e00",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "surface-variant": "#dee4e1",
+                    "primary-fixed": "#89f5e7",
+                    "on-background": "#171d1c",
+                    "inverse-on-surface": "#edf2f0",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#2c3130",
+                    "surface-tint": "#006a61",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#dae2fd",
+                    "outline": "#6d7a77",
+                    "on-primary-fixed-variant": "#005049"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "card-padding": "20px",
+                    "gutter": "20px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "data-point": ["Inter"],
+                    "body-base": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .trend-line-hr {
+            background: linear-gradient(90deg, transparent 0%, #00685f 20%, #00685f 80%, transparent 100%);
+            height: 2px;
+            width: 100%;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-base text-on-surface">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-4 h-16 w-full z-50 fixed top-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none transition-colors duration-150 ease-in-out">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Doctor profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged male physician with a kind expression, wearing a crisp white medical coat and a blue stethoscope around his neck. The setting is a brightly lit, clean medical office with soft teal accents in the background. The lighting is high-key and professional, matching a modern healthcare UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBodev7RKWgIWIR5rQKsC7JEYUnmM_4lHBpcQFct5kr--OdaaWu0IbYP0s8hXtDxTWkE-49mNO2gKH_M4Hq5oIM8Tuzc_V4jh5UtQJZtnphbU4eLbqxxEbew15W711sqmyyNL-Ce_vYGnaP8fdYuiFA7g80aWEi2gdwsFOTCFtXUyOdDruDQvvbK4TTSZg743q-QKfsOS_Xf3hfmZOU7SWGWWLDrxBQgkPYi6SCIw1kL8Bu7x4PomD8kZ5-ogpHB_nUnWgtv1YPJLQ"/>
+</div>
+<h1 class="text-lg font-bold text-teal-600 dark:text-teal-400 font-headline-md">Meditech Mobile</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-24 px-container-padding max-w-5xl mx-auto space-y-6">
+<!-- Patient Overview Banner -->
+<section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-medium bg-red-100 text-red-800 border border-red-200">
+<span class="w-1.5 h-1.5 rounded-full bg-red-600 mr-1.5"></span>
+                        CRITICAL CARE
+                    </span>
+<span class="text-label-sm font-medium text-outline">Room 402-B</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Robert J. Sterling</h2>
+<p class="font-body-base text-on-surface-variant">64 Y.O. Male • Post-Op Cardiac Bypass</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-xl font-label-sm hover:bg-surface-dim transition-colors">
+                    View History
+                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-xl font-label-sm shadow-sm hover:bg-primary-container transition-all">
+                    Update Chart
+                </button>
+</div>
+</section>
+<!-- Bento Grid Vital Monitors -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Heart Rate Monitor -->
+<div class="md:col-span-8 glass-card rounded-xl p-card-padding shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-red-500">favorite</span>
+                            Heart Rate
+                        </h3>
+<p class="text-label-sm text-outline">Last checked: Just now</p>
+</div>
+<div class="text-right">
+<div class="flex items-baseline gap-1">
+<span class="font-display-lg text-[48px] leading-none text-on-surface">88</span>
+<span class="text-on-surface-variant font-medium">BPM</span>
+</div>
+<span class="text-label-sm text-primary font-semibold">Normal (Avg 82)</span>
+</div>
+</div>
+<!-- Visual Trend Line -->
+<div class="h-24 w-full bg-surface-container-low rounded-lg relative overflow-hidden flex items-end px-2 gap-1">
+<!-- Faux Sparkline bars -->
+<div class="flex-1 bg-primary/20 h-3/4 rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-2/3 rounded-t-sm"></div>
+<div class="flex-1 bg-primary/40 h-4/5 rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-1/2 rounded-t-sm"></div>
+<div class="flex-1 bg-primary/30 h-3/4 rounded-t-sm"></div>
+<div class="flex-1 bg-primary/60 h-full rounded-t-sm"></div>
+<div class="flex-1 bg-primary/40 h-5/6 rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-2/3 rounded-t-sm"></div>
+<div class="flex-1 bg-primary/30 h-4/5 rounded-t-sm"></div>
+<div class="flex-1 bg-primary/50 h-3/4 rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-1/2 rounded-t-sm"></div>
+<div class="flex-1 bg-primary/70 h-full rounded-t-sm"></div>
+<div class="flex-1 bg-primary/40 h-2/3 rounded-t-sm"></div>
+</div>
+<div class="mt-4 flex justify-between text-label-sm text-outline border-t pt-4">
+<span>12:00 PM</span>
+<span>1:00 PM</span>
+<span>2:00 PM (Current)</span>
+</div>
+</div>
+<!-- Blood Pressure Card -->
+<div class="md:col-span-4 bg-white rounded-xl p-card-padding border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">blood_pressure</span>
+                            Blood Pressure
+                        </h3>
+</div>
+<p class="text-label-sm text-outline mb-4">Last checked: 14m ago</p>
+<div class="flex items-baseline gap-2">
+<span class="text-display-lg text-on-surface">118/76</span>
+<span class="text-body-base text-on-surface-variant">mmHg</span>
+</div>
+<div class="mt-2 space-y-1">
+<div class="flex justify-between text-label-sm">
+<span class="text-outline">Historical Avg</span>
+<span class="font-medium">124/82</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+<div class="mt-6">
+<span class="inline-flex items-center px-2 py-1 rounded bg-surface-container-high text-label-sm font-medium text-primary">
+                        STABLE TREND
+                    </span>
+</div>
+</div>
+<!-- SpO2 Card -->
+<div class="md:col-span-4 glass-card rounded-xl p-card-padding shadow-sm">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-blue-500">air</span>
+                    Oxygen (SpO2)
+                </h3>
+<p class="text-label-sm text-outline mb-4">Last checked: 2m ago</p>
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-1">
+<span class="text-display-lg text-on-surface">98</span>
+<span class="text-body-base text-on-surface-variant">%</span>
+</div>
+<div class="h-12 w-12 rounded-full border-4 border-blue-100 flex items-center justify-center border-t-blue-500 rotate-45">
+<span class="text-[10px] font-bold text-blue-600 -rotate-45">98%</span>
+</div>
+</div>
+<p class="mt-4 text-label-sm text-on-surface-variant">Daily Range: 94% - 99%</p>
+</div>
+<!-- Temperature Card -->
+<div class="md:col-span-4 glass-card rounded-xl p-card-padding shadow-sm">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-orange-500">device_thermostat</span>
+                    Temp
+                </h3>
+<p class="text-label-sm text-outline mb-4">Last checked: 1h ago</p>
+<div class="flex items-baseline gap-1">
+<span class="text-display-lg text-on-surface">98.4</span>
+<span class="text-body-base text-on-surface-variant">°F</span>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">trending_flat</span>
+<span class="text-label-sm text-on-surface-variant">No change from baseline</span>
+</div>
+</div>
+<!-- Respiratory Rate -->
+<div class="md:col-span-4 glass-card rounded-xl p-card-padding shadow-sm">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-teal-500">pulmonology</span>
+                    Resp. Rate
+                </h3>
+<p class="text-label-sm text-outline mb-4">Last checked: Just now</p>
+<div class="flex items-baseline gap-1">
+<span class="text-display-lg text-on-surface">14</span>
+<span class="text-body-base text-on-surface-variant">BPM</span>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-sm">trending_up</span>
+<span class="text-label-sm text-error font-medium">+2 bpm since 12 PM</span>
+</div>
+</div>
+</div>
+<!-- Alerts & Insights -->
+<section class="space-y-4">
+<h3 class="font-headline-md text-headline-md px-1">Clinical Insights</h3>
+<div class="space-y-3">
+<div class="p-4 bg-error-container/30 border border-error-container rounded-xl flex gap-4">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<p class="font-headline-md text-body-base text-on-error-container">Irregular rhythm detected during 1:45 PM scan.</p>
+<p class="text-label-sm text-on-error-container/80">Recommended action: Perform manual ECG within 15 minutes.</p>
+</div>
+</div>
+<div class="p-4 bg-secondary-container/30 border border-secondary-container rounded-xl flex gap-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">info</span>
+<div>
+<p class="font-headline-md text-body-base text-on-secondary-container">Fluid balance is slightly negative (-200ml).</p>
+<p class="text-label-sm text-on-secondary-container/80">Maintain current IV rate of 75ml/hr as prescribed.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-600 transition-transform scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-manrope text-[10px] font-medium">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-xl px-3 py-1 transition-transform scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-manrope text-[10px] font-medium">Patients</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-600 transition-transform scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">emergency_home</span>
+<span class="font-manrope text-[10px] font-medium">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-600 transition-transform scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-manrope text-[10px] font-medium">Chat</span>
+</a>
+</nav>
+</body></html>

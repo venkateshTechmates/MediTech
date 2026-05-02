@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#b05e3d",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-variant": "#dee4e1",
+                    "surface-bright": "#f5faf8",
+                    "primary": "#00685f",
+                    "primary-container": "#008378",
+                    "surface-container-low": "#f0f5f2",
+                    "inverse-surface": "#2c3130",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#89f5e7",
+                    "on-primary-fixed-variant": "#005049",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#e4e9e7",
+                    "on-tertiary-fixed": "#370e00",
+                    "tertiary": "#924628",
+                    "primary-fixed-dim": "#6bd8cb",
+                    "on-primary-fixed": "#00201d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-background": "#171d1c",
+                    "surface-dim": "#d6dbd9",
+                    "on-surface": "#171d1c",
+                    "outline": "#6d7a77",
+                    "surface": "#f5faf8",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "background": "#f5faf8",
+                    "outline-variant": "#bcc9c6",
+                    "inverse-on-surface": "#edf2f0",
+                    "secondary-fixed": "#dae2fd",
+                    "on-error": "#ffffff",
+                    "surface-container": "#eaefed",
+                    "secondary": "#565e74",
+                    "surface-container-highest": "#dee4e1",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "on-tertiary-fixed-variant": "#773215",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#3d4947",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#f4fffc",
+                    "inverse-primary": "#6bd8cb",
+                    "on-secondary-container": "#5c647a",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-secondary-fixed": "#131b2e",
+                    "secondary-container": "#dae2fd",
+                    "surface-tint": "#006a61",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-padding": "20px",
+                    "container-padding": "24px",
+                    "gutter": "20px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "data-point": ["Inter"],
+                    "body-base": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .step-active { font-variation-settings: 'FILL' 1 !important; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="text-lg font-bold text-teal-700 dark:text-teal-500 font-headline-md">Meditech Emergency</span>
+<span class="hidden md:block h-6 w-px bg-outline-variant"></span>
+<span class="hidden md:block font-manrope text-sm font-semibold tracking-tight text-slate-500">Advanced Immunotherapy Target Study</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 rounded-full">
+<span class="material-symbols-outlined">emergency_share</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-container-padding py-8 space-y-12 mb-20">
+<!-- Hero Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant rounded-full text-label-sm font-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                    Now Recruiting: Phase II Trial
+                </div>
+<h1 class="text-display-lg font-display-lg text-on-surface leading-tight">
+                    Advanced Immunotherapy Target Study: Pioneering Next-Gen Cancer Care
+                </h1>
+<p class="text-headline-md font-headline-md text-on-surface-variant leading-relaxed opacity-80">
+                    A clinical research study investigating the safety and effectiveness of a novel immunotherapy treatment for patients with advanced-stage solid tumors.
+                </p>
+<div class="flex flex-wrap gap-4 pt-2">
+<div class="flex items-center gap-3 p-4 bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<div>
+<p class="text-label-sm font-label-sm text-outline">IRB Approved</p>
+<p class="font-bold text-on-surface">Protocol #2024-IM-08</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-4 bg-white border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<span class="material-symbols-outlined text-primary">groups</span>
+<div>
+<p class="text-label-sm font-label-sm text-outline">Enrollment Goal</p>
+<p class="font-bold text-on-surface">250 Participants</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5">
+<div class="relative rounded-3xl overflow-hidden aspect-square shadow-2xl">
+<img alt="Medical researcher" class="w-full h-full object-cover" data-alt="A professional medical researcher in a high-tech, clinical laboratory setting. The scientist is wearing a white lab coat and focused on a digital microscope screen displaying detailed cellular structures. The lighting is bright and sterile with soft teal and white tones, emphasizing a sense of cutting-edge technology and medical precision. The atmosphere is calm, clean, and highly professional, reflecting a trustworthy clinical trial environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu2LIiNz-acpVCTCI8H-iMzCrCmnAbp6-X55IiTvxHeMWNgsIB_oO_xllD1OaLTSmG3vJJR8pPAmkSv5uG8WDSyt_oW-J7on2LfdjmdXoB-wl5W9vzBZLEXKPW_8WBuF820nrKI_xzC2tpyrwcH7zvhKliRll-9s5BFNUumytCfwWzNZXYc8yP2PHfwwDGST22Kmz3ocqpmsu4rOYKANAyMXzAGUuhcMWf0awug2WaIlygY-RZKD7_Gmlf-Sn24sCsL6IyOpRDrdc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 p-4 bg-white/90 backdrop-blur-md rounded-2xl">
+<p class="text-label-sm font-label-sm text-primary font-bold">LEAD INVESTIGATOR</p>
+<p class="text-headline-md font-headline-md">Dr. Elena Sterling, MD, PhD</p>
+<p class="text-body-base font-body-base text-on-surface-variant">Chief of Immunotherapy, Meditech Institute</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Study Details -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Study Goal -->
+<div class="md:col-span-2 bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div>
+<h3 class="text-headline-md font-headline-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">science</span>
+                        Study Goal
+                    </h3>
+<p class="text-body-base font-body-base text-on-surface-variant leading-relaxed">
+                        Conventional treatments often focus on attacking cancer cells directly. This study investigates an 'Advanced Target' approach—training your own immune system to recognize and neutralize specific markers present in aggressive solid tumors. Our primary objective is to evaluate if this approach can offer a more durable response than traditional second-line therapies.
+                    </p>
+</div>
+<div class="mt-6 flex gap-4">
+<div class="flex-1 p-4 bg-surface-container rounded-lg">
+<p class="text-label-sm font-label-sm text-outline">Phase</p>
+<p class="font-bold">II (Efficacy)</p>
+</div>
+<div class="flex-1 p-4 bg-surface-container rounded-lg">
+<p class="text-label-sm font-label-sm text-outline">Type</p>
+<p class="font-bold">Interventional</p>
+</div>
+<div class="flex-1 p-4 bg-surface-container rounded-lg">
+<p class="text-label-sm font-label-sm text-outline">Duration</p>
+<p class="font-bold">18 Months</p>
+</div>
+</div>
+</div>
+<!-- Eligibility Highlights -->
+<div class="bg-primary text-on-primary p-card-padding rounded-xl shadow-xl space-y-4">
+<h3 class="text-headline-md font-headline-md">Who Can Join?</h3>
+<ul class="space-y-4 text-body-base">
+<li class="flex gap-3">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Adults age 18-75 with confirmed diagnosis</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Previous standard treatment completed</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Good overall physical mobility (ECOG 0-1)</span>
+</li>
+</ul>
+<button class="w-full mt-4 py-3 bg-white text-primary font-bold rounded-lg hover:bg-primary-fixed transition-colors active:scale-[0.98]">
+                    Check Full Eligibility
+                </button>
+</div>
+</section>
+<!-- Timeline & Safety Section -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Study Timeline -->
+<div class="bg-white p-card-padding rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h3 class="text-headline-md font-headline-md mb-8">Study Visit Timeline</h3>
+<div class="space-y-8 relative before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-variant">
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-6 h-6 bg-primary rounded-full flex items-center justify-center ring-4 ring-white">
+<span class="text-[10px] text-white font-bold">1</span>
+</div>
+<h4 class="font-bold">Screening (Week 0)</h4>
+<p class="text-body-base text-on-surface-variant">Comprehensive medical assessment and bloodwork to confirm eligibility.</p>
+</div>
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-6 h-6 bg-primary rounded-full flex items-center justify-center ring-4 ring-white">
+<span class="text-[10px] text-white font-bold">2</span>
+</div>
+<h4 class="font-bold">First Dose (Week 2)</h4>
+<p class="text-body-base text-on-surface-variant">Initial administration in our specialized clinical observation unit.</p>
+</div>
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-6 h-6 bg-surface-variant rounded-full flex items-center justify-center ring-4 ring-white">
+<span class="text-[10px] text-on-surface-variant font-bold">3</span>
+</div>
+<h4 class="font-bold">Maintenance (Monthly)</h4>
+<p class="text-body-base text-on-surface-variant">Routine infusions and health monitoring for 12 months.</p>
+</div>
+<div class="relative pl-10 opacity-60">
+<div class="absolute left-0 top-1 w-6 h-6 bg-surface-variant rounded-full flex items-center justify-center ring-4 ring-white">
+<span class="text-[10px] text-on-surface-variant font-bold">4</span>
+</div>
+<h4 class="font-bold">Final Evaluation (Month 18)</h4>
+<p class="text-body-base text-on-surface-variant">Long-term efficacy assessment and study exit protocol.</p>
+</div>
+</div>
+</div>
+<!-- Detailed Inclusion/Exclusion -->
+<div class="space-y-gutter">
+<div class="bg-surface-container-low p-card-padding rounded-xl border border-outline-variant">
+<h3 class="text-headline-md font-headline-md mb-4 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">playlist_add_check</span>
+                        Inclusion Criteria
+                    </h3>
+<ul class="space-y-2 text-body-base text-on-surface-variant">
+<li class="flex gap-2"><span class="text-primary font-bold">•</span> Pathologically confirmed advanced solid tumor</li>
+<li class="flex gap-2"><span class="text-primary font-bold">•</span> Measurable disease per RECIST 1.1 criteria</li>
+<li class="flex gap-2"><span class="text-primary font-bold">•</span> Life expectancy of at least 12 weeks</li>
+</ul>
+</div>
+<div class="bg-error-container p-card-padding rounded-xl border border-red-100">
+<h3 class="text-headline-md font-headline-md mb-4 flex items-center gap-2 text-error">
+<span class="material-symbols-outlined">block</span>
+                        Exclusion Criteria
+                    </h3>
+<ul class="space-y-2 text-body-base text-on-error-container">
+<li class="flex gap-2"><span class="text-error font-bold">•</span> Active central nervous system metastases</li>
+<li class="flex gap-2"><span class="text-error font-bold">•</span> Prior treatment with experimental immunotherapy</li>
+<li class="flex gap-2"><span class="text-error font-bold">•</span> Uncontrolled systemic infection or HIV</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Join this Study Multi-Step Application -->
+<section class="max-w-3xl mx-auto">
+<div class="bg-white rounded-2xl border border-outline-variant shadow-lg overflow-hidden">
+<div class="bg-primary p-8 text-on-primary">
+<h2 class="text-display-lg font-display-lg">Join this Study</h2>
+<p class="opacity-90 mt-2">Complete this 3-step screening to see if you qualify for initial consultation.</p>
+</div>
+<!-- Stepper UI -->
+<div class="flex border-b border-outline-variant">
+<div class="flex-1 flex flex-col items-center py-4 border-b-4 border-primary">
+<span class="material-symbols-outlined text-primary step-active" data-weight="fill">person</span>
+<span class="text-label-sm mt-1">Patient Info</span>
+</div>
+<div class="flex-1 flex flex-col items-center py-4 border-b-4 border-surface-variant">
+<span class="material-symbols-outlined text-outline">clinical_notes</span>
+<span class="text-label-sm mt-1">Medical History</span>
+</div>
+<div class="flex-1 flex flex-col items-center py-4 border-b-4 border-surface-variant">
+<span class="material-symbols-outlined text-outline">event_available</span>
+<span class="text-label-sm mt-1">Schedule</span>
+</div>
+</div>
+<div class="p-8 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-label-sm font-label-sm text-outline">First Name</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary py-3" placeholder="John" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm font-label-sm text-outline">Last Name</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary py-3" placeholder="Doe" type="text"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm font-label-sm text-outline">Email Address</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary py-3" placeholder="john.doe@example.com" type="email"/>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm font-label-sm text-outline">Date of Birth</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary py-3" type="date"/>
+</div>
+<div class="pt-4 flex justify-between items-center">
+<p class="text-xs text-outline italic">Your data is encrypted and HIPAA compliant.</p>
+<button class="px-8 py-3 bg-primary text-on-primary font-bold rounded-lg hover:bg-primary-container transition-all active:scale-95">
+                            Continue to Medical History
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Safety & Investigation Expertise -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter items-center py-12 border-t border-outline-variant">
+<div class="space-y-6">
+<h2 class="text-display-lg font-display-lg">Commitment to Participant Safety</h2>
+<p class="text-body-base text-on-surface-variant leading-relaxed">
+                    At Meditech, patient safety is our uncompromising priority. This study is conducted under the strictest ethical guidelines and is monitored by an independent Data Safety Monitoring Board (DSMB).
+                </p>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">health_and_safety</span>
+</div>
+<div>
+<h4 class="font-bold">24/7 Medical Support</h4>
+<p class="text-body-base text-on-surface-variant">Participants have direct access to our clinical team at all times.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">medical_information</span>
+</div>
+<div>
+<h4 class="font-bold">Rigorous Monitoring</h4>
+<p class="text-body-base text-on-surface-variant">Regular imaging and labs are used to track every health metric.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-outline-variant shadow-lg flex gap-6 items-center">
+<img alt="Laboratory facility" class="w-32 h-32 rounded-xl object-cover shrink-0" data-alt="A macro photograph of advanced medical equipment in a contemporary clinical research center. The image features high-precision robotic pipettes and sterile vials in a clean-room environment. The lighting is cool, with hints of teal and bright white, evoking a sense of scientific rigor and pharmaceutical purity. The composition is focused and sharp, highlighting the professional standards of the facility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhTITqqghS4pcpMrmcqANefBnBjw0gyEHREWdA7rB4Etka_8J_I9CW94nR29v5EodFe4qAMNFeN-GQvhS58-t0sKRd95Ixoq4FiY0p8cGroty2UjdveifpT9AJJNb0yrUk7rFog6w3ZTYcS5XAJrM1HS2qro3r-qwXeQ6JUZrpVM7HdMH2DEUEdZ9fIwWs8pyFIylCcaI5B913Wjt6UT-Gjlbzr4zbApzmugnkQyXr0q-R-cixJZUA6vEKwoAT0oVOTB3CKlB-5bg"/>
+<div class="space-y-2">
+<h4 class="font-bold text-headline-md">World-Class Facilities</h4>
+<p class="text-body-base text-on-surface-variant">Our Meditech Level-4 Research Facility is equipped with the latest diagnostic and therapeutic technologies for patient care.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-6 max-w-7xl mx-auto">
+<p class="font-manrope text-xs text-slate-500">© 2024 Meditech Solutions. All clinical data encrypted.</p>
+<div class="flex gap-6 mt-4 md:mt-0">
+<a class="font-manrope text-xs text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-manrope text-xs text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-manrope text-xs text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">Investigator Portal</a>
+<a class="font-manrope text-xs text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">Support</a>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 z-50 flex justify-around items-center h-16 pb-safe px-2 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex flex-col items-center justify-center text-teal-700 dark:text-teal-400 font-bold font-manrope text-[10px]">
+<span class="material-symbols-outlined scale-110 transition-transform duration-200">emergency_home</span>
+<span>Alerts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-manrope text-[10px] hover:text-teal-500">
+<span class="material-symbols-outlined scale-110 transition-transform duration-200">groups</span>
+<span>Roster</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-manrope text-[10px] hover:text-teal-500">
+<span class="material-symbols-outlined scale-110 transition-transform duration-200">calendar_today</span>
+<span>Schedule</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-manrope text-[10px] hover:text-teal-500">
+<span class="material-symbols-outlined scale-110 transition-transform duration-200">chat_bubble</span>
+<span>Chat</span>
+</div>
+</nav>
+</body></html>

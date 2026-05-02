@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Meditech Portal - Patient Health Records</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-background": "#171d1c",
+                        "surface-bright": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "primary": "#00685f",
+                        "inverse-on-surface": "#edf2f0",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#89f5e7",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-primary-container": "#f4fffc",
+                        "surface-dim": "#d6dbd9",
+                        "surface-container-low": "#f0f5f2",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#6bd8cb",
+                        "on-secondary-container": "#5c647a",
+                        "on-surface": "#171d1c",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-surface-variant": "#3d4947",
+                        "on-tertiary-fixed": "#370e00",
+                        "tertiary": "#924628",
+                        "surface-container-highest": "#dee4e1",
+                        "secondary-container": "#dae2fd",
+                        "inverse-surface": "#2c3130",
+                        "on-primary-fixed": "#00201d",
+                        "primary-container": "#008378",
+                        "outline": "#6d7a77",
+                        "secondary": "#565e74",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#006a61",
+                        "outline-variant": "#bcc9c6",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eaefed",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "surface-variant": "#dee4e1",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "surface": "#f5faf8",
+                        "on-tertiary-container": "#fffbff",
+                        "background": "#f5faf8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "stack-sm": "8px",
+                        "card-padding": "20px",
+                        "stack-md": "16px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "body-base": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-base text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-950 text-teal-600 dark:text-teal-400 font-manrope font-semibold text-lg shadow-sm dark:shadow-none border-b border-slate-100 dark:border-slate-800 flex justify-between items-center px-4 h-16 w-full fixed top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-slate-100 border border-slate-200">
+<img alt="Patient Profile Photo" class="w-full h-full object-cover" data-alt="A professional studio portrait of a woman in her early 30s with a warm, confident expression. She is against a clean, softly lit medical-style background with soft teal and white tones. The image represents a high-resolution patient profile photo for a modern digital healthcare portal, maintaining a minimalist and clinical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcP26F2oHf3sEq40oNoH7_jrCwcEp6AWzO_Etlb8p3lOIv_ItQjru5uO-tQb7qiXLTVBXYB20Zy7GsiydoFpFqbiJrxTHjPBMq_OQPq1ANkjv5n4-565ODX4ZvHrb49TpwaBBh4KxBu-P456riY9mD5jXJucDyM-QB7oV_LqCxc0FnnGOrtmTvjzM9LQZwcpmTX58-b_V9Cyk27oEOVqimhFMpPmuI3VoHI6vfiP-REAmiMIkz8Ln0emqxZcnzvBXTz-D6aMXRHdA"/>
+</div>
+<span class="text-xl font-bold text-teal-600 dark:text-teal-400">Meditech Portal</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-container-padding max-w-lg mx-auto">
+<!-- Search & Filter Section -->
+<div class="mb-stack-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-base text-on-surface-variant" placeholder="Search records, labs, or meds..." type="text"/>
+</div>
+</div>
+<!-- Section: Health Overview Bento -->
+<section class="grid grid-cols-2 gap-3 mb-stack-md">
+<!-- Lab Summary Card -->
+<div class="col-span-1 bg-white border border-slate-200 p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<span class="font-label-sm text-label-sm text-outline mb-1 block">Latest Lab</span>
+<div class="flex items-baseline gap-1">
+<span class="font-data-point text-data-point text-primary">Normal</span>
+</div>
+<div class="mt-2 flex items-center gap-1 text-[10px] text-teal-600 font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span>No Action Needed</span>
+</div>
+</div>
+<!-- Medication Summary Card -->
+<div class="col-span-1 bg-white border border-slate-200 p-card-padding rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<span class="font-label-sm text-label-sm text-outline mb-1 block">Active Meds</span>
+<div class="flex items-baseline gap-1">
+<span class="font-data-point text-data-point text-on-surface">04</span>
+</div>
+<div class="mt-2 flex items-center gap-1 text-[10px] text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="pill">pill</span>
+<span>Refills available</span>
+</div>
+</div>
+</section>
+<!-- Section: Recent Lab Results -->
+<section class="mb-stack-md">
+<div class="flex items-center justify-between mb-stack-sm px-1">
+<h2 class="font-headline-md text-headline-md text-on-background">Recent Lab Results</h2>
+<button class="text-primary font-label-sm text-label-sm flex items-center gap-1">
+                    View All
+                    <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="space-y-3">
+<!-- Lab Item 1 -->
+<div class="bg-white border border-slate-200 rounded-xl p-card-padding flex items-center justify-between shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-lg bg-teal-50 flex items-center justify-center text-teal-600">
+<span class="material-symbols-outlined text-3xl" data-icon="biotech">biotech</span>
+</div>
+<div>
+<p class="font-manrope font-semibold text-on-surface">Complete Blood Count</p>
+<p class="font-label-sm text-label-sm text-outline">Oct 24, 2023 • Diagnostic Lab A</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 text-[10px] font-bold flex items-center gap-1 border border-teal-100">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+                            NORMAL
+                        </span>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<!-- Lab Item 2 -->
+<div class="bg-white border border-slate-200 rounded-xl p-card-padding flex items-center justify-between shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed text-tertiary">
+<img alt="Lab Result Detail" class="w-full h-full object-cover rounded-lg opacity-40 mix-blend-multiply" data-alt="Close up photography of a clinical laboratory testing tube with a vibrant red liquid, captured with shallow depth of field. The lighting is bright and sterile, echoing a clean modern medical facility. Minimalist teal and grey backgrounds ensure cohesion with the medical portal aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-bmiEpQN24wI0H4Rw9H9maPpwKg0nsDTSNqyLdpPW3LTTZTkvgZ2FjKdrAPhjTaDXV88yh74qtLIZiV1Yn-MqjLshcSsewztUw1M57qiekkCQl8JwVTmN0TaYr0vO6MyaPbjY24F9R9DYwrA1-Brg_Dah3RTTMxV5dyfv4TsL0tne2swIuxt1hV-zqsSiBZmIyk56WFEW9dr2GU7NedSw4qSQHdVqgRbT532HWSSXZRiKclPpWkuo33fGgWuA7WtKRowZ0o-uZC8"/>
+</div>
+<div>
+<p class="font-manrope font-semibold text-on-surface">Lipid Panel</p>
+<p class="font-label-sm text-label-sm text-outline">Sep 12, 2023 • General Medical</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold flex items-center gap-1 border border-error/20">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                            NEEDS REVIEW
+                        </span>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Active Medications -->
+<section class="mb-stack-md">
+<div class="flex items-center justify-between mb-stack-sm px-1">
+<h2 class="font-headline-md text-headline-md text-on-background">Active Medications</h2>
+<button class="text-primary font-label-sm text-label-sm flex items-center gap-1">
+                    Manage Refills
+                </button>
+</div>
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<!-- Med 1 -->
+<div class="p-card-padding flex items-start gap-4 border-b border-slate-100">
+<div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined" data-icon="pill">pill</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-manrope font-bold text-on-surface">Lisinopril 10mg</h3>
+<span class="text-label-sm font-label-sm text-outline">Daily</span>
+</div>
+<p class="text-body-base text-on-surface-variant mt-1">Take 1 tablet by mouth daily for blood pressure.</p>
+<div class="mt-3 flex gap-2">
+<span class="text-[10px] bg-slate-100 text-on-surface-variant px-2 py-0.5 rounded uppercase font-bold tracking-wider">Refills: 2 left</span>
+<span class="text-[10px] bg-slate-100 text-on-surface-variant px-2 py-0.5 rounded uppercase font-bold tracking-wider">Dr. Miller</span>
+</div>
+</div>
+</div>
+<!-- Med 2 -->
+<div class="p-card-padding flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined" data-icon="medication">medication</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-manrope font-bold text-on-surface">Metformin 500mg</h3>
+<span class="text-label-sm font-label-sm text-outline">Twice Daily</span>
+</div>
+<p class="text-body-base text-on-surface-variant mt-1">Take with meals. Monitor glucose levels regularly.</p>
+<div class="mt-3 flex gap-2">
+<span class="text-[10px] bg-teal-50 text-teal-700 px-2 py-0.5 rounded uppercase font-bold tracking-wider">Refill Ready</span>
+<span class="text-[10px] bg-slate-100 text-on-surface-variant px-2 py-0.5 rounded uppercase font-bold tracking-wider">Dr. Sarah</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Download Reports Action -->
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-manrope font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+            Download Full Medical Report (PDF)
+        </button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] flex justify-around items-center px-2 pb-safe h-20">
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 dark:hover:text-teal-300 transition-transform duration-200 scale-95">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-[10px] font-medium">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-400 bg-teal-50/50 dark:bg-teal-900/20 rounded-xl px-3 py-1 transition-transform duration-200 scale-95">
+<span class="material-symbols-outlined" data-icon="description" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-manrope text-[10px] font-medium">Health</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 dark:hover:text-teal-300 transition-transform duration-200 scale-95">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="font-manrope text-[10px] font-medium">Messages</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 dark:hover:text-teal-300 transition-transform duration-200 scale-95">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-manrope text-[10px] font-medium">Billing</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 dark:hover:text-teal-300 transition-transform duration-200 scale-95">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="font-manrope text-[10px] font-medium">Menu</span>
+</button>
+</nav>
+</body></html>

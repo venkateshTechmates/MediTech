@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RecruitPortal | Patient Trial Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#b05e3d",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-variant": "#dee4e1",
+                        "surface-bright": "#f5faf8",
+                        "primary": "#00685f",
+                        "primary-container": "#008378",
+                        "surface-container-low": "#f0f5f2",
+                        "inverse-surface": "#2c3130",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#89f5e7",
+                        "on-primary-fixed-variant": "#005049",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e4e9e7",
+                        "on-tertiary-fixed": "#370e00",
+                        "tertiary": "#924628",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-primary-fixed": "#00201d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-background": "#171d1c",
+                        "surface-dim": "#d6dbd9",
+                        "on-surface": "#171d1c",
+                        "outline": "#6d7a77",
+                        "surface": "#f5faf8",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "background": "#f5faf8",
+                        "outline-variant": "#bcc9c6",
+                        "inverse-on-surface": "#edf2f0",
+                        "secondary-fixed": "#dae2fd",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eaefed",
+                        "secondary": "#565e74",
+                        "surface-container-highest": "#dee4e1",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#3d4947",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#f4fffc",
+                        "inverse-primary": "#6bd8cb",
+                        "on-secondary-container": "#5c647a",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-secondary-fixed": "#131b2e",
+                        "secondary-container": "#dae2fd",
+                        "surface-tint": "#006a61",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "container-padding": "24px",
+                        "gutter": "20px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "data-point": ["Inter"],
+                        "body-base": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "display-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 shadow-sm dark:shadow-none fixed top-0 w-full z-50 border-b border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-lg font-bold text-teal-700 dark:text-teal-500 font-headline-md">Meditech Emergency</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-teal-700 dark:text-teal-400 font-bold font-label-sm" href="#">Trials</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors px-2 py-1 rounded font-label-sm" href="#">How it Works</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors px-2 py-1 rounded font-label-sm" href="#">Success Stories</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-teal-600 active:scale-95 duration-150" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-teal-600 active:scale-95 duration-150" data-icon="emergency_share">emergency_share</button>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-sm font-semibold active:scale-95 transition-all">Sign In</button>
+</div>
+</div>
+</header>
+<main class="pt-16 min-h-screen">
+<!-- Hero Section -->
+<section class="relative bg-surface-bright py-20 px-container-padding overflow-hidden">
+<div class="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-stack-md max-w-3xl">
+                    Discover medical breakthroughs tailored to your health journey.
+                </h1>
+<p class="text-body-base text-on-surface-variant mb-12 max-w-2xl">
+                    RecruitPortal connects patients with leading clinical trials globally. Search by condition, or let our AI find the best matches for you.
+                </p>
+<!-- Search Bar Glassmorphism -->
+<div class="w-full max-w-3xl bg-white/60 backdrop-blur-xl border border-white/40 p-2 rounded-2xl shadow-xl flex flex-col md:flex-row gap-2">
+<div class="flex-1 flex items-center px-4 gap-3 bg-white rounded-xl border border-outline-variant focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="w-full border-none focus:ring-0 bg-transparent py-3 font-body-base" placeholder="Condition (e.g. Cardiology, Diabetes)" type="text"/>
+</div>
+<div class="flex-1 flex items-center px-4 gap-3 bg-white rounded-xl border border-outline-variant focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-outline" data-icon="location_on">location_on</span>
+<input class="w-full border-none focus:ring-0 bg-transparent py-3 font-body-base" placeholder="Location or Zip Code" type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-xl font-headline-md active:scale-95 transition-transform">
+                        Find Trials
+                    </button>
+</div>
+</div>
+<!-- Abstract background shape -->
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -left-24 w-96 h-96 bg-secondary-container/20 rounded-full blur-3xl"></div>
+</section>
+<!-- Bento Grid Features & AI -->
+<section class="px-container-padding py-20 max-w-7xl mx-auto">
+<div class="bento-grid">
+<!-- AI Assistant Callout -->
+<div class="col-span-12 lg:col-span-8 bg-primary-container p-card-padding rounded-xl flex flex-col md:flex-row items-center gap-8 shadow-sm">
+<div class="flex-1">
+<span class="bg-on-primary-container/20 text-on-primary-container text-label-sm font-bold px-3 py-1 rounded-full mb-4 inline-block">AI-POWERED MATCHING</span>
+<h2 class="font-display-lg text-display-lg text-on-primary-container mb-stack-md">Match Me Assistant</h2>
+<p class="text-on-primary-container/80 text-body-base mb-8">
+                            Not sure where to start? Our secure AI analyzes your medical history (with your consent) to suggest trials with the highest eligibility potential.
+                        </p>
+<button class="bg-white text-primary px-6 py-3 rounded-lg font-headline-md flex items-center gap-2 hover:shadow-lg transition-shadow">
+                            Start AI Screening <span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</button>
+</div>
+<div class="w-full md:w-64 h-64 rounded-xl overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist 3D rendering of a human silhouette glowing with soft blue data points, symbolizing medical data analysis and AI matching. The background is a crisp clinical white with soft teal lighting accents, creating a high-tech yet trustworthy medical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0e36IphpgGV_8mTW05eCJ1hhYyA5kT_YqeXAUQ3ffq_W2sJvKYaGPZwfZY4kXttVvuddTq_tmXwe2Hl4NQ5cFnshCVsv-op-EFtsJ9bJaG4mH7EWyaxBjZUnP2iKEoOHHIvR1zrp9V3PGH0AdfI-7Jfu9wXlPjakMyWjGiHIs7QLd65rnLudsa9jkyWcRg_L3U-z4txJfNpfg5y6UGoEnNItpP_xtAlUTVElmO35Gq400CIAsMNviU7HYsYoCWrC9rm5U9CLdIZI"/>
+</div>
+</div>
+<!-- Stats card -->
+<div class="col-span-12 lg:col-span-4 bg-white border border-outline-variant p-card-padding rounded-xl flex flex-col justify-between shadow-sm">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-4" data-icon="clinical_notes">clinical_notes</span>
+<h3 class="font-headline-md text-headline-md mb-2">Global Network</h3>
+</div>
+<div>
+<div class="text-display-lg font-bold text-primary font-display-lg">12,400+</div>
+<p class="text-label-sm text-outline">Active Clinical Trials across 85 countries updated daily.</p>
+</div>
+</div>
+<!-- Therapeutic Areas Grid Header -->
+<div class="col-span-12 mt-12 mb-4">
+<h2 class="font-display-lg text-display-lg">Browse by Specialty</h2>
+</div>
+<!-- Specialties -->
+<div class="col-span-6 md:col-span-3 bg-white border border-outline-variant p-card-padding rounded-xl hover:border-primary transition-all cursor-pointer group shadow-sm">
+<span class="material-symbols-outlined text-primary mb-4 block text-3xl group-hover:scale-110 transition-transform" data-icon="favorite">favorite</span>
+<h4 class="font-headline-md">Cardiology</h4>
+<p class="text-label-sm text-outline">Heart &amp; Vascular Studies</p>
+</div>
+<div class="col-span-6 md:col-span-3 bg-white border border-outline-variant p-card-padding rounded-xl hover:border-primary transition-all cursor-pointer group shadow-sm">
+<span class="material-symbols-outlined text-primary mb-4 block text-3xl group-hover:scale-110 transition-transform" data-icon="neurology">neurology</span>
+<h4 class="font-headline-md">Neurology</h4>
+<p class="text-label-sm text-outline">Brain &amp; Nervous System</p>
+</div>
+<div class="col-span-6 md:col-span-3 bg-white border border-outline-variant p-card-padding rounded-xl hover:border-primary transition-all cursor-pointer group shadow-sm">
+<span class="material-symbols-outlined text-primary mb-4 block text-3xl group-hover:scale-110 transition-transform" data-icon="pill">pill</span>
+<h4 class="font-headline-md">Oncology</h4>
+<p class="text-label-sm text-outline">Cancer Research Trials</p>
+</div>
+<div class="col-span-6 md:col-span-3 bg-white border border-outline-variant p-card-padding rounded-xl hover:border-primary transition-all cursor-pointer group shadow-sm">
+<span class="material-symbols-outlined text-primary mb-4 block text-3xl group-hover:scale-110 transition-transform" data-icon="psychiatry">psychiatry</span>
+<h4 class="font-headline-md">Mental Health</h4>
+<p class="text-label-sm text-outline">Psychology &amp; Psychiatry</p>
+</div>
+</div>
+</section>
+<!-- Trial Listings -->
+<section class="bg-surface-container-low py-20 px-container-padding">
+<div class="max-w-7xl mx-auto">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-display-lg text-display-lg mb-2">Recommended Trials</h2>
+<p class="text-on-surface-variant">Based on trending medical research and high-demand programs.</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-2 hover:underline">
+                        View All Trials <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Trial Card 1 -->
+<div class="bg-white rounded-xl border border-outline-variant p-card-padding shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-container text-on-secondary-container text-label-sm px-2 py-1 rounded-md font-bold">Phase III</span>
+<span class="text-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span> 12 Months
+                            </span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2 line-clamp-2">Study of Novel Beta-Blocker for Chronic Heart Failure</h3>
+<p class="text-body-base text-on-surface-variant mb-6 flex-1">Evaluating the safety and efficacy of MED-204 in adult patients with stage 2 heart failure.</p>
+<div class="bg-surface-container p-3 rounded-lg mb-6">
+<h4 class="text-label-sm font-bold text-outline uppercase mb-2">Key Eligibility</h4>
+<ul class="text-body-base space-y-1">
+<li class="flex items-start gap-2"><span class="text-primary font-bold">✓</span> Age 18 - 65</li>
+<li class="flex items-start gap-2"><span class="text-primary font-bold">✓</span> Diagnosed &gt; 6 months</li>
+</ul>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-headline-md active:scale-95 transition-all">Check Eligibility</button>
+</div>
+<!-- Trial Card 2 -->
+<div class="bg-white rounded-xl border border-outline-variant p-card-padding shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm px-2 py-1 rounded-md font-bold">Phase II</span>
+<span class="text-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span> 24 Months
+                            </span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2 line-clamp-2">Immunotherapy Approach to Type 1 Diabetes Prevention</h3>
+<p class="text-body-base text-on-surface-variant mb-6 flex-1">Monitoring the immune response to prophylactic treatment in high-risk family members.</p>
+<div class="bg-surface-container p-3 rounded-lg mb-6">
+<h4 class="text-label-sm font-bold text-outline uppercase mb-2">Key Eligibility</h4>
+<ul class="text-body-base space-y-1">
+<li class="flex items-start gap-2"><span class="text-primary font-bold">✓</span> Genetic predisposition</li>
+<li class="flex items-start gap-2"><span class="text-primary font-bold">✓</span> No previous immunotherapy</li>
+</ul>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-headline-md active:scale-95 transition-all">Check Eligibility</button>
+</div>
+<!-- Trial Card 3 -->
+<div class="bg-white rounded-xl border border-outline-variant p-card-padding shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-container text-on-secondary-container text-label-sm px-2 py-1 rounded-md font-bold">Observational</span>
+<span class="text-label-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span> 6 Months
+                            </span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2 line-clamp-2">Wearable Tech Integration in Early Alzheimer's Detection</h3>
+<p class="text-body-base text-on-surface-variant mb-6 flex-1">Non-invasive tracking of sleep and activity patterns using smart devices in elderly populations.</p>
+<div class="bg-surface-container p-3 rounded-lg mb-6">
+<h4 class="text-label-sm font-bold text-outline uppercase mb-2">Key Eligibility</h4>
+<ul class="text-body-base space-y-1">
+<li class="flex items-start gap-2"><span class="text-primary font-bold">✓</span> Age 70+</li>
+<li class="flex items-start gap-2"><span class="text-primary font-bold">✓</span> Smartphone owner</li>
+</ul>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-headline-md active:scale-95 transition-all">Check Eligibility</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-20 px-container-padding max-w-7xl mx-auto">
+<h2 class="font-display-lg text-display-lg text-center mb-16">Patient Stories</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="relative">
+<div class="aspect-square rounded-2xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A portrait of a smiling, healthy woman in her 50s standing in a sun-drenched outdoor park. The lighting is warm and natural, suggesting a hopeful and vibrant future. She is wearing casual, modern attire. The composition is clean, with soft-focus greenery in the background, embodying the success and recovery resulting from clinical trial participation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCitRZmDBH9znm3hUHPOrYDo4FtJ9JB-p9_dKKWxwjw59NF0TRcdtI029rmy_rtdFAmvHqABRx_aic6JFHd98lUNYV9rY4APyDemwkGOFTv9FR76CXnc48buBfFZy4bFYZOWvE8MSgzwrRLI7vIAEZK1m0qeUANVHsgnKkXwBkqN7ocHqL0qeL0IbzS5DPhPjA5jjJ-1KzZjjjRDyS0Bw0j4-e9DQ0K-zBWvFWOdqbp_xmerxs0JvfzKPUz2Yx6CYHzOUSFMGg_Lkw"/>
+</div>
+<div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-xl max-w-xs border border-outline-variant">
+<p class="text-body-base italic mb-4">"Finding this trial changed everything. The process was transparent, and I felt supported every step of the way."</p>
+<p class="font-bold text-primary">— Sarah J., Cardiology Trial Participant</p>
+</div>
+</div>
+<div class="space-y-8">
+<div class="bg-surface-container p-card-padding rounded-xl border-l-4 border-primary">
+<p class="text-headline-md mb-4 font-headline-md text-on-surface">94% Patient Satisfaction</p>
+<p class="text-body-base text-on-surface-variant">Our participants report feeling more empowered about their health decisions after using RecruitPortal to find their clinical teams.</p>
+</div>
+<div class="bg-surface-container p-card-padding rounded-xl border-l-4 border-secondary">
+<p class="text-headline-md mb-4 font-headline-md text-on-surface">Secure &amp; Confidential</p>
+<p class="text-body-base text-on-surface-variant">Your medical data is encrypted with enterprise-grade security. We never share your information without explicit trial-specific consent.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-10 max-w-7xl mx-auto gap-8">
+<div class="flex flex-col gap-2">
+<span class="text-teal-700 font-bold font-headline-md">Meditech Emergency</span>
+<p class="font-manrope text-xs text-slate-500">© 2024 Meditech Solutions. All clinical data encrypted.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-manrope text-xs text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-manrope text-xs text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-manrope text-xs text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">Investigator Portal</a>
+<a class="font-manrope text-xs text-slate-400 hover:text-teal-500 transition-colors duration-200" href="#">Support</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary" data-icon="public">public</span>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary" data-icon="mail">mail</span>
+</div>
+</div>
+</footer>
+</body></html>

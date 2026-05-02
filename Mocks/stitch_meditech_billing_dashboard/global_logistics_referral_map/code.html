@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d6dbd9",
+                        "surface": "#f5faf8",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "primary-container": "#008378",
+                        "error": "#ba1a1a",
+                        "tertiary": "#924628",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-bright": "#f5faf8",
+                        "inverse-primary": "#6bd8cb",
+                        "surface-tint": "#006a61",
+                        "surface-container-highest": "#dee4e1",
+                        "background": "#f5faf8",
+                        "tertiary-container": "#b05e3d",
+                        "secondary-container": "#dae2fd",
+                        "outline": "#6d7a77",
+                        "on-primary-container": "#f4fffc",
+                        "inverse-surface": "#2c3130",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#00201d",
+                        "primary-fixed": "#89f5e7",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#dae2fd",
+                        "on-surface": "#171d1c",
+                        "inverse-on-surface": "#edf2f0",
+                        "surface-variant": "#dee4e1",
+                        "surface-container-low": "#f0f5f2",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-container": "#5c647a",
+                        "primary": "#00685f",
+                        "surface-container": "#eaefed",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bcc9c6",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-background": "#171d1c",
+                        "secondary": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdbce"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "gutter": "20px",
+                        "card-padding": "20px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-base": ["Inter"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .map-gradient-overlay {
+            background: linear-gradient(to right, rgba(23, 29, 28, 0.9) 0%, rgba(23, 29, 28, 0.4) 30%, rgba(23, 29, 28, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed inset-y-0 left-0 w-64 flex flex-col p-4 gap-2 z-50 bg-slate-50 border-r border-slate-200">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-white" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<div>
+<h1 class="text-xl font-extrabold text-teal-700 font-display-lg leading-tight">Meditech</h1>
+<p class="text-[10px] font-bold tracking-widest uppercase text-slate-500">Clinical Command</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-teal-700 bg-white rounded-lg shadow-sm border border-slate-200 font-medium transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-body-base">Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-lg transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="fluid_med">fluid_med</span>
+<span class="font-label-sm text-body-base">Patient Flow</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-lg transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="font-label-sm text-body-base">Clinical Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-lg transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="location_city">location_city</span>
+<span class="font-label-sm text-body-base">SDOH Directory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-teal-600 hover:bg-slate-100 rounded-lg transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-body-base">System Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-slate-100 rounded-xl border border-slate-200">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-bold text-slate-500 uppercase">System Status</span>
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<p class="text-xs text-slate-600 leading-tight">All systems operational across 14 regional nodes.</p>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 left-64 h-16 flex items-center justify-between px-6 z-40 bg-white border-b border-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-slate-400 group-focus-within:text-teal-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 bg-slate-50 border-none rounded-full w-80 text-sm focus:ring-2 focus:ring-teal-500/20 font-body-base transition-all" placeholder="Search facilities, fleets, or patient IDs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-slate-800">Dr. Aris Thorne</p>
+<p class="text-[10px] text-teal-600 font-medium">Chief Logistics Officer</p>
+</div>
+<img alt="User physician profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-teal-500/10" data-alt="A professional headshot of a middle-aged physician with short grey hair and glasses. He is wearing a white clinical coat over a light blue shirt. The background is a blurred, high-end medical facility with soft teal and white lighting, creating a trustworthy and professional clinical atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdAmVft8oqz0cANZyyKMdmDNt2tAxZBhMGNp4Z2rTvnH50l_z7_AOxb6AFjSpPBwm5pbDS6wKmE0oFEmuKAsg1F827opbFFFT1gsnGnYi1rseRNUYRE8Xpy4LXoGqhT8FkSmDfFCn3g3X8OP58PRgh1M5l1C1aXz6HAQuvh-N-E2UO-RIu6NQp_P2_5EGs9cri_2qb3T1oZG9rrug9i0bnguHLBZvX_bnK4gx62p-8guwOWGTEFvqxROiKeuTNoH5JwuVi1kQgFes"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pl-64 pt-16 h-screen flex flex-col">
+<div class="flex-1 relative flex overflow-hidden">
+<!-- Interactive Global Logistics Map -->
+<section class="flex-1 relative bg-slate-900 overflow-hidden">
+<div class="absolute inset-0 bg-no-repeat bg-cover bg-center opacity-70 grayscale contrast-125" data-alt="A sophisticated dark-mode digital map of a major metropolitan area at night. The city grid is rendered in deep charcoal and slate tones. Dynamic teal and cyan data clusters glow across the landscape, representing active medical transport hubs. Glowing lines of light trace referral pathways between hospitals, creating a high-tech clinical logistics visualization." data-location="New York City" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiqLOqBOH5qveqE3SpKM7imRXTupa9wVuyT1OGgoH82bRcn7Cj1jGPyNyaJaQd_l9Go4VgwPHyqWdDoKGqAwWvYE7-xhRlAqiZ9us3Ny9CQgLAqn-q7NTJdurmhUEDlT5JNeEZZqQ64Zvsq8WCgf2g4uNdxJstgwujrebCt8hspATHkYOLSesiMKANUi-Yd1Xe8Ysf4JPxxugDeJvYO4VsefY_ZqSvu-pifqgDcn3J0VhWQhQxrZTtwstYE5Wuv1Nf5o-CvT0NxiM')">
+</div>
+<div class="absolute inset-0 map-gradient-overlay pointer-events-none"></div>
+<!-- Map UI Overlays -->
+<div class="absolute top-6 left-6 flex flex-col gap-4">
+<div class="bg-white/95 backdrop-blur-md p-4 rounded-xl border border-slate-200 shadow-xl w-64">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-headline-md text-slate-800">Regional Overview</h3>
+<span class="material-symbols-outlined text-teal-600" data-icon="filter_list">filter_list</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-label-sm text-slate-500">Active Transports</span>
+<span class="text-body-base font-bold text-teal-700">142</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-label-sm text-slate-500">Avg. Response Time</span>
+<span class="text-body-base font-bold text-teal-700">12.4m</span>
+</div>
+<div class="w-full bg-slate-100 h-1 rounded-full overflow-hidden">
+<div class="bg-teal-500 h-full w-[82%]"></div>
+</div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="bg-white/90 backdrop-blur-md px-4 py-2 rounded-full text-xs font-bold text-slate-700 shadow-md border border-white/50 hover:bg-white transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="layers">layers</span>
+                            Traffic Heatmap
+                        </button>
+<button class="bg-white/90 backdrop-blur-md px-4 py-2 rounded-full text-xs font-bold text-slate-700 shadow-md border border-white/50 hover:bg-white transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="medical_services">medical_services</span>
+                            Fleet Nodes
+                        </button>
+</div>
+</div>
+<!-- Pulsing Data Clusters (Absolute Positioned Markers) -->
+<div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-24 h-24 bg-teal-400/20 rounded-full animate-ping"></div>
+<div class="absolute w-16 h-16 bg-teal-400/30 rounded-full"></div>
+<div class="relative bg-teal-600 text-white px-3 py-1 rounded-full shadow-lg border-2 border-white/30 text-[10px] font-bold">
+                            HUB: METRO CENTRAL (42)
+                        </div>
+</div>
+</div>
+<div class="absolute bottom-1/4 right-1/4">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-16 h-16 bg-error/20 rounded-full animate-pulse"></div>
+<div class="relative bg-error text-white px-3 py-1 rounded-full shadow-lg border-2 border-white/30 text-[10px] font-bold">
+                            DELAY: WEST DISTRICT
+                        </div>
+</div>
+</div>
+</section>
+<!-- Logistics Sidebar (Right) -->
+<aside class="w-96 bg-white border-l border-slate-200 overflow-y-auto flex flex-col">
+<!-- Fleet Utilization Section -->
+<div class="p-container-padding border-b border-slate-100">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-slate-800">Fleet Utilization</h2>
+<span class="material-symbols-outlined text-slate-400" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-teal-600 text-lg" data-icon="ambulance">ambulance</span>
+<span class="text-label-sm text-slate-500">Ambulances</span>
+</div>
+<p class="text-data-point text-slate-800">88%</p>
+<p class="text-[10px] text-teal-600 font-bold">ACTIVE: 42/48</p>
+</div>
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-teal-600 text-lg" data-icon="hail">hail</span>
+<span class="text-label-sm text-slate-500">Porters</span>
+</div>
+<p class="text-data-point text-slate-800">64%</p>
+<p class="text-[10px] text-slate-500 font-bold">ACTIVE: 112/175</p>
+</div>
+</div>
+</div>
+<!-- Real-time Logistics Feed -->
+<div class="flex-1 p-container-padding flex flex-col min-h-0">
+<h2 class="font-headline-md text-slate-800 mb-4">Real-time Feed</h2>
+<div class="space-y-4 overflow-y-auto pr-2 custom-scrollbar">
+<!-- Feed Item 1 -->
+<div class="flex gap-4 p-3 hover:bg-slate-50 rounded-lg transition-colors border-l-2 border-teal-500 bg-teal-50/30">
+<div class="flex-shrink-0 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-100">
+<span class="material-symbols-outlined text-teal-600" data-icon="swap_horiz">swap_horiz</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold text-slate-800">Patient Transfer Initiated</h4>
+<span class="text-[10px] font-medium text-slate-400">2m ago</span>
+</div>
+<p class="text-xs text-slate-600 leading-snug">Unit AMB-702 dispatched for Critical Transfer from North Clinic to Metro Central.</p>
+</div>
+</div>
+<!-- Feed Item 2 -->
+<div class="flex gap-4 p-3 hover:bg-slate-50 rounded-lg transition-colors border-l-2 border-error bg-error/5">
+<div class="flex-shrink-0 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-100">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold text-slate-800 font-display-lg">Regional Bottleneck</h4>
+<span class="text-[10px] font-medium text-slate-400">12m ago</span>
+</div>
+<p class="text-xs text-slate-600 leading-snug">Heavy traffic on I-95 affecting emergency transit times by +8.4 minutes.</p>
+</div>
+</div>
+<!-- Feed Item 3 -->
+<div class="flex gap-4 p-3 hover:bg-slate-50 rounded-lg transition-colors border-l-2 border-slate-200">
+<div class="flex-shrink-0 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-100">
+<span class="material-symbols-outlined text-slate-500" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold text-slate-800">Referral Completed</h4>
+<span class="text-[10px] font-medium text-slate-400">45m ago</span>
+</div>
+<p class="text-xs text-slate-600 leading-snug">Community Health Hub referral (ID #8902) successfully admitted to Oncology.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Regional Bottlenecks -->
+<div class="p-container-padding bg-slate-50 mt-auto border-t border-slate-200">
+<h2 class="font-headline-md text-slate-800 mb-3">Regional Bottlenecks</h2>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-xs font-bold text-slate-700">Metro ER Inbound</span>
+<span class="text-xs font-bold text-error">CRITICAL</span>
+</div>
+<div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full w-[94%]"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-xs font-bold text-slate-700">East Wing Discharge</span>
+<span class="text-xs font-bold text-tertiary">HIGH</span>
+</div>
+<div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[76%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Horizontal Data Ticker / Status Bar -->
+<footer class="h-12 bg-teal-900 text-white flex items-center px-6 overflow-hidden gap-8 shrink-0">
+<div class="flex items-center gap-2 border-r border-teal-800 pr-8">
+<span class="text-[10px] font-bold uppercase tracking-widest text-teal-400">Live Network Capacity</span>
+<span class="text-sm font-bold">84.2%</span>
+</div>
+<div class="flex items-center gap-4 animate-marquee whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-green-400 rounded-full"></span>
+<span class="text-xs font-medium">St. Jude Facility: Operational</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-yellow-400 rounded-full"></span>
+<span class="text-xs font-medium">Transit Hub B: Delayed (Weather)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-green-400 rounded-full"></span>
+<span class="text-xs font-medium">Referral Portal: 100% Uptime</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-error rounded-full"></span>
+<span class="text-xs font-medium">Central Logistics: High Volume Warning</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-green-400 rounded-full"></span>
+<span class="text-xs font-medium">AMB Fleet: 10 units maintenance ready</span>
+</div>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB (Only for main logistics triggers) -->
+<button class="fixed bottom-16 right-100 mr-[400px] bg-primary text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined" data-icon="add_road">add_road</span>
+</button>
+</body></html>

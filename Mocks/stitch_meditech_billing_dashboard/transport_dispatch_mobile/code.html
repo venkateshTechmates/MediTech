@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#b05e3d",
+                        "primary-fixed": "#89f5e7",
+                        "secondary-container": "#dae2fd",
+                        "background": "#f5faf8",
+                        "surface-container-high": "#e4e9e7",
+                        "surface-container-highest": "#dee4e1",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-primary-container": "#f4fffc",
+                        "inverse-primary": "#6bd8cb",
+                        "surface": "#f5faf8",
+                        "on-primary-fixed": "#00201d",
+                        "surface-variant": "#dee4e1",
+                        "secondary-fixed": "#dae2fd",
+                        "secondary": "#565e74",
+                        "on-surface": "#171d1c",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#008378",
+                        "on-secondary-fixed": "#131b2e",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-tertiary-fixed": "#370e00",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbce",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#bcc9c6",
+                        "surface-container": "#eaefed",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-tertiary-container": "#fffbff",
+                        "on-background": "#171d1c",
+                        "surface-tint": "#006a61",
+                        "outline": "#6d7a77",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "on-surface-variant": "#3d4947",
+                        "tertiary": "#924628",
+                        "inverse-surface": "#2c3130",
+                        "surface-bright": "#f5faf8",
+                        "primary": "#00685f",
+                        "surface-dim": "#d6dbd9",
+                        "surface-container-low": "#f0f5f2",
+                        "on-tertiary-fixed-variant": "#773215"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "card-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "data-point": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-base": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+            background-color: #f5faf8;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(100px, auto);
+            gap: 12px;
+        }
+        .stat-glow {
+            box-shadow: 0 0 15px rgba(186, 26, 26, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-base text-on-surface">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-4 h-16 w-full z-50 fixed top-0 w-full border-b bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary-container">
+<img alt="Doctor profile photo" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a medical coordinator in a hospital setting. The doctor has a calm, confident expression, wearing a clean white coat over a light blue shirt. The background is softly blurred with sterile hospital corridors and cool teal-toned clinical lighting, maintaining a modern and trustworthy medical aesthetic consistent with a corporate healthcare brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4MwGa70BO17EBWzccI2aDhQoRrqEsRrBPwn-Q8hJtAdjwSZuHCWWTeHujLWssDoN_ba55FdfsiXCKquXimMHypGTeF4BY7g2mXsBu4eswZI8XZjMxF3B4TZXYZ2URbq-DvEGHWitXJItMjuFrodGVg--WxJY8OdaNEFD81D2o8jWV41D9AdrCes_h7rFi4sxwQeaBcP8GI9_UljDWven_G0TB1VthKBz_wi1CegVSX6YnvuaPtqX3Ej6PzsPIVSSSl8iNRdJFuYI"/>
+</div>
+<h1 class="text-lg font-bold text-teal-600 dark:text-teal-400 font-headline-md tracking-tight">Meditech Mobile</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-slate-500">more_vert</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-28 px-4 max-w-md mx-auto space-y-6">
+<!-- STAT Alert Section -->
+<div class="bg-error-container border border-error/20 p-4 rounded-xl stat-glow flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-error text-on-error p-2 rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+</div>
+<div>
+<h3 class="font-headline-md text-on-error-container text-sm">STAT: Cardiac Wing</h3>
+<p class="font-label-sm text-on-error-container/80">Patient Room 402 → ICU</p>
+</div>
+</div>
+<button class="bg-error text-on-error px-4 py-2 rounded-lg font-label-sm font-bold shadow-sm active:scale-95 transition-transform">
+                ASSIGN
+            </button>
+</div>
+<!-- Live Dispatch Feed Header -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-xl text-on-surface">Live Dispatch</h2>
+<p class="font-label-sm text-outline">8 pending requests</p>
+</div>
+<button class="flex items-center gap-1 text-primary font-label-sm">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                    Priority
+                </button>
+</div>
+<!-- Scrollable Dispatch Cards -->
+<div class="space-y-3">
+<!-- Dispatch Card 1 -->
+<div class="bg-white border border-outline-variant p-4 rounded-xl shadow-sm">
+<div class="flex justify-between mb-3">
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Radiology</span>
+<span class="text-outline font-label-sm">12m ago</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-xl">radio_button_checked</span>
+<div class="w-0.5 h-6 bg-outline-variant my-1"></div>
+<span class="material-symbols-outlined text-outline text-xl">location_on</span>
+</div>
+<div class="flex-1">
+<div class="mb-2">
+<p class="font-label-sm text-outline uppercase tracking-tight">Pickup</p>
+<p class="font-headline-md text-sm">Emergency Dept - Bed 04</p>
+</div>
+<div>
+<p class="font-label-sm text-outline uppercase tracking-tight">Drop-off</p>
+<p class="font-headline-md text-sm">CT Scan - 2nd Floor</p>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+<div class="flex -space-x-2">
+<img alt="Porter 1" class="w-6 h-6 rounded-full border-2 border-white" data-alt="Close-up of a diverse medical professional with a friendly expression in a modern hospital setting. Bright high-key lighting creates a professional clinical look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvMNqv9GC1XkBr0-f_I0adIsm6KxrYc_harL-eN0fspXBgSnMqI5BUQwKN3A2_6K45QPsfkYGlWqj7IsX5Yv91x34_ju6iKFboZnrgFIYdg3K0t7t_a3En-o1BcgPrASCFb1TrhH0cvzih0m4dzpBiUw5JfCYso8pwsGFDRalCqftYSo9Rshf5AA3hGmWC0-cUTpLhNVOaa8-rxGXk8PrYrcuD92TiAEihxmgHAmXHmESGkgMfgEYWJGXN2A906NcTEU7XkMrz4NM"/>
+<img alt="Porter 2" class="w-6 h-6 rounded-full border-2 border-white" data-alt="Portrait of a medical staff member against a clean white and teal background. Professional lighting highlighting clear skin and approachable eyes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEjAI6xbJgwCQNRh7ycEmDosL4eUZNIzWB_pp-Hps_M5r8flZEX30sNv1EjLsRFcDwsjywUrZp1P8inabN7zV84u_ESyu_3Im-9P8XuWviDXyzqhulqSGQ1uCtcGTqdPTLC-w9qV_cspK0chsVDfUYnjRMOMTS5_C7nIo71R_zbpXpzD2JF1umqVYTlHXjx7vXdLaAhPgzELuar87phRd-Tr6zXNGmzLy5W4eAeyl5ck4WY0H--odCqCBHngHAjwCo5PU1LfyG7OU"/>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-sm font-semibold transition-colors hover:bg-primary-container">
+                            Smart Assign
+                        </button>
+</div>
+</div>
+<!-- Dispatch Card 2 (In Progress) -->
+<div class="bg-surface-container-low border border-primary/20 p-4 rounded-xl">
+<div class="flex justify-between mb-3">
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">In Progress</span>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-sm">timer</span>
+<span class="font-label-sm">4:20</span>
+</div>
+</div>
+<p class="font-headline-md text-sm mb-1">Pediatrics Transfer</p>
+<p class="font-body-base text-outline mb-3">Patient: J. Miller | Wheelchair</p>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm">person</span>
+</div>
+<p class="font-label-sm text-secondary">Assigned to: Porter Marcus V.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Floor Map View -->
+<section class="space-y-4">
+<h2 class="font-headline-md text-xl text-on-surface">Floor 4 Map View</h2>
+<div class="relative w-full aspect-video bg-slate-200 rounded-2xl overflow-hidden border border-outline-variant shadow-inner">
+<img alt="Hospital floor plan" class="w-full h-full object-cover opacity-60" data-alt="A clean, top-down architectural floor plan of a modern hospital wing. The design is minimalist with thin gray lines on a light white background, featuring clearly defined room partitions, patient beds, and central nurses stations. Small glowing teal and orange dots are distributed across the plan representing real-time tracker locations." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCYFq4qgj5K16mD51f1KCAzShnhd8IUi8OgyyMwf0S40pDv-VK65TjDk7uByOgjpo6cGr37Ow99N9A4Ic6Gl4RBrEAN0IeRfSwwP1cq_m5S9zcPowN2DmG7BJywjSkalJIBvLqYN4rJ41mmDI85bGwmYYF0HkRkv58SGTGCxN2uq-_KvA8AK0WhZ1v5hNNktm8YvEKsr0GBZbyaNdm6mWqPuDYUo8_BRH-HYFvqUODEViIhS14hIMHMF0CO2RVbUsFglb1lEAKUpE"/>
+<!-- Map Pointers -->
+<div class="absolute top-1/4 left-1/3 w-4 h-4 bg-primary border-2 border-white rounded-full animate-pulse shadow-lg"></div>
+<div class="absolute top-2/3 right-1/4 w-4 h-4 bg-tertiary border-2 border-white rounded-full shadow-lg"></div>
+<div class="absolute bottom-1/4 left-1/2 w-4 h-4 bg-primary border-2 border-white rounded-full shadow-lg"></div>
+<div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm p-2 rounded-lg border border-outline-variant text-[10px] font-bold">
+<div class="flex items-center gap-2 mb-1">
+<div class="w-2 h-2 bg-primary rounded-full"></div> <span>Available</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-tertiary rounded-full"></div> <span>Busy</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Porter Management / Shift Breaks -->
+<section class="space-y-4">
+<h2 class="font-headline-md text-xl text-on-surface">Team Management</h2>
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-4 bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
+<p class="font-label-sm font-bold uppercase text-outline">Porters Active (12)</p>
+<button class="text-primary font-label-sm">Manage All</button>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">directions_walk</span>
+</div>
+<div>
+<p class="font-headline-md text-sm">Elena Rodriguez</p>
+<p class="font-label-sm text-outline">Zone: ICU/South</p>
+</div>
+</div>
+<button class="bg-surface-container text-on-surface-variant px-3 py-1.5 rounded-lg font-label-sm">Shift Break</button>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">directions_walk</span>
+</div>
+<div>
+<p class="font-headline-md text-sm">David Chen</p>
+<p class="font-label-sm text-outline">Zone: Radiology</p>
+</div>
+</div>
+<button class="bg-surface-container text-on-surface-variant px-3 py-1.5 rounded-lg font-label-sm">Shift Break</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-600 dark:hover:text-teal-400 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-manrope text-[10px] font-medium">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-manrope text-[10px] font-medium">Patients</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-600 dark:hover:text-teal-400 scale-95 active:scale-90 transition-transform relative" href="#">
+<span class="material-symbols-outlined">emergency_home</span>
+<span class="font-manrope text-[10px] font-medium">Alerts</span>
+<div class="absolute top-0 right-3 w-2 h-2 bg-error rounded-full"></div>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-teal-600 dark:hover:text-teal-400 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-manrope text-[10px] font-medium">Chat</span>
+</a>
+</nav>
+<!-- FAB for New Request (Contextual to Coordinator) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</body></html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Post-Care Instructions - Meditech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#f4fffc",
+                        "on-primary-fixed": "#00201d",
+                        "surface-container": "#eaefed",
+                        "on-background": "#171d1c",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e4e9e7",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-highest": "#dee4e1",
+                        "outline-variant": "#bcc9c6",
+                        "surface-tint": "#006a61",
+                        "tertiary-container": "#b05e3d",
+                        "surface-container-low": "#f0f5f2",
+                        "tertiary": "#924628",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-surface": "#171d1c",
+                        "primary-fixed": "#89f5e7",
+                        "on-secondary-container": "#5c647a",
+                        "inverse-primary": "#6bd8cb",
+                        "on-error-container": "#93000a",
+                        "surface": "#f5faf8",
+                        "background": "#f5faf8",
+                        "secondary": "#565e74",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#dee4e1",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "inverse-on-surface": "#edf2f0",
+                        "surface-dim": "#d6dbd9",
+                        "surface-bright": "#f5faf8",
+                        "secondary-container": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdbce",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary-fixed-variant": "#773215",
+                        "on-surface-variant": "#3d4947",
+                        "primary": "#00685f",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "primary-container": "#008378",
+                        "inverse-surface": "#2c3130",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "outline": "#6d7a77"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "card-padding": "20px",
+                        "stack-md": "16px",
+                        "container-padding": "24px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "data-point": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "body-base": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "data-point": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-base": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-base text-body-base antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-slate-50 dark:bg-slate-950 font-manrope font-medium text-sm docked left-0 h-screen w-64 border-r border-slate-200 dark:border-slate-800 no-shadow transition-all duration-200 ease-in-out fixed left-0 top-0 h-full flex flex-col py-4 z-50">
+<div class="px-6 pb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-teal-600 dark:text-teal-400 text-3xl" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<div>
+<h1 class="text-lg font-black text-teal-700 dark:text-teal-500 tracking-tight">Meditech</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Hospital Clinical Suite</p>
+</div>
+</div>
+<button class="mx-4 mb-6 bg-teal-600 hover:bg-teal-700 text-white rounded-lg py-2.5 px-4 flex justify-center items-center gap-2 font-semibold shadow-sm transition-colors duration-150">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            New Patient Case
+        </button>
+<div class="flex-1 overflow-y-auto px-3 space-y-1">
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-slate-100 flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Clinical Dashboard
+            </a>
+<a class="bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 border-r-4 border-teal-600 flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="personal_injury">personal_injury</span>
+                Patient Portal
+            </a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-slate-100 flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_home">emergency_home</span>
+                Emergency Triage
+            </a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-slate-100 flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+                Research Management
+            </a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-slate-100 flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="policy">policy</span>
+                AI Governance
+            </a>
+</div>
+<div class="mt-auto px-3 space-y-1 pt-4 border-t border-slate-200 dark:border-slate-800">
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-slate-100 flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-slate-100 flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Help Center
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 flex flex-col h-screen overflow-hidden bg-background">
+<!-- TopNavBar -->
+<header class="bg-white dark:bg-slate-900 font-manrope text-sm antialiased docked full-width top-0 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex items-center justify-between px-6 h-16 w-full z-40 sticky top-0 shrink-0">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Patient Instructions</h2>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<span class="font-label-sm text-label-sm text-secondary px-2 py-1 bg-surface-container-high rounded-full flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> MRN: 948-221-00</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 cursor-pointer active:opacity-80"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 cursor-pointer active:opacity-80"><span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span></button>
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 cursor-pointer active:opacity-80"><span class="material-symbols-outlined" data-icon="account_circle">account_circle</span></button>
+</div>
+<button class="bg-error-container text-on-error-container hover:bg-[#ffcdc9] px-4 py-2 rounded-lg font-semibold transition-colors duration-150 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+                    Emergency Log
+                </button>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto p-container-padding">
+<div class="max-w-5xl mx-auto space-y-stack-md">
+<!-- Action Bar -->
+<div class="flex justify-between items-end mb-gutter">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Post-Care Instructions: Appendectomy</h1>
+<p class="text-secondary font-body-base text-body-base">Prepared for: <span class="font-medium text-on-surface">Jane Doe</span> | Discharge Date: Oct 24, 2023</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline-variant text-primary rounded-lg font-semibold hover:bg-surface-container-low transition-colors duration-150 flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                            Send to Portal
+                        </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-semibold hover:bg-[#005c54] transition-colors duration-150 flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                            Print Complete Guide
+                        </button>
+</div>
+</div>
+<!-- Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column (Main Content) -->
+<div class="col-span-8 space-y-stack-md">
+<!-- Instructional Summary -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-center gap-2 mb-4 border-b border-surface-container-highest pb-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">home_health</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">What to do at home</h3>
+</div>
+<p class="text-on-surface-variant mb-4">You have successfully undergone a laparoscopic appendectomy. It is normal to feel tired and experience mild pain around your incisions and abdomen for the next few days. Rest is your priority right now.</p>
+<ul class="space-y-3">
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">check_circle</span>
+<div>
+<strong class="text-on-surface block">Rest &amp; Recovery</strong>
+<span class="text-secondary text-sm">Plan to rest for the first 24-48 hours. You may feel more tired than usual for up to two weeks.</span>
+</div>
+</li>
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">check_circle</span>
+<div>
+<strong class="text-on-surface block">Pain Management</strong>
+<span class="text-secondary text-sm">Take prescribed pain medication as directed. Do not wait until the pain is severe to take it.</span>
+</div>
+</li>
+</ul>
+</div>
+<!-- Activity & Diet Constraints -->
+<div class="grid grid-cols-2 gap-stack-md">
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-secondary">directions_walk</span>
+<h3 class="font-semibold text-on-surface text-lg">Activity Limits</h3>
+</div>
+<div class="space-y-3 text-sm text-secondary">
+<p class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span> No lifting over 10 lbs for 2 weeks.</p>
+<p class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Light walking is encouraged daily.</p>
+<p class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span> No driving while on pain medication.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-secondary">restaurant</span>
+<h3 class="font-semibold text-on-surface text-lg">Dietary Needs</h3>
+</div>
+<div class="space-y-3 text-sm text-secondary">
+<p class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Start with clear liquids, then bland food.</p>
+<p class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Drink plenty of water (8-10 glasses).</p>
+<p class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Avoid heavy, greasy, or spicy foods initially.</p>
+</div>
+</div>
+</div>
+<!-- Wound Care -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-center gap-2 mb-4 border-b border-surface-container-highest pb-3">
+<span class="material-symbols-outlined text-primary">healing</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Wound Care Instructions</h3>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-low p-4 rounded-lg border border-surface-container-highest">
+<h4 class="font-semibold text-on-surface mb-1">Incision Sites (Steri-Strips)</h4>
+<p class="text-sm text-secondary">Leave the white tape (Steri-Strips) on your incisions. They will fall off on their own in 7 to 10 days. Do not pull them off.</p>
+</div>
+<ul class="list-disc list-inside text-sm text-secondary space-y-2 ml-2">
+<li>You may shower 24 hours after surgery. Let soapy water run over the incisions, but do not scrub them.</li>
+<li>Pat the incisions dry with a clean towel.</li>
+<li>Do NOT take a bath, use a hot tub, or go swimming until cleared by your doctor.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Right Column (Sidebar) -->
+<div class="col-span-4 space-y-stack-md">
+<!-- Red Flags -->
+<div class="bg-[#fff5f5] rounded-xl border border-[#ffd1d1] shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-center gap-2 mb-4 border-b border-[#ffd1d1] pb-3">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h3 class="font-headline-md text-headline-md text-error">When to call the Doctor</h3>
+</div>
+<p class="text-sm font-medium text-error mb-4">Call 911 or go to the nearest Emergency Room if you experience:</p>
+<ul class="space-y-3">
+<li class="flex gap-3 items-start">
+<span class="w-2 h-2 rounded-full bg-error mt-1.5 shrink-0"></span>
+<span class="text-sm text-on-surface-variant font-medium">Fever over 101°F (38.3°C)</span>
+</li>
+<li class="flex gap-3 items-start">
+<span class="w-2 h-2 rounded-full bg-error mt-1.5 shrink-0"></span>
+<span class="text-sm text-on-surface-variant font-medium">Severe pain not relieved by pain medication</span>
+</li>
+<li class="flex gap-3 items-start">
+<span class="w-2 h-2 rounded-full bg-error mt-1.5 shrink-0"></span>
+<span class="text-sm text-on-surface-variant font-medium">Redness, swelling, or foul-smelling drainage from incisions</span>
+</li>
+<li class="flex gap-3 items-start">
+<span class="w-2 h-2 rounded-full bg-error mt-1.5 shrink-0"></span>
+<span class="text-sm text-on-surface-variant font-medium">Inability to keep fluids down due to vomiting</span>
+</li>
+</ul>
+<div class="mt-6 pt-4 border-t border-[#ffd1d1]">
+<p class="text-xs text-secondary mb-1">On-Call Physician Line:</p>
+<p class="font-data-point text-lg text-on-surface">555-0199</p>
+</div>
+</div>
+<!-- Patient Education -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest shadow-[0_4px_12px_rgba(0,0,0,0.04)] p-card-padding">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">local_library</span>
+<h3 class="font-semibold text-on-surface text-lg">Educational Resources</h3>
+</div>
+<div class="space-y-3">
+<a class="block p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary">play_circle</span>
+<span class="text-sm font-medium text-on-surface">Incision Care Video</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm">open_in_new</span>
+</div>
+</a>
+<a class="block p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary">picture_as_pdf</span>
+<span class="text-sm font-medium text-on-surface">Dietary Guide (PDF)</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm">download</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
